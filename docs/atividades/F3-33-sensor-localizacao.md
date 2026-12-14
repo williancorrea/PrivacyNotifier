@@ -33,7 +33,7 @@ Indicar quando um app usa a localização, com a fonte definida pela PoC acima.
 
 ### NÃO DEVE
 - Ficar ligado por padrão.
-- Alterar o comportamento de câmera, microfone e tela.
+- Alterar o comportamento de câmera e microfone.
 - Solicitar a localização pelo próprio app.
 
 ### Resultado esperado

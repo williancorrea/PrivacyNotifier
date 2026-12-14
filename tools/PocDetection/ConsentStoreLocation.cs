@@ -15,6 +15,8 @@ internal sealed record ConsentStoreLocation(IReadOnlyList<(string Name, Registry
     [
         (DeviceKind.Camera, "webcam"),
         (DeviceKind.Microphone, "microphone"),
+        (DeviceKind.ScreenCapture, "graphicsCaptureProgrammatic"),
+        (DeviceKind.ScreenCaptureNoBorder, "graphicsCaptureWithoutBorder"),
     ];
 
     public static ConsentStoreLocation Default { get; } = new(

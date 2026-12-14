@@ -2,12 +2,14 @@ using System.Globalization;
 
 namespace PocDetection;
 
-internal sealed record Options(bool Once, TimeSpan PollInterval, string? LogPath, bool ShowHelp)
+internal sealed record Options(bool Once, TimeSpan PollInterval, string? LogPath, bool ShowHelp, bool ListCapabilities = false)
 {
     public const string Usage = """
-        Usage: PocDetection [--once] [--poll <seconds>] [--log <file>] [--help]
+        Usage: PocDetection [--once | --list-capabilities] [--poll <seconds>] [--log <file>] [--help]
 
           --once            Read the consent store once, print the active entries and exit.
+          --list-capabilities
+                            List every capability of the consent store with its latest use and exit.
           --poll <seconds>  Safety poll interval while watching (default: 2).
           --log <file>      Also append every line to <file>.
           --help            Show this help.
@@ -21,6 +23,7 @@ internal sealed record Options(bool Once, TimeSpan PollInterval, string? LogPath
     {
         var once = false;
         var showHelp = false;
+        var listCapabilities = false;
         var pollInterval = DefaultPollInterval;
         string? logPath = null;
 
@@ -30,6 +33,9 @@ internal sealed record Options(bool Once, TimeSpan PollInterval, string? LogPath
             {
                 case "--once":
                     once = true;
+                    break;
+                case "--list-capabilities":
+                    listCapabilities = true;
                     break;
                 case "--help" or "-h" or "/?":
                     showHelp = true;
@@ -45,7 +51,7 @@ internal sealed record Options(bool Once, TimeSpan PollInterval, string? LogPath
             }
         }
 
-        return new Options(once, pollInterval, logPath, showHelp);
+        return new Options(once, pollInterval, logPath, showHelp, listCapabilities);
     }
 
     private static string NextValue(string[] args, ref int index)

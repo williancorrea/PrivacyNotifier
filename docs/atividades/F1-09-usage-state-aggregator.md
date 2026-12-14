@@ -10,7 +10,7 @@
 | Depende de | ATV-04, ATV-05, ATV-06, ATV-07, ATV-08 |
 
 ## Objetivo
-Juntar os provedores, deduplicar, calcular o estado (`Idle / Mic / Cam / Both`, e depois `Screen`), aplicar *debounce* e publicar transições para a UI e as notificações.
+Juntar os provedores, deduplicar, calcular o estado (`Idle / Mic / Cam / Both`), aplicar *debounce* e publicar transições para a UI e as notificações.
 
 ## Escopo
 **Dentro**

@@ -3,7 +3,7 @@
 > Nome provisório: **CamMic Indicator**
 > Data: 14/12/2026
 > Status: análise / pré-desenvolvimento
-> Revisão: 14/12/2026 — fontes de detecção trocadas após as PoCs da Fase 0 (seção 4)
+> Revisão: 14/12/2026 — fontes de detecção trocadas após as PoCs da Fase 0 (seção 4); compartilhamento de tela e borda removidos do escopo (4.7)
 
 ---
 
@@ -26,10 +26,10 @@ Aplicativo leve para Windows cuja **única** função é avisar o usuário quand
 - Mostrar quais aplicativos estão usando cada dispositivo.
 - Ícone na bandeja do sistema, com configurações básicas.
 - Iniciar junto com o Windows (opcional).
-- **Borda vermelha configurável** ao redor do monitor, janela ou área que está sendo compartilhada (Fase 2; ver 4.7 e 5.6).
 
 **Fora do escopo (pelo menos no MVP)**
-- Bloquear câmera, microfone ou compartilhamento de tela (isso é feito nas configurações de privacidade do Windows ou no próprio app de reunião).
+- Bloquear câmera ou microfone (isso é feito nas configurações de privacidade do Windows ou no próprio app de reunião).
+- Detectar o compartilhamento de tela e desenhar uma borda em volta do que é compartilhado: removido em 14/12/2026 (ver 4.7).
 - Gravar ou transmitir áudio e vídeo.
 - Histórico detalhado ou telemetria. Nada sai da máquina.
 - Monitorar outros sensores (localização, etc.). Pode entrar no futuro, se houver uma fonte que funcione sem administrador.
@@ -67,10 +67,6 @@ Aplicativo leve para Windows cuja **única** função é avisar o usuário quand
 | RF12 | Lista de apps ignorados (ex.: não notificar o Teams). | Baixa |
 | RF13 | Opção para o ícone não aparecer em gravações e compartilhamentos de tela. | Baixa |
 | RF14 | Ajuste de tamanho e opacidade do ícone. | Baixa |
-| RF15 | Detectar, quando o Windows permitir, que a tela está sendo capturada ou compartilhada e por qual app (ver 4.7). | Média |
-| RF16 | Mostrar uma **borda colorida** (vermelha por padrão) ao redor do monitor, janela ou área compartilhada, sem bloquear cliques (ver 5.6). | Média |
-| RF17 | Borda configurável: cor, espessura, opacidade, estilo (contínua, tracejada ou pulsante), etiqueta "Compartilhando" e se aparece ou não para quem assiste. | Média |
-| RF18 | Ativar a borda **manualmente** (menu da bandeja ou atalho de teclado), escolhendo monitor, janela ou área, para os casos em que a detecção automática não funciona ou não sabe o alvo. | Média |
 
 ### 3.2 Requisitos não funcionais
 
@@ -97,7 +93,7 @@ Essa é a parte mais crítica do projeto. O Windows **não tem uma única API** 
 | Câmera | Media Foundation `IMFSensorActivityMonitor` (4.1) | ✅ Escolhida, validada na PoC |
 | Microfone | Sessões de áudio WASAPI (4.2) | ✅ Escolhida, validada na PoC |
 | Câmera e microfone | Registro do CapabilityAccessManager (4.3) | ❌ Descartada: parou de ser atualizado |
-| Tela | A definir pela ATV-02 (4.7) | ⚠️ Em aberto |
+| Tela | Nenhuma fonte sem administrador (4.7) | ❌ Removido do escopo |
 
 ### 4.1 Câmera: Media Foundation `IMFSensorActivityMonitor` ✅ (recomendada)
 
@@ -198,35 +194,13 @@ DeviceUsage ToUsage(DeviceKind kind, uint pid, string source)
 }
 ```
 
-### 4.7 Detecção de compartilhamento de tela
+### 4.7 Compartilhamento de tela ❌ (removido do escopo)
 
-**Resposta curta:** dá para saber, em boa parte dos casos, **que** a tela está sendo capturada e **por qual app**. Mas o Windows **não informa qual monitor, janela ou área** está sendo capturado por outro programa. Por isso, a borda combina detecção automática com escolha do alvo pelo usuário (ver 5.6.1).
+A primeira versão desta análise previa detectar o compartilhamento de tela (RF15) e desenhar uma borda colorida em volta do monitor, da janela ou da área compartilhada (RF16–RF18). Os dois foram **removidos em 14/12/2026**:
+- **Detecção:** a única fonte automática encontrada eram as chaves `graphicsCaptureProgrammatic` e `graphicsCaptureWithoutBorder` do `ConsentStore`, que pararam de ser atualizadas junto com as de câmera e microfone (4.3). Não há API documentada que informe, sem administrador, que outro processo está capturando a tela ([resultado da ATV-02](poc/resultado-captura-tela.md)).
+- **Borda:** sem detecção automática, ela dependeria só do modo manual, e foi retirada por decisão do produto.
 
-#### Como os apps capturam a tela
-
-| Técnica | Quem usa (exemplos) | Dá para detectar? | Dá para saber o alvo? |
-|---|---|---|---|
-| **Windows Graphics Capture (WGC)**, a API moderna | Navegadores modernos (Meet e Teams web), Teams novo, Ferramenta de Captura, vários apps de reunião | ⚠️ A validar (abaixo) | ❌ |
-| DXGI Desktop Duplication | OBS (modo monitor), alguns clientes de reunião e acesso remoto | ❌ Sem API pública | ❌ |
-| GDI (`BitBlt` da tela) | Apps antigos, alguns acessos remotos | ❌ | ❌ |
-
-#### Fonte 1: detecção automática (a definir na ATV-02)
-A ideia original era usar o mesmo `ConsentStore` do registro, que em versões do Windows 11 também registrava a captura feita pela API moderna (WGC), em chaves como:
-```
-...\CapabilityAccessManager\ConsentStore\graphicsCaptureProgrammatic
-...\CapabilityAccessManager\ConsentStore\graphicsCaptureWithoutBorder
-```
-- ⚠️ **Provavelmente não funciona mais:** o `ConsentStore` parou de ser atualizado para câmera e microfone (4.3), e o banco protegido que o substituiu tem a capacidade `graphicsCaptureWithoutBorder`, gravada só quando o uso termina.
-- A ATV-02 deve confirmar isso e procurar outra fonte que funcione sem administrador. Se não houver, a detecção automática de tela fica indisponível e a borda funciona só no modo manual (Fonte 3).
-- Quando um app usa WGC **com** borda, o próprio Windows já desenha uma borda amarela fina. A nossa borda é mais visível, configurável e funciona também com a captura **sem** borda.
-
-#### Fonte 2: heurísticas por app (opcional, frágil)
-Zoom, Teams e o Chrome/Edge abrem barras ou molduras próprias durante o compartilhamento ("Você está compartilhando a tela", "Parar compartilhamento"). Dá para detectar essas janelas por classe ou título com `EnumWindows` e `SetWinEventHook`.
-- Às vezes isso indica o alvo (por exemplo, a moldura do app fica em volta do monitor compartilhado).
-- **Frágil:** quebra quando o app é atualizado ou muda de idioma. Só entra como "perfis de app" na Fase 3, desligados por padrão.
-
-#### Fonte 3: o usuário (manual)
-Pela bandeja ou por um atalho (ex.: `Ctrl+Alt+B`), o usuário escolhe "Estou compartilhando: Monitor 2 / esta janela / esta área". É o único jeito de saber o alvo com certeza, e funciona com qualquer app e qualquer técnica de captura.
+As atividades ATV-24 a ATV-28 e ATV-32 foram canceladas. O RF13 (esconder o **ícone** de gravações e compartilhamentos) continua, porque é sobre o próprio ícone.
 
 ---
 
@@ -264,7 +238,6 @@ Pela bandeja ou por um atalho (ex.: `Ctrl+Alt+B`), o usuário escolhe "Estou com
 | Só microfone | Círculo **laranja** com ícone de microfone |
 | Só câmera | Círculo **vermelho** com ícone de câmera |
 | Câmera + microfone | Pílula vermelha com os dois ícones |
-| Tela sendo compartilhada | Ícone de monitor **roxo** na pílula (junto com câmera e microfone, se houver) |
 | Notificações pausadas | Ícone com um pequeno "pause" |
 
 - Animação de "pulso" suave por alguns segundos no início do uso, depois parada (para não distrair).
@@ -276,58 +249,7 @@ Pela bandeja ou por um atalho (ex.: `Ctrl+Alt+B`), o usuário escolhe "Estou com
 - **Arrastar:** move o ícone, com encaixe magnético nas bordas da tela.
 - **Clique simples:** abre ou fecha o painel com a lista de apps.
 - **Clique duplo:** abre as Configurações de Privacidade do Windows (`ms-settings:privacy-webcam` ou `ms-settings:privacy-microphone`).
-- **Botão direito:** menu com Ocultar até o próximo uso, Mostrar borda de compartilhamento, Configurações e Sair.
-
-### 5.6 Borda de compartilhamento de tela
-
-Uma moldura colorida (vermelha por padrão) desenhada na borda do monitor, da janela ou da área compartilhada. Ela lembra o usuário, o tempo todo, **o que** os outros estão vendo.
-
-#### 5.6.1 Quando a borda aparece e onde
-
-| Situação | Onde a borda aparece |
-|---|---|
-| **Automático:** captura detectada automaticamente (4.7, se houver fonte), alvo desconhecido | No alvo padrão configurado: **todos os monitores** (padrão), só o monitor principal ou um monitor escolhido |
-| **Automático + perfil de app** (Fase 3) | No alvo que a heurística do app indicar (ex.: Zoom → monitor com a moldura do Zoom) |
-| **Manual: monitor** | Em volta do monitor escolhido no menu |
-| **Manual: janela** | Em volta da janela escolhida (o usuário clica nela, como no "selecionar janela" de apps de captura). A borda **acompanha** a janela quando ela é movida ou redimensionada |
-| **Manual: área** | Em volta de um retângulo que o usuário desenha na tela (como na Ferramenta de Captura) |
-
-- No modo **automático**, a borda some sozinha quando a captura termina (após ~1 s de *debounce*).
-- No modo **manual**, a borda fica até o usuário desligar (bandeja, atalho ou clique na etiqueta, ver 5.6.3). Se a janela-alvo for fechada, a borda some.
-- Se a detecção automática ligar a borda em "todos os monitores", um toast oferece: *"Tela sendo compartilhada pelo Zoom. Qual monitor?"* com botões por monitor, para restringir a borda.
-
-#### 5.6.2 Implementação
-
-**Por que 4 faixas, e não uma janela transparente do tamanho da tela:** uma janela "tela cheia" transparente, mesmo que deixe os cliques passarem, pode fazer o Windows achar que há um app em tela cheia (o que silencia notificações e afeta otimizações de jogos), além de custar mais para a composição da tela. Quatro janelas finas (superior, inferior, esquerda, direita) evitam esses problemas.
-
-| Item | Como |
-|---|---|
-| Janelas | 4 janelas WPF por alvo, com `WS_EX_TOPMOST`, `WS_EX_TOOLWINDOW`, `WS_EX_NOACTIVATE`, `WS_EX_LAYERED` e **`WS_EX_TRANSPARENT`** (cliques sempre passam para o que está embaixo) |
-| Monitor | Usa `rcMonitor` (o monitor inteiro, inclusive a barra de tarefas), e não `rcWork`. A borda fica **por dentro** do monitor |
-| Janela-alvo | Limites lidos com `DwmGetWindowAttribute(DWMWA_EXTENDED_FRAME_BOUNDS)` (ignora as bordas invisíveis de redimensionamento). Movimento acompanhado com `SetWinEventHook(EVENT_OBJECT_LOCATIONCHANGE)` filtrado para o processo da janela; também observa minimizar, restaurar e fechar |
-| Área | Janela de seleção em tela cheia, temporária, com fundo escurecido: o usuário arrasta o retângulo e `Esc` cancela |
-| DPI / multimonitor | Coordenadas em pixels físicos (Per-Monitor V2); a espessura é escalada pelo DPI de cada monitor |
-| Aparecer ou não para quem assiste | `SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE)` **ligado por padrão**: só o usuário vê a borda, quem assiste não. Pode ser desligado se o usuário quiser que os outros vejam a moldura |
-| Desempenho | As faixas só são redesenhadas quando mudam de posição ou de estilo; a animação de pulso usa a composição da GPU (opacidade) e pode ser desligada |
-
-#### 5.6.3 Opções de personalização
-
-| Opção | Valores | Padrão |
-|---|---|---|
-| Cor | Paleta pronta (vermelho, laranja, amarelo, verde, azul, roxo) + campo hexadecimal | `#E81123` (vermelho) |
-| Espessura | 2 a 16 px | 4 px |
-| Opacidade | 30% a 100% | 90% |
-| Estilo | Contínua / Tracejada / Pulsante | Contínua |
-| Etiqueta | Mostrar uma pequena etiqueta no centro superior: *"● Compartilhando — Zoom"*. Ao clicar nela, a borda é ocultada (é o único ponto clicável) | Ligada |
-| Visível para quem assiste | Sim / Não (5.6.2) | Não |
-| Alvo padrão no modo automático | Todos os monitores / Monitor principal / Monitor X | Todos os monitores |
-| Atalho de teclado | Ligar ou desligar a borda manual (`RegisterHotKey`) | `Ctrl+Alt+B` |
-
-#### 5.6.4 Limitações (precisam ficar claras para o usuário)
-- **Não há como saber automaticamente** qual monitor, janela ou área outro app está capturando. A borda automática usa o alvo padrão, e o usuário ajusta.
-- Apps que capturam por Desktop Duplication ou GDI **não são detectados** automaticamente; nesses casos só o modo manual funciona.
-- Jogos em tela cheia exclusiva ficam por cima da borda (mesma limitação do ícone, 5.3).
-- No modo janela, se outra janela ficar por cima da janela compartilhada, a borda continua visível por cima de tudo (é topmost). Isso é intencional: mostra onde está o conteúdo compartilhado.
+- **Botão direito:** menu com Ocultar até o próximo uso, Configurações e Sair.
 
 ---
 
@@ -362,7 +284,6 @@ Uma moldura colorida (vermelha por padrão) desenhada na borda do monitor, da ja
 ┌──────────────────────────────────────────────────────────┐
 │                         UI (WPF)                         │
 │  FloatingIndicatorWindow   TrayIcon   SettingsWindow     │
-│  ShareBorderOverlay (4 faixas)   AreaPickerWindow        │
 │              ▲                ▲             ▲            │
 │              └──── IndicatorViewModel ──────┘            │
 ├──────────────────────────────────────────────────────────┤
@@ -374,10 +295,7 @@ Uma moldura colorida (vermelha por padrão) desenhada na borda do monitor, da ja
 │          │                 Detecção                      │
 │  IDeviceUsageProvider                                    │
 │   ├─ CameraSensorProvider  (Media Foundation – câmera)   │
-│   ├─ AudioSessionProvider  (WASAPI – microfone)          │
-│   ├─ ScreenCaptureProvider (tela – fonte da ATV-02)      │
-│   └─ ShareAppHeuristics    (perfis de app, fase 3)       │
-│  ShareTargetTracker (segue monitor/janela/área)          │
+│   └─ AudioSessionProvider  (WASAPI – microfone)          │
 │  ProcessResolver  (PID → caminho; processo ainda vivo?)  │
 │  AppInfoResolver  (nome amigável + ícone do app)         │
 └──────────────────────────────────────────────────────────┘
@@ -390,7 +308,6 @@ Uma moldura colorida (vermelha por padrão) desenhada na borda do monitor, da ja
 | `IDeviceUsageProvider` | Interface: `event UsageChanged`, `IReadOnlyList<DeviceUsage> GetActive()`, `Start()`, `Stop()` |
 | `CameraSensorProvider` | Recebe os relatórios do `IMFSensorActivityMonitor` e publica os processos com `streaming = TRUE` (4.1) |
 | `AudioSessionProvider` | Eventos WASAPI das sessões de captura numa thread MTA dedicada, mais uma leitura de segurança (4.2) |
-| `ScreenCaptureProvider` | (Fase 2) Detecção automática de captura de tela, se a ATV-02 encontrar uma fonte (4.7) |
 | `ProcessResolver` | Converte PID em caminho do executável (`QueryFullProcessImageName`) e confirma que o processo ainda está rodando |
 | `AppInfoResolver` | Converte o caminho do executável (ou o pacote do processo) em nome amigável (`FileVersionInfo.FileDescription`, manifesto do pacote) e ícone |
 | `UsageStateAggregator` | Junta os provedores, tira duplicatas, aplica a lista de ignorados, calcula o estado (`Idle / Mic / Cam / Both`) e aplica um *debounce* (~300 ms) para evitar piscadas |
@@ -398,10 +315,6 @@ Uma moldura colorida (vermelha por padrão) desenhada na borda do monitor, da ja
 | `SettingsService` | Lê e grava o JSON de configurações |
 | `StartupService` | Liga e desliga o início com o Windows (`HKCU\...\Run`), lê o estado real (inclusive quando o usuário desativou pelo Gerenciador de Tarefas) e corrige o caminho do executável se ele mudar (seção 8.2) |
 | `FloatingIndicatorWindow` | A janela flutuante (estilos, arrastar, posição, DPI) |
-| `ShareBorderOverlay` | As 4 faixas da borda de compartilhamento: estilo, cor, etiqueta, exclusão da captura |
-| `ShareTargetTracker` | Calcula e acompanha o retângulo do alvo (monitor, janela via `SetWinEventHook` ou área fixa) |
-| `AreaPickerWindow` | Seleção de área ou janela pelo usuário |
-| `HotkeyService` | Atalho global para ligar e desligar a borda manual |
 | `TrayIcon` | Menu da bandeja |
 
 ### 7.3 Máquina de estados
@@ -447,20 +360,7 @@ Cada transição dispara: a atualização do ícone (mostrar, ocultar ou trocar 
   "notifyOnStart": true,
   "notifyOnStop": false,
   "startWithWindows": true,
-  "ignoredApps": [],
-  "shareBorder": {
-    "enabled": true,
-    "autoDetect": true,
-    "autoTarget": "AllMonitors",          // "AllMonitors" | "PrimaryMonitor" | "SpecificMonitor"
-    "specificMonitor": null,
-    "color": "#E81123",
-    "thickness": 4,
-    "opacity": 0.9,
-    "style": "Solid",                     // "Solid" | "Dashed" | "Pulse"
-    "showLabel": true,
-    "visibleToViewers": false,
-    "hotkey": "Ctrl+Alt+B"
-  }
+  "ignoredApps": []
 }
 ```
 
@@ -594,9 +494,6 @@ public sealed class StartupService
 | Ícone escondido por jogo em tela cheia exclusiva | Média | Baixo | Toast + som opcional |
 | Antivírus ou SmartScreen bloquearem | Média | Médio | Assinatura de código; sem comportamento suspeito (sem injeção, sem hooks) |
 | Ícone atrapalhar o usuário | Média | Médio | Arrastar, opacidade, click-through, "ocultar até o próximo uso" |
-| Não haver fonte automática para a captura de tela sem administrador (o `ConsentStore` parou de ser atualizado) | Alta | Médio | Validar na ATV-02; o modo manual funciona de qualquer jeito |
-| Borda automática no monitor errado (alvo desconhecido) | Alta | Baixo | Padrão "todos os monitores" + toast para escolher o monitor + modo manual |
-| Borda atrapalhar a visão ou os cliques | Baixa | Médio | `WS_EX_TRANSPARENT`, espessura e opacidade ajustáveis, atalho para ocultar |
 
 ---
 
@@ -626,17 +523,9 @@ public sealed class StartupService
 | T18 | Mover a pasta do app e abri-lo manualmente | Chave `Run` atualizada com o novo caminho |
 | T19 | Desligar a opção pela bandeja | Valor removido da chave `Run`; a opção aparece desligada nas Configurações |
 | T20 | Desinstalar o app | Nenhuma entrada de inicialização sobra no registro |
-| T21 | Compartilhar a tela inteira no Google Meet (Chrome/Edge) | Captura detectada; borda vermelha no(s) monitor(es) do alvo padrão; etiqueta "Compartilhando — Chrome" |
-| T22 | Compartilhar no Teams e no Zoom | Registrar se a detecção automática funciona em cada um (alimenta a tabela de compatibilidade) |
-| T23 | Borda manual numa janela; mover e redimensionar a janela | A borda acompanha sem atraso visível |
-| T24 | Borda manual numa área desenhada | A borda fica exatamente no retângulo escolhido, em DPI 100% e 150% |
-| T25 | Clicar e digitar em algo embaixo da borda | Cliques e teclado passam normalmente |
-| T26 | Gravar a tela com "visível para quem assiste" desligado e depois ligado | A borda não aparece e depois aparece na gravação |
-| T27 | Mudar cor, espessura e estilo nas Configurações | A borda é atualizada na hora |
-| T28 | Atalho `Ctrl+Alt+B` | Liga e desliga a borda manual |
-| T29 | Silenciar o microfone dentro do Meet | Continua "microfone em uso" (limitação conhecida, 4.5) |
-| T30 | Discord aberto, sem chamada | Nenhum uso (o Discord só consulta a câmera, `streaming = FALSE`) |
-| T31 | Ligar uma chamada no Meet (oscilação na abertura) | O ícone acende uma vez, sem piscar |
+| T21 | Silenciar o microfone dentro do Meet | Continua "microfone em uso" (limitação conhecida, 4.5) |
+| T22 | Discord aberto, sem chamada | Nenhum uso (o Discord só consulta a câmera, `streaming = FALSE`) |
+| T23 | Ligar uma chamada no Meet (oscilação na abertura) | O ícone acende uma vez, sem piscar |
 
 ### 11.2 Testes automatizados
 - Unitários do `UsageStateAggregator` e da máquina de estados, com um provedor falso.
@@ -651,7 +540,7 @@ public sealed class StartupService
 ### Fase 0: Prova de conceito (1–2 dias)
 - ~~Console app que lê o registro~~: feito; o registro não funciona mais (4.3).
 - Console app com Media Foundation e WASAPI que imprime "Câmera/Mic em uso por X" em tempo real: feito (`tools/PocLiveDetection`).
-- Procurar uma fonte para a captura de tela sem administrador (ATV-02).
+- ~~Procurar uma fonte para a captura de tela sem administrador (ATV-02)~~: feito; não há (4.7).
 
 ### Fase 1: MVP (1–2 semanas)
 - `CameraSensorProvider` (Media Foundation) + `AudioSessionProvider` (WASAPI) + `ProcessResolver`.
@@ -664,12 +553,10 @@ public sealed class StartupService
 - Janela de configurações completa (tamanho, opacidade, click-through, apps ignorados).
 - Ocultar da captura de tela.
 - Ícones dos apps no painel.
-- **Borda de compartilhamento:** detecção automática (se a ATV-02 encontrar uma fonte) + modo manual (monitor, janela, área), configurações de cor, espessura e estilo, e atalho de teclado.
 - Instalador e assinatura de código.
 
 ### Fase 3: Extras (opcional)
 - Histórico local opcional ("quem usou a câmera hoje").
-- Perfis de app para a borda (Zoom, Teams, Meet), que tentam descobrir o monitor compartilhado.
 - Outros recursos de privacidade (localização).
 - Atalho global para mostrar ou ocultar o ícone.
 - Mais idiomas.

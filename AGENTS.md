@@ -1,6 +1,6 @@
 # Projeto
 
-- Indicador de uso de câmera, microfone e compartilhamento de tela para Windows (nome provisório **CamMic Indicator**).
+- Indicador de uso de câmera e microfone para Windows (nome provisório **CamMic Indicator**). Compartilhamento de tela e borda saíram do escopo (análise, seção 4.7).
 - Análise: `docs/Analise.md`. Atividades de implementação: `docs/atividades/` (índice em `docs/atividades/README.md`).
 - Ao implementar uma atividade (`ATV-xx`), seguir o escopo do arquivo dela e validar contra a sua **Fase de teste** (DEVE / NÃO DEVE / Resultado esperado). Ao concluir, marcar os itens da "Definição de pronto".
 - Não implementar o que estiver em "Fora" do escopo da atividade; se for necessário, perguntar antes.
@@ -33,7 +33,7 @@
 - **Nenhuma** conexão de rede e nenhuma telemetria (RNF03).
 - Roda **sem administrador**: escrever apenas em HKCU e em `%APPDATA%`/`%LOCALAPPDATA%` (RNF02).
 - Somente leitura em `CapabilityAccessManager\ConsentStore` e em `Explorer\StartupApproved\Run`.
-- Janelas de sobreposição (ícone e borda) nunca roubam o foco (RNF04).
+- A janela de sobreposição (ícone flutuante) nunca rouba o foco (RNF04).
 - Sem injeção de código, sem *hooks* de teclado de baixo nível (`WH_KEYBOARD_LL`); usar `RegisterHotKey` e `SetWinEventHook` com `WINEVENT_OUTOFCONTEXT`.
 - Testes que mexem no registro usam somente `HKCU\Software\CamMicIndicatorTests`.
 

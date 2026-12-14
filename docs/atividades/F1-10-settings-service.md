@@ -5,7 +5,7 @@
 | Fase | 1 — MVP |
 | Prioridade | Alta |
 | Estimativa | 0,5–1 dia |
-| Requisitos | RF06, RF10, RF11–RF14, RF17 (estrutura) |
+| Requisitos | RF06, RF10, RF11–RF14 |
 | Seções da análise | 6.1, 8.1 |
 | Depende de | ATV-03 |
 
@@ -14,7 +14,7 @@ Ler e gravar `%APPDATA%\CamMicIndicator\settings.json` com o formato da seção 
 
 ## Escopo
 **Dentro**
-- Classe `AppSettings` com todas as propriedades de 8.1 (inclusive `shareBorder`, mesmo que usado só na Fase 2) e um campo `version` para migrações.
+- Classe `AppSettings` com todas as propriedades de 8.1 e um campo `version` para migrações.
 - Valores padrão quando o arquivo não existe.
 - Validação e *clamp* (tamanho 24–64, opacidade 0,4–1,0, espessura 2–16, cor em hex válido...).
 - Gravação atômica (arquivo temporário + `File.Replace`).
@@ -25,7 +25,7 @@ Ler e gravar `%APPDATA%\CamMicIndicator\settings.json` com o formato da seção 
 - Janela de Configurações (ATV-19).
 
 ## Tarefas
-- [ ] Modelar `AppSettings` + `ShareBorderSettings` + `IconPosition`.
+- [ ] Modelar `AppSettings` + `IconPosition`.
 - [ ] `System.Text.Json` com `JsonStringEnumConverter`, `ReadCommentHandling = Skip`, `AllowTrailingCommas = true`.
 - [ ] Carregar com *fallback*: arquivo corrompido → renomear para `settings.json.bak` e usar padrões.
 - [ ] Gravar atômico e com *debounce* (ex.: ao arrastar o ícone, gravar só ao soltar).

@@ -1,6 +1,10 @@
-# PocDetection — ATV-01
+# PocDetection — ATV-01 e ATV-02
 
 Prova de conceito descartável da [ATV-01](../../docs/atividades/F0-01-poc-deteccao-camera-microfone.md): lê `CapabilityAccessManager\ConsentStore\webcam` e `...\microphone` (HKCU e HKLM) e mostra em tempo real quais apps começam e param de usar a câmera e o microfone.
+
+Na [ATV-02](../../docs/atividades/F0-02-poc-deteccao-captura-tela.md), passou a vigiar também as chaves de captura de tela (`graphicsCaptureProgrammatic` e `graphicsCaptureWithoutBorder`) e ganhou a opção `--list-capabilities`.
+
+> Nesta build do Windows o `ConsentStore` parou de ser atualizado: os resultados estão em [`resultado-deteccao.md`](../../docs/poc/resultado-deteccao.md) e [`resultado-captura-tela.md`](../../docs/poc/resultado-captura-tela.md).
 
 O programa **só lê** o registro. Ele nunca abre câmera nem microfone e não acessa a rede.
 
@@ -27,6 +31,7 @@ dotnet run --project tools/PocDetection -- --log docs/poc/poc-deteccao.log
 | Opção | Efeito |
 |---|---|
 | `--once` | Lê uma vez, mostra os usos ativos e sai (útil para o cenário P8) |
+| `--list-capabilities` | Lista todas as capacidades do `ConsentStore` (HKCU e HKLM), com o número de entradas, as ativas e o último uso gravado, e sai |
 | `--poll <s>` | Intervalo do polling de segurança, em segundos (padrão 2) |
 | `--log <arquivo>` | Grava também as linhas num arquivo (os `.log` são ignorados pelo Git) |
 | `--help` | Ajuda |

@@ -17,7 +17,7 @@ Mostrar quais apps estão usando cada dispositivo (tooltip e painel) e implement
 - **Tooltip** ao passar o mouse: "Câmera: Microsoft Teams (desde 14:32) · Microfone: Teams, Discord".
 - **Clique simples**: abre/fecha um painel pequeno, ancorado ao ícone, com a lista por dispositivo (nome + "desde HH:mm").
 - **Clique duplo**: abre `ms-settings:privacy-webcam` (se câmera em uso) ou `ms-settings:privacy-microphone`.
-- **Botão direito**: menu com "Ocultar até o próximo uso", "Configurações", "Sair" ("Mostrar borda de compartilhamento" entra na Fase 2).
+- **Botão direito**: menu com "Ocultar até o próximo uso", "Configurações", "Sair".
 - "Ocultar até o próximo uso": esconde o ícone até o estado passar por `Idle` e voltar a ter uso.
 - Painel fecha ao clicar fora ou pressionar `Esc`.
 

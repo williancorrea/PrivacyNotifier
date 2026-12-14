@@ -10,7 +10,7 @@
 | Depende de | ATV-09, ATV-11 |
 
 ## Objetivo
-Desenhar o ícone em cada estado (microfone, câmera, os dois, e depois tela e pausa) com ícones vetoriais, contador de apps e uma animação de pulso curta no início do uso.
+Desenhar o ícone em cada estado (microfone, câmera, os dois e pausa) com ícones vetoriais, contador de apps e uma animação de pulso curta no início do uso.
 
 ## Escopo
 **Dentro**
@@ -21,7 +21,6 @@ Desenhar o ícone em cada estado (microfone, câmera, os dois, e depois tela e p
   | Só microfone | Círculo laranja + microfone |
   | Só câmera | Círculo vermelho + câmera |
   | Câmera + microfone | Pílula vermelha com os dois ícones |
-  | Tela (Fase 2) | Ícone de monitor roxo na pílula — já deixar o *slot* previsto |
   | Pausado | Pequeno "pause" sobreposto |
 - Contador de apps quando houver mais de um.
 - Pulso suave por ~3 s no início do uso; depois estático.

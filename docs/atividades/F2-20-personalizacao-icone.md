@@ -22,7 +22,6 @@ Permitir que o usuário ajuste o ícone ao seu uso: tamanho, opacidade, modo "se
   - Exige Windows 10 2004+. Em versões anteriores (o RNF06 aceita 1903), desabilitar a opção na UI com explicação. **Não** usar `WDA_MONITOR` como *fallback* (ele mostra uma caixa preta na captura, o que denuncia o ícone).
 
 **Fora**
-- Borda de compartilhamento (ATV-25).
 
 ## Tarefas
 - [ ] Ligar tamanho/opacidade ao ViewModel do ícone.

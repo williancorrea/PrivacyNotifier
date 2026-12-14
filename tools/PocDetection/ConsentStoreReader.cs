@@ -4,7 +4,7 @@ using Microsoft.Win32;
 namespace PocDetection;
 
 /// <summary>
-/// Read-only parser of the CapabilityAccessManager consent store (analysis, sections 4.1 and 4.6).
+/// Read-only parser of the CapabilityAccessManager consent store (analysis, section 4.3).
 /// </summary>
 internal sealed class ConsentStoreReader(ConsentStoreLocation location, Action<string> warn)
 {
@@ -19,24 +19,50 @@ internal sealed class ConsentStoreReader(ConsentStoreLocation location, Action<s
         {
             foreach (var (device, capability) in ConsentStoreLocation.Capabilities)
             {
-                ReadCapability(entries, root, hiveName, device, capability);
+                entries.AddRange(ReadApps(root, capability).Select(app =>
+                    new UsageEntry(device, hiveName, app.AppId, app.IsPackaged, app.Start, app.Stop)));
             }
         }
 
         return entries;
     }
 
-    private void ReadCapability(
-        List<UsageEntry> entries,
-        RegistryKey root,
-        string hiveName,
-        DeviceKind device,
-        string capability)
+    /// <summary>
+    /// Lists every capability key of the store (not only the monitored ones), with its entry count and latest use.
+    /// </summary>
+    public List<CapabilitySummary> ListCapabilities()
     {
+        var summaries = new List<CapabilitySummary>();
+        foreach (var (hiveName, root) in location.Hives)
+        {
+            using var store = TryOpen(root, location.StorePath);
+            if (store is null)
+            {
+                continue;
+            }
+
+            foreach (var capability in TryGetSubKeyNames(store).Order(StringComparer.OrdinalIgnoreCase))
+            {
+                var apps = ReadApps(root, capability);
+                summaries.Add(new CapabilitySummary(
+                    hiveName,
+                    capability,
+                    apps.Count,
+                    apps.Count(app => app.Start > 0 && app.Stop == 0),
+                    apps.Select(app => app.Start).DefaultIfEmpty().Max()));
+            }
+        }
+
+        return summaries;
+    }
+
+    private List<(string AppId, bool IsPackaged, long Start, long Stop)> ReadApps(RegistryKey root, string capability)
+    {
+        var apps = new List<(string AppId, bool IsPackaged, long Start, long Stop)>();
         using var store = TryOpen(root, location.CapabilityPath(capability));
         if (store is null)
         {
-            return;
+            return apps;
         }
 
         // Packaged (Store/MSIX) apps: one subkey per package family name.
@@ -44,7 +70,7 @@ internal sealed class ConsentStoreReader(ConsentStoreLocation location, Action<s
         {
             if (!name.Equals(NonPackagedKeyName, StringComparison.OrdinalIgnoreCase))
             {
-                AddEntry(entries, store, name, device, hiveName, isPackaged: true);
+                AddApp(apps, store, name, isPackaged: true);
             }
         }
 
@@ -52,21 +78,21 @@ internal sealed class ConsentStoreReader(ConsentStoreLocation location, Action<s
         using var nonPackaged = TryOpen(store, NonPackagedKeyName);
         if (nonPackaged is null)
         {
-            return;
+            return apps;
         }
 
         foreach (var name in TryGetSubKeyNames(nonPackaged))
         {
-            AddEntry(entries, nonPackaged, name, device, hiveName, isPackaged: false);
+            AddApp(apps, nonPackaged, name, isPackaged: false);
         }
+
+        return apps;
     }
 
-    private void AddEntry(
-        List<UsageEntry> entries,
+    private void AddApp(
+        List<(string AppId, bool IsPackaged, long Start, long Stop)> apps,
         RegistryKey parent,
         string subKeyName,
-        DeviceKind device,
-        string hiveName,
         bool isPackaged)
     {
         using var key = TryOpen(parent, subKeyName);
@@ -76,13 +102,7 @@ internal sealed class ConsentStoreReader(ConsentStoreLocation location, Action<s
         }
 
         var appId = isPackaged ? subKeyName : subKeyName.Replace('#', '\\');
-        entries.Add(new UsageEntry(
-            device,
-            hiveName,
-            appId,
-            isPackaged,
-            ReadFileTime(key, StartValueName),
-            ReadFileTime(key, StopValueName)));
+        apps.Add((appId, isPackaged, ReadFileTime(key, StartValueName), ReadFileTime(key, StopValueName)));
     }
 
     /// <summary>

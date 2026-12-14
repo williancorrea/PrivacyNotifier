@@ -4,7 +4,18 @@ internal enum DeviceKind
 {
     Camera,
     Microphone,
+
+    /// <summary>Windows Graphics Capture with the yellow border (graphicsCaptureProgrammatic).</summary>
+    ScreenCapture,
+
+    /// <summary>Windows Graphics Capture without the border (graphicsCaptureWithoutBorder).</summary>
+    ScreenCaptureNoBorder,
 }
+
+/// <summary>
+/// Overview of one capability key of the consent store, used to discover capabilities (ATV-02).
+/// </summary>
+internal sealed record CapabilitySummary(string Hive, string Capability, int Entries, int Active, long LatestStartFileTime);
 
 /// <summary>
 /// One app entry under CapabilityAccessManager\ConsentStore\&lt;capability&gt;.
@@ -36,6 +47,9 @@ internal static class FileTime
 
     public static string Format(long fileTime) =>
         ToUtc(fileTime)?.ToLocalTime().ToString("HH:mm:ss.fff") ?? "0";
+
+    public static string FormatDate(long fileTime) =>
+        ToUtc(fileTime)?.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss") ?? "never";
 
     /// <summary>
     /// Time between the moment Windows recorded the value and the moment the PoC noticed it.

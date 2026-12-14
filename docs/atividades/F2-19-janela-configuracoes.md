@@ -5,8 +5,8 @@
 | Fase | 2 — Polimento |
 | Prioridade | Alta (dentro da Fase 2) |
 | Estimativa | 2 dias |
-| Requisitos | RF09, RF10, RF11, RF12, RF13, RF14, RF17 |
-| Seções da análise | 8.1, 8.2.4, 8.2.6, 5.6.3, 12 (Fase 2) |
+| Requisitos | RF09, RF10, RF11, RF12, RF13, RF14 |
+| Seções da análise | 8.1, 8.2.4, 8.2.6, 12 (Fase 2) |
 | Depende de | ATV-10, ATV-16, ATV-18 |
 
 ## Objetivo
@@ -18,8 +18,7 @@ Oferecer uma janela única para todas as preferências, com efeito imediato, org
   1. **Geral** — Iniciar junto com o Windows (com o aviso de 8.2.4), notificar ao iniciar/terminar.
   2. **Ícone flutuante** — mostrar ícone, modo (só em uso / sempre), tamanho, opacidade, click-through, ocultar da captura (controles ligados à ATV-20).
   3. **Apps ignorados** — lista (ligada à ATV-21).
-  4. **Borda de compartilhamento** — opções de 5.6.3 (ligadas às ATV-25 a ATV-28).
-  5. **Sobre** — versão, aviso "nada sai da máquina", limitações conhecidas (5.6.4, câmeras virtuais).
+  4. **Sobre** — versão, aviso "nada sai da máquina", limitações conhecidas (4.5: microfone silenciado dentro do app, câmeras virtuais).
 - Aviso "Desativado nas configurações de inicialização do Windows" + botão **Abrir configurações** (`ms-settings:startupapps`).
 - Alterações aplicadas na hora (sem botão "Salvar"), gravadas pelo `SettingsService`.
 - Botão "Restaurar padrões".

@@ -8,6 +8,7 @@
 | Requisitos | RF15 |
 | Seções da análise | 4.7, 10 (risco das chaves `graphicsCapture*`), 12 (Fase 0) |
 | Depende de | ATV-01 (reaproveita o console) |
+| Resultado | **No-go** — sem fonte automática sem administrador ([resultado](../poc/resultado-captura-tela.md)). Compartilhamento de tela e borda saíram do escopo em 14/12/2026 |
 
 > ⚠️ **Atenção (resultado da ATV-01):** nesta build do Windows o `ConsentStore` parou de ser atualizado para câmera e microfone, e o banco protegido que o substituiu tem a capacidade `graphicsCaptureWithoutBorder`, gravada só quando o uso termina. É provável que as chaves de captura também estejam paradas. Se o roteiro confirmar, procurar outra fonte que funcione **sem administrador** e em tempo real; se não houver, registrar que a borda automática fica indisponível e só o modo manual vale (análise 4.7).
 
@@ -25,11 +26,11 @@ Descobrir em quais versões do Windows as chaves `graphicsCaptureProgrammatic` e
 - Heurísticas por janela (Fase 3).
 
 ## Tarefas
-- [ ] Adicionar à PoC o modo `--list-capabilities`, que imprime todas as subchaves de `ConsentStore` em HKCU e HKLM.
-- [ ] Monitorar `graphicsCaptureProgrammatic` e `graphicsCaptureWithoutBorder` com a mesma regra (`Stop == 0`).
-- [ ] Executar o roteiro abaixo.
-- [ ] Registrar a tabela de compatibilidade em `docs/poc/resultado-captura-tela.md`.
-- [ ] Anotar a build do Windows (`winver`) de cada teste.
+- [x] Adicionar à PoC o modo `--list-capabilities`, que imprime todas as subchaves de `ConsentStore` em HKCU e HKLM.
+- [x] Monitorar `graphicsCaptureProgrammatic` e `graphicsCaptureWithoutBorder` com a mesma regra (`Stop == 0`).
+- [x] Executar o roteiro abaixo (só o S1, por decisão do usuário: o `ConsentStore` está congelado para todas as capacidades).
+- [x] Registrar a tabela de compatibilidade em `docs/poc/resultado-captura-tela.md`.
+- [x] Anotar a build do Windows (`winver`) de cada teste.
 
 ## Fase de teste
 
@@ -62,5 +63,5 @@ Descobrir em quais versões do Windows as chaves `graphicsCaptureProgrammatic` e
 Tabela "app × técnica × detectado? × chave × build do Windows" publicada em `docs/poc/resultado-captura-tela.md`, com a conclusão: quais apps terão borda automática e quais dependerão só do modo manual. Essa conclusão alimenta a ATV-24 e a tabela de limitações exibida ao usuário.
 
 ## Definição de pronto
-- [ ] Roteiro S1–S10 executado (S10 se houver Windows 10 disponível).
-- [ ] Tabela de compatibilidade publicada.
+- [ ] Roteiro S1–S10 executado (S10 se houver Windows 10 disponível). Só o S1 foi executado (ver o resultado).
+- [x] Tabela de compatibilidade publicada.

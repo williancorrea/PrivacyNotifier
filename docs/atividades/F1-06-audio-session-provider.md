@@ -47,7 +47,7 @@ Detectar em tempo real quais processos estão usando o microfone, pelas sessões
 ## Notas técnicas
 - Para receber `OnSessionCreated`, a documentação pede que `GetSessionEnumerator` seja chamado depois de `RegisterSessionNotification`.
 - Na PoC, o Chrome usou um processo auxiliar (PID diferente do da câmera) para o microfone. A agregação por app fica na ATV-09, pelo `AppId` (caminho do executável).
-- Um app com o microfone silenciado por dentro mantém a sessão ativa e continua aparecendo como uso (T29).
+- Um app com o microfone silenciado por dentro mantém a sessão ativa e continua aparecendo como uso (T21).
 
 ## Fase de teste
 

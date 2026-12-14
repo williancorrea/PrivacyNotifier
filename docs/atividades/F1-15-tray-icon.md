@@ -26,7 +26,6 @@ Dar ao app uma presença permanente na bandeja do sistema, com menu para as aç�
 - Remover o ícone ao sair (sem "ícone fantasma").
 
 **Fora**
-- Itens da borda de compartilhamento (Fase 2, ATV-27).
 
 ## Tarefas
 - [ ] Integrar H.NotifyIcon.Wpf e criar `TrayIconViewModel`.

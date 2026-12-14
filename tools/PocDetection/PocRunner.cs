@@ -40,6 +40,12 @@ internal static class PocRunner
         output.Info($"PocDetection started (Windows {Environment.OSVersion.Version}, poll {options.PollInterval.TotalSeconds:0.##} s).");
 
         var reader = new ConsentStoreReader(location, output.Warn);
+        if (options.ListCapabilities)
+        {
+            PrintCapabilities(output, reader.ListCapabilities());
+            return ExitOk;
+        }
+
         var snapshot = reader.ReadAll();
         PrintInitialRead(output, snapshot);
 
@@ -110,6 +116,15 @@ internal static class PocRunner
         output.Info("PocDetection stopped.");
     }
 
+    private static void PrintCapabilities(Output output, List<CapabilitySummary> capabilities)
+    {
+        output.Info($"Consent store capabilities: {capabilities.Count}.");
+        foreach (var capability in capabilities)
+        {
+            output.Info($"  {capability.Hive} {capability.Capability,-32} entries={capability.Entries,4} active={capability.Active,2} latest={FileTime.FormatDate(capability.LatestStartFileTime)}");
+        }
+    }
+
     private static void PrintInitialRead(Output output, List<UsageEntry> entries)
     {
         var active = entries.Where(e => e.IsActive).ToList();
@@ -157,6 +172,6 @@ internal static class PocRunner
     private static string Describe(UsageEntry entry)
     {
         var source = entry.IsPackaged ? $"{entry.Hive}, packaged" : $"{entry.Hive}, Win32: {entry.AppId}";
-        return $"{entry.Device,-10} {entry.DisplayName} [{source}]";
+        return $"{entry.Device,-21} {entry.DisplayName} [{source}]";
     }
 }
