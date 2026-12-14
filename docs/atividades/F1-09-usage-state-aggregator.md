@@ -27,7 +27,7 @@ Juntar os provedores, deduplicar, calcular o estado (`Idle / Mic / Cam / Both`),
 - Exibição (UI) e toasts.
 
 ## Tarefas
-- [ ] Implementar o agregador com `IClock`/temporizador injetável para testes determinísticos.
+- [ ] Implementar o agregador com `TimeProvider` (hora e temporizador) injetável para testes determinísticos.
 - [ ] Calcular `started`/`stopped` por app (para os toasts "começou"/"terminou").
 - [ ] Garantir thread-safety (eventos de provedores chegam de threads diferentes).
 - [ ] Leitura inicial ao iniciar (7.4, passo 2): publicar o estado atual mesmo que nada mude depois.

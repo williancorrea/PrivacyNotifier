@@ -18,17 +18,18 @@ Definir os tipos e interfaces que desacoplam a detecção da UI, permitindo troc
 - `record DeviceUsage(DeviceKind Kind, string AppId, string DisplayName, DateTime SinceUtc, string Source, int? ProcessId)`.
 - `[Flags] enum UsageState { Idle = 0, Microphone = 1, Camera = 2 }` — `Both` = `Camera | Microphone`.
 - `interface IDeviceUsageProvider { event UsageChanged; IReadOnlyList<DeviceUsage> GetActive(); void Start(); void Stop(); }`.
-- Abstrações para teste: `IRegistryReader` (abrir chave, listar subchaves, ler valor; usado pelo `StartupService`), `IClock`, `IProcessInspector` (PID → caminho, pacote, processo vivo; implementado na ATV-07).
+- Abstrações para teste: `IRegistryReader` (abrir chave, listar subchaves, ler valor; usado pelo `StartupService`), `IProcessInspector` (PID → caminho, pacote, processo vivo; implementado na ATV-07).
 - `FakeDeviceUsageProvider` no projeto de testes.
+- Relógio e temporizadores: o `TimeProvider` do .NET (decisão de 14/12/2026, no lugar de um `IClock` próprio); nos testes, um `TimeProvider` falso.
 
 **Fora**
 - Implementações reais (ATV-05 em diante).
 
 ## Tarefas
-- [ ] Criar os tipos acima em `Core/Domain`.
-- [ ] Documentar o contrato do evento `UsageChanged` (thread em que é disparado, se traz o estado completo ou o *diff* — recomendação: estado completo).
-- [ ] Criar `IRegistryReader` com implementação real (`Microsoft.Win32.Registry`) e uma em memória para testes.
-- [ ] Criar o provedor falso para testes.
+- [x] Criar os tipos acima em `Core/Domain`.
+- [x] Documentar o contrato do evento `UsageChanged` (thread em que é disparado, se traz o estado completo ou o *diff* — recomendação: estado completo).
+- [x] Criar `IRegistryReader` com implementação real (`Microsoft.Win32.Registry`) e uma em memória para testes.
+- [x] Criar o provedor falso para testes.
 
 ## Notas técnicas
 - A máquina de estados da seção 7.3 cobre câmera e microfone. Modelar o estado como **flags** evita multiplicar estados se outro sensor entrar no futuro (ex.: localização, ATV-33) (`Idle`, `MicOnly`, `CamOnly`, `Both` continuam existindo como combinações).
@@ -51,5 +52,5 @@ Definir os tipos e interfaces que desacoplam a detecção da UI, permitindo troc
 Contratos estáveis e testáveis; testes unitários de exemplo (ex.: `UsageState` calculado a partir de uma lista de `DeviceUsage`) passando com o provedor falso.
 
 ## Definição de pronto
-- [ ] Tipos e interfaces revisados.
-- [ ] Testes de exemplo com o provedor falso passando.
+- [x] Tipos e interfaces revisados.
+- [x] Testes de exemplo com o provedor falso passando.

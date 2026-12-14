@@ -40,7 +40,7 @@ Detectar em tempo real quais processos estão usando o microfone, pelas sessões
 - [ ] Registrar e desregistrar os *callbacks* (`RegisterSessionNotification`, `RegisterAudioSessionNotification`, `RegisterEndpointNotificationCallback`) e liberar todos os objetos COM ao parar.
 - [ ] Ao receber um evento, reler as sessões na thread MTA do provedor (os *callbacks* chegam em threads do sistema e não devem fazer trabalho pesado).
 - [ ] Recriar a observação quando um microfone é conectado ou removido.
-- [ ] Leitura de segurança com temporizador injetável (`IClock`) para testes determinísticos.
+- [ ] Leitura de segurança com temporizador injetável (`TimeProvider`) para testes determinísticos.
 - [ ] Garantir que nenhuma exceção atravesse um *callback* de volta para o código nativo.
 - [ ] Testes unitários com uma fonte falsa de sessões.
 

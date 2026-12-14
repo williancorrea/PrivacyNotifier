@@ -2,6 +2,7 @@
 
 - Indicador de uso de câmera e microfone para Windows (nome provisório **CamMic Indicator**). Compartilhamento de tela e borda saíram do escopo (análise, seção 4.7).
 - Análise: `docs/Analise.md`. Atividades de implementação: `docs/atividades/` (índice em `docs/atividades/README.md`).
+- Progresso: `docs/PROGRESSO.md` — ler no início de cada sessão para saber a atividade em andamento, a etapa e o próximo passo; atualizar ao concluir cada etapa e antes de cada commit (situação das atividades, decisões tomadas e pendências).
 - Ao implementar uma atividade (`ATV-xx`), seguir o escopo do arquivo dela e validar contra a sua **Fase de teste** (DEVE / NÃO DEVE / Resultado esperado). Ao concluir, marcar os itens da "Definição de pronto".
 - Não implementar o que estiver em "Fora" do escopo da atividade; se for necessário, perguntar antes.
 
@@ -103,7 +104,7 @@
 - Não gere arquivos de testes para scripts (PowerShell, Inno Setup), exceto se solicitado.
 - Framework: xUnit. Nomeie os métodos de teste no padrão `Given_When_Then`, por exemplo `Given_StopTimeIsZero_When_ReadActive_Then_ReturnsUsage`.
 - Busque 100% de cobertura (classes, métodos, linhas e branches) do código novo ou alterado na tarefa, e de todas as classes explicitamente solicitadas. Cubra todos os fluxos condicionais.
-- O código de `Core` deve ser testável sem registro, processos, COM (Media Foundation, WASAPI) ou relógio reais: usar as abstrações `IRegistryReader`, `IProcessInspector` e `IClock` (ATV-04) e as fontes falsas dos provedores (ATV-05, ATV-06). Sem `Thread.Sleep` nos testes.
+- O código de `Core` deve ser testável sem registro, processos, COM (Media Foundation, WASAPI) ou relógio reais: usar as abstrações `IRegistryReader` e `IProcessInspector` (ATV-04), o `TimeProvider` do .NET para hora e temporizadores (falso nos testes) e as fontes falsas dos provedores (ATV-05, ATV-06). Sem `Thread.Sleep` nos testes.
 - Wrappers finos de P/Invoke e código de janela WPF que não podem ser testados unitariamente devem ficar isolados e marcados com `[ExcludeFromCodeCoverage(Justification = "...")]`; a lógica deles deve ficar em classes testáveis.
 - Caso não consiga atingir a cobertura, explique o porquê.
 
