@@ -34,7 +34,7 @@ Garantir que o indicador esteja rodando desde o logon, usando a chave `Run` do H
 
 ## Notas técnicas
 - Atenção ao `Reconcile` do esboço: se o usuário desativou pelo Windows, o app pode reescrever o valor `Run` (caminho novo), mas **não** deve mexer em `StartupApproved` — o Windows continuará respeitando a desativação.
-- `Environment.ProcessPath` pode apontar para um caminho temporário em publicações *single-file* antigas; conferir no .NET 8 que aponta para o `.exe` real.
+- `Environment.ProcessPath` pode apontar para um caminho temporário em publicações *single-file* antigas; conferir no .NET 10 que aponta para o `.exe` real.
 
 ## Fase de teste
 

@@ -7,7 +7,7 @@
 
 # Ambiente e estrutura
 
-- Windows 10 1903+ / Windows 11. .NET 8 (LTS) + WPF. Confirmar o SDK com `dotnet --version` antes de compilar; se houver `global.json`, respeitar a versão declarada.
+- Windows 10 1903+ / Windows 11. .NET 10 (LTS) + WPF. Confirmar o SDK com `dotnet --version` antes de compilar; se houver `global.json`, respeitar a versão declarada.
 - Estrutura prevista (ATV-03):
   - `src/CamMicIndicator.Core` — domínio, detecção, agregador e serviços sem UI (não pode depender de WPF).
   - `src/CamMicIndicator.App` — WPF, janelas, bandeja, toasts.
@@ -92,10 +92,6 @@
 - Só inicie a Etapa 2 com resposta afirmativa. Se o utilizador pedir ajustes, volte à Etapa 1 e repita a pergunta ao concluir.
 - Se o pedido original já pedir testes explicitamente (ex.: "com testes", "e gere os testes"), a confirmação é dispensada.
 - Após os testes, execute-os, gere o relatório de cobertura e valide-o.
-- Em seguida, revise com o SonarQube cada arquivo (produção e teste) criado ou alterado na tarefa:
-  execute a skill `sonarqube:sonar-analyze` em cada um, corrija os apontamentos
-  (com `sonarqube:sonar-fix-issue` quando aplicável) e repita até não restar nenhum.
-  Se a skill falhar (CLI/MCP ausente ou sem autenticação), informe o utilizador antes de seguir.
 - Ao final da Etapa 2, pergunte ao utilizador, uma única vez por tarefa (usando `AskUserQuestion`):
   "Os testes foram finalizados? Posso realizar o commit?"
   Opções: "Sim" / "Ainda não, vou pedir ajustes".
@@ -109,15 +105,14 @@
 - O código de `Core` deve ser testável sem registro, processos ou relógio reais: usar as abstrações `IRegistryReader`, `IProcessInspector` e `IClock` (ATV-04). Sem `Thread.Sleep` nos testes.
 - Wrappers finos de P/Invoke e código de janela WPF que não podem ser testados unitariamente devem ficar isolados e marcados com `[ExcludeFromCodeCoverage(Justification = "...")]`; a lógica deles deve ficar em classes testáveis.
 - Caso não consiga atingir a cobertura, explique o porquê.
-- A revisão SonarQube ocorre na Etapa 2, após a validação da cobertura.
 
 ## Relatórios de cobertura
 
-- Coleta com `coverlet.collector` (referenciado no projeto de testes):
-  `dotnet test --collect:"XPlat Code Coverage" --results-directory TestResults`
-- Relatório legível com ReportGenerator (ferramenta local em `.config/dotnet-tools.json`):
-  `dotnet tool run reportgenerator -reports:TestResults/**/coverage.cobertura.xml -targetdir:TestResults/coverage -reporttypes:"Html;TextSummary"`
-- Resumo em `TestResults/coverage/Summary.txt`.
+- Coleta com `coverlet.collector` (referenciado no projeto de testes). Cada projeto de testes aponta para o `coverage.runsettings` da raiz (`<RunSettingsFilePath>`), que exclui o código gerado (`obj/`):
+  `dotnet test <projeto de testes> --collect:"XPlat Code Coverage" --results-directory TestResults`
+- Relatório legível com ReportGenerator (ferramenta local em `dotnet-tools.json`; restaurar com `dotnet tool restore`):
+  `dotnet tool run reportgenerator "-reports:TestResults/**/coverage.cobertura.xml" "-targetdir:TestResults/coverage" "-reporttypes:Html;TextSummary"`
+- Resumo em `TestResults/coverage/Summary.txt`. Apagar `TestResults/` antes de cada medição, para não somar execuções antigas.
 
 ## Code smells
 
@@ -126,10 +121,3 @@
   - `async void` fora de *event handlers*.
   - Exceções genéricas capturadas sem registro ou sem nova lançada.
   - Recursos não liberados (`IDisposable`, *handles* Win32, objetos COM, `HICON`).
-
-## Quality Gate do SonarQube para código novo
-
-- Security Hotspots Reviewed: 100% (revisão feita no servidor SonarQube; o agente não consegue validar, apenas evitar introduzir hotspots).
-- Coverage: mínimo de 100% (exceto o código marcado com `[ExcludeFromCodeCoverage]` conforme a regra acima).
-- Maintainability, Reliability e Security: classificação A.
-- Code Smells: 0.

@@ -88,7 +88,7 @@ Itens que a análise deixa implícitos ou em conflito. Já estão tratados nas a
 3. **`Process.MainModule` na validação** (4.5): lança exceção para processos elevados quando o app roda sem admin. Trocado por `QueryFullProcessImageName`, e a política passou a ser "acesso negado = processo vivo" (ATV-07).
 4. **Kill → ícone some** (7.4 diz ~1 s, T07 diz ~5 s): como o registro não muda quando o app é morto, quem detecta é o polling. O valor realista é ≤ 5 s (ATV-07).
 5. **`WDA_EXCLUDEFROMCAPTURE` × RNF06**: a análise aceita o Windows 10 1903, mas esse recurso exige o 2004. Nas versões antigas a opção fica desabilitada; **não** usar `WDA_MONITOR` (ATV-20).
-6. **Toasts em app não empacotado**: exigem TFM `net8.0-windows10.0.19041.0`, um atalho no Menu Iniciar (AUMID) e limpeza na desinstalação (ATV-03, ATV-17, ATV-29).
+6. **Toasts em app não empacotado**: exigem TFM `net10.0-windows10.0.19041.0`, um atalho no Menu Iniciar (AUMID) e limpeza na desinstalação (ATV-03, ATV-17, ATV-29).
 7. **JSON com comentários** (8.1): o exemplo usa `//`, que não é JSON válido. O leitor ignora comentários e o app grava sem eles (ATV-10).
 8. **Padrões diferentes para a captura**: ícone com `hideFromScreenCapture: false`, mas borda com `visibleToViewers: false` (oculta). Parece intencional; confirmar (ATV-20, ATV-25).
 9. **Apps ignorados** (RF12): a recomendação é suprimir **só o toast** e manter o ícone aceso. Esconder o uso contraria o propósito do app (ATV-21).

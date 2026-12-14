@@ -337,7 +337,7 @@ Uma moldura colorida (vermelha por padrão) desenhada na borda do monitor, da ja
 
 | Opção | Prós | Contras | Avaliação |
 |---|---|---|---|
-| **C# .NET 8 + WPF** | Fácil fazer janela transparente e topmost; acesso simples ao registro; P/Invoke direto; executável único; equipe produtiva | Runtime .NET (pode ir embutido, ~60 MB, ou como pré-requisito) | ✅ **Recomendada** |
+| **C# .NET 10 + WPF** | Fácil fazer janela transparente e topmost; acesso simples ao registro; P/Invoke direto; executável único; equipe produtiva | Runtime .NET (pode ir embutido, ~60 MB, ou como pré-requisito) | ✅ **Recomendada** |
 | C# + WinUI 3 (Windows App SDK) | Visual moderno (Fluent) | Janelas topmost e transparentes são trabalhosas; empacotamento mais complexo | ⚠️ |
 | C++ Win32 puro | Mínimo de RAM e disco | Muito mais código para interface e configurações | ⚠️ Só se o tamanho for crítico |
 | Rust + Tauri | Binário pequeno | WebView2 para um ícone é exagero; P/Invoke mais trabalhoso | ❌ |
@@ -345,7 +345,7 @@ Uma moldura colorida (vermelha por padrão) desenhada na borda do monitor, da ja
 | Python (pystray/tkinter) | Protótipo rápido | Empacotamento pesado, antivírus costuma reclamar | ❌ (bom só para uma prova de conceito) |
 
 ### 6.1 Stack recomendada
-- **.NET 8 (LTS) + WPF**
+- **.NET 10 (LTS) + WPF**
 - **H.NotifyIcon.Wpf** (ou `System.Windows.Forms.NotifyIcon`) para o ícone na bandeja
 - **Microsoft.Toolkit.Uwp.Notifications** / `CommunityToolkit.WinUI.Notifications` para os toasts
 - **CommunityToolkit.Mvvm** para MVVM

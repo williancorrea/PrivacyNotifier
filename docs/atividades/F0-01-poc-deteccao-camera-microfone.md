@@ -14,7 +14,7 @@ Provar, com um app de console descartável, que as chaves do `CapabilityAccessMa
 
 ## Escopo
 **Dentro**
-- Console .NET 8 (`tools/PocDetection`) que lê `webcam` e `microphone` em HKCU e HKLM.
+- Console .NET 10 (`tools/PocDetection`) que lê `webcam` e `microphone` em HKCU e HKLM.
 - Monitoramento com `RegNotifyChangeKeyValue` (subárvore) + polling de 2 s.
 - Impressão de cada mudança: hora, dispositivo, app, `LastUsedTimeStart`, `LastUsedTimeStop`.
 - Planilha/tabela de resultados por app testado.

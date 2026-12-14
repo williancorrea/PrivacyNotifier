@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+
+# Test results and coverage
+TestResults/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# PoC logs
+*.log

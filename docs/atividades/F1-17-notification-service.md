@@ -26,7 +26,7 @@ Avisar com uma notificação do Windows quando um app começa (e, opcionalmente,
 - Som opcional (risco "ícone escondido por jogo" — pode entrar na Fase 2).
 
 ## Tarefas
-- [ ] Referenciar `Microsoft.Toolkit.Uwp.Notifications` (exige TFM `net8.0-windows10.0.19041.0`, já definido na ATV-03).
+- [ ] Referenciar `Microsoft.Toolkit.Uwp.Notifications` (exige TFM `net10.0-windows10.0.19041.0`, já definido na ATV-03).
 - [ ] Montar os toasts com textos de recursos.
 - [ ] Lógica de agrupamento por app numa janela curta (~500 ms).
 - [ ] Ligar ao `StateChanged` (`started`/`stopped`).

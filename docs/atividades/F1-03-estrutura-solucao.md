@@ -10,13 +10,13 @@
 | Depende de | ATV-01 (go) |
 
 ## Objetivo
-Criar o esqueleto da solução .NET 8 + WPF com a separação em camadas da seção 7.1, instância única, suporte a DPI Per-Monitor V2, textos isolados e o projeto de testes.
+Criar o esqueleto da solução .NET 10 + WPF com a separação em camadas da seção 7.1, instância única, suporte a DPI Per-Monitor V2, textos isolados e o projeto de testes.
 
 ## Escopo
 **Dentro**
 - Solução e projetos:
-  - `src/CamMicIndicator.Core` — domínio, detecção, agregador, serviços sem UI (`net8.0-windows`).
-  - `src/CamMicIndicator.App` — WPF, janelas, bandeja (`net8.0-windows10.0.19041.0`, necessário para toasts e APIs WinRT).
+  - `src/CamMicIndicator.Core` — domínio, detecção, agregador, serviços sem UI (`net10.0-windows`).
+  - `src/CamMicIndicator.App` — WPF, janelas, bandeja (`net10.0-windows10.0.19041.0`, necessário para toasts e APIs WinRT).
   - `tests/CamMicIndicator.Core.Tests` — xUnit.
 - `app.manifest` com `PerMonitorV2`, `asInvoker`, `supportedOS` do Windows 10/11.
 - Mutex de instância única + canal para a segunda instância pedir "abrir Configurações" (8.2.3).
