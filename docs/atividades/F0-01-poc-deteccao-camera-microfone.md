@@ -71,3 +71,15 @@ Documento `docs/poc/resultado-deteccao.md` com uma tabela "app × detectou câme
 ## Definição de pronto
 - [ ] Roteiro P1–P8 executado e documentado.
 - [ ] Decisão "go / no-go" registrada no resultado.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+| # | Teste | Status |
+|---|---|---|
+| P1 | App Câmera do Windows | ❌ Executado em 14/12/2026: o registro não foi atualizado |
+| P2–P8 | Demais apps, app encerrado à força e uso já em andamento | ➖ Dispensados: o P1 deu no-go (o registro parou de ser atualizado) |
+
+### Sequência
+Nenhum teste pendente. As fontes que substituíram o registro foram testadas com `tools/PocLiveDetection` (testes T1–T4 em [resultado-deteccao-tempo-real.md](../poc/resultado-deteccao-tempo-real.md)).

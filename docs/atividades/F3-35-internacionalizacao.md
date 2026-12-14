@@ -38,3 +38,16 @@ O app pode ser usado em português, inglês e espanhol sem nenhum texto faltando
 ## Definição de pronto
 - [ ] Teste de chaves faltando passando.
 - [ ] Revisão visual de todas as telas em cada idioma.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile e abra o app. O teste de chaves faltando é automatizado.
+
+### Sequência
+1. **Trocar o idioma** ⏳: escolha cada idioma disponível nas Configurações (e reinicie, se pedido).
+2. **Revisão visual** ⏳: para cada idioma, percorra o ícone (tooltip e painel), a bandeja, as Configurações, os toasts e o instalador. Esperado: tudo traduzido, sem textos cortados em botões e menus.
+3. **Horários** ⏳: confira no tooltip o formato da hora em cada idioma. Esperado: conforme a cultura.
+4. **Dados** ⏳: confira que o `settings.json` e o valor em `Run` não mudam de nome ao trocar de idioma.

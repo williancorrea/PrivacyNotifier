@@ -61,3 +61,19 @@ O usuário tira o ícone do caminho temporariamente com um atalho, sem perder o 
 
 ## Definição de pronto
 - [ ] H1–H8 aprovados.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile e abra o app; configure o atalho (ex.: `Ctrl+Alt+I`) e abra o app Câmera para deixar o ícone visível.
+
+### Sequência
+1. **H1 e H3 — Ocultar com outro app em foco** ⏳: clique no Bloco de Notas e pressione o atalho. Esperado: o ícone some e o foco continua no Bloco de Notas.
+2. **H2 — Reexibir** ⏳: pressione o atalho de novo. Esperado: o ícone volta.
+3. **H8 — Próximo uso** ⏳: oculte pelo atalho, feche a Câmera e abra de novo. Esperado: o ícone reaparece.
+4. **H6 — Tecla segurada** ⏳: segure o atalho por 2 s. Esperado: um único disparo (o ícone alterna uma vez só).
+5. **H4 — Trocar o atalho** ⏳: troque para `Ctrl+Shift+F12`. Esperado: o novo funciona e o antigo não.
+6. **H5 — Atalho em uso** ⏳: escolha um atalho já usado por outro app (ex.: o do OBS ou do Discord). Esperado: aviso claro e o app continua funcionando.
+7. **H7 — Sem atalho** ⏳: escolha "Sem atalho" e pressione o antigo. Esperado: nada acontece.

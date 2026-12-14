@@ -64,3 +64,19 @@ Bandeja funcional, com o estado de uso visível e acesso às ações principais 
 
 ## Definição de pronto
 - [ ] B1–B7 aprovados.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile o app. Abra o Editor do Registro (`regedit`) em `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` para o B4.
+
+### Sequência
+1. **B1 — Ícone na bandeja** ⏳: abra o app. Esperado: o ícone aparece na bandeja (talvez dentro da seta `^` de ícones ocultos).
+2. **B2 — Uso da câmera** ⏳: abra o app Câmera. Esperado: o ícone da bandeja muda e o tooltip mostra o app. Feche a Câmera.
+3. **B3 — Pausar notificações** ⏳: no menu da bandeja, marque **Pausar notificações** e grave no Gravador de Som. Esperado: nenhum toast, mas o ícone flutuante aparece. Desmarque ao final.
+4. **B4 — Iniciar com o Windows** ⏳: desmarque **Iniciar com o Windows** e atualize o `regedit` (`F5`); depois marque de novo. Esperado: o valor `CamMicIndicator` some e volta.
+5. **B5 — Reiniciar o Explorer** ⏳: no Gerenciador de Tarefas, clique com o botão direito em **Windows Explorer** → **Reiniciar**. Esperado: o ícone volta à bandeja.
+6. **B7 — Tema** ⏳: em **Configurações → Personalização → Cores**, alterne entre claro e escuro. Esperado: o ícone fica visível nos dois.
+7. **B6 — Sair** ⏳: menu da bandeja → **Sair**. Esperado: o processo termina e nenhum ícone fantasma fica na bandeja (passe o mouse sobre ela).

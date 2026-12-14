@@ -6,6 +6,8 @@ Atividades derivadas de [`docs/Analise.md`](../Analise.md). Cada arquivo traz ob
 - **NÃO DEVE** — comportamentos proibidos (regressões, violações de privacidade, de desempenho ou de UX);
 - **Resultado esperado** — o que existe e funciona ao final.
 
+Quando a atividade tem cenários que dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual, o arquivo termina com a seção **Testes manuais**: preparação, sequência a seguir na ordem e o status de cada teste (⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica). Esses testes são feitos pelo usuário e precisam estar concluídos antes da geração dos testes automatizados. Atividades sem essa seção (ex.: ATV-04, 09 e 10) são validadas só com testes automatizados.
+
 Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-xx`).
 
 ---

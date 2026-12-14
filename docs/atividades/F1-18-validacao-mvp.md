@@ -63,3 +63,40 @@ Relatório `docs/testes/relatorio-mvp.md` com todos os critérios de aceite marc
 - [ ] Todos os itens da seção 13 marcados.
 - [ ] Relatório publicado.
 - [ ] Tag `v0.1.0-mvp` criada.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Gere o executável publicado (`dotnet publish`, conforme a decisão registrada nesta atividade) e use-o em todos os testes.
+- Abra o app com `--debug-log` para ter evidência de cada cenário; anote os resultados em `docs/testes/relatorio-mvp.md`, com "OK / Falhou / N.A." e evidência.
+- Os cenários são os da matriz da seção 11.1 da análise.
+
+### Sequência
+1. **Detecção (T01–T09)** ⏳
+   1. T01: abra o app Câmera → ícone vermelho e toast "Câmera em uso: Câmera".
+   2. T02: grave no Gravador de Som → ícone laranja.
+   3. T03: chamada no Teams ou Zoom com câmera e microfone → ícone dos dois; tooltip lista o app.
+   4. T04: pré-visualização do Meet no Chrome e depois no Edge → um único item por navegador.
+   5. T05: Discord só com áudio → só microfone.
+   6. T06: OBS com a webcam como fonte → câmera em uso pelo OBS.
+   7. T07: durante um uso, encerre o app pelo Gerenciador de Tarefas → ícone some em até ~5 s.
+   8. T08: dois apps no microfone; feche um → continua em uso, com a lista atualizada.
+   9. T09: abra a Câmera, depois abra o indicador → detecta na inicialização.
+2. **Ícone (T10 e T11)** ⏳
+   1. T10: arraste o ícone para o segundo monitor (DPI diferente) e reinicie o app → mesma posição, tamanho certo.
+   2. T11: vídeo ou jogo em *borderless fullscreen* → ícone visível.
+3. **Inicialização com o Windows (T15–T20)** ⏳ (reinicia o PC)
+   1. T15: ligue "Iniciar com o Windows" e reinicie → app só na bandeja, sem janela nem toast.
+   2. T16: reinicie com uma chamada que abre sozinha no logon → uso detectado na leitura inicial.
+   3. T17: desative no Gerenciador de Tarefas → Inicialização → Configurações mostram "Desativado pelo Windows"; o app não reativa sozinho.
+   4. T18: mova a pasta do app e abra-o à mão → valor de `Run` atualizado.
+   5. T19: desligue a opção pela bandeja → valor removido de `Run`.
+   6. T20: só depois do instalador (ATV-29); até lá ➖.
+4. **Versões do Windows (T14)** ⏳: repita os blocos 1 e 2 no Windows 10 22H2, se houver máquina ou VM; senão ➖.
+5. **Longa duração (T13)** ⏳ (deixe por último)
+   1. No Process Explorer, anote CPU, *Handles* e *Private Bytes* do app.
+   2. Use o PC normalmente por 8 h, com alguns usos de câmera e microfone.
+   3. Esperado: CPU média < 0,5%, RAM < ~50 MB e sem crescimento contínuo de memória ou *handles*.
+6. **Sem rede**: durante os blocos acima, mantenha o `resmon` → **Rede** filtrado no app → nenhuma conexão.

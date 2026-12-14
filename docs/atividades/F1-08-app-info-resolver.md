@@ -57,3 +57,18 @@ O tooltip e os toasts mostram nomes como "Microsoft Teams", "Câmera", "Google C
 
 ## Definição de pronto
 - [ ] R1–R6 aprovados.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile a solução na raiz do repositório: `dotnet build CamMicIndicator.slnx`.
+- Abra o app com o log de depuração ligado: `src\CamMicIndicator.App\bin\Debug\net10.0-windows10.0.19041.0\CamMicIndicator.exe --debug-log`.
+- Deixe o log aberto num editor que recarrega o arquivo: `%LOCALAPPDATA%\CamMicIndicator\logs\debug.log`.
+- Teste só os apps que tiver instalados; marque os outros como ➖.
+
+### Sequência
+1. **R6 — Nomes de apps reais** ⏳
+   1. Use a câmera ou o microfone em cada app: Teams, Zoom, Discord e OBS.
+   2. Esperado: nomes legíveis no log (e no tooltip, depois da ATV-14), como "Microsoft Teams", e nunca o caminho do arquivo.

@@ -59,3 +59,20 @@ Permitir que o usuário ajuste o ícone ao seu uso: tamanho, opacidade, modo "se
 
 ## Definição de pronto
 - [ ] P1–P8 aprovados (P8 se houver VM disponível).
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile e abra o app; abra o app Câmera para deixar o ícone visível. P8 precisa de uma VM com Windows 10 1909.
+
+### Sequência
+1. **P1 — Tamanho** ⏳: nas Configurações, ponha o tamanho em 24 e depois em 64. Esperado: o ícone redimensiona, nítido.
+2. **P2 — Opacidade** ⏳: ponha a opacidade em 40%. Esperado: translúcido, ainda legível.
+3. **P3 — Sempre visível** ⏳: ligue **sempre visível** e feche a Câmera. Esperado: ícone cinza visível.
+4. **P4 — Click-through** ⏳: ligue o click-through, ponha o ícone sobre um botão de outra janela e clique. Esperado: o clique vai para a janela de baixo.
+5. **P5 — Desfazer pela bandeja** ⏳: desligue o click-through pelo menu da bandeja. Esperado: o ícone volta a receber cliques.
+6. **P6 — Ocultar da captura em chamada** ⏳: ligue **Ocultar da captura**, compartilhe a tela no Teams ou no Meet e peça para alguém (ou uma segunda conta) olhar. Esperado: o ícone não aparece para quem assiste.
+7. **P7 — Ocultar da gravação** ⏳: grave a tela com a Ferramenta de Captura ou o OBS. Esperado: o ícone não aparece na gravação.
+8. **P8 — Windows 10 1909** ⏳: na VM, abra as Configurações. Esperado: **Ocultar da captura** desabilitada, com explicação. Sem VM: ➖.

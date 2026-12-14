@@ -97,3 +97,43 @@ Provedor que informa, por evento e com o PID, quais processos estão capturando 
 ## Definição de pronto
 - [ ] U1–U8 passando.
 - [ ] W1–W9 conferidos.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile a solução na raiz do repositório: `dotnet build CamMicIndicator.slnx`.
+- Abra o app com o log de depuração ligado: `src\CamMicIndicator.App\bin\Debug\net10.0-windows10.0.19041.0\CamMicIndicator.exe --debug-log`.
+- Deixe o log aberto num editor que recarrega o arquivo: `%LOCALAPPDATA%\CamMicIndicator\logs\debug.log`.
+- Feche os apps que possam estar usando o microfone.
+- O W9 (`Stop()`/`Start()` 100×) não precisa de microfone em uso e é feito pelo agente num teste de integração.
+
+### Sequência
+1. **W1 — Gravador de Som** ⏳
+   1. Abra o **Gravador de Som**, comece a gravar e anote a hora.
+   2. Esperado no log: uso de `VoiceRecorder.exe` em menos de 1 s.
+   3. Pare a gravação: o uso sai em menos de 1 s.
+2. **W2 — Meet no Chrome** ⏳
+   1. Entre na pré-visualização de uma reunião do Meet com o microfone ligado.
+   2. Esperado: uso de `chrome.exe`. Feche a aba ao final.
+3. **W7 — Microfone silenciado no Meet** ⏳
+   1. Repita o W2 e clique no botão de silenciar do Meet; espere 5 s.
+   2. Esperado: o uso **continua** (limitação conhecida). Feche a aba.
+4. **W3 — Discord em chamada** ⏳
+   1. Entre num canal de voz do Discord (pode estar sozinho).
+   2. Esperado: uso do Discord. Saia do canal: o uso sai.
+5. **W4 — Dois microfones** ⏳ (precisa de dois microfones, ex.: headset USB e o microfone do notebook)
+   1. Grave no Gravador de Som com o microfone 1.
+   2. Ao mesmo tempo, use o microfone 2 em outro app (no Meet, escolha o microfone 2 nas configurações de áudio).
+   3. Esperado: os dois usos no log, cada um no seu microfone.
+6. **W5 — Conectar e desconectar um microfone USB** ⏳
+   1. Com o Gravador de Som gravando no microfone USB, desconecte o microfone; depois conecte de novo.
+   2. Esperado: nenhum erro no log e o estado final correto.
+7. **W6 — Sons do sistema** ⏳
+   1. Em **Painel de Controle → Som → Sons**, escolha um evento e clique em **Testar**.
+   2. Esperado: nenhum uso de microfone.
+8. **W8 — Repouso** ⏳
+   1. No Process Explorer, anote CPU, *Handles* e *Private Bytes* de `CamMicIndicator.exe`.
+   2. Deixe 10 minutos sem usar o microfone e anote de novo.
+   3. Esperado: CPU perto de 0% (só a leitura de segurança) e *handles* e memória estáveis.

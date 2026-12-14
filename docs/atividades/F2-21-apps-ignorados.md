@@ -58,3 +58,16 @@ O usuário silencia os apps em que confia e continua sendo avisado sobre todos o
 
 ## Definição de pronto
 - [ ] L1–L5 aprovados.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile e abra o app. O L5 (maiúsculas diferentes no caminho) é coberto por teste automatizado.
+
+### Sequência
+1. **L1 — Ignorar o Teams** ⏳: adicione o Teams à lista de ignorados e entre numa chamada. Esperado: nenhum toast; o ícone aparece; o painel mostra "Teams (ignorado)".
+2. **L2 — Outro app ao mesmo tempo** ⏳: com a chamada aberta, entre num canal de voz do Discord. Esperado: toast do Discord normalmente.
+3. **L4 — Reiniciar** ⏳: reinicie o app. Esperado: o Teams continua na lista.
+4. **L3 — Remover da lista** ⏳: remova o Teams e entre numa chamada. Esperado: os toasts voltam.

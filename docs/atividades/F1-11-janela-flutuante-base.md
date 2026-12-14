@@ -61,3 +61,20 @@ Uma janela de sobreposição "invisível" para o sistema de foco e para o Alt+Ta
 
 ## Definição de pronto
 - [ ] J1–J7 aprovados.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile e abra o app com o ícone flutuante visível.
+- Abra o **Bloco de Notas** para conferir o foco.
+
+### Sequência
+1. **J1 — Digitar com o ícone na tela** ⏳: digite no Bloco de Notas enquanto o ícone aparece. Esperado: o texto continua indo para o Bloco de Notas.
+2. **J5 — Clicar no ícone** ⏳: com o Bloco de Notas focado, clique no ícone. Esperado: o Bloco de Notas mantém o foco (o cursor continua piscando nele).
+3. **J2 — Alt+Tab** ⏳: pressione `Alt+Tab`. Esperado: o ícone não aparece na lista.
+4. **J3 — Barra de tarefas** ⏳: olhe a barra de tarefas. Esperado: nenhum botão do app.
+5. **J4 — Janela maximizada** ⏳: maximize outra janela. Esperado: o ícone continua por cima.
+6. **J6 — Tela cheia sem bordas** ⏳: abra um vídeo do YouTube em tela cheia (tecla `F`) ou um jogo em *borderless fullscreen*. Esperado: o ícone continua visível.
+7. **J7 — Outro app sempre visível** ⏳: no Gerenciador de Tarefas, ligue **Opções → Sempre visível** e clique nele. Esperado: o ícone volta para cima em até 5 s.

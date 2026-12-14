@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Build
+        run: dotnet build CamMicIndicator.slnx --configuration Release
+
+      # Product tests only: the PoCs under tools/ are disposable and are not part of the CI gate.
+      - name: Test
+        run: dotnet test tests/CamMicIndicator.Core.Tests/CamMicIndicator.Core.Tests.csproj --configuration Release --no-build --collect:"XPlat Code Coverage" --results-directory TestResults

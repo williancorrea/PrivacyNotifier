@@ -65,3 +65,16 @@ Tabela "app × técnica × detectado? × chave × build do Windows" publicada em
 ## Definição de pronto
 - [ ] Roteiro S1–S10 executado (S10 se houver Windows 10 disponível). Só o S1 foi executado (ver o resultado).
 - [x] Tabela de compatibilidade publicada.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+| # | Teste | Status |
+|---|---|---|
+| S1 | Google Meet (Chrome): compartilhar a tela inteira | ✅ Executado em 14/12/2026: não detectado (o `ConsentStore` está congelado) |
+| S2–S9 | Edge, Teams, Zoom, Discord, OBS, Ferramenta de Captura e parar o compartilhamento | ➖ Dispensados por decisão do usuário: o resultado não depende do app |
+| S10 | Windows 10 22H2 | ➖ Sem máquina com Windows 10 |
+
+### Sequência
+Nenhum teste pendente: a atividade foi concluída com no-go e o compartilhamento de tela saiu do escopo.

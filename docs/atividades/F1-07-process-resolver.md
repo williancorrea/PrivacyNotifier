@@ -69,3 +69,25 @@ Cada uso informado pelos provedores chega ao agregador com o caminho do app (ou 
 ## Definição de pronto
 - [ ] V1–V8 aprovados.
 - [ ] Política de "acesso negado = manter o uso" documentada no código.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile a solução na raiz do repositório: `dotnet build CamMicIndicator.slnx`.
+- Abra o app com o log de depuração ligado: `src\CamMicIndicator.App\bin\Debug\net10.0-windows10.0.19041.0\CamMicIndicator.exe --debug-log`.
+- Deixe o log aberto num editor que recarrega o arquivo: `%LOCALAPPDATA%\CamMicIndicator\logs\debug.log`.
+
+### Sequência
+1. **V6 — App Câmera encerrado à força** ⏳
+   1. Abra o app **Câmera** e confira o uso no log.
+   2. No Gerenciador de Tarefas → **Detalhes**, selecione `WindowsCamera.exe` → **Finalizar tarefa**; anote a hora.
+   3. Esperado: o uso some em até 5 s.
+2. **V7 — Chrome encerrado à força** ⏳
+   1. Entre na pré-visualização do Meet com câmera e microfone; confira os dois usos no log.
+   2. No Gerenciador de Tarefas → **Processos**, clique com o botão direito em **Google Chrome** → **Finalizar tarefa**; anote a hora.
+   3. Esperado: os dois usos somem em até 5 s.
+3. **V8 — App elevado usando o microfone** ⏳
+   1. Abra um app que grava áudio (ex.: Audacity) com **Executar como administrador** e comece a gravar.
+   2. Esperado: o uso aparece com o caminho correto do executável, mesmo com o indicador sem administrador.

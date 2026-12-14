@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 19041 is needed by the toasts and WinRT APIs (ATV-17); the minimum supported version is Windows 10 1903 (RNF06). -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.18362.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>CamMicIndicator.App</RootNamespace>
+    <!-- The executable name ends up in the Run value (analysis, section 8.2.2); keep it equal to AppConstants.AppId. -->
+    <AssemblyName>CamMicIndicator</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- UI texts are written in pt-BR in Strings.resx (RNF09). -->
+    <NeutralLanguage>pt-BR</NeutralLanguage>
+    <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CamMicIndicator.Core\CamMicIndicator.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Strongly typed access to the UI texts (CamMicIndicator.App.Resources.Strings), generated on build. -->
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>CamMicIndicator.App.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.g.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

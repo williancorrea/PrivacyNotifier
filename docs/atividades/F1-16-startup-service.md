@@ -68,3 +68,21 @@ O app passa a abrir em silêncio em todo logon (padrão ligado), o usuário cont
 ## Definição de pronto
 - [ ] S1–S8 aprovados (S2/S3 com reinício real).
 - [ ] Testes unitários do `Reconcile` e do `IsDisabledByWindows`.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile o app. Abra o `regedit` em `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`.
+- Os passos 3 a 5 reiniciam o PC: salve o seu trabalho antes.
+- O S7 (`StartupApproved` com formato inesperado) é coberto por teste automatizado.
+
+### Sequência
+1. **S1 — Primeira execução** ⏳: apague o valor `CamMicIndicator` em `Run`, se existir, e abra o app. Esperado: o valor é criado com o caminho entre aspas e `--autostart`.
+2. **S5 e S8 — Mover para um caminho com espaços e acentos** ⏳: encerre o app, copie a pasta `bin\Debug\net10.0-windows10.0.19041.0` para `C:\Temp\Pasta de Teste ção\` e abra o executável de lá. Esperado: o valor em `Run` aponta para o novo caminho, entre aspas.
+3. **S2 — Reiniciar com a opção ligada** ⏳: reinicie o PC e faça logon. Esperado: o app abre só na bandeja, sem janela e sem toast.
+4. **S3 — Uso já em andamento no logon** ⏳: configure o Teams para abrir no logon e entrar numa reunião (ou deixe o app Câmera aberto ao reiniciar, com "reabrir apps" ligado no Windows) e reinicie. Esperado: o uso é detectado logo na leitura inicial.
+5. **S4 — Desativado pelo Windows** ⏳: no Gerenciador de Tarefas → **Aplicativos de inicialização**, desative o app e reinicie. Esperado: o app não abre, o estado é `DisabledByWindows` e o app não se reativa sozinho.
+6. **S6 — Desligar pela bandeja** ⏳: reative o app no Gerenciador de Tarefas, abra-o e desmarque **Iniciar com o Windows** na bandeja. Esperado: o valor some de `Run` e a opção fica desligada.
+7. **Limpeza**: apague a pasta `C:\Temp\Pasta de Teste ção\` e, se quiser, religue a opção.

@@ -63,3 +63,21 @@ O usuário descobre em um gesto **quem** está usando a câmera e o microfone e 
 
 ## Definição de pronto
 - [ ] T-1 a T-9 aprovados.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile e abra o app. Para os passos com Teams, a pré-visualização do Meet no Chrome também serve.
+
+### Sequência
+1. **T-1 — Tooltip** ⏳: entre numa chamada com câmera e microfone e passe o mouse no ícone. Esperado: o app nas duas linhas (câmera e microfone), com o horário de início.
+2. **T-2 — Painel** ⏳: clique uma vez no ícone; depois clique de novo. Esperado: o painel abre com a lista e fecha no segundo clique.
+3. **T-3 — Fechar o painel** ⏳: abra o painel e clique fora dele; abra de novo e pressione `Esc`. Esperado: fecha nos dois casos.
+4. **T-7 — Lista ao vivo** ⏳: com o painel aberto, comece a gravar no Gravador de Som. Esperado: a lista atualiza sem fechar o painel.
+5. **T-4 — Clique duplo com câmera** ⏳: dê dois cliques no ícone. Esperado: abre **Configurações → Privacidade → Câmera**.
+6. **T-5 — Clique duplo só com microfone** ⏳: saia da chamada, deixe só o Gravador gravando e dê dois cliques. Esperado: abre **Privacidade → Microfone**.
+7. **T-8 — Ícone no canto** ⏳: arraste o ícone para o canto inferior direito e abra o painel. Esperado: o painel abre para dentro da tela.
+8. **T-6 — Ocultar até o próximo uso** ⏳: botão direito → **Ocultar até o próximo uso**; pare todos os usos e comece um novo. Esperado: o ícone some e reaparece no novo uso.
+9. **T-9 — Sair** ⏳: botão direito → **Sair**. Esperado: o app fecha e o ícone da bandeja some.

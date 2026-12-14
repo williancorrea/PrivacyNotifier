@@ -89,3 +89,33 @@ Provedor que informa, por evento e com o PID, quais processos estão transmitind
 ## Definição de pronto
 - [ ] U1–U8 passando.
 - [ ] C1–C7 conferidos.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile a solução na raiz do repositório: `dotnet build CamMicIndicator.slnx`.
+- Abra o app com o log de depuração ligado: `src\CamMicIndicator.App\bin\Debug\net10.0-windows10.0.19041.0\CamMicIndicator.exe --debug-log`.
+- Deixe o log aberto num editor que recarrega o arquivo: `%LOCALAPPDATA%\CamMicIndicator\logs\debug.log`.
+- Feche os apps que possam estar usando a câmera.
+- O C7 (`Stop()`/`Start()` 100×) não precisa de câmera em uso e é feito pelo agente num teste de integração.
+
+### Sequência
+1. **C1 e C2 — App Câmera** ⏳
+   1. Abra o app **Câmera** do Windows e espere a imagem aparecer; anote a hora.
+   2. Esperado no log: uso de `WindowsCamera.exe` em menos de 1 s.
+   3. Feche o app Câmera e anote a hora.
+   4. Esperado no log: lista de usos da câmera vazia em menos de 1 s.
+2. **C3 e C4 — Meet no Chrome** ⏳
+   1. No Chrome, abra o Google Meet e entre na pré-visualização de uma reunião, com a câmera ligada.
+   2. Esperado: uso de `chrome.exe`.
+   3. Desligue a câmera no botão do Meet: o uso sai. Religue: o uso volta.
+   4. Feche a aba: o uso sai.
+3. **C5 — Discord sem chamada** ⏳
+   1. Abra o Discord, sem entrar em chamada, e espere pelo menos 6 minutos (ele consulta a câmera a cada ~5 min).
+   2. Esperado: nenhum uso da câmera no log.
+4. **C6 — Repouso** ⏳
+   1. Abra o Process Explorer (Sysinternals), dê dois cliques em `CamMicIndicator.exe` → aba **Performance**; anote CPU, *Handles* e *Private Bytes*.
+   2. Deixe 10 minutos sem usar a câmera e anote de novo.
+   3. Esperado: CPU perto de 0% e *handles* e memória estáveis.

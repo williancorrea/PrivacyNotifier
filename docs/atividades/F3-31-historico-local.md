@@ -45,3 +45,16 @@ Usuários que querem auditoria têm um histórico simples e local; os demais con
 ## Definição de pronto
 - [ ] Cenários acima verificados, incluindo retenção com datas simuladas.
 - [ ] Seção 9 da análise e o "Sobre" atualizados para refletir a opção.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Compile e abra o app. A retenção com datas simuladas é coberta por teste automatizado.
+
+### Sequência
+1. **Desligado por padrão** ⏳: numa instalação nova, use a câmera. Esperado: nenhum arquivo de histórico criado.
+2. **Registro dos usos** ⏳: ligue o histórico, abra e feche o app Câmera e grave no Gravador de Som. Esperado: os dois usos no histórico, com início e fim.
+3. **Apagar** ⏳: use **Apagar histórico**. Esperado: a lista fica vazia e o arquivo é apagado.
+4. **Desligar** ⏳: desligue a opção e use a câmera de novo. Esperado: nada é gravado.

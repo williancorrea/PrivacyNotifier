@@ -71,3 +71,21 @@ Instalador por usuário, assinado, que deixa o app pronto para iniciar com o Win
 ## Definição de pronto
 - [ ] Q1–Q9 aprovados.
 - [ ] *Release* `v0.2.0` publicada com o instalador.
+
+## Testes manuais
+
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+
+### Preparação
+- Gere o instalador assinado. Use uma conta de usuário **comum** (sem administrador) e, para o Q8, um Windows limpo (VM).
+
+### Sequência
+1. **Q1 — Instalar** ⏳: execute o instalador. Esperado: nenhum UAC; arquivos em `%LOCALAPPDATA%\Programs`.
+2. **Q3 — Caixa desmarcada** ⏳: desinstale, instale de novo **desmarcando** "Iniciar junto com o Windows". Esperado: nenhum valor em `HKCU\...\Run`.
+3. **Q2 — Caixa marcada e reiniciar** ⏳: reinstale com a caixa marcada e reinicie. Esperado: o app abre em silêncio, só na bandeja.
+4. **Q4 — Atualizar com o app rodando** ⏳: com o app aberto, execute o instalador de uma versão mais nova. Esperado: a instância é fechada, a atualização conclui e o app reabre.
+5. **Q6 — Desinstalar mantendo configurações** ⏳: desinstale escolhendo manter as configurações. Esperado: `%APPDATA%\CamMicIndicator\settings.json` preservado.
+6. **Q5 — Desinstalar** ⏳: reinstale e desinstale sem manter. Esperado: nada em `Run` nem em `StartupApproved`; toasts do app removidos; nenhum processo restante.
+7. **Q7 — Assinatura** ⏳: rode `signtool verify /pa <arquivo>` no executável e no instalador e veja **Propriedades → Assinaturas Digitais**. Esperado: assinatura válida, com *timestamp*.
+8. **Q8 — SmartScreen** ⏳: na VM limpa, baixe o instalador e execute. Esperado: sem bloqueio do SmartScreen (depende da reputação do certificado).
+9. **Q9 — Antivírus** ⏳: analise o instalador e o executável com o Windows Defender e envie ao VirusTotal. Esperado: nenhuma detecção.
