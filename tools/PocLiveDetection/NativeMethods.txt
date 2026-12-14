@@ -1,0 +1,25 @@
+// Core Audio (WASAPI): capture endpoints and their audio sessions.
+MMDeviceEnumerator
+IMMDeviceEnumerator
+IMMDeviceCollection
+IMMDevice
+IAudioSessionManager2
+IAudioSessionEnumerator
+IAudioSessionControl2
+DEVICE_STATE
+PKEY_Device_FriendlyName
+PropVariantClear
+
+// Media Foundation: camera sensor activity.
+MFStartup
+MFShutdown
+MFCreateSensorActivityMonitor
+IMFSensorActivitiesReportCallback
+IMFSensorActivityMonitor
+IMFSensorActivitiesReport
+IMFSensorActivityReport
+IMFSensorProcessActivity
+
+// Process names.
+OpenProcess
+QueryFullProcessImageName

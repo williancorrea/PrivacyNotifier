@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/tools/">
+    <Project Path="tools/PocDetection.Tests/PocDetection.Tests.csproj" />
+    <Project Path="tools/PocDetection/PocDetection.csproj" />
+    <Project Path="tools/PocLiveDetection/PocLiveDetection.csproj" />
+  </Folder>
+</Solution>
