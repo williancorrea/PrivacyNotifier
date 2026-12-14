@@ -102,7 +102,7 @@
 - Não gere arquivos de testes para scripts (PowerShell, Inno Setup), exceto se solicitado.
 - Framework: xUnit. Nomeie os métodos de teste no padrão `Given_When_Then`, por exemplo `Given_StopTimeIsZero_When_ReadActive_Then_ReturnsUsage`.
 - Busque 100% de cobertura (classes, métodos, linhas e branches) do código novo ou alterado na tarefa, e de todas as classes explicitamente solicitadas. Cubra todos os fluxos condicionais.
-- O código de `Core` deve ser testável sem registro, processos ou relógio reais: usar as abstrações `IRegistryReader`, `IProcessInspector` e `IClock` (ATV-04). Sem `Thread.Sleep` nos testes.
+- O código de `Core` deve ser testável sem registro, processos, COM (Media Foundation, WASAPI) ou relógio reais: usar as abstrações `IRegistryReader`, `IProcessInspector` e `IClock` (ATV-04) e as fontes falsas dos provedores (ATV-05, ATV-06). Sem `Thread.Sleep` nos testes.
 - Wrappers finos de P/Invoke e código de janela WPF que não podem ser testados unitariamente devem ficar isolados e marcados com `[ExcludeFromCodeCoverage(Justification = "...")]`; a lógica deles deve ficar em classes testáveis.
 - Caso não consiga atingir a cobertura, explique o porquê.
 

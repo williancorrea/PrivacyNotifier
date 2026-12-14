@@ -6,8 +6,9 @@
 | Prioridade | Alta (bloqueia todo o projeto) |
 | Estimativa | 1 dia |
 | Requisitos | RF01, RF02, RF03, RNF02, RNF05 |
-| Seções da análise | 4.1, 4.5, 4.6, 12 (Fase 0) |
+| Seções da análise | 4.3 (antiga 4.1), 12 (Fase 0) |
 | Depende de | — |
+| Resultado | **No-go** — o registro parou de ser atualizado ([resultado](../poc/resultado-deteccao.md)). Fontes substitutas validadas em `tools/PocLiveDetection` ([resultado](../poc/resultado-deteccao-tempo-real.md)) |
 
 ## Objetivo
 Provar, com um app de console descartável, que as chaves do `CapabilityAccessManager\ConsentStore` informam em tempo real **quem** está usando a câmera e o microfone, e medir a latência entre o início do uso e a mudança no registro.

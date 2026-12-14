@@ -74,9 +74,9 @@ Nenhuma das duas APIs abre a câmera ou o microfone: elas só consultam o estado
 - **Microfone por aplicação de áudio exclusiva** (modo exclusivo do WASAPI) não foi testado.
 - **Teams, Zoom e Discord em chamada** não foram testados.
 
-## Decisão proposta
+## Decisão (confirmada em 14/12/2026)
 
 - **Câmera:** `IMFSensorActivityMonitor` como fonte principal, contando só `streaming=True`.
 - **Microfone:** WASAPI (sessões ativas nos endpoints de captura), com os eventos de sessão e uma leitura de segurança.
 - **Registro (`ConsentStore`):** deixa de ser fonte principal. Pode servir de complemento em builds antigas, se ainda funcionar nelas.
-- Rever a seção 4 da análise e as atividades ATV-05, ATV-06, ATV-07 e ATV-22 com base nesta decisão (aguardando confirmação).
+- A seção 4 da análise e as atividades ATV-05, ATV-06 e ATV-07 foram revistas com base nesta decisão; a ATV-22 foi cancelada (absorvida pela ATV-06).

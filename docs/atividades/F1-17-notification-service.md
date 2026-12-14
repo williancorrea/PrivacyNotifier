@@ -55,7 +55,7 @@ Avisar com uma notificação do Windows quando um app começa (e, opcionalmente,
 ### NÃO DEVE
 - Mostrar toast de "app iniciado" no logon.
 - Contornar o modo "Não perturbe" do Windows.
-- Gerar uma notificação por evento bruto do registro (só por transição do agregador).
+- Gerar uma notificação por evento bruto dos provedores (só por transição do agregador).
 - Fazer qualquer chamada de rede.
 
 ### Resultado esperado

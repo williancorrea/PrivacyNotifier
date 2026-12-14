@@ -69,6 +69,6 @@
 ## Decisão
 
 - [ ] **Go** — seguir com a Opção A (registro) como fonte principal.
-- [x] **No-go** (proposto, aguardando confirmação) — rever a seção 4 da análise e escolher novas fontes de detecção que não exijam administrador.
+- [x] **No-go** (confirmado em 14/12/2026) — rever a seção 4 da análise e escolher novas fontes de detecção que não exijam administrador.
 
 > Continuação: a PoC [`tools/PocLiveDetection`](../../tools/PocLiveDetection/README.md) testou WASAPI (microfone) e Media Foundation (câmera) sem administrador. Resultado em [resultado-deteccao-tempo-real.md](resultado-deteccao-tempo-real.md).

@@ -10,7 +10,7 @@
 | Depende de | ATV-04 |
 
 ## Objetivo
-Transformar `AppId` (caminho do executável ou nome do pacote) em um nome legível para o tooltip, o painel e os toasts. O ícone do app fica para a ATV-23.
+Transformar `AppId` (caminho do executável, com o *family name* do pacote quando o processo for empacotado) em um nome legível para o tooltip, o painel e os toasts. O ícone do app fica para a ATV-23.
 
 ## Escopo
 **Dentro**
@@ -36,7 +36,7 @@ Transformar `AppId` (caminho do executável ou nome do pacote) em um nome legív
 | # | Entrada | Esperado |
 |---|---|---|
 | R1 | `c:\program files\google\chrome\application\chrome.exe` | "Google Chrome (aba do navegador)" |
-| R2 | `Microsoft.WindowsCamera_8wekyb3d8bbwe` | "Câmera" (nome localizado do pacote) |
+| R2 | `c:\program files\windowsapps\microsoft.windowscamera_…\windowscamera.exe` com *family name* `Microsoft.WindowsCamera_8wekyb3d8bbwe` | "Câmera" (nome localizado do pacote) |
 | R3 | Executável sem `FileDescription` | Nome do arquivo sem extensão |
 | R4 | Caminho de arquivo que não existe mais | Nome do arquivo, sem exceção |
 | R5 | Mesmo `AppId` resolvido 1000 vezes | Leitura do arquivo só uma vez (cache) |

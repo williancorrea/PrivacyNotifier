@@ -10,7 +10,7 @@
 | Depende de | ATV-03 |
 
 ## Objetivo
-Definir os tipos e interfaces que desacoplam a detecção da UI, permitindo trocar ou somar provedores (registro, WASAPI, heurísticas) e testar tudo com provedores falsos.
+Definir os tipos e interfaces que desacoplam a detecção da UI, permitindo trocar ou somar provedores (Media Foundation, WASAPI, heurísticas) e testar tudo com provedores falsos.
 
 ## Escopo
 **Dentro**
@@ -18,7 +18,7 @@ Definir os tipos e interfaces que desacoplam a detecção da UI, permitindo troc
 - `record DeviceUsage(DeviceKind Kind, string AppId, string DisplayName, DateTime SinceUtc, string Source, int? ProcessId)`.
 - `[Flags] enum UsageState { Idle = 0, Microphone = 1, Camera = 2, Screen = 4 }` — `Both` = `Camera | Microphone`.
 - `interface IDeviceUsageProvider { event UsageChanged; IReadOnlyList<DeviceUsage> GetActive(); void Start(); void Stop(); }`.
-- Abstrações para teste: `IRegistryReader` (abrir chave, listar subchaves, ler valor), `IClock`, `IProcessInspector`.
+- Abstrações para teste: `IRegistryReader` (abrir chave, listar subchaves, ler valor; usado pelo `StartupService`), `IClock`, `IProcessInspector` (PID → caminho, pacote, processo vivo; implementado na ATV-07).
 - `FakeDeviceUsageProvider` no projeto de testes.
 
 **Fora**
@@ -32,12 +32,13 @@ Definir os tipos e interfaces que desacoplam a detecção da UI, permitindo troc
 
 ## Notas técnicas
 - A máquina de estados da seção 7.3 cobre só câmera/microfone. Com a tela entrando na Fase 2, modelar o estado como **flags** evita multiplicar estados (`Idle`, `MicOnly`, `CamOnly`, `Both` continuam existindo como combinações).
-- `AppId` deve ser normalizado (caminho em minúsculas, sem `#`), para servir de chave de deduplicação e de lista de ignorados.
+- `AppId` deve ser normalizado (caminho do executável em minúsculas), para servir de chave de deduplicação e de lista de ignorados. Processos auxiliares do mesmo app (ex.: Chrome) têm PIDs diferentes, mas o mesmo `AppId`.
+- `ProcessId` vem sempre preenchido pelos provedores de câmera e microfone; continua opcional para fontes sem PID (ex.: modo manual da borda).
 
 ## Fase de teste
 
 ### DEVE
-- Permitir montar um cenário completo de teste só com `FakeDeviceUsageProvider` e o registro em memória, sem tocar no registro real.
+- Permitir montar um cenário completo de teste só com `FakeDeviceUsageProvider`, sem COM, registro ou processos reais.
 - Representar câmera, microfone e tela ao mesmo tempo (flags).
 - Ter `AppId` normalizado e estável (mesmo app → mesmo `AppId` em leituras diferentes).
 

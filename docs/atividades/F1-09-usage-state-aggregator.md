@@ -7,7 +7,7 @@
 | Estimativa | 1 dia |
 | Requisitos | RF01, RF02, RF05, RF08, RNF05 |
 | Seções da análise | 4.5 (vários apps), 7.2, 7.3, 7.4 |
-| Depende de | ATV-04, ATV-06, ATV-07, ATV-08 |
+| Depende de | ATV-04, ATV-05, ATV-06, ATV-07, ATV-08 |
 
 ## Objetivo
 Juntar os provedores, deduplicar, calcular o estado (`Idle / Mic / Cam / Both`, e depois `Screen`), aplicar *debounce* e publicar transições para a UI e as notificações.
@@ -15,7 +15,7 @@ Juntar os provedores, deduplicar, calcular o estado (`Idle / Mic / Cam / Both`, 
 ## Escopo
 **Dentro**
 - Assinatura de N provedores (`IDeviceUsageProvider`).
-- Deduplicação por `(Kind, AppId)`; quando dois provedores informam o mesmo uso, manter o mais rico (ex.: com PID).
+- Deduplicação por `(Kind, AppId)`: processos auxiliares do mesmo app (PIDs diferentes, mesmo executável) viram um único item.
 - Cálculo do `UsageState` (flags).
 - *Debounce* assimétrico:
   - **início de uso**: curto (~300 ms), para respeitar o RNF05 (< 1 s);

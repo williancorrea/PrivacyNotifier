@@ -9,6 +9,8 @@
 | Seções da análise | 4.7, 10 (risco das chaves `graphicsCapture*`), 12 (Fase 0) |
 | Depende de | ATV-01 (reaproveita o console) |
 
+> ⚠️ **Atenção (resultado da ATV-01):** nesta build do Windows o `ConsentStore` parou de ser atualizado para câmera e microfone, e o banco protegido que o substituiu tem a capacidade `graphicsCaptureWithoutBorder`, gravada só quando o uso termina. É provável que as chaves de captura também estejam paradas. Se o roteiro confirmar, procurar outra fonte que funcione **sem administrador** e em tempo real; se não houver, registrar que a borda automática fica indisponível e só o modo manual vale (análise 4.7).
+
 ## Objetivo
 Descobrir em quais versões do Windows as chaves `graphicsCaptureProgrammatic` e `graphicsCaptureWithoutBorder` existem e quais apps de reunião e captura aparecem nelas durante o compartilhamento de tela.
 

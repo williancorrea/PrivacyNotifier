@@ -3,6 +3,7 @@
 > Nome provisório: **CamMic Indicator**
 > Data: 14/12/2026
 > Status: análise / pré-desenvolvimento
+> Revisão: 14/12/2026 — fontes de detecção trocadas após as PoCs da Fase 0 (seção 4)
 
 ---
 
@@ -31,7 +32,7 @@ Aplicativo leve para Windows cuja **única** função é avisar o usuário quand
 - Bloquear câmera, microfone ou compartilhamento de tela (isso é feito nas configurações de privacidade do Windows ou no próprio app de reunião).
 - Gravar ou transmitir áudio e vídeo.
 - Histórico detalhado ou telemetria. Nada sai da máquina.
-- Monitorar outros sensores (localização, etc.). Pode entrar no futuro, porque usam o mesmo mecanismo.
+- Monitorar outros sensores (localização, etc.). Pode entrar no futuro, se houver uma fonte que funcione sem administrador.
 
 ---
 
@@ -89,114 +90,111 @@ Aplicativo leve para Windows cuja **única** função é avisar o usuário quand
 
 ## 4. Análise técnica: como detectar o uso
 
-Essa é a parte mais crítica do projeto. O Windows **não tem uma API pública e documentada** que diga "o dispositivo X está sendo usado pelo processo Y". Abaixo estão as alternativas avaliadas.
+Essa é a parte mais crítica do projeto. O Windows **não tem uma única API** que diga "o dispositivo X está sendo usado pelo processo Y". Por isso, cada dispositivo tem a sua fonte. As escolhas abaixo foram confirmadas pelas provas de conceito da Fase 0 ([resultado do registro](poc/resultado-deteccao.md) e [resultado em tempo real](poc/resultado-deteccao-tempo-real.md)).
 
-### 4.1 Opção A: Registro do CapabilityAccessManager ✅ (recomendada)
+| Dispositivo | Fonte | Situação |
+|---|---|---|
+| Câmera | Media Foundation `IMFSensorActivityMonitor` (4.1) | ✅ Escolhida, validada na PoC |
+| Microfone | Sessões de áudio WASAPI (4.2) | ✅ Escolhida, validada na PoC |
+| Câmera e microfone | Registro do CapabilityAccessManager (4.3) | ❌ Descartada: parou de ser atualizado |
+| Tela | A definir pela ATV-02 (4.7) | ⚠️ Em aberto |
 
-A partir do Windows 10 1903, o Windows registra cada acesso a recursos protegidos pelas configurações de privacidade (câmera, microfone, localização...). É essa mesma informação que alimenta o ícone de privacidade da bandeja e a tela *Configurações → Privacidade → Câmera → "Atividade recente"*.
+### 4.1 Câmera: Media Foundation `IMFSensorActivityMonitor` ✅ (recomendada)
 
-**Caminhos no registro (usuário atual, só leitura):**
-```
-HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\webcam
-HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone
-```
+API documentada (Windows 10 1703 ou mais novo) que avisa quais processos estão usando cada câmera. É a mesma informação que o Frame Server, o serviço do Windows que compartilha a câmera entre os apps, usa para controlar o acesso.
 
-**Estrutura:**
-```
-ConsentStore\webcam
-├── Microsoft.WindowsCamera_8wekyb3d8bbwe        ← apps empacotados (Store/MSIX)
-│     LastUsedTimeStart  (QWORD, FILETIME)
-│     LastUsedTimeStop   (QWORD, FILETIME)
-└── NonPackaged                                  ← apps Win32 "clássicos"
-      └── C:#Program Files#Google#Chrome#Application#chrome.exe
-            LastUsedTimeStart
-            LastUsedTimeStop
-```
-- Em apps não empacotados, o nome da subchave é o caminho do executável com `\` trocado por `#`.
-- **Regra de detecção:** `LastUsedTimeStop == 0` (e `LastUsedTimeStart > 0`) significa que o app está **usando o dispositivo agora**.
-- Existe uma árvore parecida em `HKLM\...\ConsentStore`, com entradas de serviços e do sistema. Vale ler as duas árvores, já que a leitura não exige privilégio de administrador.
+**Como funciona:**
+- `MFStartup` e `MFCreateSensorActivityMonitor(callback)` → `IMFSensorActivityMonitor::Start()`.
+- A cada mudança, o Windows chama `IMFSensorActivitiesReportCallback::OnActivitiesReport` numa thread do Media Foundation, com um relatório completo:
+  - `IMFSensorActivitiesReport` → um `IMFSensorActivityReport` por câmera (nome amigável e *symbolic link*);
+  - para cada câmera, um `IMFSensorProcessActivity` por processo: **PID**, `GetStreamingState` (transmitindo ou não), modo (`Controller`/`Shared`) e horário do relatório.
+- **Regra de detecção:** um processo está usando a câmera quando aparece no relatório com `streaming = TRUE`.
+- Processos com `streaming = FALSE` só abriram ou consultaram o dispositivo, sem transmitir imagem. Na PoC, o Discord fazia isso a cada 5 minutos, e o Chrome antes de começar a transmitir. Eles **não** contam como uso.
+
+| Prós | Contras |
+|---|---|
+| API oficial e documentada | Só serve para câmera |
+| Informa o **PID** do processo que usa a câmera | Exige COM (resolvido com o gerador CsWin32) |
+| Por evento: CPU parada quando nada muda; aviso em milissegundos | Apps que acessam o hardware sem passar pelo Frame Server não aparecem (raro: drivers proprietários; câmeras virtuais a validar) |
+| Não exige administrador e não abre a câmera | |
+
+### 4.2 Microfone: sessões de áudio WASAPI ✅ (recomendada)
+
+Com `IMMDeviceEnumerator` → endpoints de captura (`eCapture`) ativos → `IAudioSessionManager2` → `IAudioSessionEnumerator`, dá para listar as sessões de captura de cada microfone. Uma sessão em `AudioSessionStateActive` significa que o microfone está sendo usado, e `IAudioSessionControl2::GetProcessId` informa o **PID**.
 
 **Como monitorar:**
-- `RegNotifyChangeKeyValue` com `bWatchSubtree = TRUE` e o filtro `REG_NOTIFY_CHANGE_LAST_SET | REG_NOTIFY_CHANGE_NAME`, nas chaves `webcam` e `microphone`. O app só acorda quando algo muda, então o custo de CPU fica praticamente em zero.
-- Junto com isso, um **polling de segurança** a cada 2–5 s, para cobrir notificações perdidas e para validar entradas "presas" (ver 4.5).
+- Eventos: `IAudioSessionNotification::OnSessionCreated` (sessão nova), `IAudioSessionEvents::OnStateChanged` (ativa/inativa/expirada) e `IMMNotificationClient` (microfone conectado, removido ou trocado).
+- Junto com isso, uma **leitura de segurança** a cada 2–5 s, para cobrir eventos perdidos e processos encerrados à força (ver 4.5).
+- Descartar a sessão "Sons do sistema" (`IsSystemSoundsSession`) e o próprio processo.
+- Toda a parte COM roda numa thread MTA dedicada.
 
 | Prós | Contras |
 |---|---|
-| Cobre câmera **e** microfone com o mesmo código | Não é uma API documentada oficialmente; a Microsoft pode mudar o formato |
-| Identifica o app (caminho ou pacote) | Se um app trava, a entrada pode ficar com `Stop = 0` (falso positivo) |
-| Não exige administrador | Apps que acessam o hardware sem passar pelo sistema de privacidade não aparecem (raro: drivers proprietários, algumas câmeras virtuais) |
-| Não interfere no dispositivo | Não informa o PID, só o caminho ou o pacote |
-| É o mesmo mecanismo que o próprio Windows usa | |
+| API oficial e documentada | Só serve para áudio |
+| Informa o **PID** do processo | Exige COM e mais código (CsWin32) |
+| Por evento, com aviso em tempo real (na PoC, por leitura a cada 250 ms) | Microfone **silenciado dentro do app** continua com a sessão ativa (ver 4.5) |
+| Não exige administrador e não abre o microfone | |
 
-### 4.2 Opção B: Sessões de áudio WASAPI (só microfone) ➕ complementar
+### 4.3 Registro do CapabilityAccessManager ❌ (descartada)
 
-Com `IMMDeviceEnumerator` → endpoints de captura (`eCapture`) → `IAudioSessionManager2` → `IAudioSessionEnumerator`, dá para listar as sessões de captura. Quando uma sessão está em `AudioSessionStateActive`, o microfone está sendo usado, e `IAudioSessionControl2::GetProcessId` informa o **PID**.
+Era a opção recomendada na primeira versão desta análise: o Windows gravava em `HKCU\...\CapabilityAccessManager\ConsentStore\{webcam,microphone}` os valores `LastUsedTimeStart`/`LastUsedTimeStop` de cada app, e `Stop == 0` significava "em uso agora". A PoC da ATV-01 mostrou que **não funciona mais**:
+- Na build 26300 (Windows 11), o registro **parou de ser atualizado** em 23/09/2026, provavelmente por uma atualização do Windows.
+- O histórico passou para um banco SQLite em `C:\ProgramData\Microsoft\Windows\CapabilityAccessManager`, que **só o SYSTEM** consegue ler (nem administradores). Ler esse banco exigiria um serviço instalado com administrador, o que contraria o RNF02.
+- Mesmo assim, o banco só grava o uso **depois que ele termina**. Serve para histórico, não para avisar em tempo real.
 
-| Prós | Contras |
-|---|---|
-| API oficial e documentada | Só serve para áudio (não ajuda com a câmera) |
-| Informa o PID exato e funciona em tempo real (eventos `OnSessionCreated` / `OnStateChanged`) | Exige COM e mais código |
-| Ajuda a confirmar ou descartar falsos positivos da opção A | Algumas sessões aparecem como "System Sounds" ou svchost |
+Em builds antigas o registro ainda pode funcionar, mas como a 4.1 e a 4.2 cobrem o RNF06 (Windows 10 1903+), ele não é usado.
 
-**Uso sugerido:** depois do MVP, como **fonte secundária** para o microfone, para enriquecer a informação (PID) e conferir o resultado da opção A.
-
-### 4.3 Opção C: Tentar abrir a câmera ❌ (descartada)
-Tentar abrir a câmera com Media Foundation ou DirectShow e ver se ela está "ocupada".
-- **Descartada** porque é invasiva: pode acender o LED, atrapalhar o app legítimo e disparar o próprio indicador de privacidade do Windows com o nosso app como "usuário" da câmera.
-
-### 4.4 Opção D: ETW / driver de kernel ❌ (descartada)
-É poderosa, mas exige administrador e possivelmente assinatura de driver. É complexidade demais para o objetivo do projeto.
+### 4.4 Outras opções descartadas ❌
+- **Tentar abrir a câmera** com Media Foundation ou DirectShow e ver se ela está "ocupada": invasiva. Pode acender o LED, atrapalhar o app legítimo e fazer o nosso app aparecer como "usuário" da câmera no indicador do Windows.
+- **ETW / driver de kernel:** poderosa, mas exige administrador e possivelmente assinatura de driver. É complexidade demais para o objetivo do projeto.
 
 ### 4.5 Tratamento de casos especiais
 
 | Caso | Estratégia |
 |---|---|
-| **Entrada "presa"** (o app travou com `Stop = 0`) | Para NonPackaged: conferir se existe processo rodando com aquele caminho (`Process.GetProcesses()` + `MainModule.FileName`, ou `QueryFullProcessImageName`). Se não existir, ignorar a entrada. Para apps empacotados: conferir se há processo do pacote (via `GetPackageFullName` do processo). |
+| **Processo que só consulta a câmera** (`streaming = FALSE`) | Ignorar. Só `streaming = TRUE` conta como uso. |
+| **Abertura com oscilação** | Ao iniciar uma chamada, o app pode ligar e desligar o dispositivo várias vezes (na PoC, até 724 ms desligado). O *debounce* de ~1 s no fim do uso (7.2) evita que o ícone pisque. |
+| **App encerrado à força** | A leitura de segurança confere se o PID ainda existe e descarta o uso de processos mortos (até ~5 s). A validar se o Windows já avisa sozinho nesse caso. |
+| **Microfone silenciado dentro do app** | A sessão de áudio continua ativa, então o app aparece como "usando o microfone". O indicador do próprio Windows se comporta igual e não há API pública para saber se o app está silenciado. **Limitação conhecida**, explicada ao usuário. Desligar a câmera dentro do app, ao contrário, libera o dispositivo e é detectado. |
 | **Vários apps ao mesmo tempo** | Somar todos; o ícone mostra a quantidade e o tooltip lista os apps. |
-| **Navegadores** (Chrome, Edge, Firefox) | O registro mostra só o executável do navegador, não a aba. Mostrar "Google Chrome", com a observação de que é "uma aba do navegador". |
-| **Câmeras virtuais (OBS, etc.)** | Aparecem quando o app consumidor abre o dispositivo, desde que passe pelo Frame Server. Registrar como limitação conhecida. |
+| **Navegadores e apps com processos auxiliares** (Chrome, Edge, Teams, Electron) | A câmera e o microfone podem vir de PIDs diferentes do mesmo app. Agrupar pelo caminho do executável (todos são `chrome.exe`) e mostrar "Google Chrome", com a observação de que é "uma aba do navegador". |
+| **Processo elevado ou protegido** | `QueryFullProcessImageName` com `PROCESS_QUERY_LIMITED_INFORMATION` funciona sem administrador para a maioria dos processos. Se falhar, mostrar o uso mesmo assim, com o PID (um indicador de privacidade não pode esconder um uso). |
+| **Câmeras virtuais (OBS, etc.)** | A validar. Registrar como limitação conhecida se não aparecerem. |
 | **Acesso negado pela privacidade** | Se o acesso foi negado, o app não consegue usar o dispositivo e não há o que indicar. Sem tratamento especial. |
-| **Vários usuários / sessões RDP** | O HKCU cobre só o usuário logado, o que é suficiente para o objetivo. |
-| **O nosso próprio app** | Ele nunca abre câmera nem microfone, então nunca aparece na lista. |
+| **Vários usuários / sessões RDP** | A validar quais processos de outras sessões aparecem. O objetivo é cobrir o usuário logado. |
+| **O nosso próprio app** | Ele nunca abre câmera nem microfone. Mesmo assim, o próprio PID é filtrado. |
 
-### 4.6 Pseudocódigo da detecção (opção A)
+### 4.6 Pseudocódigo da detecção
 
 ```csharp
-record DeviceUsage(DeviceKind Kind, string AppId, string DisplayName, DateTime Since);
+record DeviceUsage(DeviceKind Kind, string AppId, string DisplayName, DateTime SinceUtc, string Source, int? ProcessId);
 
-IEnumerable<DeviceUsage> ReadActive(DeviceKind kind)
+// Câmera: o Windows chama este método numa thread do Media Foundation.
+void OnActivitiesReport(IMFSensorActivitiesReport report)
 {
-    string sub = kind == DeviceKind.Camera ? "webcam" : "microphone";
-    foreach (var root in new[] { Registry.CurrentUser, Registry.LocalMachine })
-    {
-        using var store = root.OpenSubKey($@"Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\{sub}");
-        if (store is null) continue;
-
-        // Apps empacotados
-        foreach (var name in store.GetSubKeyNames().Where(n => n != "NonPackaged"))
-            if (TryActive(store, name, out var since))
-                yield return new(kind, name, PackageDisplayName(name), since);
-
-        // Apps Win32
-        using var np = store.OpenSubKey("NonPackaged");
-        if (np is null) continue;
-        foreach (var name in np.GetSubKeyNames())
-            if (TryActive(np, name, out var since))
-            {
-                var exePath = name.Replace('#', '\\');
-                if (IsProcessRunning(exePath))          // descarta entradas "presas"
-                    yield return new(kind, exePath, FileDescription(exePath), since);
-            }
-    }
+    var active = new List<DeviceUsage>();
+    foreach (var camera in report.Cameras())                // GetCount + GetActivityReport
+        foreach (var process in camera.Processes())         // GetProcessCount + GetProcessActivity
+            if (process.Streaming)                          // ignora quem só consulta a câmera
+                active.Add(ToUsage(DeviceKind.Camera, process.ProcessId, "MediaFoundation"));
+    Publish(DeviceKind.Camera, active);                     // evento só se o conjunto mudou
 }
 
-bool TryActive(RegistryKey parent, string name, out DateTime since)
+// Microfone: relido a cada evento de sessão e na leitura de segurança.
+IEnumerable<DeviceUsage> ReadMicrophone()
 {
-    using var k = parent.OpenSubKey(name);
-    long start = Convert.ToInt64(k?.GetValue("LastUsedTimeStart") ?? 0L);
-    long stop  = Convert.ToInt64(k?.GetValue("LastUsedTimeStop")  ?? 0L);
-    since = start > 0 ? DateTime.FromFileTimeUtc(start) : default;
-    return start > 0 && stop == 0;
+    foreach (var endpoint in enumerator.EnumAudioEndpoints(eCapture, DEVICE_STATE_ACTIVE))
+        foreach (var session in endpoint.Activate<IAudioSessionManager2>().Sessions())
+            if (session.State == AudioSessionStateActive
+                && !session.IsSystemSoundsSession
+                && session.ProcessId != Environment.ProcessId)
+                yield return ToUsage(DeviceKind.Microphone, session.ProcessId, "WASAPI");
+}
+
+DeviceUsage ToUsage(DeviceKind kind, uint pid, string source)
+{
+    var path = processResolver.ImagePath(pid);              // QueryFullProcessImageName
+    return new(kind, AppId: path.ToLowerInvariant(), DisplayName: Path.GetFileName(path), clock.UtcNow, source, (int)pid);
 }
 ```
 
@@ -208,18 +206,18 @@ bool TryActive(RegistryKey parent, string name, out DateTime since)
 
 | Técnica | Quem usa (exemplos) | Dá para detectar? | Dá para saber o alvo? |
 |---|---|---|---|
-| **Windows Graphics Capture (WGC)**, a API moderna | Navegadores modernos (Meet e Teams web), Teams novo, Ferramenta de Captura, vários apps de reunião | ⚠️ Parcialmente, pelo registro (abaixo) | ❌ |
+| **Windows Graphics Capture (WGC)**, a API moderna | Navegadores modernos (Meet e Teams web), Teams novo, Ferramenta de Captura, vários apps de reunião | ⚠️ A validar (abaixo) | ❌ |
 | DXGI Desktop Duplication | OBS (modo monitor), alguns clientes de reunião e acesso remoto | ❌ Sem API pública | ❌ |
 | GDI (`BitBlt` da tela) | Apps antigos, alguns acessos remotos | ❌ | ❌ |
 
-#### Fonte 1: registro do CapabilityAccessManager (automático)
-Nas versões recentes do Windows 11, o mesmo `ConsentStore` usado para câmera e microfone também registra a captura de tela feita pela API moderna (WGC), em chaves como:
+#### Fonte 1: detecção automática (a definir na ATV-02)
+A ideia original era usar o mesmo `ConsentStore` do registro, que em versões do Windows 11 também registrava a captura feita pela API moderna (WGC), em chaves como:
 ```
 ...\CapabilityAccessManager\ConsentStore\graphicsCaptureProgrammatic
 ...\CapabilityAccessManager\ConsentStore\graphicsCaptureWithoutBorder
 ```
-- A regra é a mesma da seção 4.1 (`LastUsedTimeStop == 0` significa que está em uso), então o `CapabilityAccessProvider` pode ser reaproveitado com um terceiro tipo de dispositivo: `Screen`.
-- ⚠️ **A validar na Fase 0:** em quais versões do Windows essas chaves existem, e quais apps (Teams, Zoom, Meet no Chrome/Edge, Discord, OBS) realmente aparecem nelas. No Windows 10, esse recurso provavelmente não existe.
+- ⚠️ **Provavelmente não funciona mais:** o `ConsentStore` parou de ser atualizado para câmera e microfone (4.3), e o banco protegido que o substituiu tem a capacidade `graphicsCaptureWithoutBorder`, gravada só quando o uso termina.
+- A ATV-02 deve confirmar isso e procurar outra fonte que funcione sem administrador. Se não houver, a detecção automática de tela fica indisponível e a borda funciona só no modo manual (Fonte 3).
 - Quando um app usa WGC **com** borda, o próprio Windows já desenha uma borda amarela fina. A nossa borda é mais visível, configurável e funciona também com a captura **sem** borda.
 
 #### Fonte 2: heurísticas por app (opcional, frágil)
@@ -288,7 +286,7 @@ Uma moldura colorida (vermelha por padrão) desenhada na borda do monitor, da ja
 
 | Situação | Onde a borda aparece |
 |---|---|
-| **Automático:** captura detectada pelo registro (4.7), alvo desconhecido | No alvo padrão configurado: **todos os monitores** (padrão), só o monitor principal ou um monitor escolhido |
+| **Automático:** captura detectada automaticamente (4.7, se houver fonte), alvo desconhecido | No alvo padrão configurado: **todos os monitores** (padrão), só o monitor principal ou um monitor escolhido |
 | **Automático + perfil de app** (Fase 3) | No alvo que a heurística do app indicar (ex.: Zoom → monitor com a moldura do Zoom) |
 | **Manual: monitor** | Em volta do monitor escolhido no menu |
 | **Manual: janela** | Em volta da janela escolhida (o usuário clica nela, como no "selecionar janela" de apps de captura). A borda **acompanha** a janela quando ela é movida ou redimensionada |
@@ -349,6 +347,7 @@ Uma moldura colorida (vermelha por padrão) desenhada na borda do monitor, da ja
 - **H.NotifyIcon.Wpf** (ou `System.Windows.Forms.NotifyIcon`) para o ícone na bandeja
 - **Microsoft.Toolkit.Uwp.Notifications** / `CommunityToolkit.WinUI.Notifications` para os toasts
 - **CommunityToolkit.Mvvm** para MVVM
+- **Microsoft.Windows.CsWin32** para gerar o interop com Media Foundation, Core Audio e Win32 (P/Invoke e COM)
 - Configurações em JSON em `%APPDATA%\CamMicIndicator\settings.json`
 - Publicação: `dotnet publish -r win-x64 -p:PublishSingleFile=true` (framework-dependent para um executável pequeno, ou self-contained)
 - Instalador: **MSIX** ou **Inno Setup** (por usuário, sem administrador)
@@ -374,11 +373,12 @@ Uma moldura colorida (vermelha por padrão) desenhada na borda do monitor, da ja
 ├──────────┼───────────────────────────────────────────────┤
 │          │                 Detecção                      │
 │  IDeviceUsageProvider                                    │
-│   ├─ CapabilityAccessProvider  (registro – câm/mic/tela) │
-│   ├─ AudioSessionProvider      (WASAPI – mic, fase 2)    │
-│   └─ ShareAppHeuristics        (perfis de app, fase 3)   │
+│   ├─ CameraSensorProvider  (Media Foundation – câmera)   │
+│   ├─ AudioSessionProvider  (WASAPI – microfone)          │
+│   ├─ ScreenCaptureProvider (tela – fonte da ATV-02)      │
+│   └─ ShareAppHeuristics    (perfis de app, fase 3)       │
 │  ShareTargetTracker (segue monitor/janela/área)          │
-│  ProcessValidator (descarta entradas "presas")           │
+│  ProcessResolver  (PID → caminho; processo ainda vivo?)  │
 │  AppInfoResolver  (nome amigável + ícone do app)         │
 └──────────────────────────────────────────────────────────┘
 ```
@@ -388,10 +388,11 @@ Uma moldura colorida (vermelha por padrão) desenhada na borda do monitor, da ja
 | Componente | Responsabilidade |
 |---|---|
 | `IDeviceUsageProvider` | Interface: `event UsageChanged`, `IReadOnlyList<DeviceUsage> GetActive()`, `Start()`, `Stop()` |
-| `CapabilityAccessProvider` | Observa o registro com `RegNotifyChangeKeyValue` numa thread em segundo plano, mais um polling de segurança |
-| `AudioSessionProvider` | (Fase 2) Eventos WASAPI para o microfone |
-| `ProcessValidator` | Confirma que o processo de uma entrada ainda está rodando |
-| `AppInfoResolver` | Converte caminho ou pacote em nome amigável (`FileVersionInfo.FileDescription`, manifesto do pacote) e ícone |
+| `CameraSensorProvider` | Recebe os relatórios do `IMFSensorActivityMonitor` e publica os processos com `streaming = TRUE` (4.1) |
+| `AudioSessionProvider` | Eventos WASAPI das sessões de captura numa thread MTA dedicada, mais uma leitura de segurança (4.2) |
+| `ScreenCaptureProvider` | (Fase 2) Detecção automática de captura de tela, se a ATV-02 encontrar uma fonte (4.7) |
+| `ProcessResolver` | Converte PID em caminho do executável (`QueryFullProcessImageName`) e confirma que o processo ainda está rodando |
+| `AppInfoResolver` | Converte o caminho do executável (ou o pacote do processo) em nome amigável (`FileVersionInfo.FileDescription`, manifesto do pacote) e ícone |
 | `UsageStateAggregator` | Junta os provedores, tira duplicatas, aplica a lista de ignorados, calcula o estado (`Idle / Mic / Cam / Both`) e aplica um *debounce* (~300 ms) para evitar piscadas |
 | `NotificationService` | Mostra os toasts conforme a configuração |
 | `SettingsService` | Lê e grava o JSON de configurações |
@@ -423,7 +424,7 @@ Cada transição dispara: a atualização do ícone (mostrar, ocultar ou trocar 
 
 1. O app inicia → mutex de instância única → carrega as configurações.
 2. Liga os provedores e faz uma leitura inicial (caso algo já esteja em uso).
-3. O registro muda → o provedor relê as chaves → valida os processos → emite `UsageChanged`.
+3. O Windows avisa (relatório da câmera ou evento de sessão de áudio) → o provedor resolve os PIDs → emite `UsageChanged`.
 4. O agregador calcula o novo estado → *debounce* → notifica o ViewModel.
 5. A UI mostra ou atualiza o ícone flutuante e envia o toast.
 6. Quando o uso termina, o ícone some (ou fica cinza) depois de um atraso de ~1 s.
@@ -492,7 +493,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Run
 
 #### 8.2.3 Comportamento ao iniciar com o Windows (`--autostart`)
 - Abre **em silêncio**: nenhuma janela e nenhum toast de "app iniciado". Só o ícone aparece na bandeja.
-- Faz uma **leitura inicial** do registro de uso. Se algum app já estiver usando a câmera ou o microfone (por exemplo, um app que abriu antes), o ícone flutuante aparece na hora.
+- Faz uma **leitura inicial** do uso (relatório da câmera e sessões de áudio). Se algum app já estiver usando a câmera ou o microfone (por exemplo, um app que abriu antes), o ícone flutuante aparece na hora.
 - Se já houver outra instância rodando (mutex), a nova sai sem fazer nada.
 - Quando aberto **manualmente** (sem `--autostart`) com outra instância já rodando, a instância existente abre a janela de Configurações, para o usuário perceber que o app já está ativo.
 
@@ -573,7 +574,7 @@ public sealed class StartupService
 
 ## 9. Segurança e privacidade
 
-- O app **só lê** o registro; nunca escreve em `ConsentStore`.
+- O app **só consulta** o estado mantido pelo Windows (relatórios da câmera e sessões de áudio); nunca escreve em `ConsentStore`.
 - Não abre câmera nem microfone, nunca.
 - Nenhuma conexão de rede e nenhuma telemetria.
 - Não guarda histórico (no máximo um log de depuração local, desligado por padrão).
@@ -586,13 +587,14 @@ public sealed class StartupService
 
 | Risco | Probabilidade | Impacto | Mitigação |
 |---|---|---|---|
-| A Microsoft mudar o formato do registro do CapabilityAccessManager | Baixa/Média | Alto | Isolar o código atrás de `IDeviceUsageProvider`; ter o WASAPI como alternativa para o microfone; testes em cada versão nova do Windows |
-| Falsos positivos (entradas "presas") | Média | Médio | `ProcessValidator` + polling periódico |
+| A Microsoft mudar o comportamento das APIs de detecção (já aconteceu com o registro, 4.3) | Baixa | Alto | APIs oficiais e documentadas; código isolado atrás de `IDeviceUsageProvider`; testes em cada versão nova do Windows |
+| Falsos positivos (processo que só consulta a câmera; processo encerrado à força) | Média | Médio | Filtro `streaming = TRUE`; `ProcessResolver` + leitura de segurança |
+| Microfone silenciado dentro do app aparecer como "em uso" | Alta | Baixo | Limitação conhecida, igual à do Windows; explicar no tooltip ou na ajuda |
 | App que acessa a câmera sem passar pelo Frame Server não ser detectado | Baixa | Médio | Documentar como limitação |
 | Ícone escondido por jogo em tela cheia exclusiva | Média | Baixo | Toast + som opcional |
 | Antivírus ou SmartScreen bloquearem | Média | Médio | Assinatura de código; sem comportamento suspeito (sem injeção, sem hooks) |
 | Ícone atrapalhar o usuário | Média | Médio | Arrastar, opacidade, click-through, "ocultar até o próximo uso" |
-| Chaves de captura de tela (`graphicsCapture*`) não existirem ou não registrarem os apps principais | Média | Médio | Validar na Fase 0; o modo manual funciona de qualquer jeito |
+| Não haver fonte automática para a captura de tela sem administrador (o `ConsentStore` parou de ser atualizado) | Alta | Médio | Validar na ATV-02; o modo manual funciona de qualquer jeito |
 | Borda automática no monitor errado (alvo desconhecido) | Alta | Baixo | Padrão "todos os monitores" + toast para escolher o monitor + modo manual |
 | Borda atrapalhar a visão ou os cliques | Baixa | Médio | `WS_EX_TRANSPARENT`, espessura e opacidade ajustáveis, atalho para ocultar |
 
@@ -607,10 +609,10 @@ public sealed class StartupService
 | T01 | Abrir o app Câmera do Windows | Ícone vermelho; toast "Câmera em uso: Câmera" |
 | T02 | Gravar no Gravador de Voz | Ícone laranja |
 | T03 | Chamada no Teams/Zoom com câmera e microfone | Ícone dos dois; tooltip lista o app |
-| T04 | Google Meet no Chrome / Edge | Detecta o executável do navegador |
+| T04 | Google Meet no Chrome / Edge | Detecta o navegador (processos auxiliares agrupados num único app) |
 | T05 | Discord só com áudio | Só microfone |
 | T06 | OBS capturando a webcam | Câmera em uso pelo OBS |
-| T07 | Encerrar à força (kill) o app durante o uso | Ícone some em até ~5 s (validação de processo) |
+| T07 | Encerrar à força (kill) o app durante o uso | Ícone some em até ~5 s (leitura de segurança com o `ProcessResolver`) |
 | T08 | Dois apps usando o microfone; fechar um | Continua em uso; lista atualizada |
 | T09 | Iniciar o indicador com a câmera já em uso | Detecta logo na inicialização |
 | T10 | Arrastar o ícone para o segundo monitor (DPI diferente) e reiniciar | Volta para a mesma posição, no tamanho certo |
@@ -632,10 +634,14 @@ public sealed class StartupService
 | T26 | Gravar a tela com "visível para quem assiste" desligado e depois ligado | A borda não aparece e depois aparece na gravação |
 | T27 | Mudar cor, espessura e estilo nas Configurações | A borda é atualizada na hora |
 | T28 | Atalho `Ctrl+Alt+B` | Liga e desliga a borda manual |
+| T29 | Silenciar o microfone dentro do Meet | Continua "microfone em uso" (limitação conhecida, 4.5) |
+| T30 | Discord aberto, sem chamada | Nenhum uso (o Discord só consulta a câmera, `streaming = FALSE`) |
+| T31 | Ligar uma chamada no Meet (oscilação na abertura) | O ícone acende uma vez, sem piscar |
 
 ### 11.2 Testes automatizados
 - Unitários do `UsageStateAggregator` e da máquina de estados, com um provedor falso.
-- Unitários do parser de registro, com uma chave de teste em `HKCU\Software\CamMicIndicatorTests`.
+- Unitários dos provedores de câmera e microfone com fontes falsas (relatórios e sessões simulados), sem COM real.
+- Unitários do `StartupService` com uma chave de teste em `HKCU\Software\CamMicIndicatorTests`.
 - Testes manuais e exploratórios para a interface e os apps reais (matriz acima).
 
 ---
@@ -643,12 +649,12 @@ public sealed class StartupService
 ## 12. Roadmap
 
 ### Fase 0: Prova de conceito (1–2 dias)
-- Console app que lê o registro e imprime "Câmera/Mic em uso por X" em tempo real.
-- Validar nos apps do plano de testes.
-- Verificar se as chaves `graphicsCaptureProgrammatic` / `graphicsCaptureWithoutBorder` existem e quais apps de reunião aparecem nelas ao compartilhar a tela.
+- ~~Console app que lê o registro~~: feito; o registro não funciona mais (4.3).
+- Console app com Media Foundation e WASAPI que imprime "Câmera/Mic em uso por X" em tempo real: feito (`tools/PocLiveDetection`).
+- Procurar uma fonte para a captura de tela sem administrador (ATV-02).
 
 ### Fase 1: MVP (1–2 semanas)
-- `CapabilityAccessProvider` + `ProcessValidator`.
+- `CameraSensorProvider` (Media Foundation) + `AudioSessionProvider` (WASAPI) + `ProcessResolver`.
 - Ícone flutuante com os estados, arrastar, salvar posição, tooltip com os apps.
 - Bandeja com menu Sair / Iniciar com o Windows.
 - `StartupService` com a chave `Run`, inicialização silenciosa (`--autostart`) e correção automática do caminho.
@@ -656,10 +662,9 @@ public sealed class StartupService
 
 ### Fase 2: Polimento
 - Janela de configurações completa (tamanho, opacidade, click-through, apps ignorados).
-- `AudioSessionProvider` (WASAPI) para o microfone.
 - Ocultar da captura de tela.
 - Ícones dos apps no painel.
-- **Borda de compartilhamento:** detecção automática pelo registro + modo manual (monitor, janela, área), configurações de cor, espessura e estilo, e atalho de teclado.
+- **Borda de compartilhamento:** detecção automática (se a ATV-02 encontrar uma fonte) + modo manual (monitor, janela, área), configurações de cor, espessura e estilo, e atalho de teclado.
 - Instalador e assinatura de código.
 
 ### Fase 3: Extras (opcional)
@@ -689,7 +694,9 @@ public sealed class StartupService
 ## 14. Referências
 
 - Configurações de privacidade do Windows: `ms-settings:privacy-webcam`, `ms-settings:privacy-microphone`
-- Win32 `RegNotifyChangeKeyValue` (advapi32)
-- Core Audio APIs: `IAudioSessionManager2`, `IAudioSessionControl2`
+- Media Foundation: `MFCreateSensorActivityMonitor`, `IMFSensorActivityMonitor`, `IMFSensorActivitiesReportCallback`, `IMFSensorProcessActivity`
+- Core Audio APIs: `IMMDeviceEnumerator`, `IAudioSessionManager2`, `IAudioSessionControl2`, `IAudioSessionNotification`, `IAudioSessionEvents`
+- Win32 `QueryFullProcessImageName` (kernel32)
+- Gerador de interop: [CsWin32](https://github.com/microsoft/CsWin32)
 - `SetWindowDisplayAffinity` com `WDA_EXCLUDEFROMCAPTURE`
 - Extended Window Styles: `WS_EX_TOOLWINDOW`, `WS_EX_NOACTIVATE`, `WS_EX_TRANSPARENT`, `WS_EX_LAYERED`

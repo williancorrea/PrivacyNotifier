@@ -1,0 +1,71 @@
+# ATV-07 — `ProcessResolver`: do PID ao app
+
+| Campo | Valor |
+|---|---|
+| Fase | 1 — MVP |
+| Prioridade | Alta |
+| Estimativa | 1 dia |
+| Requisitos | RF01, RF02 (sem falsos positivos), RF03, critério de aceite "inclusive quando o app é encerrado à força" |
+| Seções da análise | 4.5 (encerrado à força, processos auxiliares, processo elevado), 10 (falsos positivos), 11.1 (T04, T07) |
+| Depende de | ATV-04 |
+
+## Objetivo
+Implementar o `IProcessInspector` real: converter o PID informado pelos provedores (ATV-05 e ATV-06) no caminho do executável e, quando houver, no pacote do app, e confirmar se o processo ainda está rodando, para que o ícone apague quando um app é encerrado à força.
+
+## Escopo
+**Dentro**
+- PID → caminho completo do executável, com `OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION)` + `QueryFullProcessImageName`.
+- PID → *package family name* (`GetPackageFamilyName`), quando o processo for de um app empacotado, para o `AppInfoResolver` (ATV-08).
+- Processo ainda vivo? (`GetExitCodeProcess` = `STILL_ACTIVE`, ou falha ao abrir por PID inexistente).
+- Proteção contra reutilização de PID: identificar o processo por `(PID, horário de criação)` (`GetProcessTimes`).
+- Cache por `(PID, horário de criação)`, para não abrir o mesmo processo a cada relatório.
+- Política para processos inacessíveis (protegidos ou de outra sessão).
+
+**Fora**
+- Nome amigável e ícone (ATV-08, ATV-23).
+- Agrupar processos auxiliares pelo processo pai: na PoC, o caminho do executável já basta para agrupar (ex.: `chrome.exe`). Reavaliar se algum app mostrar um executável auxiliar com nome diferente.
+
+## Tarefas
+- [ ] Implementar `IProcessInspector` com P/Invoke gerado pelo CsWin32 (*wrapper* fino isolado e marcado com `[ExcludeFromCodeCoverage(Justification = "...")]`).
+- [ ] Caminho normalizado como `AppId` (minúsculas, `Path.GetFullPath`), igual ao contrato da ATV-04.
+- [ ] Política: se o processo existe mas não pode ser inspecionado (acesso negado), **manter o uso** com o `AppId` `pid:<n>` e o nome "Processo protegido (PID n)". Num indicador de privacidade, esconder um uso é pior que mostrar um nome genérico.
+- [ ] Usar a confirmação de "processo vivo" na leitura de segurança dos provedores (ATV-06) e numa conferência periódica dos usos da câmera.
+- [ ] Testes unitários com uma API de processos falsa.
+
+## Notas técnicas
+- `Process.MainModule.FileName` lança `Win32Exception` para processos elevados quando o app roda sem administrador, e é lento. Não usar.
+- Na PoC, `QueryFullProcessImageName` resolveu todos os processos vistos (Câmera, Gravador de Som, Chrome e Discord) sem administrador.
+- Se o Windows já avisar sozinho quando um app encerrado à força libera a câmera ou o microfone, a conferência periódica vira só segurança. Medir no V6 e no V7.
+
+## Fase de teste
+
+### Cenários
+| # | Ação | Esperado |
+|---|---|---|
+| V1 | PID de um processo vivo (fake) | Caminho normalizado |
+| V2 | PID inexistente (fake) | "Não está rodando" |
+| V3 | Processo vivo, acesso negado (fake) | Uso mantido como "Processo protegido (PID n)" |
+| V4 | PID reutilizado por outro processo (fake, horário de criação diferente) | Não usa o cache do processo antigo |
+| V5 | Processo de app empacotado (fake) | *Family name* informado |
+| V6 | Real: abrir o app Câmera e encerrar pelo Gerenciador de Tarefas | Uso some em ≤ 5 s (T07) |
+| V7 | Real: Meet no Chrome com câmera e microfone; encerrar o Chrome | Os dois usos somem em ≤ 5 s |
+| V8 | Real: app elevado usando o microfone, com o indicador sem administrador | Uso mostrado com o caminho correto |
+
+### DEVE
+- Resolver o caminho do executável sem administrador para processos comuns e elevados.
+- Detectar que o processo terminou.
+- Manter o uso de processos que existem mas não podem ser inspecionados.
+- Não confundir processos diferentes com o mesmo PID.
+
+### NÃO DEVE
+- Usar `Process.MainModule` como mecanismo principal.
+- Abrir processos com permissões além de `PROCESS_QUERY_LIMITED_INFORMATION`.
+- Lançar exceção para o provedor por falha em um processo específico.
+- Vazar *handles* de processo.
+
+### Resultado esperado
+Cada uso informado pelos provedores chega ao agregador com o caminho do app (ou um nome genérico, se o processo for protegido), e encerrar um app à força apaga o ícone em até ~5 s.
+
+## Definição de pronto
+- [ ] V1–V8 aprovados.
+- [ ] Política de "acesso negado = manter o uso" documentada no código.

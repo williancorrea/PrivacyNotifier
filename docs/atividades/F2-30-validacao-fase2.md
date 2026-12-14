@@ -10,13 +10,13 @@
 | Depende de | ATV-19 a ATV-29 |
 
 ## Objetivo
-Validar em conjunto todos os recursos da Fase 2, repetir a regressão do MVP e confirmar que os requisitos não funcionais continuam atendidos com a borda, o WASAPI e as novas janelas.
+Validar em conjunto todos os recursos da Fase 2, repetir a regressão do MVP e confirmar que os requisitos não funcionais continuam atendidos com a borda e as novas janelas.
 
 ## Escopo
 **Dentro**
 - Regressão completa T01–T20.
 - Matriz da Fase 2: T12, T21–T28.
-- Teste de longa duração (8 h) com WASAPI ligado e borda automática acionada algumas vezes.
+- Teste de longa duração (8 h) com a borda (automática, se disponível, ou manual) acionada algumas vezes.
 - Revisão de textos (todos em `Strings.resx`) e acessibilidade básica.
 - Atualização da tabela de compatibilidade de compartilhamento (apps × detecção) exibida no "Sobre".
 - Relatório em `docs/testes/relatorio-fase2.md`.

@@ -7,15 +7,17 @@
 | Estimativa | 1 dia |
 | Requisitos | RF15 |
 | Seções da análise | 4.7 (Fonte 1), 5.4 (estado "tela"), 10 |
-| Depende de | ATV-02 (resultado), ATV-05, ATV-06, ATV-09, ATV-12 |
+| Depende de | ATV-02 (resultado), ATV-04, ATV-09, ATV-12 |
+
+> ⚠️ **Fonte em aberto:** esta atividade previa reaproveitar o provedor do registro (`graphicsCapture*` no `ConsentStore`), que provavelmente parou de ser atualizado (análise 4.3 e 4.7). A fonte será a que a ATV-02 confirmar. Se a ATV-02 não encontrar nenhuma que funcione sem administrador, esta atividade se reduz a expor `IsScreenDetectionSupported = false` e a borda funciona só no modo manual (ATV-27).
 
 ## Objetivo
-Reaproveitar o `CapabilityAccessProvider` para detectar captura de tela via `graphicsCaptureProgrammatic` / `graphicsCaptureWithoutBorder`, mostrando o estado "tela" no ícone e alimentando a borda automática.
+Implementar o `ScreenCaptureProvider` com a fonte confirmada na ATV-02 para detectar a captura de tela, mostrando o estado "tela" no ícone e alimentando a borda automática.
 
 ## Escopo
 **Dentro**
-- Mapear `DeviceKind.Screen` para as chaves confirmadas na ATV-02.
-- Observar essas chaves com o mesmo mecanismo da ATV-06 (só se existirem; se não existirem, o recurso fica indisponível sem erro).
+- `ScreenCaptureProvider` (`IDeviceUsageProvider` para `DeviceKind.Screen`) com a fonte confirmada na ATV-02.
+- Se a fonte não existir na versão do Windows, o recurso fica indisponível sem erro.
 - Estado `Screen` no agregador e visual roxo de monitor no ícone (5.4).
 - Linha "Tela: Zoom (desde 15:10)" no tooltip e no painel.
 - Toast "Tela sendo compartilhada: Zoom" (respeitando pausa e ignorados).
@@ -25,10 +27,10 @@ Reaproveitar o `CapabilityAccessProvider` para detectar captura de tela via `gra
 - Desenhar a borda (ATV-25) e decidir o alvo (ATV-26/27).
 
 ## Tarefas
-- [ ] Adicionar o mapeamento e a observação condicional.
+- [ ] Implementar o provedor e a ativação condicional.
 - [ ] Atualizar o visual do ícone e os textos.
 - [ ] Mensagem de compatibilidade na janela de Configurações e no "Sobre" (tabela da ATV-02).
-- [ ] Testes unitários com o registro em memória.
+- [ ] Testes unitários com uma fonte falsa.
 
 ## Fase de teste
 

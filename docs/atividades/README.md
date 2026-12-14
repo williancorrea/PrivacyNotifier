@@ -17,7 +17,7 @@ Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-
 | 01 | [PoC: detecção de câmera e microfone](F0-01-poc-deteccao-camera-microfone.md) | — |
 | 02 | [PoC: detecção de captura de tela](F0-02-poc-deteccao-captura-tela.md) | 01 |
 
-> **Portão:** a ATV-01 decide se a Opção A (registro) segue como fonte principal. Sem "go", não iniciar a Fase 1.
+> **Portão:** a ATV-01 deu **no-go** para o registro (ele parou de ser atualizado nas builds recentes do Windows). A PoC `tools/PocLiveDetection` validou as novas fontes: Media Foundation para a câmera e WASAPI para o microfone ([resultado](../poc/resultado-deteccao-tempo-real.md)). A Fase 1 segue com elas.
 
 ## Fase 1 — MVP
 
@@ -25,11 +25,11 @@ Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-
 |---|---|---|
 | 03 | [Estrutura da solução e infraestrutura](F1-03-estrutura-solucao.md) | 01 |
 | 04 | [Modelo de domínio e contratos](F1-04-modelo-dominio-contratos.md) | 03 |
-| 05 | [CapabilityAccessProvider — leitura](F1-05-capability-access-leitura.md) | 04 |
-| 06 | [CapabilityAccessProvider — monitoramento](F1-06-capability-access-monitoramento.md) | 05 |
-| 07 | [ProcessValidator](F1-07-process-validator.md) | 05 |
+| 05 | [CameraSensorProvider (Media Foundation)](F1-05-camera-sensor-provider.md) | 04 |
+| 06 | [AudioSessionProvider (WASAPI)](F1-06-audio-session-provider.md) | 04 |
+| 07 | [ProcessResolver](F1-07-process-resolver.md) | 04 |
 | 08 | [AppInfoResolver](F1-08-app-info-resolver.md) | 04 |
-| 09 | [UsageStateAggregator e máquina de estados](F1-09-usage-state-aggregator.md) | 04, 06, 07, 08 |
+| 09 | [UsageStateAggregator e máquina de estados](F1-09-usage-state-aggregator.md) | 04, 05, 06, 07, 08 |
 | 10 | [SettingsService](F1-10-settings-service.md) | 03 |
 | 11 | [Janela flutuante — base](F1-11-janela-flutuante-base.md) | 03 |
 | 12 | [Ícone — estados visuais](F1-12-icone-estados-visuais.md) | 09, 11 |
@@ -47,9 +47,9 @@ Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-
 | 19 | [Janela de Configurações](F2-19-janela-configuracoes.md) | 10, 16, 18 |
 | 20 | [Personalização do ícone](F2-20-personalizacao-icone.md) | 12, 19 |
 | 21 | [Apps ignorados](F2-21-apps-ignorados.md) | 09, 19 |
-| 22 | [AudioSessionProvider (WASAPI)](F2-22-audio-session-provider.md) | 09 |
+| 22 | ~~[AudioSessionProvider (WASAPI)](F2-22-audio-session-provider.md)~~ — cancelada, absorvida pela ATV-06 | — |
 | 23 | [Ícones dos apps no painel](F2-23-icones-apps-painel.md) | 08, 14 |
-| 24 | [Detecção de compartilhamento de tela](F2-24-deteccao-compartilhamento-tela.md) | 02, 05, 06, 09, 12 |
+| 24 | [Detecção de compartilhamento de tela](F2-24-deteccao-compartilhamento-tela.md) | 02, 04, 09, 12 |
 | 25 | [ShareBorderOverlay (4 faixas)](F2-25-share-border-overlay.md) | 10, 11 |
 | 26 | [ShareTargetTracker e seleção de área/janela](F2-26-share-target-tracker.md) | 25 |
 | 27 | [Borda — modos automático e manual](F2-27-borda-modos-automatico-manual.md) | 24, 25, 26 |
@@ -63,7 +63,7 @@ Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-
 |---|---|---|
 | 31 | [Histórico local opcional](F3-31-historico-local.md) | 09, 19 |
 | 32 | [Perfis de app para a borda](F3-32-perfis-app-borda.md) | 27 |
-| 33 | [Monitorar localização](F3-33-sensor-localizacao.md) | 05, 06, 12 |
+| 33 | [Monitorar localização](F3-33-sensor-localizacao.md) | 04, 09, 12 |
 | 34 | [Atalho para mostrar/ocultar o ícone](F3-34-atalho-mostrar-ocultar-icone.md) | 14, 28 |
 | 35 | [Internacionalização](F3-35-internacionalizacao.md) | 03, 30 |
 
@@ -73,7 +73,7 @@ Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-
 
 Depois da ATV-04:
 
-- **Detecção:** 05 → 06 → 07, e 08.
+- **Detecção:** 05, 06, 07 e 08 em paralelo (todas dependem só da ATV-04; a 05 e a 06 usam um `IProcessInspector` falso até a 07 ficar pronta).
 - **UI:** 11 → 13 (a 12 espera o agregador).
 - **Serviços:** 10 → 16; 15 e 17 entram quando o 09 estiver pronto.
 
@@ -85,8 +85,8 @@ Itens que a análise deixa implícitos ou em conflito. Já estão tratados nas a
 
 1. **Máquina de estados × tela** (7.3): o diagrama só cobre câmera e microfone. Com a tela (e talvez a localização), o estado foi modelado como *flags* (ATV-04, ATV-09).
 2. **Debounce × latência** (RNF05 × 7.2): um *debounce* de 300 ms no início e ~1 s no fim. O atraso do fim não pode valer para o início, senão o RNF05 (< 1 s) fica apertado (ATV-09).
-3. **`Process.MainModule` na validação** (4.5): lança exceção para processos elevados quando o app roda sem admin. Trocado por `QueryFullProcessImageName`, e a política passou a ser "acesso negado = processo vivo" (ATV-07).
-4. **Kill → ícone some** (7.4 diz ~1 s, T07 diz ~5 s): como o registro não muda quando o app é morto, quem detecta é o polling. O valor realista é ≤ 5 s (ATV-07).
+3. **`Process.MainModule` na resolução do PID** (4.5): lança exceção para processos elevados quando o app roda sem admin. Trocado por `QueryFullProcessImageName`, e a política passou a ser "acesso negado = manter o uso" (ATV-07).
+4. **Kill → ícone some** (7.4 diz ~1 s, T07 diz ~5 s): se o Windows não avisar sozinho quando um app encerrado à força libera o dispositivo, quem detecta é a leitura de segurança. O valor realista é ≤ 5 s (ATV-06, ATV-07).
 5. **`WDA_EXCLUDEFROMCAPTURE` × RNF06**: a análise aceita o Windows 10 1903, mas esse recurso exige o 2004. Nas versões antigas a opção fica desabilitada; **não** usar `WDA_MONITOR` (ATV-20).
 6. **Toasts em app não empacotado**: exigem TFM `net10.0-windows10.0.19041.0`, um atalho no Menu Iniciar (AUMID) e limpeza na desinstalação (ATV-03, ATV-17, ATV-29).
 7. **JSON com comentários** (8.1): o exemplo usa `//`, que não é JSON válido. O leitor ignora comentários e o app grava sem eles (ATV-10).

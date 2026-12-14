@@ -15,7 +15,7 @@ Criar o esqueleto da solução .NET 10 + WPF com a separação em camadas da se�
 ## Escopo
 **Dentro**
 - Solução e projetos:
-  - `src/CamMicIndicator.Core` — domínio, detecção, agregador, serviços sem UI (`net10.0-windows`).
+  - `src/CamMicIndicator.Core` — domínio, detecção, agregador, serviços sem UI (`net10.0-windows10.0.19041.0`: o interop do Media Foundation gerado pelo CsWin32 exige uma versão mínima do Windows no TFM, senão o analisador CA1416 quebra o build).
   - `src/CamMicIndicator.App` — WPF, janelas, bandeja (`net10.0-windows10.0.19041.0`, necessário para toasts e APIs WinRT).
   - `tests/CamMicIndicator.Core.Tests` — xUnit.
 - `app.manifest` com `PerMonitorV2`, `asInvoker`, `supportedOS` do Windows 10/11.
