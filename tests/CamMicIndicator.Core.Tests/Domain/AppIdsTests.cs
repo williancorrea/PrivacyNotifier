@@ -51,4 +51,10 @@ public class AppIdsTests
     {
         Assert.Throws<ArgumentException>(() => AppIds.FromExecutablePath(path));
     }
+
+    [Fact]
+    public void Given_ProcessId_When_ForProtectedProcess_Then_ReturnsPidPrefixedId()
+    {
+        Assert.Equal("pid:1234", AppIds.ForProtectedProcess(1234));
+    }
 }

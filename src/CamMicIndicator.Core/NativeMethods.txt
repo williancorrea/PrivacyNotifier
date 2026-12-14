@@ -1,0 +1,16 @@
+// Media Foundation: camera sensor activity (ATV-05). Only the activity monitor: the app never opens a camera.
+MFStartup
+MFShutdown
+MFCreateSensorActivityMonitor
+IMFSensorActivitiesReportCallback
+IMFSensorActivityMonitor
+IMFSensorActivitiesReport
+IMFSensorActivityReport
+IMFSensorProcessActivity
+
+// Processes: PID -> executable (ATV-05 minimal, completed in ATV-07).
+OpenProcess
+QueryFullProcessImageName
+GetExitCodeProcess
+GetProcessTimes
+WIN32_ERROR
