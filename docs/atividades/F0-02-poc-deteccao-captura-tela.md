@@ -1,0 +1,64 @@
+# ATV-02 — PoC: detecção de compartilhamento de tela pelo registro
+
+| Campo | Valor |
+|---|---|
+| Fase | 0 — Prova de conceito |
+| Prioridade | Média (define o alcance da borda automática) |
+| Estimativa | 0,5–1 dia |
+| Requisitos | RF15 |
+| Seções da análise | 4.7, 10 (risco das chaves `graphicsCapture*`), 12 (Fase 0) |
+| Depende de | ATV-01 (reaproveita o console) |
+
+## Objetivo
+Descobrir em quais versões do Windows as chaves `graphicsCaptureProgrammatic` e `graphicsCaptureWithoutBorder` existem e quais apps de reunião e captura aparecem nelas durante o compartilhamento de tela.
+
+## Escopo
+**Dentro**
+- Estender a PoC da ATV-01 para listar **todas** as subchaves de `ConsentStore` (para descobrir nomes novos) e monitorar as de captura.
+- Testar os principais apps de compartilhamento.
+- Tabela de compatibilidade.
+
+**Fora**
+- Desenhar a borda.
+- Heurísticas por janela (Fase 3).
+
+## Tarefas
+- [ ] Adicionar à PoC o modo `--list-capabilities`, que imprime todas as subchaves de `ConsentStore` em HKCU e HKLM.
+- [ ] Monitorar `graphicsCaptureProgrammatic` e `graphicsCaptureWithoutBorder` com a mesma regra (`Stop == 0`).
+- [ ] Executar o roteiro abaixo.
+- [ ] Registrar a tabela de compatibilidade em `docs/poc/resultado-captura-tela.md`.
+- [ ] Anotar a build do Windows (`winver`) de cada teste.
+
+## Fase de teste
+
+### Roteiro
+| # | Ação | Observar |
+|---|---|---|
+| S1 | Google Meet (Chrome) — compartilhar tela inteira | Aparece em alguma chave? Qual? |
+| S2 | Google Meet (Edge) — compartilhar uma janela | Idem |
+| S3 | Teams (novo) — compartilhar tela | Idem |
+| S4 | Zoom — compartilhar tela | Idem |
+| S5 | Discord — compartilhar tela | Idem |
+| S6 | OBS — captura de monitor (Desktop Duplication) | Esperado: **não** aparece |
+| S7 | OBS — captura de janela (WGC) | Idem |
+| S8 | Ferramenta de Captura — gravar tela | Idem |
+| S9 | Parar o compartilhamento | `Stop` preenchido |
+| S10 | Repetir S1 no Windows 10 22H2 | Esperado: chaves inexistentes |
+
+### DEVE
+- Listar todas as capacidades existentes no `ConsentStore` da máquina de teste.
+- Indicar, para cada app do roteiro, se a captura foi detectada e em qual chave.
+- Indicar se a entrada é encerrada (`Stop` preenchido) ao parar o compartilhamento.
+- Registrar a build exata do Windows.
+
+### NÃO DEVE
+- Iniciar nenhuma captura de tela pela própria PoC.
+- Escrever no registro.
+- Concluir que "não funciona" sem testar ao menos Meet, Teams e Zoom.
+
+### Resultado esperado
+Tabela "app × técnica × detectado? × chave × build do Windows" publicada em `docs/poc/resultado-captura-tela.md`, com a conclusão: quais apps terão borda automática e quais dependerão só do modo manual. Essa conclusão alimenta a ATV-24 e a tabela de limitações exibida ao usuário.
+
+## Definição de pronto
+- [ ] Roteiro S1–S10 executado (S10 se houver Windows 10 disponível).
+- [ ] Tabela de compatibilidade publicada.

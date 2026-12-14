@@ -1,0 +1,97 @@
+# Atividades de implementação — CamMic Indicator
+
+Atividades derivadas de [`docs/Analise.md`](../Analise.md). Cada arquivo traz objetivo, escopo, tarefas, notas técnicas e uma **Fase de teste** com:
+
+- **DEVE** — comportamentos obrigatórios para a atividade ser aceita;
+- **NÃO DEVE** — comportamentos proibidos (regressões, violações de privacidade, de desempenho ou de UX);
+- **Resultado esperado** — o que existe e funciona ao final.
+
+Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-xx`).
+
+---
+
+## Fase 0 — Prova de conceito
+
+| ATV | Atividade | Depende de |
+|---|---|---|
+| 01 | [PoC: detecção de câmera e microfone](F0-01-poc-deteccao-camera-microfone.md) | — |
+| 02 | [PoC: detecção de captura de tela](F0-02-poc-deteccao-captura-tela.md) | 01 |
+
+> **Portão:** a ATV-01 decide se a Opção A (registro) segue como fonte principal. Sem "go", não iniciar a Fase 1.
+
+## Fase 1 — MVP
+
+| ATV | Atividade | Depende de |
+|---|---|---|
+| 03 | [Estrutura da solução e infraestrutura](F1-03-estrutura-solucao.md) | 01 |
+| 04 | [Modelo de domínio e contratos](F1-04-modelo-dominio-contratos.md) | 03 |
+| 05 | [CapabilityAccessProvider — leitura](F1-05-capability-access-leitura.md) | 04 |
+| 06 | [CapabilityAccessProvider — monitoramento](F1-06-capability-access-monitoramento.md) | 05 |
+| 07 | [ProcessValidator](F1-07-process-validator.md) | 05 |
+| 08 | [AppInfoResolver](F1-08-app-info-resolver.md) | 04 |
+| 09 | [UsageStateAggregator e máquina de estados](F1-09-usage-state-aggregator.md) | 04, 06, 07, 08 |
+| 10 | [SettingsService](F1-10-settings-service.md) | 03 |
+| 11 | [Janela flutuante — base](F1-11-janela-flutuante-base.md) | 03 |
+| 12 | [Ícone — estados visuais](F1-12-icone-estados-visuais.md) | 09, 11 |
+| 13 | [Ícone — arrastar e posição](F1-13-icone-arrastar-posicao.md) | 10, 11 |
+| 14 | [Ícone — tooltip e interações](F1-14-icone-tooltip-interacoes.md) | 08, 12, 13 |
+| 15 | [Bandeja (TrayIcon)](F1-15-tray-icon.md) | 03, 09 |
+| 16 | [StartupService e `--autostart`](F1-16-startup-service.md) | 03, 10 |
+| 17 | [NotificationService (toasts)](F1-17-notification-service.md) | 09, 10 |
+| 18 | [Integração e validação do MVP](F1-18-validacao-mvp.md) | 03–17 |
+
+## Fase 2 — Polimento
+
+| ATV | Atividade | Depende de |
+|---|---|---|
+| 19 | [Janela de Configurações](F2-19-janela-configuracoes.md) | 10, 16, 18 |
+| 20 | [Personalização do ícone](F2-20-personalizacao-icone.md) | 12, 19 |
+| 21 | [Apps ignorados](F2-21-apps-ignorados.md) | 09, 19 |
+| 22 | [AudioSessionProvider (WASAPI)](F2-22-audio-session-provider.md) | 09 |
+| 23 | [Ícones dos apps no painel](F2-23-icones-apps-painel.md) | 08, 14 |
+| 24 | [Detecção de compartilhamento de tela](F2-24-deteccao-compartilhamento-tela.md) | 02, 05, 06, 09, 12 |
+| 25 | [ShareBorderOverlay (4 faixas)](F2-25-share-border-overlay.md) | 10, 11 |
+| 26 | [ShareTargetTracker e seleção de área/janela](F2-26-share-target-tracker.md) | 25 |
+| 27 | [Borda — modos automático e manual](F2-27-borda-modos-automatico-manual.md) | 24, 25, 26 |
+| 28 | [HotkeyService](F2-28-hotkey-service.md) | 27 |
+| 29 | [Instalador e assinatura](F2-29-instalador-assinatura.md) | 16, 18 |
+| 30 | [Integração e validação da Fase 2](F2-30-validacao-fase2.md) | 19–29 |
+
+## Fase 3 — Extras (opcional)
+
+| ATV | Atividade | Depende de |
+|---|---|---|
+| 31 | [Histórico local opcional](F3-31-historico-local.md) | 09, 19 |
+| 32 | [Perfis de app para a borda](F3-32-perfis-app-borda.md) | 27 |
+| 33 | [Monitorar localização](F3-33-sensor-localizacao.md) | 05, 06, 12 |
+| 34 | [Atalho para mostrar/ocultar o ícone](F3-34-atalho-mostrar-ocultar-icone.md) | 14, 28 |
+| 35 | [Internacionalização](F3-35-internacionalizacao.md) | 03, 30 |
+
+---
+
+## Trilhas que podem andar em paralelo (Fase 1)
+
+Depois da ATV-04:
+
+- **Detecção:** 05 → 06 → 07, e 08.
+- **UI:** 11 → 13 (a 12 espera o agregador).
+- **Serviços:** 10 → 16; 15 e 17 entram quando o 09 estiver pronto.
+
+---
+
+## Pontos de atenção encontrados na análise
+
+Itens que a análise deixa implícitos ou em conflito. Já estão tratados nas atividades indicadas, mas valem uma decisão consciente:
+
+1. **Máquina de estados × tela** (7.3): o diagrama só cobre câmera e microfone. Com a tela (e talvez a localização), o estado foi modelado como *flags* (ATV-04, ATV-09).
+2. **Debounce × latência** (RNF05 × 7.2): um *debounce* de 300 ms no início e ~1 s no fim. O atraso do fim não pode valer para o início, senão o RNF05 (< 1 s) fica apertado (ATV-09).
+3. **`Process.MainModule` na validação** (4.5): lança exceção para processos elevados quando o app roda sem admin. Trocado por `QueryFullProcessImageName`, e a política passou a ser "acesso negado = processo vivo" (ATV-07).
+4. **Kill → ícone some** (7.4 diz ~1 s, T07 diz ~5 s): como o registro não muda quando o app é morto, quem detecta é o polling. O valor realista é ≤ 5 s (ATV-07).
+5. **`WDA_EXCLUDEFROMCAPTURE` × RNF06**: a análise aceita o Windows 10 1903, mas esse recurso exige o 2004. Nas versões antigas a opção fica desabilitada; **não** usar `WDA_MONITOR` (ATV-20).
+6. **Toasts em app não empacotado**: exigem TFM `net8.0-windows10.0.19041.0`, um atalho no Menu Iniciar (AUMID) e limpeza na desinstalação (ATV-03, ATV-17, ATV-29).
+7. **JSON com comentários** (8.1): o exemplo usa `//`, que não é JSON válido. O leitor ignora comentários e o app grava sem eles (ATV-10).
+8. **Padrões diferentes para a captura**: ícone com `hideFromScreenCapture: false`, mas borda com `visibleToViewers: false` (oculta). Parece intencional; confirmar (ATV-20, ATV-25).
+9. **Apps ignorados** (RF12): a recomendação é suprimir **só o toast** e manter o ícone aceso. Esconder o uso contraria o propósito do app (ATV-21).
+10. **Toast no logon**: decidir se usos já em andamento na leitura inicial do `--autostart` geram toast (ATV-17).
+11. **Nome do produto**: "CamMic Indicator" é provisório (o repositório se chama *PrivacyNotifier*). Ele está centralizado em `AppConstants` porque aparece na chave `Run`, no mutex, na pasta `%APPDATA%` e no instalador (ATV-03).
+12. **Atalho global**: usar `RegisterHotKey`, nunca *hook* de teclado de baixo nível, que antivírus tratam como *keylogger* (ATV-28).

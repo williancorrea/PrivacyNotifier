@@ -1,0 +1,58 @@
+# ATV-23 — Ícones dos apps no painel
+
+| Campo | Valor |
+|---|---|
+| Fase | 2 — Polimento |
+| Prioridade | Baixa |
+| Estimativa | 0,5–1 dia |
+| Requisitos | RF07 (enriquecimento) |
+| Seções da análise | 7.2 (`AppInfoResolver`: nome amigável + ícone), 12 (Fase 2) |
+| Depende de | ATV-08, ATV-14 |
+
+## Objetivo
+Mostrar o ícone de cada app ao lado do nome no painel e nos toasts, para identificação visual rápida.
+
+## Escopo
+**Dentro**
+- Win32: ícone extraído do executável (`SHGetFileInfo` / `IShellItemImageFactory`) em 32 px, ajustado ao DPI.
+- Empacotados: logo do manifesto do pacote (`Package.Logo`), com *fallback* para ícone genérico.
+- Ícone genérico quando o arquivo não existe ou não tem ícone.
+- Cache em memória por `AppId` + tamanho.
+- Ícone no toast via `AppLogoOverride` (copiar para pasta temporária do app, se necessário).
+
+**Fora**
+- Ícones no menu da bandeja.
+
+## Tarefas
+- [ ] Estender `IAppInfoResolver` com `GetIcon(appId, sizePx)` assíncrono.
+- [ ] Converter `HICON` para `BitmapSource` congelado (`Freeze()`) e liberar o `HICON` (`DestroyIcon`).
+- [ ] Atualizar o template do painel.
+- [ ] Limpar arquivos temporários de ícones de toast ao sair.
+
+## Fase de teste
+
+### Cenários
+| # | Ação | Esperado |
+|---|---|---|
+| K1 | Teams, Chrome, Discord, OBS em uso | Ícones corretos no painel |
+| K2 | App Câmera (empacotado) | Logo do pacote |
+| K3 | Executável sem ícone | Ícone genérico |
+| K4 | Monitor 200% | Ícone nítido |
+| K5 | Abrir/fechar o painel 500× | Contagem de GDI *handles* estável |
+| K6 | Toast de início de uso | Mostra o ícone do app |
+
+### DEVE
+- Exibir o ícone correto de apps Win32 e empacotados.
+- Liberar todos os *handles* de ícone.
+- Carregar ícones fora da thread da UI.
+
+### NÃO DEVE
+- Vazar GDI *handles* ou memória.
+- Atrasar a abertura do painel esperando ícones (mostrar o genérico e trocar quando carregar).
+- Buscar ícones na internet.
+
+### Resultado esperado
+Painel e toasts com o ícone de cada app, deixando a identificação imediata, sem custo perceptível de desempenho.
+
+## Definição de pronto
+- [ ] K1–K6 aprovados.

@@ -1,0 +1,65 @@
+# ATV-14 — Ícone flutuante: tooltip, painel de apps e interações
+
+| Campo | Valor |
+|---|---|
+| Fase | 1 — MVP |
+| Prioridade | Média (tooltip é critério de aceite do MVP) |
+| Estimativa | 1 dia |
+| Requisitos | RF07, RNF04 |
+| Seções da análise | 5.4 (tooltip), 5.5 |
+| Depende de | ATV-08, ATV-12, ATV-13 |
+
+## Objetivo
+Mostrar quais apps estão usando cada dispositivo (tooltip e painel) e implementar as interações de clique, clique duplo e botão direito.
+
+## Escopo
+**Dentro**
+- **Tooltip** ao passar o mouse: "Câmera: Microsoft Teams (desde 14:32) · Microfone: Teams, Discord".
+- **Clique simples**: abre/fecha um painel pequeno, ancorado ao ícone, com a lista por dispositivo (nome + "desde HH:mm").
+- **Clique duplo**: abre `ms-settings:privacy-webcam` (se câmera em uso) ou `ms-settings:privacy-microphone`.
+- **Botão direito**: menu com "Ocultar até o próximo uso", "Configurações", "Sair" ("Mostrar borda de compartilhamento" entra na Fase 2).
+- "Ocultar até o próximo uso": esconde o ícone até o estado passar por `Idle` e voltar a ter uso.
+- Painel fecha ao clicar fora ou pressionar `Esc`.
+
+**Fora**
+- Ícones dos apps no painel (ATV-23).
+
+## Tarefas
+- [ ] Tooltip ligado ao ViewModel (atualiza enquanto aberto).
+- [ ] Painel (`Popup` ou janela *tool* sem ativação) posicionado para não sair da tela.
+- [ ] Separar clique de clique duplo (o clique simples não deve abrir e fechar o painel no duplo).
+- [ ] `Process.Start(new ProcessStartInfo("ms-settings:...") { UseShellExecute = true })`.
+- [ ] Menu de contexto com textos de `Strings.resx`.
+- [ ] Lógica de "ocultar até o próximo uso" no ViewModel.
+
+## Fase de teste
+
+### Cenários
+| # | Ação | Esperado |
+|---|---|---|
+| T-1 | Passar o mouse com Teams usando câmera e mic | Tooltip lista Teams nas duas linhas, com horário |
+| T-2 | Clique simples | Painel abre com a lista; segundo clique fecha |
+| T-3 | Clique fora do painel / `Esc` | Painel fecha |
+| T-4 | Clique duplo com câmera em uso | Abre Configurações → Privacidade → Câmera |
+| T-5 | Clique duplo só com microfone | Abre Privacidade → Microfone |
+| T-6 | "Ocultar até o próximo uso" | Ícone some; reaparece no próximo uso após `Idle` |
+| T-7 | Novo app começa a usar com o painel aberto | Lista atualiza sem fechar |
+| T-8 | Ícone no canto inferior direito | Painel abre para dentro da tela |
+| T-9 | "Sair" | App fecha, ícone da bandeja some |
+
+### DEVE
+- Mostrar nome amigável e horário de início de cada app.
+- Abrir a tela de privacidade correta no clique duplo.
+- Manter o painel inteiro dentro da área visível.
+- Usar textos do arquivo de recursos.
+
+### NÃO DEVE
+- Roubar o foco de outra janela ao mostrar o tooltip.
+- Abrir o painel por engano durante um arraste.
+- Deixar "Ocultar até o próximo uso" esconder o ícone para sempre.
+
+### Resultado esperado
+O usuário descobre em um gesto **quem** está usando a câmera e o microfone e chega rapidamente às configurações de privacidade do Windows.
+
+## Definição de pronto
+- [ ] T-1 a T-9 aprovados.
