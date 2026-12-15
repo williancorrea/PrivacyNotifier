@@ -27,11 +27,11 @@ Juntar os provedores, deduplicar, calcular o estado (`Idle / Mic / Cam / Both`),
 - Exibição (UI) e toasts.
 
 ## Tarefas
-- [ ] Implementar o agregador com `TimeProvider` (hora e temporizador) injetável para testes determinísticos.
-- [ ] Calcular `started`/`stopped` por app (para os toasts "começou"/"terminou").
-- [ ] Garantir thread-safety (eventos de provedores chegam de threads diferentes).
-- [ ] Leitura inicial ao iniciar (7.4, passo 2): publicar o estado atual mesmo que nada mude depois.
-- [ ] Testes unitários cobrindo todas as transições da seção 7.3.
+- [x] Implementar o agregador com `TimeProvider` (hora e temporizador) injetável para testes determinísticos.
+- [x] Calcular `started`/`stopped` por app (para os toasts "começou"/"terminou").
+- [x] Garantir thread-safety (eventos de provedores chegam de threads diferentes).
+- [x] Leitura inicial ao iniciar (7.4, passo 2): publicar o estado atual mesmo que nada mude depois.
+- [x] Testes unitários cobrindo todas as transições da seção 7.3.
 
 ## Fase de teste
 
@@ -65,5 +65,5 @@ Juntar os provedores, deduplicar, calcular o estado (`Idle / Mic / Cam / Both`),
 Um único ponto de verdade do estado de uso, testado em todas as transições, que a UI e as notificações apenas assinam.
 
 ## Definição de pronto
-- [ ] A1–A10 passando.
-- [ ] Cobertura ≥ 90% no agregador.
+- [x] A1–A10 passando.
+- [x] Cobertura ≥ 90% no agregador.

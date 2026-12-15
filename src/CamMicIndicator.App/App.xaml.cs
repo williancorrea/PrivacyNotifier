@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Windows;
 using CamMicIndicator.Core;
+using CamMicIndicator.Core.Aggregation;
 using CamMicIndicator.Core.Apps;
 using CamMicIndicator.Core.Detection.Camera;
 using CamMicIndicator.Core.Detection.Microphone;
@@ -23,6 +24,7 @@ public partial class App : Application
     private SingleInstanceGuard? _guard;
     private CameraSensorProvider? _camera;
     private AudioSessionProvider? _microphone;
+    private UsageStateAggregator? _aggregator;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -50,6 +52,8 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        // The aggregator stops the providers; then they release their system resources.
+        _aggregator?.Dispose();
         _microphone?.Dispose();
         _camera?.Dispose();
         _guard?.Dispose();
@@ -77,8 +81,8 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Starts the camera and microphone providers. Their changes are only written to the debug log until the aggregator
-    /// (ATV-09) and the icon (ATV-12) consume them.
+    /// Starts the camera and microphone detection through the aggregator. Its transitions are only written to the debug
+    /// log until the icon (ATV-12), the tray (ATV-15) and the notifications (ATV-17) subscribe to them.
     /// </summary>
     private void StartDetection()
     {
@@ -92,7 +96,6 @@ public partial class App : Application
             TimeProvider.System,
             Environment.ProcessId,
             CameraSensorProvider.DefaultLivenessInterval);
-        _camera.Start();
 
         // The safety and liveness intervals become settings with the SettingsService (ATV-10).
         _microphone = new AudioSessionProvider(
@@ -103,7 +106,16 @@ public partial class App : Application
             TimeProvider.System,
             Environment.ProcessId,
             AudioSessionProvider.DefaultSafetyInterval);
-        _microphone.Start();
+
+        // The ignore list (ATV-21) replaces NoUsageFilter.
+        _aggregator = new UsageStateAggregator(
+            [_camera, _microphone],
+            NoUsageFilter.Instance,
+            _log,
+            TimeProvider.System,
+            UsageStateAggregator.DefaultStartDelay,
+            UsageStateAggregator.DefaultStopDelay);
+        _aggregator.Start();
     }
 
     private void OnInstanceCommand(InstanceCommand command) =>

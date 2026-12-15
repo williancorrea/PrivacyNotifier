@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 14/12/2026 (ATV-08, Etapa 2).
+Última atualização: 14/12/2026 (ATV-09, Etapa 2).
 
 ## Como retomar
 
@@ -16,9 +16,19 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-08 — `AppInfoResolver`** — Etapas 1 e 2 concluídas (build com 0 avisos; testes e cobertura validados); falta o commit.
+**ATV-09 — `UsageStateAggregator`** — concluída no commit "ATV-09: adiciona o UsageStateAggregator (estado de uso com debounce)". A atividade não tem testes manuais.
 
-- Próximo passo: perguntar "Posso realizar o commit?" e fazer o commit da ATV-08 (sem push, sem co-author).
+- Próximo passo: escolher a próxima atividade (10 e 11 têm as dependências prontas; 15 e 17 dependem também da 10 ou da 11). O W5 da ATV-06 segue como pendência.
+- Etapa 2 (14/12/2026): 500 testes (87 novos) aprovados em 5 execuções seguidas do subagente e em mais 5 do agente principal. Cobertura total de 99,7% das linhas e 100% dos branches (374/374); 100% de linhas e branches em `UsageStateAggregator`, `AppUsages`, `AppUsageKey`, `NoUsageFilter` e `UsageStateChangedEventArgs`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03).
+- Testes criados: `Aggregation/UsageStateAggregatorTests` (A1–A10, *debounce*, `Stop`/`Dispose`/`Refresh`, filtro, exceções de provedores e *handlers*, log), `AppUsagesTests`, `UsageStateChangedEventArgsTests`, `NoUsageFilterTests` e os dublês `ScriptedDeviceUsageProvider` (lança em `Start`/`Stop`, evento em voo depois do `Stop`), `DelegateUsageFilter`, `SwitchableDebugLog` e `CapturingTimeProvider` (dispara *callbacks* de timers já descartados, falha ao criar o timer). O A10 usa 8 threads com `Barrier`.
+- Ajustes de produção na Etapa 2: dois branches inalcançáveis removidos do `UsageStateAggregator` (`_timer!` no `ScheduleTimer`, porque o timer sempre existe enquanto o agregador está inicializado; `Earliest` reescrito sem a comparação de `DateTimeOffset?`). Prefixo `A1_`…`A10_` tirado dos nomes dos testes (padrão `Given_When_Then`); o caso fica num comentário.
+- Criado/alterado na Etapa 1:
+  - `src/CamMicIndicator.Core/Aggregation/`: `UsageStateAggregator` (assina N provedores, liga e desliga os provedores, leitura inicial, *debounce* assimétrico com `TimeProvider`, `Refresh()` para a lista de ignorados); `IUsageStateAggregator` + `UsageStateChangedEventArgs(Previous, Current, Active, Started, Stopped, IsInitial)`; `IUsageFilter` + `NoUsageFilter` (ponto de extensão da ATV-21); `AppUsages` (junta os usos por `(Kind, AppId)` e ordena a lista) e `AppUsageKey`.
+  - `App.xaml.cs`: cria o agregador com a câmera e o microfone e chama só `_aggregator.Start()`; no fim, o agregador para os provedores antes de eles serem liberados.
+- Com o app aberto (PID 45852), o `dotnet build` da solução falha só na cópia do DLL para o `bin` do App; o App foi compilado numa pasta temporária (0 avisos) e o projeto de testes compilou normalmente.
+
+### ATV-08 (concluída no commit `b7d80be`)
+
 - Testes manuais trocados por testes de integração (pedido do usuário, 14/12/2026): R1 (Chrome, Edge, Firefox, Brave), R2 (pacote da Câmera) e R6 (Teams, Discord; OBS e Zoom não instalados, o teste termina sem verificar) rodam com os leitores reais em `Apps/AppInfoResolverIntegrationTests.cs`, mais um teste sobre todos os processos em execução. A atividade não tem mais teste manual.
 - O nome real do pacote da Câmera em pt-BR é "Câmera do Windows" (o enunciado dizia "Câmera"); a atividade foi corrigida.
 - Etapa 2 (14/12/2026): 410 testes (97 novos) aprovados em 5 execuções seguidas do subagente e em mais 4 do agente principal. Cobertura total de 99,6% das linhas e 100% dos branches (272/272); 100% em `AppInfoResolver`, `KnownBrowsers`, `AppIds`, `ProcessUsageBuilder`, `CameraSensorProvider` e `AudioSessionProvider`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03).
@@ -30,7 +40,6 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
   - `Domain/AppIds.cs`: `TryGetProtectedProcessId`.
   - `Detection/ProcessUsageBuilder.cs`: novo parâmetro `IAppInfoResolver`; o `DisplayName` de cada uso vem do resolvedor. `CameraSensorProvider` e `AudioSessionProvider` ganharam o parâmetro (depois de `processes`).
   - App: `AppNameTexts` (implementa `IAppNameTexts` com o `Strings.resx`), textos `AppNameBrowserTab` e `AppNameProtectedProcess` no `Strings.resx`, e `App.xaml.cs` criando o `AppInfoResolver`.
-- Com o app aberto (PID 45852), o `dotnet build` da solução falha só na cópia do DLL para o `bin` do App; o App foi compilado numa pasta temporária (0 avisos).
 
 ### ATV-07 (concluída no commit `2830376`)
 
@@ -63,8 +72,9 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 | 05 | ✅ Concluída — câmera por Media Foundation; testes manuais C1–C6 aprovados; 175 testes no total | `457fc2f` |
 | 06 | ✅ Concluída (W4 não feito, W5 adiado) | `8a0dcff` |
 | 07 | ✅ Concluída — `ProcessInspector` completo, conferência periódica da câmera; V6–V8 aprovados; 313 testes no total | `2830376` |
-| 08 | 🔧 Em andamento — Etapas 1 e 2 concluídas; falta o commit | — |
-| 09–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
+| 08 | ✅ Concluída — `AppInfoResolver`; testes manuais trocados por testes de integração; 410 testes no total | `b7d80be` |
+| 09 | ✅ Concluída — `UsageStateAggregator` (*debounce* 300 ms/1 s, deduplicação por app, evento inicial); 500 testes no total | "ATV-09: adiciona o UsageStateAggregator (estado de uso com debounce)" |
+| 10–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
@@ -94,6 +104,11 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 14/12/2026 | Cache do `ProcessInspector` por PID com o horário de criação (só caminho e pacote; a confirmação de "vivo" é sempre feita); horário ilegível não prova reutilização do PID | `ProcessInspector` |
 | 14/12/2026 | Nome amigável resolvido no provedor (`ProcessUsageBuilder`), fora da thread da UI: os usos já chegam com o `DisplayName` final (análise 7.1 põe o `AppInfoResolver` na camada de detecção) | `ProcessUsageBuilder`, `AppInfoResolver` |
 | 14/12/2026 | Textos "(aba do navegador)" (browser tab) e "Processo protegido (PID n)" (protected process) ficam no `Strings.resx` e chegam ao Core pela interface `IAppNameTexts` (RNF09; o Core não depende do App) | `IAppNameTexts`, `AppNameTexts` |
+| 14/12/2026 | Agregador: *debounce* de 300 ms no início (todos os inícios pendentes saem juntos quando o mais antigo vence, então câmera e microfone juntos viram uma transição) e de 1 s no fim (uso que volta nesse tempo não para) | `UsageStateAggregator` |
+| 14/12/2026 | Uso visto por menos de 300 ms é publicado assim mesmo (e para 1 s depois): o indicador não esconde um uso, por mais curto que seja | `UsageStateAggregator` |
+| 14/12/2026 | Duplicatas juntadas por `(Kind, AppId)`; o representante é o uso mais antigo (depois o menor PID e a fonte). Eventos só quando o conjunto de apps muda; troca de PID do mesmo app não gera evento | `AppUsages`, `UsageStateAggregator` |
+| 14/12/2026 | O agregador liga e desliga os provedores (não os libera); o `Start()` publica sempre o evento inicial (`IsInitial`, inclusive `Idle`), sem *debounce*; o `Stop()` publica a volta a `Idle` quando havia uso | `UsageStateAggregator` |
+| 14/12/2026 | Lista de ignorados (ATV-21) entra pelo `IUsageFilter` e o `Refresh()` reaplica o filtro; filtro que lança é registrado e o uso fica | `IUsageFilter`, `UsageStateAggregator` |
 | 14/12/2026 | Testes manuais só quando uma pessoa é indispensável (usar câmera/microfone, app real em uso, reinício, conferência visual); o resto vira teste de integração com `[Trait("Category", "Integration")]`, que termina sem verificar quando o recurso não existe | [índice](atividades/README.md), ATV-08 |
 
 ## Pendências conhecidas
