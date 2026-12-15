@@ -22,8 +22,14 @@ public static class ProcessUsages
         var processId = snapshot.ProcessId;
         return snapshot switch
         {
-            { Status: ProcessStatus.Running, ExecutablePath: { Length: > 0 } path } =>
-                new DeviceUsage(kind, AppIds.FromExecutablePath(path), Path.GetFileName(path), sinceUtc, source, processId),
+            { Status: ProcessStatus.Running, ExecutablePath: { Length: > 0 } path } => new DeviceUsage(
+                kind,
+                AppIds.FromExecutablePath(path),
+                Path.GetFileName(path),
+                sinceUtc,
+                source,
+                processId,
+                snapshot.PackageFamilyName),
             { Status: ProcessStatus.NotRunning } => null,
             _ => new DeviceUsage(
                 kind,

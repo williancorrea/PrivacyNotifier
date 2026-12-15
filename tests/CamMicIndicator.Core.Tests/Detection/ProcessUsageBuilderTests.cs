@@ -168,4 +168,116 @@ public class ProcessUsageBuilderTests
             $"Other.exe (pid 11, since 10:00:00.123 UTC) [{AppIds.FromExecutablePath(OtherPath)}].",
             text);
     }
+
+    [Fact]
+    public void Given_NullUsages_When_RemoveEnded_Then_ThrowsArgumentNullException()
+    {
+        Assert.Throws<ArgumentNullException>(() => Create().RemoveEnded(null!));
+    }
+
+    [Fact]
+    public void Given_UsageWithoutProcessId_When_RemoveEnded_Then_KeepsItWithoutChecking()
+    {
+        var usage = new DeviceUsage(DeviceKind.Microphone, "x", "X", Now, "WASAPI", null);
+
+        var result = Create().RemoveEnded([usage]);
+
+        Assert.Equal(usage, Assert.Single(result));
+        Assert.Empty(_inspector.IsRunningCalls);
+    }
+
+    [Fact]
+    public void Given_RunningProcess_When_RemoveEnded_Then_KeepsUsage()
+    {
+        _inspector.SetRunning(10, AppPath);
+        var builder = Create();
+        var usages = builder.Build([10], [], Now);
+
+        var result = builder.RemoveEnded(usages);
+
+        Assert.Equal(usages, result);
+        Assert.Empty(_log.Messages);
+    }
+
+    [Fact]
+    public void Given_EndedProcess_When_RemoveEnded_Then_RemovesUsageAndLogs()
+    {
+        _inspector.SetRunning(10, AppPath);
+        _inspector.SetRunning(11, OtherPath);
+        var builder = Create();
+        var usages = builder.Build([10, 11], [], Now);
+        _inspector.Remove(10);
+
+        var result = builder.RemoveEnded(usages);
+
+        Assert.Equal(11, Assert.Single(result).ProcessId);
+        Assert.Contains(
+            $"Microphone: pid 10 is no longer running; usage removed [{AppIds.FromExecutablePath(AppPath)}].",
+            _log.Messages);
+    }
+
+    [Fact]
+    public void Given_IsRunningThrows_When_RemoveEnded_Then_KeepsUsageAndLogsException()
+    {
+        _inspector.SetRunning(10, AppPath);
+        var builder = Create();
+        var usages = builder.Build([10], [], Now);
+        _inspector.SetIsRunningThrowing(10);
+
+        var result = builder.RemoveEnded(usages);
+
+        Assert.Single(result);
+        Assert.Contains("Microphone: failed to check whether pid 10 is running; usage kept.", _log.Messages);
+        Assert.Single(_log.Exceptions);
+    }
+
+    [Fact]
+    public void Given_BuiltUsages_When_RemoveEnded_Then_PassesTheCapturedStartTime()
+    {
+        var started = Now.AddMinutes(-30);
+        _inspector.SetRunning(10, AppPath, started);
+        var builder = Create();
+        var usages = builder.Build([10], [], Now);
+
+        builder.RemoveEnded(usages);
+
+        Assert.Equal((10, (DateTime?)started), Assert.Single(_inspector.IsRunningCalls));
+    }
+
+    [Fact]
+    public void Given_UsageNotBuiltByTheBuilder_When_RemoveEnded_Then_PassesNullStartTime()
+    {
+        _inspector.SetRunning(10, AppPath);
+        var usage = new DeviceUsage(DeviceKind.Microphone, "x", "X", Now, "WASAPI", 10);
+
+        Create().RemoveEnded([usage]);
+
+        Assert.Equal((10, (DateTime?)null), Assert.Single(_inspector.IsRunningCalls));
+    }
+
+    [Fact]
+    public void Given_NewBuild_When_RemoveEnded_Then_UsesStartTimesOfTheLastBuild()
+    {
+        var first = Now.AddMinutes(-30);
+        var second = Now.AddMinutes(-10);
+        _inspector.SetRunning(10, AppPath, first);
+        var builder = Create();
+        builder.Build([10], [], Now);
+        _inspector.SetRunning(10, AppPath, second);
+        var usages = builder.Build([10], [], Now);
+
+        builder.RemoveEnded(usages);
+
+        Assert.Equal((10, (DateTime?)second), Assert.Single(_inspector.IsRunningCalls));
+    }
+
+    [Fact]
+    public void Given_PackagedProcess_When_Built_Then_UsageCarriesPackageFamilyName()
+    {
+        _inspector.SetRunning(10, AppPath, Now, "Vendor.App_8wekyb3d8bbwe");
+
+        var usage = Assert.Single(Create().Build([10], [], Now));
+
+        Assert.Equal("Vendor.App_8wekyb3d8bbwe", usage.PackageFamilyName);
+    }
 }

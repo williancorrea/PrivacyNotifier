@@ -14,4 +14,15 @@ namespace CamMicIndicator.Core.Domain;
 /// <param name="ProcessId">
 /// Process using the device. Always set by the camera and microphone providers; optional for future sources without a PID.
 /// </param>
-public sealed record DeviceUsage(DeviceKind Kind, string AppId, string DisplayName, DateTime SinceUtc, string Source, int? ProcessId);
+/// <param name="PackageFamilyName">
+/// Package family name when the process is a packaged app (e.g. <c>Microsoft.WindowsCamera_8wekyb3d8bbwe</c>), for the
+/// AppInfoResolver (ATV-08); null for other processes. Not part of the usage identity (see <see cref="DeviceUsageSet"/>).
+/// </param>
+public sealed record DeviceUsage(
+    DeviceKind Kind,
+    string AppId,
+    string DisplayName,
+    DateTime SinceUtc,
+    string Source,
+    int? ProcessId,
+    string? PackageFamilyName = null);

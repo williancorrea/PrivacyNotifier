@@ -100,4 +100,13 @@ public class DeviceUsageSetTests
     {
         Assert.Throws<ArgumentNullException>(() => DeviceUsageSet.AreEquivalent([], null!));
     }
+
+    [Fact]
+    public void Given_UsagesDifferingOnlyInPackageFamilyName_When_AreEquivalent_Then_ReturnsTrue()
+    {
+        var plain = Usage();
+        var packaged = plain with { PackageFamilyName = "Vendor.App_8wekyb3d8bbwe" };
+
+        Assert.True(DeviceUsageSet.AreEquivalent([plain], [packaged]));
+    }
 }

@@ -20,7 +20,7 @@ namespace CamMicIndicator.Core.Detection.Microphone;
 /// <see cref="IDeviceUsageProvider.UsageChanged"/> is raised there.</item>
 /// <item>A notification of the source only schedules a read on the worker (several notifications in a row become one
 /// read). A safety read runs every <c>safetyInterval</c>, for notifications that never come (e.g. a process killed
-/// while capturing).</item>
+/// while capturing): every read inspects the processes again, so the usage of a process that ended is removed.</item>
 /// <item><see cref="Start"/> does the first read before returning. <see cref="Stop"/> raises the event with an empty
 /// list, on the caller's thread, when there were usages. Event handlers must not call <see cref="Stop"/>.</item>
 /// </list>

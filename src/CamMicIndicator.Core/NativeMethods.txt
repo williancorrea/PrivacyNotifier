@@ -24,9 +24,10 @@ DEVICE_STATE
 PKEY_Device_FriendlyName
 PropVariantClear
 
-// Processes: PID -> executable (ATV-05 minimal, completed in ATV-07).
+// Processes: PID -> executable and package, still running (ATV-07). Opened only with PROCESS_QUERY_LIMITED_INFORMATION.
 OpenProcess
 QueryFullProcessImageName
 GetExitCodeProcess
 GetProcessTimes
 WIN32_ERROR
+GetPackageFamilyName

@@ -69,4 +69,24 @@ public class ProcessUsagesTests
         Assert.Equal("WASAPI", usage.Source);
         Assert.Equal(Since, usage.SinceUtc);
     }
+
+    [Fact]
+    public void Given_PackagedApp_When_FromSnapshot_Then_CopiesPackageFamilyName()
+    {
+        var snapshot = new ProcessSnapshot(42, ProcessStatus.Running, null, "C:\\Apps\\Cam.exe", "Vendor.App_8wekyb3d8bbwe");
+
+        var usage = ProcessUsages.FromSnapshot(DeviceKind.Camera, snapshot, "Src", Since);
+
+        Assert.Equal("Vendor.App_8wekyb3d8bbwe", usage!.PackageFamilyName);
+    }
+
+    [Fact]
+    public void Given_AccessDenied_When_FromSnapshot_Then_PackageFamilyNameIsNull()
+    {
+        var snapshot = new ProcessSnapshot(1, ProcessStatus.AccessDenied, null, null, "Ignored_8wekyb3d8bbwe");
+
+        var usage = ProcessUsages.FromSnapshot(DeviceKind.Camera, snapshot, "Src", Since);
+
+        Assert.Null(usage!.PackageFamilyName);
+    }
 }

@@ -37,4 +37,22 @@ public class DeviceUsageTests
         Assert.Equal(Since, usage.SinceUtc);
         Assert.Equal("WASAPI", usage.Source);
     }
+
+    [Fact]
+    public void Given_NoPackageFamilyName_When_Create_Then_PackageFamilyNameIsNull()
+    {
+        var usage = new DeviceUsage(DeviceKind.Camera, "c:\\app.exe", "App", Since, "MediaFoundation", 10);
+
+        Assert.Null(usage.PackageFamilyName);
+    }
+
+    [Fact]
+    public void Given_DifferentPackageFamilyName_When_Compare_Then_RecordsDiffer()
+    {
+        var first = new DeviceUsage(DeviceKind.Camera, "c:\\app.exe", "App", Since, "MediaFoundation", 10, "Vendor.App_8wekyb3d8bbwe");
+        var second = first with { PackageFamilyName = null };
+
+        Assert.NotEqual(first, second);
+        Assert.Equal("Vendor.App_8wekyb3d8bbwe", first.PackageFamilyName);
+    }
 }

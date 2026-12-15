@@ -1,8 +1,8 @@
 namespace CamMicIndicator.Core.Platform;
 
 /// <summary>
-/// Inspects the processes reported by the providers (PID → executable, package, still running). The real
-/// implementation arrives with ATV-07; tests use a fake.
+/// Inspects the processes reported by the providers (PID → executable, package, still running). Implemented by
+/// <see cref="ProcessInspector"/>; tests use a fake.
 /// </summary>
 public interface IProcessInspector
 {

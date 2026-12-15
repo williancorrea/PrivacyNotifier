@@ -26,16 +26,24 @@ Implementar o `IProcessInspector` real: converter o PID informado pelos provedor
 - Agrupar processos auxiliares pelo processo pai: na PoC, o caminho do executável já basta para agrupar (ex.: `chrome.exe`). Reavaliar se algum app mostrar um executável auxiliar com nome diferente.
 
 ## Tarefas
-- [ ] Implementar `IProcessInspector` com P/Invoke gerado pelo CsWin32 (*wrapper* fino isolado e marcado com `[ExcludeFromCodeCoverage(Justification = "...")]`).
-- [ ] Caminho normalizado como `AppId` (minúsculas, `Path.GetFullPath`), igual ao contrato da ATV-04.
-- [ ] Política: se o processo existe mas não pode ser inspecionado (acesso negado), **manter o uso** com o `AppId` `pid:<n>` e o nome "Processo protegido (PID n)". Num indicador de privacidade, esconder um uso é pior que mostrar um nome genérico.
-- [ ] Usar a confirmação de "processo vivo" na leitura de segurança dos provedores (ATV-06) e numa conferência periódica dos usos da câmera.
-- [ ] Testes unitários com uma API de processos falsa.
+- [x] Implementar `IProcessInspector` com P/Invoke gerado pelo CsWin32 (*wrapper* fino isolado e marcado com `[ExcludeFromCodeCoverage(Justification = "...")]`).
+- [x] Caminho normalizado como `AppId` (minúsculas, `Path.GetFullPath`), igual ao contrato da ATV-04.
+- [x] Política: se o processo existe mas não pode ser inspecionado (acesso negado), **manter o uso** com o `AppId` `pid:<n>` e o nome "Processo protegido (PID n)". Num indicador de privacidade, esconder um uso é pior que mostrar um nome genérico.
+- [x] Usar a confirmação de "processo vivo" na leitura de segurança dos provedores (ATV-06) e numa conferência periódica dos usos da câmera.
+- [x] Testes unitários com uma API de processos falsa.
 
 ## Notas técnicas
 - `Process.MainModule.FileName` lança `Win32Exception` para processos elevados quando o app roda sem administrador, e é lento. Não usar.
 - Na PoC, `QueryFullProcessImageName` resolveu todos os processos vistos (Câmera, Gravador de Som, Chrome e Discord) sem administrador.
 - Se o Windows já avisar sozinho quando um app encerrado à força libera a câmera ou o microfone, a conferência periódica vira só segurança. Medir no V6 e no V7.
+- Implementação (Etapa 1, 14/12/2026):
+  - `ProcessInspector` (lógica testável) sobre `IProcessQueryApi`; o *wrapper* nativo é o `Win32ProcessQueryApi` (`OpenProcess`, `GetExitCodeProcess`, `GetProcessTimes`, `QueryFullProcessImageName`, `GetPackageFamilyName`).
+  - Cache por PID com o horário de criação: cada chamada ainda abre o processo para confirmar que está vivo; o caminho e o pacote são lidos uma vez por processo. Sem horário de criação, não guarda. Ao encher (256), o cache recomeça.
+  - `IsRunning` com horário de criação que não pode ser lido mantém o uso (não prova reutilização do PID).
+  - O *family name* segue no campo opcional `DeviceUsage.PackageFamilyName` (fora da identidade do uso), para a ATV-08.
+  - Câmera: o `CameraSensorProvider` confere os processos dos usos ativos a cada 3 s (`DefaultLivenessInterval`) com `IsRunning(PID, horário de criação)` e remove os que terminaram (log: `pid n is no longer running; usage removed`).
+  - Microfone: a leitura de segurança do `AudioSessionProvider` (3 s) já inspeciona de novo cada processo; um processo encerrado sai como "não está rodando".
+  - O nome "Processo protegido (PID n)" é texto de interface: fica para a ATV-08 (`Strings.resx`); até lá o Core usa `PID n`.
 
 ## Fase de teste
 
@@ -67,8 +75,8 @@ Implementar o `IProcessInspector` real: converter o PID informado pelos provedor
 Cada uso informado pelos provedores chega ao agregador com o caminho do app (ou um nome genérico, se o processo for protegido), e encerrar um app à força apaga o ícone em até ~5 s.
 
 ## Definição de pronto
-- [ ] V1–V8 aprovados.
-- [ ] Política de "acesso negado = manter o uso" documentada no código.
+- [x] V1–V8 aprovados (V1–V5 automatizados em `ProcessInspectorTests`; V6–V8 manuais).
+- [x] Política de "acesso negado = manter o uso" documentada no código.
 
 ## Testes manuais
 
@@ -80,14 +88,14 @@ Cada uso informado pelos provedores chega ao agregador com o caminho do app (ou 
 - Deixe o log aberto num editor que recarrega o arquivo: `%LOCALAPPDATA%\CamMicIndicator\logs\debug.log`.
 
 ### Sequência
-1. **V6 — App Câmera encerrado à força** ⏳
+1. **V6 — App Câmera encerrado à força** ✅ (14/12/2026: o próprio Media Foundation avisou; o uso sumiu no mesmo relatório, < 1 s)
    1. Abra o app **Câmera** e confira o uso no log.
    2. No Gerenciador de Tarefas → **Detalhes**, selecione `WindowsCamera.exe` → **Finalizar tarefa**; anote a hora.
    3. Esperado: o uso some em até 5 s.
-2. **V7 — Chrome encerrado à força** ⏳
+2. **V7 — Chrome encerrado à força** ✅ (14/12/2026: microfone e câmera sumiram em < 1 s)
    1. Entre na pré-visualização do Meet com câmera e microfone; confira os dois usos no log.
    2. No Gerenciador de Tarefas → **Processos**, clique com o botão direito em **Google Chrome** → **Finalizar tarefa**; anote a hora.
    3. Esperado: os dois usos somem em até 5 s.
-3. **V8 — App elevado usando o microfone** ⏳
+3. **V8 — App elevado usando o microfone** ✅ (14/12/2026: Brave como administrador; uso com `c:\program files\bravesoftware\brave-browser\application\brave.exe`)
    1. Abra um app que grava áudio (ex.: Audacity) com **Executar como administrador** e comece a gravar.
    2. Esperado: o uso aparece com o caminho correto do executável, mesmo com o indicador sem administrador.

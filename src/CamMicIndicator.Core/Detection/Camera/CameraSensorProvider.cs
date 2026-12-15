@@ -17,6 +17,9 @@ namespace CamMicIndicator.Core.Detection.Camera;
 /// <item>The app's own process is ignored.</item>
 /// <item>Reports arrive on a Media Foundation thread and <see cref="IDeviceUsageProvider.UsageChanged"/> is raised
 /// there. No exception goes back to the source (native code).</item>
+/// <item>Media Foundation may not report a process killed while streaming, so the processes of the active usages are
+/// checked every <c>livenessInterval</c> (by PID and start time); the usages of the ones that ended are removed and the
+/// event is raised on the timer thread.</item>
 /// <item><see cref="Stop"/> raises the event with an empty list, on the caller's thread, when there were usages.</item>
 /// </list>
 /// </remarks>
@@ -25,11 +28,15 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
     /// <summary>Value of <see cref="DeviceUsage.Source"/> for the usages of this provider.</summary>
     public const string SourceName = "MediaFoundation";
 
+    /// <summary>Default interval of the check of the camera processes (≤ 5 s for a killed app, T07).</summary>
+    public static readonly TimeSpan DefaultLivenessInterval = TimeSpan.FromSeconds(3);
+
     private readonly ICameraActivitySource _source;
     private readonly ProcessUsageBuilder _usages;
     private readonly IDebugLog _log;
     private readonly TimeProvider _time;
     private readonly int _ownProcessId;
+    private readonly TimeSpan _livenessInterval;
 
     // Serializes Start/Stop/Dispose. Never taken by the report callback, so stopping the source cannot deadlock with
     // a report in flight.
@@ -39,6 +46,7 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
     private readonly Lock _sync = new();
 
     private IReadOnlyList<DeviceUsage> _active = [];
+    private ITimer? _livenessTimer;
     private bool _started;
     private bool _disposed;
     private volatile bool _isAvailable = true;
@@ -48,14 +56,17 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
         IProcessInspector processes,
         IDebugLog log,
         TimeProvider time,
-        int ownProcessId)
+        int ownProcessId,
+        TimeSpan livenessInterval)
     {
         _source = source ?? throw new ArgumentNullException(nameof(source));
         ArgumentNullException.ThrowIfNull(processes);
         _log = log ?? throw new ArgumentNullException(nameof(log));
         _usages = new ProcessUsageBuilder(DeviceKind.Camera, SourceName, processes, log, "streaming");
         _time = time ?? throw new ArgumentNullException(nameof(time));
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(livenessInterval, TimeSpan.Zero);
         _ownProcessId = ownProcessId;
+        _livenessInterval = livenessInterval;
     }
 
     public event EventHandler<UsageChangedEventArgs>? UsageChanged;
@@ -102,6 +113,22 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
 
                 _isAvailable = false;
                 _log.Write("Camera sensor activity monitor is not available; camera usage will not be detected.", ex);
+                return;
+            }
+
+            lock (_sync)
+            {
+                // A handler of the first report may have stopped the provider already (the lock is reentrant).
+                if (!_started)
+                {
+                    return;
+                }
+
+                _livenessTimer = _time.CreateTimer(
+                    static state => ((CameraSensorProvider)state!).CheckProcesses(),
+                    this,
+                    _livenessInterval,
+                    _livenessInterval);
             }
         }
     }
@@ -146,10 +173,13 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
                 return;
             }
 
-            // Reports still in flight see _started = false and are dropped.
+            // Reports and checks still in flight see _started = false and are dropped.
             _started = false;
         }
 
+        // Null when a handler stops the provider during the first report, before Start creates the timer.
+        _livenessTimer?.Dispose();
+        _livenessTimer = null;
         try
         {
             _source.Stop();
@@ -186,6 +216,28 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
         catch (Exception ex)
         {
             _log.Write("Failed to handle a camera activity report.", ex);
+        }
+    }
+
+    /// <summary>Removes the usages of processes that ended. Called by the liveness timer.</summary>
+    private void CheckProcesses()
+    {
+        // Never let an exception (including one from an event handler) escape on the timer thread.
+        try
+        {
+            lock (_sync)
+            {
+                if (!_started || _active.Count == 0)
+                {
+                    return;
+                }
+
+                Publish(_usages.RemoveEnded(_active));
+            }
+        }
+        catch (Exception ex)
+        {
+            _log.Write("Failed to check the processes using the camera.", ex);
         }
     }
 

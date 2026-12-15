@@ -8,6 +8,7 @@ namespace CamMicIndicator.Core.Tests.Detection.Camera;
 public class CameraSensorProviderTests
 {
     private const int OwnPid = 999;
+    private static readonly TimeSpan LivenessInterval = TimeSpan.FromSeconds(3);
     private const string CamPath = "C:\\Apps\\Cam.exe";
     private const string OtherPath = "C:\\Apps\\Other.exe";
 
@@ -21,7 +22,7 @@ public class CameraSensorProviderTests
 
     private CameraSensorProvider Create(IDebugLog? log = null)
     {
-        var provider = new CameraSensorProvider(_source, _inspector, log ?? _log, _time, OwnPid);
+        var provider = new CameraSensorProvider(_source, _inspector, log ?? _log, _time, OwnPid, LivenessInterval);
         provider.UsageChanged += (_, e) => _events.Add(e.Active);
         return provider;
     }
@@ -37,25 +38,25 @@ public class CameraSensorProviderTests
     [Fact]
     public void Given_NullSource_When_Constructed_Then_ThrowsArgumentNullException()
     {
-        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(null!, _inspector, _log, _time, OwnPid));
+        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(null!, _inspector, _log, _time, OwnPid, LivenessInterval));
     }
 
     [Fact]
     public void Given_NullInspector_When_Constructed_Then_ThrowsArgumentNullException()
     {
-        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, null!, _log, _time, OwnPid));
+        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, null!, _log, _time, OwnPid, LivenessInterval));
     }
 
     [Fact]
     public void Given_NullLog_When_Constructed_Then_ThrowsArgumentNullException()
     {
-        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, _inspector, null!, _time, OwnPid));
+        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, _inspector, null!, _time, OwnPid, LivenessInterval));
     }
 
     [Fact]
     public void Given_NullTimeProvider_When_Constructed_Then_ThrowsArgumentNullException()
     {
-        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, _inspector, _log, null!, OwnPid));
+        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, _inspector, _log, null!, OwnPid, LivenessInterval));
     }
 
     [Fact]
@@ -535,11 +536,207 @@ public class CameraSensorProviderTests
     public void Given_NoSubscribers_When_UsageChanges_Then_UpdatesActiveWithoutThrowing()
     {
         _inspector.SetRunning(10, CamPath);
-        using var provider = new CameraSensorProvider(_source, _inspector, _log, _time, OwnPid);
+        using var provider = new CameraSensorProvider(_source, _inspector, _log, _time, OwnPid, LivenessInterval);
         provider.Start();
 
         _source.Report(Camera("Cam 1", Streaming(10)));
 
         Assert.Single(provider.GetActive());
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Given_NonPositiveLivenessInterval_When_Constructed_Then_ThrowsArgumentOutOfRangeException(int seconds)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            new CameraSensorProvider(_source, _inspector, _log, _time, OwnPid, TimeSpan.FromSeconds(seconds)));
+    }
+
+    [Fact]
+    public void Given_DefaultLivenessInterval_When_Read_Then_IsThreeSeconds()
+    {
+        Assert.Equal(TimeSpan.FromSeconds(3), CameraSensorProvider.DefaultLivenessInterval);
+    }
+
+    [Fact]
+    public void Given_StartedProvider_When_Inspected_Then_LivenessTimerIsCreated()
+    {
+        using var provider = Create();
+
+        Assert.Equal(0, _time.ActiveTimerCount);
+        provider.Start();
+
+        Assert.Equal(1, _time.ActiveTimerCount);
+    }
+
+    [Fact]
+    public void Given_SourceFailsToStart_When_Started_Then_NoLivenessTimerIsCreated()
+    {
+        _source.ThrowOnStart = new InvalidOperationException("Start failed.");
+        using var provider = Create();
+
+        provider.Start();
+
+        Assert.Equal(0, _time.ActiveTimerCount);
+    }
+
+    [Fact]
+    public void Given_HandlerStopsDuringFirstReport_When_Started_Then_NoLivenessTimerIsLeft()
+    {
+        _inspector.SetRunning(10, CamPath);
+        _source.InitialReports = [Camera("Cam 1", Streaming(10))];
+        using var provider = Create();
+        provider.UsageChanged += (_, e) =>
+        {
+            if (e.Active.Count > 0)
+            {
+                provider.Stop();
+            }
+        };
+
+        provider.Start();
+
+        Assert.Equal(0, _time.ActiveTimerCount);
+        Assert.Equal(1, _source.StopCount);
+        Assert.Empty(provider.GetActive());
+        Assert.Equal(2, _events.Count);
+        Assert.Empty(_events[1]);
+    }
+
+    [Fact]
+    public void Given_NoActiveUsages_When_LivenessIntervalElapses_Then_NothingIsChecked()
+    {
+        using var provider = Create();
+        provider.Start();
+
+        _time.Advance(LivenessInterval);
+
+        Assert.Empty(_inspector.IsRunningCalls);
+        Assert.Empty(_events);
+    }
+
+    [Fact]
+    public void Given_ProcessStillRunning_When_LivenessIntervalElapses_Then_KeepsUsageWithoutEvent()
+    {
+        _inspector.SetRunning(10, CamPath);
+        using var provider = Create();
+        provider.Start();
+        _source.Report(Camera("Cam 1", Streaming(10)));
+
+        _time.Advance(LivenessInterval);
+
+        Assert.Single(provider.GetActive());
+        Assert.Single(_events);
+        Assert.Single(_inspector.IsRunningCalls);
+    }
+
+    [Fact]
+    public void Given_ProcessEnded_When_LivenessIntervalElapses_Then_RemovesUsageAndRaisesOneEvent()
+    {
+        _inspector.SetRunning(10, CamPath);
+        _inspector.SetRunning(11, OtherPath);
+        using var provider = Create();
+        provider.Start();
+        _source.Report(Camera("Cam 1", Streaming(10), Streaming(11)));
+        _events.Clear();
+        _inspector.Remove(10);
+
+        _time.Advance(LivenessInterval);
+
+        Assert.Equal(11, Assert.Single(provider.GetActive()).ProcessId);
+        var raised = Assert.Single(_events);
+        Assert.Equal(11, Assert.Single(raised).ProcessId);
+        Assert.Contains("Camera: pid 10 is no longer running; usage removed [c:\\apps\\cam.exe].", _log.Messages);
+    }
+
+    [Fact]
+    public void Given_HandlerThrowsDuringCheck_When_LivenessIntervalElapses_Then_ExceptionIsLogged()
+    {
+        var failure = new InvalidOperationException("Handler failed.");
+        _inspector.SetRunning(10, CamPath);
+        using var provider = Create();
+        provider.Start();
+        _source.Report(Camera("Cam 1", Streaming(10)));
+        provider.UsageChanged += (_, _) => throw failure;
+        _inspector.Remove(10);
+
+        _time.Advance(LivenessInterval);
+
+        Assert.Contains("Failed to check the processes using the camera.", _log.Messages);
+        Assert.Contains(failure, _log.Exceptions);
+    }
+
+    [Fact]
+    public void Given_StoppedProvider_When_LivenessIntervalElapses_Then_NothingIsChecked()
+    {
+        _inspector.SetRunning(10, CamPath);
+        using var provider = Create();
+        provider.Start();
+        _source.Report(Camera("Cam 1", Streaming(10)));
+        provider.Stop();
+        _events.Clear();
+
+        _time.Advance(LivenessInterval * 3);
+
+        Assert.Equal(0, _time.ActiveTimerCount);
+        Assert.Empty(_inspector.IsRunningCalls);
+        Assert.Empty(_events);
+    }
+
+    [Fact]
+    public void Given_DisposedProvider_When_LivenessIntervalElapses_Then_TimerIsGone()
+    {
+        var provider = Create();
+        provider.Start();
+
+        provider.Dispose();
+
+        Assert.Equal(0, _time.ActiveTimerCount);
+    }
+
+    [Fact]
+    public void Given_CheckInFlightWhenStopped_When_CheckRuns_Then_ItIsDropped()
+    {
+        var time = new CapturingTimeProvider(Start);
+        _inspector.SetRunning(10, CamPath);
+        using var provider = new CameraSensorProvider(_source, _inspector, _log, time, OwnPid, LivenessInterval);
+        provider.Start();
+        _source.Report(Camera("Cam 1", Streaming(10)));
+        provider.Stop();
+
+        time.FireLast();
+
+        Assert.Empty(_inspector.IsRunningCalls);
+        Assert.Empty(provider.GetActive());
+    }
+
+    /// <summary>Time provider that keeps the last timer callback, so a test can run it after the timer was disposed.</summary>
+    private sealed class CapturingTimeProvider(DateTimeOffset utcNow) : TimeProvider
+    {
+        private TimerCallback? _callback;
+        private object? _state;
+
+        public override DateTimeOffset GetUtcNow() => utcNow;
+
+        public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period)
+        {
+            _callback = callback;
+            _state = state;
+            return new NoopTimer();
+        }
+
+        public void FireLast() => (_callback ?? throw new InvalidOperationException("No timer was created.")).Invoke(_state);
+
+        private sealed class NoopTimer : ITimer
+        {
+            public bool Change(TimeSpan dueTime, TimeSpan period) => true;
+
+            public void Dispose()
+            {
+            }
+
+            public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+        }
     }
 }

@@ -16,7 +16,8 @@ public class MediaFoundationCameraSourceIntegrationTests
             new FakeProcessInspector(),
             NullDebugLog.Instance,
             TimeProvider.System,
-            Environment.ProcessId);
+            Environment.ProcessId,
+            CameraSensorProvider.DefaultLivenessInterval);
 
         provider.Start();
         if (!provider.IsAvailable)

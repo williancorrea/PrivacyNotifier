@@ -87,10 +87,11 @@ public partial class App : Application
             processes,
             _log,
             TimeProvider.System,
-            Environment.ProcessId);
+            Environment.ProcessId,
+            CameraSensorProvider.DefaultLivenessInterval);
         _camera.Start();
 
-        // The safety interval becomes a setting with the SettingsService (ATV-10).
+        // The safety and liveness intervals become settings with the SettingsService (ATV-10).
         _microphone = new AudioSessionProvider(
             new WasapiAudioSessionSource(_log),
             processes,
