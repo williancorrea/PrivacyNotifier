@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 15/12/2026 (ATV-16 commitada com os testes manuais pendentes).
+Última atualização: 15/12/2026 (ATV-16: testes manuais sem reinício aprovados).
 
 ## Como retomar
 
@@ -16,8 +16,9 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-16 — StartupService e `--autostart`** ([atividade](atividades/F1-16-startup-service.md)) — Etapas 1 e 2 concluídas (15/12/2026). A Etapa 2 foi adiantada a pedido do usuário, antes dos testes manuais. Próximo passo: o usuário fazer os testes manuais (passos 1, 2 e 6–8 sem reinício, incluindo o B4 da ATV-15 no passo 7; passos 3–5 com reinício adiados); se algum reprovar, corrigir e ajustar os testes.
+**ATV-16 — StartupService e `--autostart`** ([atividade](atividades/F1-16-startup-service.md)) — Etapas 1 e 2 concluídas (15/12/2026). A Etapa 2 foi adiantada a pedido do usuário, antes dos testes manuais. Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3–5) ficam adiados até no máximo a ATV-18. Próximo passo: commit da atualização dos documentos e seguir para a ATV-17.
 
+- Testes manuais sem reinício (15/12/2026): S1, S5, S8 (`C:\Temp\Pasta de Teste ção\`), S4b e S6/B4 (B4 da ATV-15) ✅. Os com reinício (S2, S3, S4) continuam adiados.
 - Etapa 2 (15/12/2026): 920 testes (72 novos) aprovados em 1 execução do subagente e 3 do agente principal. Cobertura total de 99,8% das linhas e 100% dos branches (634/634); 100% em `CurrentUserRegistryWriter`, `StartupService` e `StartWithWindowsOption`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Platform/CurrentUserRegistryWriterTests` (registro real em `HKCU\Software\CamMicIndicatorTests\<guid>`, falhas por chave com acesso negado), `Startup/StartupServiceTests` (S1, S5, S7, S8, `BuildCommand`, `IsDisabledByWindows`, todos os casos do `Reconcile`, nenhuma escrita fora da chave `Run`), `Startup/StartWithWindowsOptionTests` e os dublês `InMemoryRegistryWriter` (sobre o `InMemoryRegistryReader`, que ganhou `RemoveValue`), `FakeStartupService` e `FakeSettingsService`. Os testes nunca tocam a chave `Run` real.
 
@@ -149,7 +150,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 | 13 | ✅ Concluída — arrastar sem foco, encaixe a 16 DIPs, centro salvo por monitor, restauração e DPI; D1–D8 aprovados; 750 testes no total | `baeac68` |
 | 14 | ✅ Concluída — tooltip com horário, painel de apps, clique/clique duplo, menu (ocultar até o próximo uso, Sair); T-1 a T-9 aprovados; 848 testes no total | `afd0f08` |
 | 15 | ✅ Concluída — bandeja com H.NotifyIcon (ícone por estado, tooltip, pausa em memória, Sair); B1–B3, B5–B7 aprovados (B4 na ATV-16); 778 testes no total | `c564fb8` |
-| 16 | 🔄 Em andamento — Etapas 1 e 2 concluídas (920 testes); testes manuais pendentes | — |
+| 16 | ✅ Concluída — `StartupService`, `--autostart`, item "Iniciar com o Windows"; S1, S4b, S5, S6, S8 e B4 aprovados (S2–S4 com reinício adiados); 920 testes no total | `d21432d` |
 | 17–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
@@ -216,7 +217,7 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 - `SingleInstanceGuardTests.Given_ClientClosesWithoutWriting_When_Received_Then_EmptyCommandIsIgnored` estourou o *timeout* de 5 s uma vez (máquina carregada, logo depois do build); possível teste instável.
 - `SingleInstanceGuard`: o `catch (AggregateException)` do `WaitForListener` não é coberto por testes (sem forma determinística de provocar).
 - `HKCU\Software\CamMicIndicatorTests\PocDetection` é deixada pelos testes da `tools/PocDetection.Tests`; os testes do produto limpam as próprias subchaves.
-- ATV-15, B4 ("Iniciar com o Windows" na bandeja) entra no passo 7 dos testes manuais da ATV-16; o B3 é refeito com os toasts na ATV-17.
+- ATV-15: o B4 foi aprovado nos testes da ATV-16 (15/12/2026); o B3 é refeito com os toasts na ATV-17.
 - O teste de integração do C7 termina sem verificar nada quando o Media Foundation não está disponível (ex.: Windows Server do CI); na máquina de desenvolvimento ele roda os 100 ciclos.
 - Com o app aberto, o `dotnet build` em Debug falha ao copiar o `CamMicIndicator.Core.dll` para o `bin` do App (arquivo em uso); feche o app antes de compilar.
 - `Stop()`/`Dispose()` do provedor propagam a exceção de um *handler* do `UsageChanged` (o *callback* do Media Foundation registra e segue); o `Dispose()` libera a fonte mesmo assim.
