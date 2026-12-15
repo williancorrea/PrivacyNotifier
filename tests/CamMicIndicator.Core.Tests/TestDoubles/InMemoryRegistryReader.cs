@@ -29,6 +29,17 @@ internal sealed class InMemoryRegistryReader : IRegistryReader
         return this;
     }
 
+    /// <summary>Removes the value; a missing key or value is ignored.</summary>
+    public InMemoryRegistryReader RemoveValue(string keyPath, string valueName)
+    {
+        if (_keys.TryGetValue(Normalize(keyPath), out var values))
+        {
+            values.Remove(valueName);
+        }
+
+        return this;
+    }
+
     public bool KeyExists(string keyPath) => _keys.ContainsKey(Normalize(keyPath));
 
     public IReadOnlyList<string> GetSubKeyNames(string keyPath)

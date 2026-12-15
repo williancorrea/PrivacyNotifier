@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 15/12/2026 (ATV-14, Etapa 2).
+Última atualização: 15/12/2026 (ATV-16 commitada com os testes manuais pendentes).
 
 ## Como retomar
 
@@ -16,9 +16,21 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-14 — Ícone: tooltip, painel e interações** ([atividade](atividades/F1-14-icone-tooltip-interacoes.md)) — Etapa 1 concluída; Etapa 2 concluída; testes manuais T-1 a T-9 aprovados (15/12/2026). Falta o commit.
+**ATV-16 — StartupService e `--autostart`** ([atividade](atividades/F1-16-startup-service.md)) — Etapas 1 e 2 concluídas (15/12/2026). A Etapa 2 foi adiantada a pedido do usuário, antes dos testes manuais. Próximo passo: o usuário fazer os testes manuais (passos 1, 2 e 6–8 sem reinício, incluindo o B4 da ATV-15 no passo 7; passos 3–5 com reinício adiados); se algum reprovar, corrigir e ajustar os testes.
 
-- Próximo passo: commit "ATV-14: adiciona o tooltip, o painel e as interações do ícone flutuante" (com a confirmação do usuário); depois, a ATV-16.
+- Etapa 2 (15/12/2026): 920 testes (72 novos) aprovados em 1 execução do subagente e 3 do agente principal. Cobertura total de 99,8% das linhas e 100% dos branches (634/634); 100% em `CurrentUserRegistryWriter`, `StartupService` e `StartWithWindowsOption`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Platform/CurrentUserRegistryWriterTests` (registro real em `HKCU\Software\CamMicIndicatorTests\<guid>`, falhas por chave com acesso negado), `Startup/StartupServiceTests` (S1, S5, S7, S8, `BuildCommand`, `IsDisabledByWindows`, todos os casos do `Reconcile`, nenhuma escrita fora da chave `Run`), `Startup/StartWithWindowsOptionTests` e os dublês `InMemoryRegistryWriter` (sobre o `InMemoryRegistryReader`, que ganhou `RemoveValue`), `FakeStartupService` e `FakeSettingsService`. Os testes nunca tocam a chave `Run` real.
+
+- Criado/alterado na Etapa 1:
+  - `src/CamMicIndicator.Core/Platform/`: `IRegistryWriter` (`SetString`, `DeleteValue`; falhas registradas e devolvidas como `false`) e `CurrentUserRegistryWriter` (só HKCU).
+  - `src/CamMicIndicator.Core/Startup/`: `IStartupService` + `StartupState` (`Enabled`/`Disabled`/`DisabledByWindows`); `StartupService` (`IsRegistered`, `IsDisabledByWindows` com tolerância — `02` ativado, `03` desativado, outro formato registrado no log e ignorado —, `GetEffectiveState`, `Enable`, `Disable`, `Reconcile`; valor `"<caminho>" --autostart`; nunca escreve em `StartupApproved`; sem gravar quando o processo não é o `.exe` do app, ex.: `dotnet.exe`); `StartWithWindowsOption` (ViewModel do item: estado real, `IsChecked`, `Refresh`, `ToggleCommand` que liga/desliga e atualiza o `StartWithWindows` do `settings.json`, ou pede para abrir `ms-settings:startupapps` quando desativado pelo Windows).
+  - App: `App.xaml.cs` chama `Reconcile` com a preferência salva logo depois de carregar as configurações e abre `ms-settings:startupapps` quando pedido; `TrayIconHost` liga o item "Iniciar com o Windows" (não marcável pelo clique; a marca vem do registro e é relida a cada abertura do menu).
+  - `--autostart`: já não havia janela nem toast na abertura, e a leitura inicial do agregador sai sem *debounce*; nada mudou além do log.
+- `dotnet build`: o app do usuário estava aberto (PID 15640) e travou a cópia do DLL; o App compilou numa pasta temporária e os testes compilaram normalmente (0 avisos, 0 erros). O agente não abriu o app (gravaria na chave `Run` o caminho da pasta temporária).
+
+### ATV-14 (concluída no commit `afd0f08`)
+
+- Testes manuais T-1 a T-9 aprovados (15/12/2026).
 - Etapa 2 (15/12/2026): 848 testes (70 novos) aprovados em 2 execuções do subagente e 3 do agente principal. Cobertura total de 99,8% das linhas e 100% dos branches (582/582); 100% em `ClickSequencer`, `DeviceAppGroups`, `DeviceAppGroup`, `DeviceAppEntry`, `PanelPlacement`, `PrivacySettings` e `IndicatorViewModel`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Overlay/DeviceAppGroupsTests`, `PrivacySettingsTests`, `PanelPlacementTests`, `ClickSequencerTests` (tempo e área de clique duplo nos limites, clique tardio ou longe, `Cancel`/`Dispose`, *timer* antigo ignorado, *handler* que lança registrado no log), testes novos em `IndicatorViewModelTests` (grupos, tooltip, ocultar até o próximo uso, painel, URI de privacidade, `ExitCommand`) e o dublê `ControllableTimeProvider` (relógio e *timers* controlados juntos, avanço sem disparar *timers*, disparo de *timers* já descartados). Em seguida, pela ordem numérica: ATV-16, 17 e 18.
 - As atividades seguem sempre a ordem numérica (pedido do usuário, 15/12/2026). A ATV-15 foi feita antes da 14. O commit `569da62` ("ATV-20: …") só registrou nos documentos a opção de pulso contínuo; a ATV-20 continua pendente (Fase 2).
@@ -135,9 +147,10 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 | 11 | ✅ Concluída — janela de sobreposição sem foco, fora da barra e do Alt+Tab, *topmost* reafirmado a cada 5 s; J1–J7 aprovados; 618 testes no total | `53915d0` |
 | 12 | ✅ Concluída — estados visuais vetoriais (microfone, câmera, os dois, pausa), contador de apps, pulso de ~3 s; I1–I9 aprovados; 639 testes no total | `fbe7365` |
 | 13 | ✅ Concluída — arrastar sem foco, encaixe a 16 DIPs, centro salvo por monitor, restauração e DPI; D1–D8 aprovados; 750 testes no total | `baeac68` |
-| 14 | ✅ Concluída — tooltip com horário, painel de apps, clique/clique duplo, menu (ocultar até o próximo uso, Sair); T-1 a T-9 aprovados; 848 testes no total | "ATV-14: adiciona o tooltip, o painel e as interações do ícone flutuante" |
+| 14 | ✅ Concluída — tooltip com horário, painel de apps, clique/clique duplo, menu (ocultar até o próximo uso, Sair); T-1 a T-9 aprovados; 848 testes no total | `afd0f08` |
 | 15 | ✅ Concluída — bandeja com H.NotifyIcon (ícone por estado, tooltip, pausa em memória, Sair); B1–B3, B5–B7 aprovados (B4 na ATV-16); 778 testes no total | `c564fb8` |
-| 16–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
+| 16 | 🔄 Em andamento — Etapas 1 e 2 concluídas (920 testes); testes manuais pendentes | — |
+| 17–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
@@ -193,6 +206,8 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 15/12/2026 | Painel de apps do ícone flutuante é ativado ao abrir (recebe o `Esc` e fecha ao perder a ativação); o ícone continua sem ativação. O RNF04 permite roubar o foco depois de um clique do usuário | `UsagePanelWindow` |
 | 15/12/2026 | Clique simples no ícone espera o tempo de clique duplo do Windows (`GetDoubleClickTime`, área `SM_CXDOUBLECLK`) antes de abrir o painel; arraste cancela o clique pendente | `ClickSequencer` |
 | 15/12/2026 | Tooltip do ícone: uma linha por dispositivo, cada app com "(desde HH:mm)"; mesmo nome aparece uma vez com o horário mais antigo | `DeviceAppGroups` |
+| 15/12/2026 | Desativado pelo Windows: o item "Iniciar com o Windows" da bandeja fica desmarcado e o clique abre `ms-settings:startupapps`; a preferência não muda e `StartupApproved` nunca é escrito | `StartWithWindowsOption` |
+| 15/12/2026 | `Reconcile` em toda abertura: preferência ligada e valor diferente do comando atual → regrava (mesmo se desativado pelo Windows, que continua valendo); preferência desligada → apaga | `StartupService` |
 | 15/12/2026 | Ícone flutuante sem tamanho mínimo de arraste: *subclass* nativo na frente do WPF troca o `ptMinTrackSize` por 1×1 (um *hook* do `HwndSource` chega tarde); sem isso a janela não fica menor que 136 px de largura | `Win32Interop.TryRemoveMinimumTrackSize` |
 
 ## Pendências conhecidas
@@ -201,10 +216,11 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 - `SingleInstanceGuardTests.Given_ClientClosesWithoutWriting_When_Received_Then_EmptyCommandIsIgnored` estourou o *timeout* de 5 s uma vez (máquina carregada, logo depois do build); possível teste instável.
 - `SingleInstanceGuard`: o `catch (AggregateException)` do `WaitForListener` não é coberto por testes (sem forma determinística de provocar).
 - `HKCU\Software\CamMicIndicatorTests\PocDetection` é deixada pelos testes da `tools/PocDetection.Tests`; os testes do produto limpam as próprias subchaves.
-- ATV-15, B4 ("Iniciar com o Windows" na bandeja) fica para a ATV-16; o B3 é refeito com os toasts na ATV-17.
+- ATV-15, B4 ("Iniciar com o Windows" na bandeja) entra no passo 7 dos testes manuais da ATV-16; o B3 é refeito com os toasts na ATV-17.
 - O teste de integração do C7 termina sem verificar nada quando o Media Foundation não está disponível (ex.: Windows Server do CI); na máquina de desenvolvimento ele roda os 100 ciclos.
 - Com o app aberto, o `dotnet build` em Debug falha ao copiar o `CamMicIndicator.Core.dll` para o `bin` do App (arquivo em uso); feche o app antes de compilar.
 - `Stop()`/`Dispose()` do provedor propagam a exceção de um *handler* do `UsageChanged` (o *callback* do Media Foundation registra e segue); o `Dispose()` libera a fonte mesmo assim.
 - Primeira gravação do Gravador de Som depois de abri-lo: o ícone aparece ~4 s depois do clique em gravar (as seguintes são instantâneas). O log mostra que a sessão WASAPI só fica ativa nesse momento e o app reage em ~400 ms; provável demora do Gravador/headset sem fio (G435) ao abrir o microfone. Revisar no fim do MVP (ATV-18), por exemplo comparando com um microfone com fio e com o indicador do próprio Windows (pedido do usuário, 15/12/2026).
+- ATV-16: testes manuais com reinício (passos 3, 4 e o reinício do 5: S2, S3, S4) adiados pelo usuário (15/12/2026); fazer quando puder reiniciar o PC, no máximo na ATV-18.
 - ATV-06, W5 (conectar e desconectar o microfone USB durante o uso) adiado pelo usuário; dá para fazer com o receptor USB do G435.
 - Nome do produto "CamMic Indicator" é provisório (centralizado em `AppConstants`).

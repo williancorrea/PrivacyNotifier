@@ -6,6 +6,7 @@ using System.Windows.Data;
 using CamMicIndicator.App.Interop;
 using CamMicIndicator.App.Resources;
 using CamMicIndicator.Core.Diagnostics;
+using CamMicIndicator.Core.Startup;
 using CamMicIndicator.Core.Tray;
 using H.NotifyIcon;
 using H.NotifyIcon.Core;
@@ -25,6 +26,7 @@ internal sealed class TrayIconHost : IDisposable
     private const string ActiveIconUri = "pack://application:,,,/Assets/tray-active.ico";
 
     private readonly TrayIconViewModel _viewModel;
+    private readonly StartWithWindowsOption _startWithWindows;
     private readonly IDebugLog _log;
     private readonly TaskbarIcon _taskbarIcon;
     // Templates: H.NotifyIcon disposes the previous Icon whenever the property changes, so it always gets a copy.
@@ -33,12 +35,14 @@ internal sealed class TrayIconHost : IDisposable
     private DrawingIcon _shownIcon;
     private bool _disposed;
 
-    public TrayIconHost(TrayIconViewModel viewModel, IDebugLog log)
+    public TrayIconHost(TrayIconViewModel viewModel, StartWithWindowsOption startWithWindows, IDebugLog log)
     {
         ArgumentNullException.ThrowIfNull(viewModel);
+        ArgumentNullException.ThrowIfNull(startWithWindows);
         ArgumentNullException.ThrowIfNull(log);
 
         _viewModel = viewModel;
+        _startWithWindows = startWithWindows;
         _log = log;
 
         // The shell draws the tray icons at the small icon size of the system DPI (16 px at 100%, 24 px at 150%...).
@@ -51,8 +55,10 @@ internal sealed class TrayIconHost : IDisposable
         {
             Icon = _shownIcon,
             MenuActivation = PopupActivationMode.RightClick,
-            ContextMenu = BuildMenu(viewModel),
+            ContextMenu = BuildMenu(viewModel, startWithWindows),
         };
+        // The user may change the startup in Task Manager while the app runs: the menu reads the registry when it opens.
+        _taskbarIcon.ContextMenu.Opened += OnMenuOpened;
         _taskbarIcon.SetBinding(
             TaskbarIcon.ToolTipTextProperty,
             new Binding(nameof(TrayIconViewModel.ToolTipText)) { Source = viewModel, Mode = BindingMode.OneWay });
@@ -73,6 +79,7 @@ internal sealed class TrayIconHost : IDisposable
 
         _disposed = true;
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+        _taskbarIcon.ContextMenu.Opened -= OnMenuOpened;
         // Removes the icon from the notification area (NIM_DELETE) before the icons are released.
         _taskbarIcon.Dispose();
         // Icon.Dispose can be called more than once, so it does not matter whether H.NotifyIcon already released it.
@@ -91,16 +98,19 @@ internal sealed class TrayIconHost : IDisposable
         return new DrawingIcon(stream, size, size);
     }
 
-    private static ContextMenu BuildMenu(TrayIconViewModel viewModel)
+    private static ContextMenu BuildMenu(TrayIconViewModel viewModel, StartWithWindowsOption startWithWindows)
     {
         var pause = new MenuItem { Header = Strings.TrayMenuPauseNotifications, IsCheckable = true };
         pause.SetBinding(
             MenuItem.IsCheckedProperty,
             new Binding(nameof(TrayIconViewModel.IsPaused)) { Source = viewModel, Mode = BindingMode.TwoWay });
 
-        // The StartupService arrives with ATV-16, which makes this item reflect the real Run value; until then it is
-        // disabled rather than showing a state that may differ from the registry.
-        var startWithWindows = new MenuItem { Header = Strings.TrayMenuStartWithWindows, IsCheckable = true, IsEnabled = false };
+        // Not IsCheckable: the check always comes from the registry (StartWithWindowsOption), never from the click itself,
+        // because a click on an app disabled by Windows opens the Windows startup settings and changes nothing.
+        var startWithWindowsItem = new MenuItem { Header = Strings.TrayMenuStartWithWindows, Command = startWithWindows.ToggleCommand };
+        startWithWindowsItem.SetBinding(
+            MenuItem.IsCheckedProperty,
+            new Binding(nameof(StartWithWindowsOption.IsChecked)) { Source = startWithWindows, Mode = BindingMode.OneWay });
 
         // The settings window arrives with ATV-19.
         var settings = new MenuItem { Header = Strings.TrayMenuSettings, IsEnabled = false };
@@ -109,12 +119,14 @@ internal sealed class TrayIconHost : IDisposable
 
         var menu = new ContextMenu();
         menu.Items.Add(pause);
-        menu.Items.Add(startWithWindows);
+        menu.Items.Add(startWithWindowsItem);
         menu.Items.Add(settings);
         menu.Items.Add(new Separator());
         menu.Items.Add(exit);
         return menu;
     }
+
+    private void OnMenuOpened(object sender, RoutedEventArgs e) => _startWithWindows.Refresh();
 
     private DrawingIcon CopyIconFor(TrayIconKind kind) =>
         (DrawingIcon)(kind == TrayIconKind.Active ? _activeIcon : _idleIcon).Clone();

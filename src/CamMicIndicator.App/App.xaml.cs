@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Windows;
 using CamMicIndicator.Core;
@@ -33,6 +34,7 @@ public partial class App : Application
     private FloatingIndicatorWindow? _floatingIcon;
     private TrayIconViewModel? _trayViewModel;
     private TrayIconHost? _tray;
+    private StartWithWindowsOption? _startWithWindows;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -56,6 +58,7 @@ public partial class App : Application
         _guard.CommandReceived += OnInstanceCommand;
         _log.Write("Running as the first instance.");
         LoadSettings();
+        ReconcileStartup();
         _indicator.ExitRequested += OnExitRequested;
         _floatingIcon = new FloatingIndicatorWindow(_indicator, _settings!, _log, TimeProvider.System);
         CreateTray();
@@ -76,6 +79,11 @@ public partial class App : Application
         {
             _trayViewModel.ExitRequested -= OnExitRequested;
             _trayViewModel.PropertyChanged -= OnTrayPropertyChanged;
+        }
+
+        if (_startWithWindows is not null)
+        {
+            _startWithWindows.OpenWindowsStartupSettingsRequested -= OnOpenWindowsStartupSettingsRequested;
         }
 
         // Removes the tray icon, so no ghost icon stays in the notification area.
@@ -124,6 +132,40 @@ public partial class App : Application
     }
 
     /// <summary>
+    /// Keeps the Run value in step with the saved preference (on by default, so the first run registers the app) and with
+    /// the current path of the executable (analysis, section 8.2.5). A disable made in Windows is left as it is.
+    /// </summary>
+    /// <remarks>
+    /// Started with <c>--autostart</c>, the app shows no window and no "started" toast: only the tray icon, plus the floating
+    /// icon when the first read of the aggregator already finds a use (analysis, section 8.2.3).
+    /// </remarks>
+    private void ReconcileStartup()
+    {
+        var startup = new StartupService(
+            new CurrentUserRegistryReader(_log),
+            new CurrentUserRegistryWriter(_log),
+            _log,
+            AppConstants.RunValueName,
+            Environment.ProcessPath);
+        startup.Reconcile(_settings!.Current.StartWithWindows);
+        _startWithWindows = new StartWithWindowsOption(startup, _settings, _log);
+        _startWithWindows.OpenWindowsStartupSettingsRequested += OnOpenWindowsStartupSettingsRequested;
+        _log.Write($"Startup state: {_startWithWindows.State}.");
+    }
+
+    private void OnOpenWindowsStartupSettingsRequested(object? sender, EventArgs e)
+    {
+        try
+        {
+            using var settings = Process.Start(new ProcessStartInfo(StartupService.WindowsStartupSettingsUri) { UseShellExecute = true });
+        }
+        catch (Win32Exception exception)
+        {
+            _log.Write($"Could not open {StartupService.WindowsStartupSettingsUri}.", exception);
+        }
+    }
+
+    /// <summary>
     /// Starts the camera and microphone detection through the aggregator. The floating icon and the tray follow its
     /// transitions; the notifications (ATV-17) subscribe to the same transitions later.
     /// </summary>
@@ -164,14 +206,15 @@ public partial class App : Application
 
     /// <summary>
     /// The tray icon and its menu (ATV-15). "Pausar notificações" (pause notifications) stays only in memory and also
-    /// draws the pause mark on the floating icon; the toasts (ATV-17) will read it from the tray view model.
+    /// draws the pause mark on the floating icon; the toasts (ATV-17) will read it from the tray view model. "Iniciar com o
+    /// Windows" (start with Windows) uses the StartupService (ATV-16).
     /// </summary>
     private void CreateTray()
     {
         _trayViewModel = new TrayIconViewModel(new TrayTexts());
         _trayViewModel.ExitRequested += OnExitRequested;
         _trayViewModel.PropertyChanged += OnTrayPropertyChanged;
-        _tray = new TrayIconHost(_trayViewModel, _log);
+        _tray = new TrayIconHost(_trayViewModel, _startWithWindows!, _log);
     }
 
     private void OnTrayPropertyChanged(object? sender, PropertyChangedEventArgs e)
