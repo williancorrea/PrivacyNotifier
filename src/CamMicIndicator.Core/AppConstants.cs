@@ -32,4 +32,9 @@ public static class AppConstants
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppId);
 
     public static string DebugLogPath => Path.Combine(LocalDataFolder, "logs", DebugLogFileName);
+
+    public const string SettingsFileName = "settings.json";
+
+    /// <summary>%APPDATA%\CamMicIndicator\settings.json, the only place where the settings are written (ATV-10).</summary>
+    public static string SettingsFilePath => Path.Combine(RoamingDataFolder, SettingsFileName);
 }

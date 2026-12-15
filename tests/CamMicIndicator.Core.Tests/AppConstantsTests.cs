@@ -46,4 +46,13 @@ public class AppConstantsTests
 
         Assert.Equal(expected, AppConstants.DebugLogPath);
     }
+
+    [Fact]
+    public void Given_SettingsFilePath_When_Read_Then_IsSettingsJsonInsideRoamingData()
+    {
+        var expected = Path.Combine(AppConstants.RoamingDataFolder, "settings.json");
+
+        Assert.Equal("settings.json", AppConstants.SettingsFileName);
+        Assert.Equal(expected, AppConstants.SettingsFilePath);
+    }
 }

@@ -7,6 +7,7 @@ using CamMicIndicator.Core.Detection.Camera;
 using CamMicIndicator.Core.Detection.Microphone;
 using CamMicIndicator.Core.Diagnostics;
 using CamMicIndicator.Core.Platform;
+using CamMicIndicator.Core.Settings;
 using CamMicIndicator.Core.Startup;
 
 namespace CamMicIndicator.App;
@@ -25,6 +26,7 @@ public partial class App : Application
     private CameraSensorProvider? _camera;
     private AudioSessionProvider? _microphone;
     private UsageStateAggregator? _aggregator;
+    private SettingsService? _settings;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -47,6 +49,7 @@ public partial class App : Application
 
         _guard.CommandReceived += OnInstanceCommand;
         _log.Write("Running as the first instance.");
+        LoadSettings();
         StartDetection();
     }
 
@@ -56,6 +59,8 @@ public partial class App : Application
         _aggregator?.Dispose();
         _microphone?.Dispose();
         _camera?.Dispose();
+        // Writes the changes still waiting for the delayed save.
+        _settings?.Dispose();
         _guard?.Dispose();
         _log.Write($"{AppConstants.ProductName} exiting (code {e.ApplicationExitCode}).");
         base.OnExit(e);
@@ -81,6 +86,20 @@ public partial class App : Application
     }
 
     /// <summary>
+    /// Reads %APPDATA%\CamMicIndicator\settings.json. The icon (ATV-11 to ATV-14), the tray (ATV-15), the startup
+    /// (ATV-16) and the notifications (ATV-17) read <see cref="SettingsService.Current"/> and its changes.
+    /// </summary>
+    private void LoadSettings()
+    {
+        _settings = new SettingsService(
+            AppConstants.SettingsFilePath,
+            _log,
+            TimeProvider.System,
+            SettingsService.DefaultSaveDelay);
+        _settings.Load();
+    }
+
+    /// <summary>
     /// Starts the camera and microphone detection through the aggregator. Its transitions are only written to the debug
     /// log until the icon (ATV-12), the tray (ATV-15) and the notifications (ATV-17) subscribe to them.
     /// </summary>
@@ -97,7 +116,7 @@ public partial class App : Application
             Environment.ProcessId,
             CameraSensorProvider.DefaultLivenessInterval);
 
-        // The safety and liveness intervals become settings with the SettingsService (ATV-10).
+        // The safety and liveness intervals stay constants: they are not part of the settings file (analysis, 8.1).
         _microphone = new AudioSessionProvider(
             new WasapiAudioSessionSource(_log),
             processes,

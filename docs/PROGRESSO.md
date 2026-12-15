@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 14/12/2026 (ATV-09, Etapa 2).
+Última atualização: 15/12/2026 (ATV-10, Etapa 2).
 
 ## Como retomar
 
@@ -16,16 +16,26 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-09 — `UsageStateAggregator`** — concluída no commit "ATV-09: adiciona o UsageStateAggregator (estado de uso com debounce)". A atividade não tem testes manuais.
+**ATV-10 — `SettingsService`** — concluída no commit "ATV-10: adiciona o SettingsService (configurações em JSON)". A atividade não tem testes manuais.
 
-- Próximo passo: escolher a próxima atividade (10 e 11 têm as dependências prontas; 15 e 17 dependem também da 10 ou da 11). O W5 da ATV-06 segue como pendência.
+- Próximo passo: escolher a próxima atividade (11, 15, 16 e 17 têm as dependências prontas). O W5 da ATV-06 segue como pendência.
+- Etapa 2 (15/12/2026): 588 testes (88 novos) aprovados em 3 execuções seguidas do subagente e em mais 3 do agente principal. Cobertura total de 99,7% das linhas e 100% dos branches (436/436); 100% em `SettingsService`, `AppSettingsNormalizer`, `AppSettings`, `IconPosition`, `IgnoredApp`, `SettingsChangedEventArgs` e `AppConstants`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Settings/SettingsServiceTests` (C1–C8, *debounce*, `Flush`/`Dispose`, arquivo bloqueado, `.bak` existente ou impossível de criar, versão, formato do JSON, falhas inesperadas no timer e no `Flush`), `AppSettingsNormalizerTests`, `AppSettingsTests`, `SettingsChangedEventArgsTests`, um teste novo em `AppConstantsTests` e o dublê `ThrowingDebugLog` (lança numa mensagem marcada, para chegar ao `catch` do timer e ao `finally` que restaura o *dirty*).
+- Criado/alterado na Etapa 1:
+  - `src/CamMicIndicator.Core/Settings/`: `AppSettings` (record imutável com os padrões da seção 8.1, `Version` = 1, faixas de tamanho e opacidade), `FloatingIconMode`, `IconPosition(Monitor, X, Y)` (nula até o primeiro arraste), `IgnoredApp(AppId, DisplayName)`, `AppSettingsNormalizer` (interno: *clamp*, modo desconhecido → padrão, ignorados sem vazios/repetidos, correções registradas no log), `ISettingsService` + `SettingsChangedEventArgs(Previous, Current)` e `SettingsService` (`Load`, `Update(Func<AppSettings, AppSettings>)`, `Flush`, `Dispose`).
+  - `AppConstants`: `SettingsFileName` e `SettingsFilePath`.
+  - `App.xaml.cs`: cria o `SettingsService`, chama `Load()` antes da detecção e o libera por último no `OnExit` (grava o que estiver pendente).
+- Atividade corrigida: espessura/cor da borda e os enums `AllMonitors`/`Solid` eram da borda de compartilhamento (fora do escopo); não entram no `settings.json`.
+- Com o app aberto (PID 45852), o `dotnet build` da solução falhou de novo só na cópia do DLL para o `bin` do App; o App foi compilado numa pasta temporária (0 avisos) e o projeto de testes compilou normalmente.
+
+### ATV-09 (concluída no commit `5c974f1`)
+
 - Etapa 2 (14/12/2026): 500 testes (87 novos) aprovados em 5 execuções seguidas do subagente e em mais 5 do agente principal. Cobertura total de 99,7% das linhas e 100% dos branches (374/374); 100% de linhas e branches em `UsageStateAggregator`, `AppUsages`, `AppUsageKey`, `NoUsageFilter` e `UsageStateChangedEventArgs`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03).
 - Testes criados: `Aggregation/UsageStateAggregatorTests` (A1–A10, *debounce*, `Stop`/`Dispose`/`Refresh`, filtro, exceções de provedores e *handlers*, log), `AppUsagesTests`, `UsageStateChangedEventArgsTests`, `NoUsageFilterTests` e os dublês `ScriptedDeviceUsageProvider` (lança em `Start`/`Stop`, evento em voo depois do `Stop`), `DelegateUsageFilter`, `SwitchableDebugLog` e `CapturingTimeProvider` (dispara *callbacks* de timers já descartados, falha ao criar o timer). O A10 usa 8 threads com `Barrier`.
 - Ajustes de produção na Etapa 2: dois branches inalcançáveis removidos do `UsageStateAggregator` (`_timer!` no `ScheduleTimer`, porque o timer sempre existe enquanto o agregador está inicializado; `Earliest` reescrito sem a comparação de `DateTimeOffset?`). Prefixo `A1_`…`A10_` tirado dos nomes dos testes (padrão `Given_When_Then`); o caso fica num comentário.
-- Criado/alterado na Etapa 1:
+- Criado/alterado na ATV-09 (Etapa 1):
   - `src/CamMicIndicator.Core/Aggregation/`: `UsageStateAggregator` (assina N provedores, liga e desliga os provedores, leitura inicial, *debounce* assimétrico com `TimeProvider`, `Refresh()` para a lista de ignorados); `IUsageStateAggregator` + `UsageStateChangedEventArgs(Previous, Current, Active, Started, Stopped, IsInitial)`; `IUsageFilter` + `NoUsageFilter` (ponto de extensão da ATV-21); `AppUsages` (junta os usos por `(Kind, AppId)` e ordena a lista) e `AppUsageKey`.
   - `App.xaml.cs`: cria o agregador com a câmera e o microfone e chama só `_aggregator.Start()`; no fim, o agregador para os provedores antes de eles serem liberados.
-- Com o app aberto (PID 45852), o `dotnet build` da solução falha só na cópia do DLL para o `bin` do App; o App foi compilado numa pasta temporária (0 avisos) e o projeto de testes compilou normalmente.
 
 ### ATV-08 (concluída no commit `b7d80be`)
 
@@ -73,8 +83,9 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 | 06 | ✅ Concluída (W4 não feito, W5 adiado) | `8a0dcff` |
 | 07 | ✅ Concluída — `ProcessInspector` completo, conferência periódica da câmera; V6–V8 aprovados; 313 testes no total | `2830376` |
 | 08 | ✅ Concluída — `AppInfoResolver`; testes manuais trocados por testes de integração; 410 testes no total | `b7d80be` |
-| 09 | ✅ Concluída — `UsageStateAggregator` (*debounce* 300 ms/1 s, deduplicação por app, evento inicial); 500 testes no total | "ATV-09: adiciona o UsageStateAggregator (estado de uso com debounce)" |
-| 10–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
+| 09 | ✅ Concluída — `UsageStateAggregator` (*debounce* 300 ms/1 s, deduplicação por app, evento inicial); 500 testes no total | `5c974f1` |
+| 10 | ✅ Concluída — `SettingsService` (JSON, *clamp*, `.bak`, gravação atômica com *debounce*); 588 testes no total | "ATV-10: adiciona o SettingsService (configurações em JSON)" |
+| 11–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
@@ -110,6 +121,11 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 14/12/2026 | O agregador liga e desliga os provedores (não os libera); o `Start()` publica sempre o evento inicial (`IsInitial`, inclusive `Idle`), sem *debounce*; o `Stop()` publica a volta a `Idle` quando havia uso | `UsageStateAggregator` |
 | 14/12/2026 | Lista de ignorados (ATV-21) entra pelo `IUsageFilter` e o `Refresh()` reaplica o filtro; filtro que lança é registrado e o uso fica | `IUsageFilter`, `UsageStateAggregator` |
 | 14/12/2026 | Testes manuais só quando uma pessoa é indispensável (usar câmera/microfone, app real em uso, reinício, conferência visual); o resto vira teste de integração com `[Trait("Category", "Integration")]`, que termina sem verificar quando o recurso não existe | [índice](atividades/README.md), ATV-08 |
+
+| 15/12/2026 | Configurações: `AppSettings` imutável, alterado por `Update(s => s with {...})`; o valor novo vale na hora e o `SettingsChanged` sai na thread de quem chamou; gravação 500 ms depois da última alteração (cada alteração reinicia o prazo) e no `Dispose` | `SettingsService` |
+| 15/12/2026 | Gravação atômica: `settings.json.tmp` com *flush* em disco + `File.Replace` (ou `File.Move` na primeira vez); falha registrada e repetida na próxima alteração, `Flush` ou `Dispose` | `SettingsService` |
+| 15/12/2026 | JSON inválido, vazio ou `null` → `settings.json.bak` e padrões; arquivo ilegível (bloqueado) → padrões sem mexer no arquivo; números fora da faixa ajustados; enums só como texto (número é JSON inválido) | `SettingsService`, `AppSettingsNormalizer` |
+| 15/12/2026 | Intervalos de detecção (leitura de segurança, conferência da câmera) continuam constantes: não fazem parte da seção 8.1 | `App.xaml.cs` |
 
 ## Pendências conhecidas
 

@@ -1,0 +1,57 @@
+namespace CamMicIndicator.Core.Settings;
+
+/// <summary>
+/// User preferences stored in <c>%APPDATA%\CamMicIndicator\settings.json</c> (analysis, section 8.1). Immutable: a change
+/// is a copy made with <c>with</c> and passed to <see cref="ISettingsService.Update"/>. The defaults are the values of
+/// section 8.1. Only preferences and the ignore list live here, never usage history or app data.
+/// </summary>
+public sealed record AppSettings
+{
+    /// <summary>Format version of the file, for future migrations.</summary>
+    public const int CurrentVersion = 1;
+
+    public const int MinIconSize = 24;
+    public const int MaxIconSize = 64;
+    public const int DefaultIconSize = 40;
+
+    public const double MinIconOpacity = 0.4;
+    public const double MaxIconOpacity = 1.0;
+    public const double DefaultIconOpacity = 0.9;
+
+    /// <summary>The defaults of section 8.1.</summary>
+    public static AppSettings Default { get; } = new();
+
+    public int Version { get; init; } = CurrentVersion;
+
+    public bool ShowFloatingIcon { get; init; } = true;
+
+    /// <summary>RF11: shown only while in use (default) or always.</summary>
+    public FloatingIconMode FloatingIconMode { get; init; } = FloatingIconMode.OnlyWhenActive;
+
+    /// <summary>RF14: size in DIPs, from <see cref="MinIconSize"/> to <see cref="MaxIconSize"/>.</summary>
+    public int IconSize { get; init; } = DefaultIconSize;
+
+    /// <summary>RF14: opacity from <see cref="MinIconOpacity"/> to <see cref="MaxIconOpacity"/>.</summary>
+    public double IconOpacity { get; init; } = DefaultIconOpacity;
+
+    /// <summary>RF06: last position of the icon; <see langword="null"/> until it is dragged (default position).</summary>
+    public IconPosition? Position { get; init; }
+
+    public bool ClickThrough { get; init; }
+
+    /// <summary>RF13: hide the icon from screen recordings and screen sharing.</summary>
+    public bool HideFromScreenCapture { get; init; }
+
+    public bool NotifyOnStart { get; init; } = true;
+
+    public bool NotifyOnStop { get; init; }
+
+    /// <summary>
+    /// RF10: the user's preference only. The real state always comes from the registry, through the StartupService
+    /// (ATV-16), because the user can change it outside the app (analysis, section 8.2).
+    /// </summary>
+    public bool StartWithWindows { get; init; } = true;
+
+    /// <summary>RF12: apps that do not raise notifications (ATV-21).</summary>
+    public IReadOnlyList<IgnoredApp> IgnoredApps { get; init; } = [];
+}

@@ -16,20 +16,22 @@ Ler e gravar `%APPDATA%\CamMicIndicator\settings.json` com o formato da seção 
 **Dentro**
 - Classe `AppSettings` com todas as propriedades de 8.1 e um campo `version` para migrações.
 - Valores padrão quando o arquivo não existe.
-- Validação e *clamp* (tamanho 24–64, opacidade 0,4–1,0, espessura 2–16, cor em hex válido...).
+- Validação e *clamp* (tamanho 24–64, opacidade 0,4–1,0, modo do ícone conhecido, lista de ignorados sem itens vazios ou repetidos).
 - Gravação atômica (arquivo temporário + `File.Replace`).
 - Evento `SettingsChanged` para a UI reagir na hora.
-- Enums gravados como texto (`"OnlyWhenActive"`, `"AllMonitors"`, `"Solid"`).
+- Enums gravados como texto (`"OnlyWhenActive"`, `"Always"`).
+
+> Correção (15/12/2026): a espessura e a cor da borda e os enums `AllMonitors`/`Solid` eram da borda de compartilhamento, que saiu do escopo (análise 4.7); não fazem parte do `settings.json`.
 
 **Fora**
 - Janela de Configurações (ATV-19).
 
 ## Tarefas
-- [ ] Modelar `AppSettings` + `IconPosition`.
-- [ ] `System.Text.Json` com `JsonStringEnumConverter`, `ReadCommentHandling = Skip`, `AllowTrailingCommas = true`.
-- [ ] Carregar com *fallback*: arquivo corrompido → renomear para `settings.json.bak` e usar padrões.
-- [ ] Gravar atômico e com *debounce* (ex.: ao arrastar o ícone, gravar só ao soltar).
-- [ ] Testes unitários (pasta temporária).
+- [x] Modelar `AppSettings` + `IconPosition`.
+- [x] `System.Text.Json` com `JsonStringEnumConverter`, `ReadCommentHandling = Skip`, `AllowTrailingCommas = true`.
+- [x] Carregar com *fallback*: arquivo corrompido → renomear para `settings.json.bak` e usar padrões.
+- [x] Gravar atômico e com *debounce* (ex.: ao arrastar o ícone, gravar só ao soltar).
+- [x] Testes unitários (pasta temporária).
 
 ## Notas técnicas
 - O exemplo da análise tem comentários `//`; JSON puro não aceita comentários, por isso `ReadCommentHandling.Skip` no leitor. O app grava sem comentários.
@@ -65,4 +67,4 @@ Ler e gravar `%APPDATA%\CamMicIndicator\settings.json` com o formato da seção 
 Configurações persistentes, robustas e reativas, prontas para serem usadas pelo ícone, bandeja, inicialização e, depois, pela janela de Configurações.
 
 ## Definição de pronto
-- [ ] C1–C8 aprovados.
+- [x] C1–C8 aprovados (testes automatizados em `tests/CamMicIndicator.Core.Tests/Settings/`; o C7 simula a falha na gravação com um diretório no lugar do `.tmp` e com o arquivo bloqueado).
