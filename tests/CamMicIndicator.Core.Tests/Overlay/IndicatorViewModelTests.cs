@@ -1,6 +1,7 @@
 using CamMicIndicator.Core.Aggregation;
 using CamMicIndicator.Core.Domain;
 using CamMicIndicator.Core.Overlay;
+using CamMicIndicator.Core.Tests.TestDoubles;
 
 namespace CamMicIndicator.Core.Tests.Overlay;
 
@@ -28,7 +29,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_NewViewModel_When_Created_Then_HasInitialValues()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
 
         Assert.Equal(UsageState.Idle, viewModel.State);
         Assert.Empty(viewModel.ActiveApps);
@@ -43,7 +44,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_NullChange_When_Apply_Then_ThrowsArgumentNullException()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
 
         Assert.Throws<ArgumentNullException>(() => viewModel.Apply(null!));
     }
@@ -59,7 +60,7 @@ public sealed class IndicatorViewModelTests
         bool microphone,
         bool visible)
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
 
         viewModel.Apply(Change(state, []));
 
@@ -72,7 +73,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_TwoAppsOnMicrophone_When_Apply_Then_AppCountIsTwo()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         IReadOnlyList<DeviceUsage> active =
             [Usage(DeviceKind.Microphone, "a.exe"), Usage(DeviceKind.Microphone, "b.exe")];
 
@@ -85,7 +86,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_SameAppOnCameraAndMicrophone_When_Apply_Then_AppCountIsOne()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         IReadOnlyList<DeviceUsage> active =
             [Usage(DeviceKind.Camera, "a.exe"), Usage(DeviceKind.Microphone, "a.exe")];
 
@@ -98,7 +99,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_AppIdsDifferingByCase_When_Apply_Then_CountsThemSeparately()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         IReadOnlyList<DeviceUsage> active =
             [Usage(DeviceKind.Camera, "App.exe"), Usage(DeviceKind.Camera, "app.exe")];
 
@@ -110,7 +111,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_NoApps_When_Apply_Then_AppCountIsZeroAndCounterHidden()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
 
         viewModel.Apply(Change(UsageState.Idle, []));
 
@@ -121,7 +122,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_Change_When_Apply_Then_ActiveAppsIsTheEventList()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         IReadOnlyList<DeviceUsage> active = [Usage(DeviceKind.Camera, "a.exe")];
 
         viewModel.Apply(Change(UsageState.Camera, active));
@@ -132,7 +133,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_StateAndCountChange_When_Apply_Then_RaisesDependentPropertyChanges()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         var names = TrackChanges(viewModel);
         IReadOnlyList<DeviceUsage> active =
             [Usage(DeviceKind.Camera, "a.exe"), Usage(DeviceKind.Microphone, "b.exe")];
@@ -151,7 +152,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_SameStateAndCount_When_ApplyAgain_Then_DoesNotRaiseStateOrCountChanges()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         IReadOnlyList<DeviceUsage> active = [Usage(DeviceKind.Camera, "a.exe")];
         viewModel.Apply(Change(UsageState.Camera, active));
         var names = TrackChanges(viewModel);
@@ -164,7 +165,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_PausedFalse_When_SetTrue_Then_RaisesPropertyChangedOnce()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         var names = TrackChanges(viewModel);
 
         viewModel.IsPaused = true;
@@ -176,7 +177,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_PausedTrue_When_SetTrueAgain_Then_DoesNotRaisePropertyChanged()
     {
-        var viewModel = new IndicatorViewModel { IsPaused = true };
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System) { IsPaused = true };
         var names = TrackChanges(viewModel);
 
         viewModel.IsPaused = true;
@@ -187,7 +188,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_StartedUsageAndVisibleState_When_Apply_Then_RaisesPulseRequested()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         var usage = Usage(DeviceKind.Camera, "a.exe");
         var pulses = 0;
         viewModel.PulseRequested += (_, _) => pulses++;
@@ -200,7 +201,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_InitialEventWithStartedUsage_When_Apply_Then_RaisesPulseRequested()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         var usage = Usage(DeviceKind.Microphone, "a.exe");
         var pulses = 0;
         viewModel.PulseRequested += (_, _) => pulses++;
@@ -213,7 +214,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_NoStartedUsage_When_Apply_Then_DoesNotRaisePulseRequested()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         var usage = Usage(DeviceKind.Camera, "a.exe");
         var pulses = 0;
         viewModel.PulseRequested += (_, _) => pulses++;
@@ -226,7 +227,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_StartedUsageButIdleState_When_Apply_Then_DoesNotRaisePulseRequested()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         var usage = Usage(DeviceKind.Camera, "a.exe");
         var pulses = 0;
         viewModel.PulseRequested += (_, _) => pulses++;
@@ -239,7 +240,7 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_PulseSubscriber_When_Apply_Then_PropertiesAreUpdatedBeforePulseAndSenderIsViewModel()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         var usage = Usage(DeviceKind.Camera, "a.exe");
         object? sender = null;
         var stateInHandler = UsageState.Idle;
@@ -261,10 +262,223 @@ public sealed class IndicatorViewModelTests
     [Fact]
     public void Given_NoPulseSubscriber_When_ApplyWithStartedUsage_Then_DoesNotThrow()
     {
-        var viewModel = new IndicatorViewModel();
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
         var usage = Usage(DeviceKind.Camera, "a.exe");
 
         var exception = Record.Exception(() => viewModel.Apply(Change(UsageState.Camera, [usage], [usage])));
+
+        Assert.Null(exception);
+    }
+
+    private static IndicatorViewModel NewViewModel() => new(new FakeIndicatorTexts(), new FakeTimeProvider(Since));
+
+    [Fact]
+    public void Given_NullTexts_When_Created_Then_Throws()
+    {
+        Assert.Throws<ArgumentNullException>(() => new IndicatorViewModel(null!, TimeProvider.System));
+    }
+
+    [Fact]
+    public void Given_NullTime_When_Created_Then_Throws()
+    {
+        Assert.Throws<ArgumentNullException>(() => new IndicatorViewModel(new FakeIndicatorTexts(), null!));
+    }
+
+    [Fact]
+    public void Given_NewViewModel_When_Created_Then_GroupsAndToolTipAreEmpty()
+    {
+        var viewModel = NewViewModel();
+
+        Assert.Empty(viewModel.Groups);
+        Assert.Equal(string.Empty, viewModel.ToolTipText);
+    }
+
+    [Fact]
+    public void Given_ActiveApps_When_Apply_Then_BuildsGroupsAndToolTip()
+    {
+        var viewModel = NewViewModel();
+
+        viewModel.Apply(Change(
+            UsageState.Both,
+            [Usage(DeviceKind.Microphone, "b.exe"), Usage(DeviceKind.Camera, "a.exe")]));
+
+        Assert.Equal([DeviceKind.Camera, DeviceKind.Microphone], viewModel.Groups.Select(g => g.Kind));
+        Assert.Equal("Camera: a.exe (since 12:00)\nMicrophone: b.exe (since 12:00)", viewModel.ToolTipText);
+    }
+
+    [Fact]
+    public void Given_NewList_When_Apply_Then_RaisesGroupsAndToolTipChanges()
+    {
+        var viewModel = NewViewModel();
+        var names = TrackChanges(viewModel);
+
+        viewModel.Apply(Change(UsageState.Camera, [Usage(DeviceKind.Camera, "a.exe")]));
+
+        Assert.Contains(nameof(IndicatorViewModel.Groups), names);
+        Assert.Contains(nameof(IndicatorViewModel.ToolTipText), names);
+    }
+
+    [Fact]
+    public void Given_UsageInProgress_When_HideUntilNextUse_Then_IconIsHidden()
+    {
+        var viewModel = NewViewModel();
+        viewModel.Apply(Change(UsageState.Camera, [Usage(DeviceKind.Camera, "a.exe")]));
+
+        viewModel.HideUntilNextUse();
+
+        Assert.False(viewModel.IsVisible);
+        Assert.True(viewModel.IsHiddenUntilNextUse);
+    }
+
+    [Fact]
+    public void Given_Idle_When_HideUntilNextUse_Then_DoesNothing()
+    {
+        var viewModel = NewViewModel();
+
+        viewModel.HideUntilNextUse();
+
+        Assert.False(viewModel.IsHiddenUntilNextUse);
+    }
+
+    [Fact]
+    public void Given_UsageInProgress_When_HideCommandExecuted_Then_IconIsHidden()
+    {
+        var viewModel = NewViewModel();
+        viewModel.Apply(Change(UsageState.Microphone, [Usage(DeviceKind.Microphone, "a.exe")]));
+
+        viewModel.HideUntilNextUseCommand.Execute(null);
+
+        Assert.True(viewModel.IsHiddenUntilNextUse);
+        Assert.False(viewModel.IsVisible);
+    }
+
+    [Fact]
+    public void Given_HiddenUntilNextUse_When_NewUsageWhileNotIdle_Then_StaysHiddenWithoutPulse()
+    {
+        var viewModel = NewViewModel();
+        var first = Usage(DeviceKind.Camera, "a.exe");
+        var second = Usage(DeviceKind.Microphone, "b.exe");
+        viewModel.Apply(Change(UsageState.Camera, [first], [first]));
+        viewModel.HideUntilNextUse();
+        var pulses = 0;
+        viewModel.PulseRequested += (_, _) => pulses++;
+
+        viewModel.Apply(Change(UsageState.Both, [first, second], [second]));
+
+        Assert.False(viewModel.IsVisible);
+        Assert.True(viewModel.IsHiddenUntilNextUse);
+        Assert.Equal(0, pulses);
+    }
+
+    [Fact]
+    public void Given_HiddenUntilNextUse_When_IdleThenNewUsage_Then_ShowsIconAgainWithPulse()
+    {
+        var viewModel = NewViewModel();
+        var usage = Usage(DeviceKind.Camera, "a.exe");
+        viewModel.Apply(Change(UsageState.Camera, [usage], [usage]));
+        viewModel.HideUntilNextUse();
+        viewModel.Apply(Change(UsageState.Idle, []));
+        var pulses = 0;
+        viewModel.PulseRequested += (_, _) => pulses++;
+
+        Assert.False(viewModel.IsHiddenUntilNextUse);
+        viewModel.Apply(Change(UsageState.Camera, [usage], [usage]));
+
+        Assert.True(viewModel.IsVisible);
+        Assert.Equal(1, pulses);
+    }
+
+    [Fact]
+    public void Given_VisibleIcon_When_TogglePanel_Then_OpensAndThenCloses()
+    {
+        var viewModel = NewViewModel();
+        viewModel.Apply(Change(UsageState.Camera, [Usage(DeviceKind.Camera, "a.exe")]));
+
+        viewModel.TogglePanel();
+        Assert.True(viewModel.IsPanelOpen);
+
+        viewModel.TogglePanel();
+        Assert.False(viewModel.IsPanelOpen);
+    }
+
+    [Fact]
+    public void Given_HiddenIcon_When_TogglePanelOrSetOpen_Then_StaysClosed()
+    {
+        var viewModel = NewViewModel();
+
+        viewModel.TogglePanel();
+        viewModel.IsPanelOpen = true;
+
+        Assert.False(viewModel.IsPanelOpen);
+    }
+
+    [Fact]
+    public void Given_OpenPanel_When_StateBecomesIdle_Then_PanelCloses()
+    {
+        var viewModel = NewViewModel();
+        viewModel.Apply(Change(UsageState.Camera, [Usage(DeviceKind.Camera, "a.exe")]));
+        viewModel.TogglePanel();
+
+        viewModel.Apply(Change(UsageState.Idle, []));
+
+        Assert.False(viewModel.IsPanelOpen);
+    }
+
+    [Fact]
+    public void Given_OpenPanel_When_HideUntilNextUse_Then_PanelCloses()
+    {
+        var viewModel = NewViewModel();
+        viewModel.Apply(Change(UsageState.Camera, [Usage(DeviceKind.Camera, "a.exe")]));
+        viewModel.TogglePanel();
+
+        viewModel.HideUntilNextUse();
+
+        Assert.False(viewModel.IsPanelOpen);
+    }
+
+    [Theory]
+    [InlineData(UsageState.Camera, PrivacySettings.CameraUri)]
+    [InlineData(UsageState.Both, PrivacySettings.CameraUri)]
+    [InlineData(UsageState.Microphone, PrivacySettings.MicrophoneUri)]
+    [InlineData(UsageState.Idle, null)]
+    public void Given_State_When_Apply_Then_PrivacySettingsUriFollowsState(UsageState state, string? expected)
+    {
+        var viewModel = NewViewModel();
+
+        viewModel.Apply(Change(state, []));
+
+        Assert.Equal(expected, viewModel.PrivacySettingsUri);
+    }
+
+    [Fact]
+    public void Given_StateChange_When_Apply_Then_RaisesPrivacySettingsUriChanged()
+    {
+        var viewModel = NewViewModel();
+        var names = TrackChanges(viewModel);
+
+        viewModel.Apply(Change(UsageState.Camera, []));
+
+        Assert.Contains(nameof(IndicatorViewModel.PrivacySettingsUri), names);
+    }
+
+    [Fact]
+    public void Given_ExitSubscriber_When_ExitCommandExecuted_Then_RaisesExitRequested()
+    {
+        var viewModel = NewViewModel();
+        object? sender = null;
+        viewModel.ExitRequested += (s, _) => sender = s;
+
+        viewModel.ExitCommand.Execute(null);
+
+        Assert.Same(viewModel, sender);
+    }
+
+    [Fact]
+    public void Given_NoExitSubscriber_When_ExitCommandExecuted_Then_DoesNotThrow()
+    {
+        var viewModel = NewViewModel();
+
+        var exception = Record.Exception(() => viewModel.ExitCommand.Execute(null));
 
         Assert.Null(exception);
     }

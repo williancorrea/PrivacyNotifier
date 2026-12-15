@@ -1,12 +1,15 @@
 using CamMicIndicator.Core.Aggregation;
 using CamMicIndicator.Core.Domain;
+using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace CamMicIndicator.Core.Overlay;
 
 /// <summary>
 /// What the floating icon shows (ATV-12; analysis, section 5.4): the device symbols, the app counter, the pause mark and
-/// when to pulse. The window only binds to it, so the rules stay testable without WPF.
+/// when to pulse. Also the tooltip, the app panel and the menu actions (ATV-14; analysis, section 5.5). The window only
+/// binds to it, so the rules stay testable without WPF.
 /// </summary>
 /// <remarks>
 /// Not thread-safe: every member must be called on the UI thread, because the bindings read the properties there. The
@@ -14,16 +17,39 @@ namespace CamMicIndicator.Core.Overlay;
 /// </remarks>
 public sealed class IndicatorViewModel : ObservableObject
 {
+    private readonly IIndicatorTexts _texts;
+    private readonly TimeProvider _time;
     private UsageState _state;
     private IReadOnlyList<DeviceUsage> _activeApps = [];
+    private IReadOnlyList<DeviceAppGroup> _groups = [];
+    private string _toolTipText = string.Empty;
     private int _appCount;
     private bool _isPaused;
+    private bool _isHiddenUntilNextUse;
+    private bool _isVisible;
+    private bool _isPanelOpen;
+
+    /// <param name="texts">Texts of the tooltip and the panel (Strings.resx in the App).</param>
+    /// <param name="time">Its <see cref="TimeProvider.LocalTimeZone"/> turns the start times into local time.</param>
+    public IndicatorViewModel(IIndicatorTexts texts, TimeProvider time)
+    {
+        ArgumentNullException.ThrowIfNull(texts);
+        ArgumentNullException.ThrowIfNull(time);
+
+        _texts = texts;
+        _time = time;
+        HideUntilNextUseCommand = new RelayCommand(HideUntilNextUse);
+        ExitCommand = new RelayCommand(() => ExitRequested?.Invoke(this, EventArgs.Empty));
+    }
 
     /// <summary>
     /// Raised by <see cref="Apply"/> after the properties changed, when a usage started and the icon is shown: the
     /// window plays the short pulse (it skips it when the Windows animations are off).
     /// </summary>
     public event EventHandler? PulseRequested;
+
+    /// <summary>Raised by <see cref="ExitCommand"/> ("Sair" (Exit) in the menu of the icon): the app shuts down.</summary>
+    public event EventHandler? ExitRequested;
 
     /// <summary>Devices in use; <see cref="UsageState.Idle"/> hides the icon (<see cref="FloatingIconVisibility"/>).</summary>
     public UsageState State
@@ -35,7 +61,7 @@ public sealed class IndicatorViewModel : ObservableObject
             {
                 OnPropertyChanged(nameof(ShowsCamera));
                 OnPropertyChanged(nameof(ShowsMicrophone));
-                OnPropertyChanged(nameof(IsVisible));
+                OnPropertyChanged(nameof(PrivacySettingsUri));
             }
         }
     }
@@ -44,7 +70,28 @@ public sealed class IndicatorViewModel : ObservableObject
     public IReadOnlyList<DeviceUsage> ActiveApps
     {
         get => _activeApps;
-        private set => SetProperty(ref _activeApps, value);
+        private set
+        {
+            if (SetProperty(ref _activeApps, value))
+            {
+                Groups = DeviceAppGroups.Build(value, _time.LocalTimeZone, _texts);
+                ToolTipText = DeviceAppGroups.BuildToolTip(_groups, _texts);
+            }
+        }
+    }
+
+    /// <summary>The apps of the panel, grouped by device (camera first), with their start time.</summary>
+    public IReadOnlyList<DeviceAppGroup> Groups
+    {
+        get => _groups;
+        private set => SetProperty(ref _groups, value);
+    }
+
+    /// <summary>Tooltip of the icon: one line per device with the apps and their start time; it follows every change.</summary>
+    public string ToolTipText
+    {
+        get => _toolTipText;
+        private set => SetProperty(ref _toolTipText, value);
     }
 
     /// <summary>Distinct apps in use: an app using the camera and the microphone counts once.</summary>
@@ -78,8 +125,53 @@ public sealed class IndicatorViewModel : ObservableObject
     /// <summary>The counter is drawn only when more than one app is in use.</summary>
     public bool ShowsAppCount => _appCount > 1;
 
-    /// <summary>The icon is shown for the current state.</summary>
-    public bool IsVisible => FloatingIconVisibility.ShouldShow(_state);
+    /// <summary>
+    /// The icon is shown: the state asks for it (<see cref="FloatingIconVisibility"/>) and the user did not hide it until
+    /// the next use.
+    /// </summary>
+    public bool IsVisible
+    {
+        get => _isVisible;
+        private set
+        {
+            if (SetProperty(ref _isVisible, value) && !value)
+            {
+                IsPanelOpen = false;
+            }
+        }
+    }
+
+    /// <summary>
+    /// "Ocultar até o próximo uso" (hide until the next use) is in effect: the icon stays hidden until the state goes
+    /// back to <see cref="UsageState.Idle"/> and a usage starts again, so it is never hidden for good.
+    /// </summary>
+    public bool IsHiddenUntilNextUse
+    {
+        get => _isHiddenUntilNextUse;
+        private set
+        {
+            if (SetProperty(ref _isHiddenUntilNextUse, value))
+            {
+                UpdateVisibility();
+            }
+        }
+    }
+
+    /// <summary>The app panel is open. Closed by itself when the icon hides.</summary>
+    public bool IsPanelOpen
+    {
+        get => _isPanelOpen;
+        set => SetProperty(ref _isPanelOpen, value && _isVisible);
+    }
+
+    /// <summary>Privacy page of Windows for a double click (<see cref="PrivacySettings"/>); null when nothing is in use.</summary>
+    public string? PrivacySettingsUri => PrivacySettings.UriFor(_state);
+
+    /// <summary>"Ocultar até o próximo uso" (hide until the next use): runs <see cref="HideUntilNextUse"/>.</summary>
+    public ICommand HideUntilNextUseCommand { get; }
+
+    /// <summary>"Sair" (Exit): raises <see cref="ExitRequested"/>.</summary>
+    public ICommand ExitCommand { get; }
 
     /// <summary>
     /// Takes a transition of the aggregator. A pulse is requested whenever a usage started and the icon stays visible,
@@ -92,12 +184,37 @@ public sealed class IndicatorViewModel : ObservableObject
         ActiveApps = change.Active;
         AppCount = CountApps(change.Active);
         State = change.Current;
+        if (change.Current == UsageState.Idle)
+        {
+            // The usage that was hidden ended: the next one shows the icon again.
+            IsHiddenUntilNextUse = false;
+        }
+
+        UpdateVisibility();
 
         if (change.Started.Count > 0 && IsVisible)
         {
             PulseRequested?.Invoke(this, EventArgs.Empty);
         }
     }
+
+    /// <summary>Opens the panel when it is closed and closes it when it is open (a click on the icon).</summary>
+    public void TogglePanel() => IsPanelOpen = !_isPanelOpen;
+
+    /// <summary>
+    /// Hides the icon (and the panel) until the state goes back to <see cref="UsageState.Idle"/> and a usage starts
+    /// again. Does nothing when nothing is in use.
+    /// </summary>
+    public void HideUntilNextUse()
+    {
+        if (_state != UsageState.Idle)
+        {
+            IsHiddenUntilNextUse = true;
+        }
+    }
+
+    private void UpdateVisibility() =>
+        IsVisible = FloatingIconVisibility.ShouldShow(_state) && !_isHiddenUntilNextUse;
 
     private static int CountApps(IReadOnlyList<DeviceUsage> usages) =>
         usages.Select(u => u.AppId).Distinct(StringComparer.Ordinal).Count();

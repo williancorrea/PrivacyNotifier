@@ -29,7 +29,7 @@ public partial class App : Application
     private AudioSessionProvider? _microphone;
     private UsageStateAggregator? _aggregator;
     private SettingsService? _settings;
-    private readonly IndicatorViewModel _indicator = new();
+    private readonly IndicatorViewModel _indicator = new(new IndicatorTexts(), TimeProvider.System);
     private FloatingIndicatorWindow? _floatingIcon;
     private TrayIconViewModel? _trayViewModel;
     private TrayIconHost? _tray;
@@ -56,6 +56,7 @@ public partial class App : Application
         _guard.CommandReceived += OnInstanceCommand;
         _log.Write("Running as the first instance.");
         LoadSettings();
+        _indicator.ExitRequested += OnExitRequested;
         _floatingIcon = new FloatingIndicatorWindow(_indicator, _settings!, _log, TimeProvider.System);
         CreateTray();
         StartDetection();
@@ -70,6 +71,7 @@ public partial class App : Application
             _aggregator.Dispose();
         }
 
+        _indicator.ExitRequested -= OnExitRequested;
         if (_trayViewModel is not null)
         {
             _trayViewModel.ExitRequested -= OnExitRequested;
@@ -181,10 +183,11 @@ public partial class App : Application
         }
     }
 
-    // "Sair" (Exit): OnExit stops the detection, writes the pending settings and removes the tray icon.
+    // "Sair" (Exit) in the tray or in the menu of the floating icon: OnExit stops the detection, writes the pending
+    // settings and removes the tray icon.
     private void OnExitRequested(object? sender, EventArgs e)
     {
-        _log.Write("Exit requested from the tray.");
+        _log.Write(sender == _indicator ? "Exit requested from the floating icon." : "Exit requested from the tray.");
         Shutdown();
     }
 

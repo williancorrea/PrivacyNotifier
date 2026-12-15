@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 15/12/2026 (ATV-15, Etapa 2).
+Última atualização: 15/12/2026 (ATV-14, Etapa 2).
 
 ## Como retomar
 
@@ -16,9 +16,22 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-15 — Ícone e menu da bandeja** — Etapas 1 e 2 concluídas; testes manuais B1–B3 e B5–B7 aprovados (15/12/2026; B4 adiado para a ATV-16). Falta o commit.
+**ATV-14 — Ícone: tooltip, painel e interações** ([atividade](atividades/F1-14-icone-tooltip-interacoes.md)) — Etapa 1 concluída; Etapa 2 concluída; testes manuais T-1 a T-9 aprovados (15/12/2026). Falta o commit.
 
-- Próximo passo: commit "ATV-15: adiciona o ícone e o menu da bandeja" (com a confirmação do usuário); depois, escolher a próxima atividade (14, 16 e 17 têm as dependências prontas).
+- Próximo passo: commit "ATV-14: adiciona o tooltip, o painel e as interações do ícone flutuante" (com a confirmação do usuário); depois, a ATV-16.
+- Etapa 2 (15/12/2026): 848 testes (70 novos) aprovados em 2 execuções do subagente e 3 do agente principal. Cobertura total de 99,8% das linhas e 100% dos branches (582/582); 100% em `ClickSequencer`, `DeviceAppGroups`, `DeviceAppGroup`, `DeviceAppEntry`, `PanelPlacement`, `PrivacySettings` e `IndicatorViewModel`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Overlay/DeviceAppGroupsTests`, `PrivacySettingsTests`, `PanelPlacementTests`, `ClickSequencerTests` (tempo e área de clique duplo nos limites, clique tardio ou longe, `Cancel`/`Dispose`, *timer* antigo ignorado, *handler* que lança registrado no log), testes novos em `IndicatorViewModelTests` (grupos, tooltip, ocultar até o próximo uso, painel, URI de privacidade, `ExitCommand`) e o dublê `ControllableTimeProvider` (relógio e *timers* controlados juntos, avanço sem disparar *timers*, disparo de *timers* já descartados). Em seguida, pela ordem numérica: ATV-16, 17 e 18.
+- As atividades seguem sempre a ordem numérica (pedido do usuário, 15/12/2026). A ATV-15 foi feita antes da 14. O commit `569da62` ("ATV-20: …") só registrou nos documentos a opção de pulso contínuo; a ATV-20 continua pendente (Fase 2).
+- Criado/alterado na Etapa 1:
+  - `src/CamMicIndicator.Core/Overlay/`: `IIndicatorTexts` (textos do tooltip e do painel, implementados no App); `DeviceAppGroups` (`Build`: um grupo por dispositivo, câmera primeiro, apps na ordem dos usos, nome repetido uma vez só com o horário mais antigo, horário local pelo `TimeProvider.LocalTimeZone`; `BuildToolTip`: uma linha por dispositivo, "Câmera: Teams (desde 14:32)"), `DeviceAppGroup`/`DeviceAppEntry`; `PrivacySettings.UriFor` (câmera em uso → `ms-settings:privacy-webcam`, só microfone → `ms-settings:privacy-microphone`, nada → `null`); `PanelPlacement.Place` (abaixo do ícone se couber, senão acima; alinhado à borda do ícone do lado de dentro da tela; preso na área de trabalho; folga de 8 DIPs); `ClickSequencer` (clique simples só depois do tempo de clique duplo, com `TimeProvider`; segundo clique dentro do tempo e da área → clique duplo; clique tardio ou longe → dois cliques simples; `Cancel` no início de um arraste).
+  - `IndicatorViewModel`: construtor com `IIndicatorTexts` e `TimeProvider`; `Groups`, `ToolTipText`, `IsPanelOpen` (fecha sozinho quando o ícone some), `TogglePanel`, `IsHiddenUntilNextUse`/`HideUntilNextUse`/`HideUntilNextUseCommand` (vale até o estado passar por `Idle`), `PrivacySettingsUri`, `ExitCommand` → `ExitRequested`. `IsVisible` passou a ser guardado (estado e "ocultar").
+  - App: `UsagePanelWindow.xaml(.cs)` (lista por dispositivo com "desde HH:mm", ativada ao abrir, fecha no `Esc` e ao perder a ativação, reposicionada quando muda de tamanho); `FloatingIndicatorWindow` com tooltip ligado ao `ToolTipText`, `ClickSequencer` (arraste cancela o clique e fecha o painel), clique duplo com `Process.Start` (falha registrada no log) e menu de botão direito (Ocultar até o próximo uso / Configurações desabilitado até a ATV-19 / Sair); `IndicatorTexts`; textos `Indicator*` no `Strings.resx`; `Win32Interop.GetDoubleClickTime`/`GetDoubleClickArea`; `App.xaml.cs` liga o "Sair" do ícone ao mesmo desligamento da bandeja.
+  - Testes: só a assinatura do construtor nos `IndicatorViewModelTests` e o dublê `FakeIndicatorTexts` (para compilar).
+- `dotnet build` da solução: 0 avisos, 0 erros. O app abriu e ficou de pé por 5 s (teste rápido do agente; depois foi finalizado).
+
+### ATV-15 (concluída no commit `c564fb8`)
+
+- Testes manuais B1–B3 e B5–B7 aprovados (15/12/2026); o B4 fica para a ATV-16.
 - Etapa 2 (15/12/2026): 778 testes (28 novos) aprovados em 1 execução do subagente e 3 do agente principal. Cobertura total de 99,7% das linhas e 100% dos branches (526/526); 100% em `TrayToolTip` e `TrayIconViewModel`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Tray/TrayToolTipTests` (linhas por dispositivo, câmera primeiro, nomes sem repetição, pausa, corte em 127 com reticências e par substituto) e `Tray/TrayIconViewModelTests` (`IconKind` por estado, notificações, `IsPaused`, `ExitCommand`), e o dublê `FakeTrayTexts`.
 - Criado/alterado na Etapa 1:
@@ -122,8 +135,8 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 | 11 | ✅ Concluída — janela de sobreposição sem foco, fora da barra e do Alt+Tab, *topmost* reafirmado a cada 5 s; J1–J7 aprovados; 618 testes no total | `53915d0` |
 | 12 | ✅ Concluída — estados visuais vetoriais (microfone, câmera, os dois, pausa), contador de apps, pulso de ~3 s; I1–I9 aprovados; 639 testes no total | `fbe7365` |
 | 13 | ✅ Concluída — arrastar sem foco, encaixe a 16 DIPs, centro salvo por monitor, restauração e DPI; D1–D8 aprovados; 750 testes no total | `baeac68` |
-| 14 | ⏳ Pendente | — |
-| 15 | ✅ Concluída — bandeja com H.NotifyIcon (ícone por estado, tooltip, pausa em memória, Sair); B1–B3, B5–B7 aprovados (B4 na ATV-16); 778 testes no total | "ATV-15: adiciona o ícone e o menu da bandeja" |
+| 14 | ✅ Concluída — tooltip com horário, painel de apps, clique/clique duplo, menu (ocultar até o próximo uso, Sair); T-1 a T-9 aprovados; 848 testes no total | "ATV-14: adiciona o tooltip, o painel e as interações do ícone flutuante" |
+| 15 | ✅ Concluída — bandeja com H.NotifyIcon (ícone por estado, tooltip, pausa em memória, Sair); B1–B3, B5–B7 aprovados (B4 na ATV-16); 778 testes no total | `c564fb8` |
 | 16–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
@@ -177,6 +190,9 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 15/12/2026 | Ícone da bandeja criado com o *efficiency mode* desligado (ele baixaria a prioridade do processo inteiro, inclusive a detecção) | `TrayIconHost` |
 | 15/12/2026 | Opção "pulso contínuo" do ícone flutuante (desligada por padrão; o pulso de ~3 s da ATV-12 continua sendo o padrão) entra na ATV-20, com o campo `pulseContinuously` no `settings.json` | ATV-20, análise 5.4 e 8.1 |
 | 15/12/2026 | O H.NotifyIcon libera o `Icon` anterior quando a propriedade muda: entregar sempre uma cópia, nunca o mesmo objeto duas vezes | `TrayIconHost` |
+| 15/12/2026 | Painel de apps do ícone flutuante é ativado ao abrir (recebe o `Esc` e fecha ao perder a ativação); o ícone continua sem ativação. O RNF04 permite roubar o foco depois de um clique do usuário | `UsagePanelWindow` |
+| 15/12/2026 | Clique simples no ícone espera o tempo de clique duplo do Windows (`GetDoubleClickTime`, área `SM_CXDOUBLECLK`) antes de abrir o painel; arraste cancela o clique pendente | `ClickSequencer` |
+| 15/12/2026 | Tooltip do ícone: uma linha por dispositivo, cada app com "(desde HH:mm)"; mesmo nome aparece uma vez com o horário mais antigo | `DeviceAppGroups` |
 | 15/12/2026 | Ícone flutuante sem tamanho mínimo de arraste: *subclass* nativo na frente do WPF troca o `ptMinTrackSize` por 1×1 (um *hook* do `HwndSource` chega tarde); sem isso a janela não fica menor que 136 px de largura | `Win32Interop.TryRemoveMinimumTrackSize` |
 
 ## Pendências conhecidas

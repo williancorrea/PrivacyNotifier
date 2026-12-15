@@ -60,4 +60,40 @@
     <value>Sair</value>
     <comment>Tray menu item that closes the app.</comment>
   </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Câmera</value>
+    <comment>Camera, in the floating icon tooltip and as a header of the app panel.</comment>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Microfone</value>
+    <comment>Microphone, in the floating icon tooltip and as a header of the app panel.</comment>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+    <comment>Floating icon tooltip line; {0} is the device ("Câmera"), {1} the comma-separated apps with their start time.</comment>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (desde {1:HH:mm})</value>
+    <comment>One app of the floating icon tooltip; {0} is the app name, {1} the local time the usage started.</comment>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>desde {0:HH:mm}</value>
+    <comment>Start time of an app in the panel of the floating icon; {0} is the local time the usage started.</comment>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>Em uso agora</value>
+    <comment>Title of the app panel of the floating icon (in use now).</comment>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Ocultar até o próximo uso</value>
+    <comment>Floating icon menu item: hides the icon until nothing is in use and a new usage starts.</comment>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Configurações</value>
+    <comment>Floating icon menu item that opens the settings window.</comment>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Sair</value>
+    <comment>Floating icon menu item that closes the app.</comment>
+  </data>
 </root>

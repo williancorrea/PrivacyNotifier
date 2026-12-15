@@ -1,6 +1,8 @@
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -22,9 +24,12 @@ namespace CamMicIndicator.App;
 /// The icon is dragged with the left button without being activated, snaps to the edges of the work area and its
 /// position is saved on drop (ATV-13); <see cref="IconPlacement"/> chooses the place again when the size, the DPI, the
 /// resolution, the monitors or the work area change.
+/// A click opens or closes the app panel (<see cref="UsagePanelWindow"/>), a double click opens the privacy page of
+/// Windows and the right button opens the menu (ATV-14); <see cref="ClickSequencer"/> tells the click from the double
+/// click, so the first click of a double click does not open the panel.
 /// </summary>
 /// <remarks>Every member must be called on the UI thread.</remarks>
-[ExcludeFromCodeCoverage(Justification = "WPF window and Win32 messages; the rules are in IndicatorViewModel, OverlayWindowStyles, FloatingIconVisibility, RecurringAction, IconPlacement and DragGesture.")]
+[ExcludeFromCodeCoverage(Justification = "WPF window and Win32 messages; the rules are in IndicatorViewModel, OverlayWindowStyles, FloatingIconVisibility, RecurringAction, IconPlacement, DragGesture, ClickSequencer and PrivacySettings.")]
 public partial class FloatingIndicatorWindow : Window
 {
     private static readonly TimeSpan TopmostRefreshInterval = TimeSpan.FromSeconds(5);
@@ -34,6 +39,8 @@ public partial class FloatingIndicatorWindow : Window
     private readonly ISettingsService _settings;
     private readonly RecurringAction _topmostRefresh;
     private readonly Storyboard _pulse;
+    private readonly ClickSequencer _clicks;
+    private readonly UsagePanelWindow _panel;
     private DragGesture? _drag;
     private nint _handle;
     private bool _isClosed;
@@ -59,6 +66,12 @@ public partial class FloatingIndicatorWindow : Window
             TopmostRefreshInterval,
             time,
             log);
+
+        _clicks = new ClickSequencer(Win32Interop.GetDoubleClickTime(), Win32Interop.GetDoubleClickArea(), time, log);
+        _clicks.Clicked += OnClicked;
+        _clicks.DoubleClicked += OnDoubleClicked;
+        _panel = new UsagePanelWindow(viewModel, log);
+        ContextMenu = BuildMenu(viewModel);
 
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
         _viewModel.PulseRequested += OnPulseRequested;
@@ -106,6 +119,7 @@ public partial class FloatingIndicatorWindow : Window
         }
 
         _pulse.Stop(this);
+        _clicks.Cancel();
         CancelDrag();
         Hide();
         _log.Write("Floating icon hidden.");
@@ -113,6 +127,20 @@ public partial class FloatingIndicatorWindow : Window
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName == nameof(IndicatorViewModel.IsPanelOpen))
+        {
+            if (_viewModel.IsPanelOpen)
+            {
+                _panel.ShowNextTo(_handle);
+            }
+            else
+            {
+                _panel.HidePanel();
+            }
+
+            return;
+        }
+
         if (e.PropertyName != nameof(IndicatorViewModel.IsVisible))
         {
             return;
@@ -211,8 +239,15 @@ public partial class FloatingIndicatorWindow : Window
     {
         if (_drag is not { IsPressed: true }
             || !Win32Interop.TryGetCursorPosition(out var cursor, out _)
-            || !_drag.Move(cursor)
-            || !Win32Interop.TryGetWindowRect(_handle, out var window, out _))
+            || !_drag.Move(cursor))
+        {
+            return;
+        }
+
+        // A drag is never a click: the click waiting for a double click is dropped and the panel closes.
+        _clicks.Cancel();
+        _viewModel.IsPanelOpen = false;
+        if (!Win32Interop.TryGetWindowRect(_handle, out var window, out _))
         {
             return;
         }
@@ -260,8 +295,15 @@ public partial class FloatingIndicatorWindow : Window
     {
         if (result == DragGestureResult.Click)
         {
-            // The panel and the menu arrive with ATV-14.
-            _log.Write("Floating icon clicked.");
+            if (Win32Interop.TryGetCursorPosition(out var cursor, out var error))
+            {
+                _clicks.Register(cursor);
+            }
+            else
+            {
+                _log.Write($"Could not read where the floating icon was clicked (Win32 error {error}).");
+            }
+
             return;
         }
 
@@ -269,6 +311,61 @@ public partial class FloatingIndicatorWindow : Window
         {
             SaveDroppedPosition();
         }
+    }
+
+    // Raised on a timer thread when the double-click time passed without a second click.
+    private void OnClicked(object? sender, EventArgs e) =>
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (_isClosed || !IsVisible)
+            {
+                return;
+            }
+
+            _log.Write("Floating icon clicked.");
+            _viewModel.TogglePanel();
+        });
+
+    // Raised on the UI thread by the second click: opens Settings → Privacy → Camera (or Microphone).
+    private void OnDoubleClicked(object? sender, EventArgs e)
+    {
+        _viewModel.IsPanelOpen = false;
+        if (_viewModel.PrivacySettingsUri is not { } uri)
+        {
+            return;
+        }
+
+        _log.Write($"Floating icon double-clicked; opening {uri}.");
+        try
+        {
+            using var settings = Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true });
+        }
+        catch (Win32Exception exception)
+        {
+            _log.Write($"Could not open {uri}.", exception);
+        }
+    }
+
+    // Right button: "Ocultar até o próximo uso" (hide until the next use), "Configurações" (settings) and "Sair" (exit).
+    private static ContextMenu BuildMenu(IndicatorViewModel viewModel)
+    {
+        var hide = new MenuItem
+        {
+            Header = Strings.IndicatorMenuHideUntilNextUse,
+            Command = viewModel.HideUntilNextUseCommand,
+        };
+
+        // The settings window arrives with ATV-19.
+        var settings = new MenuItem { Header = Strings.IndicatorMenuSettings, IsEnabled = false };
+
+        var exit = new MenuItem { Header = Strings.IndicatorMenuExit, Command = viewModel.ExitCommand };
+
+        var menu = new ContextMenu();
+        menu.Items.Add(hide);
+        menu.Items.Add(settings);
+        menu.Items.Add(new Separator());
+        menu.Items.Add(exit);
+        return menu;
     }
 
     // The settings file is written only here, on drop, never while dragging (SettingsService saves it a moment later).
@@ -403,6 +500,10 @@ public partial class FloatingIndicatorWindow : Window
         _isClosed = true;
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.PulseRequested -= OnPulseRequested;
+        _clicks.Clicked -= OnClicked;
+        _clicks.DoubleClicked -= OnDoubleClicked;
+        _clicks.Dispose();
+        _panel.Close();
         CancelDrag();
         _pulse.Stop(this);
         _topmostRefresh.Dispose();

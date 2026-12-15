@@ -5,7 +5,8 @@ using CamMicIndicator.Core.Overlay;
 namespace CamMicIndicator.App.Interop;
 
 /// <summary>
-/// P/Invoke of the App windows (ATV-11, ATV-13): overlay styles, topmost, window position, cursor and monitors. The
+/// P/Invoke of the App windows (ATV-11, ATV-13, ATV-14): overlay styles, topmost, window position, cursor, monitors and
+/// the double-click settings. The
 /// values and the rules are in <see cref="OverlayWindowStyles"/> and <see cref="IconPlacement"/>.
 /// </summary>
 [ExcludeFromCodeCoverage(Justification = "Thin P/Invoke wrapper over user32 and shcore; the rules are in OverlayWindowStyles and IconPlacement.")]
@@ -46,6 +47,11 @@ internal static partial class Win32Interop
 
     private const int SmallIconWidthMetric = 49; // SM_CXSMICON
     private const int DefaultSmallIconSize = 16;
+
+    private const int DoubleClickWidthMetric = 36; // SM_CXDOUBLECLK
+    private const int DoubleClickHeightMetric = 37; // SM_CYDOUBLECLK
+    private const int DefaultDoubleClickArea = 4;
+    private const uint DefaultDoubleClickTime = 500;
 
     /// <summary>
     /// Adds the overlay extended styles (<see cref="OverlayWindowStyles.ToOverlay"/>). Returns false with the Win32
@@ -240,8 +246,31 @@ internal static partial class Win32Interop
         return size > 0 ? size : DefaultSmallIconSize;
     }
 
+    /// <summary>Longest time between the two clicks of a double click, from the mouse settings of Windows.</summary>
+    public static TimeSpan GetDoubleClickTime()
+    {
+        var milliseconds = GetDoubleClickTimeNative();
+        return TimeSpan.FromMilliseconds(milliseconds > 0 ? milliseconds : DefaultDoubleClickTime);
+    }
+
+    /// <summary>
+    /// Rectangle, centered on the first click, that the second click of a double click must hit, in pixels of the
+    /// system DPI (<c>SM_CXDOUBLECLK</c>, <c>SM_CYDOUBLECLK</c>).
+    /// </summary>
+    public static PixelSize GetDoubleClickArea()
+    {
+        var width = GetSystemMetrics(DoubleClickWidthMetric);
+        var height = GetSystemMetrics(DoubleClickHeightMetric);
+        return new PixelSize(
+            width > 0 ? width : DefaultDoubleClickArea,
+            height > 0 ? height : DefaultDoubleClickArea);
+    }
+
     [LibraryImport(User32)]
     private static partial int GetSystemMetrics(int nIndex);
+
+    [LibraryImport(User32, EntryPoint = "GetDoubleClickTime")]
+    private static partial uint GetDoubleClickTimeNative();
 
     [LibraryImport(User32, EntryPoint = "GetWindowLongPtrW", SetLastError = true)]
     private static partial nint GetWindowLongPtr(nint hWnd, int nIndex);

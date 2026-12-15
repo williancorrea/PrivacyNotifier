@@ -5,6 +5,8 @@
   with a camera, red pill with both, app counter when more than one app is in use and a small pause mark. Everything is
   vector (shapes in a Viewbox), so it stays sharp at any DPI; the white outline keeps it readable on light and dark
   backgrounds. The symbol changes with the state, not only the color.
+  Tooltip with the apps and their start time (ATV-14), bound to ToolTipText; the panel and the menu are in the
+  code-behind.
 -->
 <Window x:Class="CamMicIndicator.App.FloatingIndicatorWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -20,7 +22,8 @@
         ResizeMode="NoResize"
         WindowStartupLocation="Manual"
         SizeToContent="WidthAndHeight"
-        UseLayoutRounding="True">
+        UseLayoutRounding="True"
+        ToolTip="{Binding ToolTipText}">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
         <SolidColorBrush x:Key="CameraBrush" Color="#FFE53935" />

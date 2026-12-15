@@ -1,0 +1,141 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Interop;
+using CamMicIndicator.App.Interop;
+using CamMicIndicator.App.Resources;
+using CamMicIndicator.Core.Diagnostics;
+using CamMicIndicator.Core.Overlay;
+
+namespace CamMicIndicator.App;
+
+/// <summary>
+/// App panel of the floating icon (ATV-14). It opens next to the icon (<see cref="PanelPlacement"/>), follows the list of
+/// the <see cref="IndicatorViewModel"/> while open and asks the view model to close it on <c>Esc</c> or when it loses
+/// the activation (a click elsewhere). It is placed again when its size changes, e.g. a new app or another DPI.
+/// </summary>
+/// <remarks>Every member must be called on the UI thread.</remarks>
+[ExcludeFromCodeCoverage(Justification = "WPF window; the placement rule is in PanelPlacement and the open state in IndicatorViewModel.")]
+public partial class UsagePanelWindow : Window
+{
+    private readonly IndicatorViewModel _viewModel;
+    private readonly IDebugLog _log;
+    private nint _handle;
+    private nint _iconHandle;
+    private bool _isClosed;
+
+    public UsagePanelWindow(IndicatorViewModel viewModel, IDebugLog log)
+    {
+        ArgumentNullException.ThrowIfNull(viewModel);
+        ArgumentNullException.ThrowIfNull(log);
+
+        _viewModel = viewModel;
+        _log = log;
+        InitializeComponent();
+        Title = Strings.IndicatorPanelTitle;
+        PanelTitle.Text = Strings.IndicatorPanelTitle;
+        DataContext = viewModel;
+
+        Deactivated += OnDeactivated;
+        KeyDown += OnKeyDown;
+        SizeChanged += OnSizeChanged;
+        Closed += OnClosed;
+        _handle = new WindowInteropHelper(this).EnsureHandle();
+    }
+
+    /// <summary>
+    /// Shows the panel next to the icon window and activates it, so it gets <c>Esc</c> and knows when the user clicks
+    /// elsewhere. The user clicked the icon, so taking the focus is expected (RNF04).
+    /// </summary>
+    public void ShowNextTo(nint iconHandle)
+    {
+        if (_isClosed)
+        {
+            return;
+        }
+
+        _iconHandle = iconHandle;
+        if (!IsVisible)
+        {
+            Show();
+            UpdateLayout();
+        }
+
+        Place();
+        if (!Activate())
+        {
+            _log.Write("Could not activate the app panel; it closes on a click on the icon.");
+        }
+
+        _log.Write("App panel opened.");
+    }
+
+    /// <summary>Hides the panel.</summary>
+    public void HidePanel()
+    {
+        if (_isClosed || !IsVisible)
+        {
+            return;
+        }
+
+        Hide();
+        _log.Write("App panel closed.");
+    }
+
+    private void Place()
+    {
+        if (_isClosed)
+        {
+            return;
+        }
+
+        if (!Win32Interop.TryGetWindowRect(_iconHandle, out var icon, out var error)
+            || !Win32Interop.TryGetWindowRect(_handle, out var panel, out error))
+        {
+            _log.Write($"Could not read where to place the app panel (Win32 error {error}).");
+            return;
+        }
+
+        var monitors = Win32Interop.GetMonitors();
+        if (monitors.Count == 0)
+        {
+            _log.Write("No monitor found to place the app panel.");
+            return;
+        }
+
+        var monitor = IconPlacement.FindMonitor(icon.Center, monitors);
+        var placed = PanelPlacement.Place(icon, panel.Size, monitor.WorkArea, monitor.ToPixels(PanelPlacement.GapDips));
+        if (placed != panel
+            && !Win32Interop.TryMoveWindow(_handle, new(placed.Left, placed.Top), out error))
+        {
+            _log.Write($"Could not place the app panel (Win32 error {error}).");
+        }
+    }
+
+    // A click outside the panel (on another window or the desktop) takes the activation away.
+    private void OnDeactivated(object? sender, EventArgs e) => _viewModel.IsPanelOpen = false;
+
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+        {
+            e.Handled = true;
+            _viewModel.IsPanelOpen = false;
+        }
+    }
+
+    // The list grew or shrank, or the panel moved to a monitor with another DPI: it stays whole inside the work area.
+    private void OnSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        if (IsVisible)
+        {
+            Dispatcher.BeginInvoke(Place);
+        }
+    }
+
+    private void OnClosed(object? sender, EventArgs e)
+    {
+        _isClosed = true;
+        _handle = 0;
+    }
+}

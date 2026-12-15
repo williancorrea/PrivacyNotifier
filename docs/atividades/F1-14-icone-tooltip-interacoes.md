@@ -25,12 +25,12 @@ Mostrar quais apps estão usando cada dispositivo (tooltip e painel) e implement
 - Ícones dos apps no painel (ATV-23).
 
 ## Tarefas
-- [ ] Tooltip ligado ao ViewModel (atualiza enquanto aberto).
-- [ ] Painel (`Popup` ou janela *tool* sem ativação) posicionado para não sair da tela.
-- [ ] Separar clique de clique duplo (o clique simples não deve abrir e fechar o painel no duplo).
-- [ ] `Process.Start(new ProcessStartInfo("ms-settings:...") { UseShellExecute = true })`.
-- [ ] Menu de contexto com textos de `Strings.resx`.
-- [ ] Lógica de "ocultar até o próximo uso" no ViewModel.
+- [x] Tooltip ligado ao ViewModel (atualiza enquanto aberto).
+- [x] Painel posicionado para não sair da tela. Ficou uma janela sem barra de tarefas que **é ativada** ao abrir: só assim recebe o `Esc` e percebe o clique fora (perde a ativação). O RNF04 permite, porque o usuário clicou no ícone; o ícone em si continua sem ativação.
+- [x] Separar clique de clique duplo (o clique simples espera o tempo de clique duplo do Windows; o clique simples não abre e fecha o painel no duplo).
+- [x] `Process.Start(new ProcessStartInfo("ms-settings:...") { UseShellExecute = true })`.
+- [x] Menu de contexto com textos de `Strings.resx` ("Configurações" desabilitado até a ATV-19).
+- [x] Lógica de "ocultar até o próximo uso" no ViewModel.
 
 ## Fase de teste
 
@@ -62,7 +62,7 @@ Mostrar quais apps estão usando cada dispositivo (tooltip e painel) e implement
 O usuário descobre em um gesto **quem** está usando a câmera e o microfone e chega rapidamente às configurações de privacidade do Windows.
 
 ## Definição de pronto
-- [ ] T-1 a T-9 aprovados.
+- [x] T-1 a T-9 aprovados (15/12/2026).
 
 ## Testes manuais
 
@@ -72,12 +72,12 @@ O usuário descobre em um gesto **quem** está usando a câmera e o microfone e 
 - Compile e abra o app. Para os passos com Teams, a pré-visualização do Meet no Chrome também serve.
 
 ### Sequência
-1. **T-1 — Tooltip** ⏳: entre numa chamada com câmera e microfone e passe o mouse no ícone. Esperado: o app nas duas linhas (câmera e microfone), com o horário de início.
-2. **T-2 — Painel** ⏳: clique uma vez no ícone; depois clique de novo. Esperado: o painel abre com a lista e fecha no segundo clique.
-3. **T-3 — Fechar o painel** ⏳: abra o painel e clique fora dele; abra de novo e pressione `Esc`. Esperado: fecha nos dois casos.
-4. **T-7 — Lista ao vivo** ⏳: com o painel aberto, comece a gravar no Gravador de Som. Esperado: a lista atualiza sem fechar o painel.
-5. **T-4 — Clique duplo com câmera** ⏳: dê dois cliques no ícone. Esperado: abre **Configurações → Privacidade → Câmera**.
-6. **T-5 — Clique duplo só com microfone** ⏳: saia da chamada, deixe só o Gravador gravando e dê dois cliques. Esperado: abre **Privacidade → Microfone**.
-7. **T-8 — Ícone no canto** ⏳: arraste o ícone para o canto inferior direito e abra o painel. Esperado: o painel abre para dentro da tela.
-8. **T-6 — Ocultar até o próximo uso** ⏳: botão direito → **Ocultar até o próximo uso**; pare todos os usos e comece um novo. Esperado: o ícone some e reaparece no novo uso.
-9. **T-9 — Sair** ⏳: botão direito → **Sair**. Esperado: o app fecha e o ícone da bandeja some.
+1. **T-1 — Tooltip** ✅: entre numa chamada com câmera e microfone e passe o mouse no ícone. Esperado: o app nas duas linhas (câmera e microfone), com o horário de início.
+2. **T-2 — Painel** ✅: clique uma vez no ícone; depois clique de novo. Esperado: o painel abre com a lista e fecha no segundo clique.
+3. **T-3 — Fechar o painel** ✅: abra o painel e clique fora dele; abra de novo e pressione `Esc`. Esperado: fecha nos dois casos.
+4. **T-7 — Lista ao vivo** ✅: com o painel aberto, comece a gravar no Gravador de Som. Esperado: a lista atualiza sem fechar o painel.
+5. **T-4 — Clique duplo com câmera** ✅: dê dois cliques no ícone. Esperado: abre **Configurações → Privacidade → Câmera**.
+6. **T-5 — Clique duplo só com microfone** ✅: saia da chamada, deixe só o Gravador gravando e dê dois cliques. Esperado: abre **Privacidade → Microfone**.
+7. **T-8 — Ícone no canto** ✅: arraste o ícone para o canto inferior direito e abra o painel. Esperado: o painel abre para dentro da tela.
+8. **T-6 — Ocultar até o próximo uso** ✅: botão direito → **Ocultar até o próximo uso**; pare todos os usos e comece um novo. Esperado: o ícone some e reaparece no novo uso.
+9. **T-9 — Sair** ✅: botão direito → **Sair**. Esperado: o app fecha e o ícone da bandeja some.
