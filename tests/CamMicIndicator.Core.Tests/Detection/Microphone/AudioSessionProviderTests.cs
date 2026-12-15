@@ -17,6 +17,7 @@ public class AudioSessionProviderTests
 
     private readonly FakeAudioSessionSource _source = new();
     private readonly FakeProcessInspector _inspector = new();
+    private readonly FakeAppInfoResolver _appInfo = new();
     private readonly RecordingDebugLog _log = new();
     private readonly ManualTimeProvider _time = new(Start);
     private readonly List<IReadOnlyList<DeviceUsage>> _events = [];
@@ -27,7 +28,7 @@ public class AudioSessionProviderTests
 
     private AudioSessionProvider Create(IDebugLog? log = null)
     {
-        var provider = new AudioSessionProvider(_source, _inspector, log ?? _log, _time, OwnPid, Interval, CreateWorker);
+        var provider = new AudioSessionProvider(_source, _inspector, _appInfo, log ?? _log, _time, OwnPid, Interval, CreateWorker);
         provider.UsageChanged += (_, e) => _events.Add(e.Active);
         return provider;
     }
@@ -51,35 +52,42 @@ public class AudioSessionProviderTests
     public void Given_NullSource_When_Constructed_Then_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() =>
-            new AudioSessionProvider(null!, _inspector, _log, _time, OwnPid, Interval, CreateWorker));
+            new AudioSessionProvider(null!, _inspector, _appInfo, _log, _time, OwnPid, Interval, CreateWorker));
     }
 
     [Fact]
     public void Given_NullInspector_When_Constructed_Then_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() =>
-            new AudioSessionProvider(_source, null!, _log, _time, OwnPid, Interval, CreateWorker));
+            new AudioSessionProvider(_source, null!, _appInfo, _log, _time, OwnPid, Interval, CreateWorker));
+    }
+
+    [Fact]
+    public void Given_NullAppInfo_When_Constructed_Then_ThrowsArgumentNullException()
+    {
+        Assert.Throws<ArgumentNullException>(() =>
+            new AudioSessionProvider(_source, _inspector, null!, _log, _time, OwnPid, Interval, CreateWorker));
     }
 
     [Fact]
     public void Given_NullLog_When_Constructed_Then_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() =>
-            new AudioSessionProvider(_source, _inspector, null!, _time, OwnPid, Interval, CreateWorker));
+            new AudioSessionProvider(_source, _inspector, _appInfo, null!, _time, OwnPid, Interval, CreateWorker));
     }
 
     [Fact]
     public void Given_NullTimeProvider_When_Constructed_Then_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() =>
-            new AudioSessionProvider(_source, _inspector, _log, null!, OwnPid, Interval, CreateWorker));
+            new AudioSessionProvider(_source, _inspector, _appInfo, _log, null!, OwnPid, Interval, CreateWorker));
     }
 
     [Fact]
     public void Given_NullWorkerFactory_When_Constructed_Then_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() =>
-            new AudioSessionProvider(_source, _inspector, _log, _time, OwnPid, Interval, null!));
+            new AudioSessionProvider(_source, _inspector, _appInfo, _log, _time, OwnPid, Interval, null!));
     }
 
     [Theory]
@@ -88,7 +96,7 @@ public class AudioSessionProviderTests
     public void Given_NonPositiveSafetyInterval_When_Constructed_Then_ThrowsArgumentOutOfRangeException(int seconds)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            new AudioSessionProvider(_source, _inspector, _log, _time, OwnPid, TimeSpan.FromSeconds(seconds), CreateWorker));
+            new AudioSessionProvider(_source, _inspector, _appInfo, _log, _time, OwnPid, TimeSpan.FromSeconds(seconds), CreateWorker));
     }
 
     [Fact]
@@ -113,6 +121,7 @@ public class AudioSessionProviderTests
     public void Given_OneActiveSession_When_Started_Then_ReportsOneUsageWithPid()
     {
         _inspector.SetRunning(10, AppPath);
+        _appInfo.SetName("c:\\apps\\rec.exe", "Recorder");
         _source.Sessions = [Capture(10)];
         using var provider = Create();
 
@@ -121,7 +130,8 @@ public class AudioSessionProviderTests
         var usage = Assert.Single(provider.GetActive());
         Assert.Equal(DeviceKind.Microphone, usage.Kind);
         Assert.Equal(10, usage.ProcessId);
-        Assert.Equal("Rec.exe", usage.DisplayName);
+        Assert.Equal("Recorder", usage.DisplayName);
+        Assert.Equal([("c:\\apps\\rec.exe", null)], _appInfo.Calls);
         Assert.Equal("WASAPI", usage.Source);
         Assert.Equal(Start.UtcDateTime, usage.SinceUtc);
         Assert.Single(_events);
@@ -411,6 +421,7 @@ public class AudioSessionProviderTests
         using var provider = new AudioSessionProvider(
             _source,
             _inspector,
+            _appInfo,
             _log,
             _time,
             OwnPid,
@@ -689,7 +700,7 @@ public class AudioSessionProviderTests
     {
         _inspector.SetRunning(10, AppPath);
         var changed = new TaskCompletionSource<IReadOnlyList<DeviceUsage>>(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var provider = new AudioSessionProvider(_source, _inspector, _log, _time, OwnPid, Interval);
+        using var provider = new AudioSessionProvider(_source, _inspector, _appInfo, _log, _time, OwnPid, Interval);
         provider.UsageChanged += (_, e) => changed.TrySetResult(e.Active);
         provider.Start();
         Assert.False(changed.Task.IsCompleted);
@@ -708,7 +719,7 @@ public class AudioSessionProviderTests
     {
         _inspector.SetRunning(10, AppPath);
         _source.Sessions = [Capture(10)];
-        using var provider = new AudioSessionProvider(_source, _inspector, _log, _time, OwnPid, Interval, CreateWorker);
+        using var provider = new AudioSessionProvider(_source, _inspector, _appInfo, _log, _time, OwnPid, Interval, CreateWorker);
 
         provider.Start();
 

@@ -1,4 +1,5 @@
 using System.Globalization;
+using CamMicIndicator.Core.Apps;
 using CamMicIndicator.Core.Diagnostics;
 using CamMicIndicator.Core.Domain;
 using CamMicIndicator.Core.Platform;
@@ -61,11 +62,12 @@ public sealed class AudioSessionProvider : IDeviceUsageProvider, IDisposable
     public AudioSessionProvider(
         IAudioSessionSource source,
         IProcessInspector processes,
+        IAppInfoResolver appInfo,
         IDebugLog log,
         TimeProvider time,
         int ownProcessId,
         TimeSpan safetyInterval)
-        : this(source, processes, log, time, ownProcessId, safetyInterval, () => new MtaWorkerThread(WorkerThreadName, log))
+        : this(source, processes, appInfo, log, time, ownProcessId, safetyInterval, () => new MtaWorkerThread(WorkerThreadName, log))
     {
     }
 
@@ -73,6 +75,7 @@ public sealed class AudioSessionProvider : IDeviceUsageProvider, IDisposable
     internal AudioSessionProvider(
         IAudioSessionSource source,
         IProcessInspector processes,
+        IAppInfoResolver appInfo,
         IDebugLog log,
         TimeProvider time,
         int ownProcessId,
@@ -81,13 +84,14 @@ public sealed class AudioSessionProvider : IDeviceUsageProvider, IDisposable
     {
         _source = source ?? throw new ArgumentNullException(nameof(source));
         ArgumentNullException.ThrowIfNull(processes);
+        ArgumentNullException.ThrowIfNull(appInfo);
         _log = log ?? throw new ArgumentNullException(nameof(log));
         _time = time ?? throw new ArgumentNullException(nameof(time));
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(safetyInterval, TimeSpan.Zero);
         _createWorker = createWorker ?? throw new ArgumentNullException(nameof(createWorker));
         _ownProcessId = ownProcessId;
         _safetyInterval = safetyInterval;
-        _usages = new ProcessUsageBuilder(DeviceKind.Microphone, SourceName, processes, log, "capturing audio");
+        _usages = new ProcessUsageBuilder(DeviceKind.Microphone, SourceName, processes, appInfo, log, "capturing audio");
     }
 
     public event EventHandler<UsageChangedEventArgs>? UsageChanged;

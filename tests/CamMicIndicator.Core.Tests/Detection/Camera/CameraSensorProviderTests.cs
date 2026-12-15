@@ -16,13 +16,14 @@ public class CameraSensorProviderTests
 
     private readonly FakeCameraActivitySource _source = new();
     private readonly FakeProcessInspector _inspector = new();
+    private readonly FakeAppInfoResolver _appInfo = new();
     private readonly RecordingDebugLog _log = new();
     private readonly ManualTimeProvider _time = new(Start);
     private readonly List<IReadOnlyList<DeviceUsage>> _events = [];
 
     private CameraSensorProvider Create(IDebugLog? log = null)
     {
-        var provider = new CameraSensorProvider(_source, _inspector, log ?? _log, _time, OwnPid, LivenessInterval);
+        var provider = new CameraSensorProvider(_source, _inspector, _appInfo, log ?? _log, _time, OwnPid, LivenessInterval);
         provider.UsageChanged += (_, e) => _events.Add(e.Active);
         return provider;
     }
@@ -38,25 +39,31 @@ public class CameraSensorProviderTests
     [Fact]
     public void Given_NullSource_When_Constructed_Then_ThrowsArgumentNullException()
     {
-        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(null!, _inspector, _log, _time, OwnPid, LivenessInterval));
+        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(null!, _inspector, _appInfo, _log, _time, OwnPid, LivenessInterval));
     }
 
     [Fact]
     public void Given_NullInspector_When_Constructed_Then_ThrowsArgumentNullException()
     {
-        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, null!, _log, _time, OwnPid, LivenessInterval));
+        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, null!, _appInfo, _log, _time, OwnPid, LivenessInterval));
+    }
+
+    [Fact]
+    public void Given_NullAppInfo_When_Constructed_Then_ThrowsArgumentNullException()
+    {
+        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, _inspector, null!, _log, _time, OwnPid, LivenessInterval));
     }
 
     [Fact]
     public void Given_NullLog_When_Constructed_Then_ThrowsArgumentNullException()
     {
-        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, _inspector, null!, _time, OwnPid, LivenessInterval));
+        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, _inspector, _appInfo, null!, _time, OwnPid, LivenessInterval));
     }
 
     [Fact]
     public void Given_NullTimeProvider_When_Constructed_Then_ThrowsArgumentNullException()
     {
-        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, _inspector, _log, null!, OwnPid, LivenessInterval));
+        Assert.Throws<ArgumentNullException>(() => new CameraSensorProvider(_source, _inspector, _appInfo, _log, null!, OwnPid, LivenessInterval));
     }
 
     [Fact]
@@ -73,6 +80,7 @@ public class CameraSensorProviderTests
     public void Given_StreamingProcess_When_Reported_Then_RaisesOneCameraUsage()
     {
         _inspector.SetRunning(10, CamPath);
+        _appInfo.SetName("c:\\apps\\cam.exe", "Camera App");
         using var provider = Create();
         provider.Start();
 
@@ -84,7 +92,8 @@ public class CameraSensorProviderTests
         Assert.Equal("MediaFoundation", usage.Source);
         Assert.Equal(10, usage.ProcessId);
         Assert.Equal("c:\\apps\\cam.exe", usage.AppId);
-        Assert.Equal("Cam.exe", usage.DisplayName);
+        Assert.Equal("Camera App", usage.DisplayName);
+        Assert.Equal([("c:\\apps\\cam.exe", null)], _appInfo.Calls);
         Assert.Equal(Start.UtcDateTime, usage.SinceUtc);
         Assert.Same(provider.GetActive(), Assert.Single(_events));
     }
@@ -432,6 +441,7 @@ public class CameraSensorProviderTests
     public void Given_AccessDeniedProcess_When_Reported_Then_KeepsUsageWithPidIdentity()
     {
         _inspector.SetAccessDenied(10);
+        _appInfo.SetName("pid:10", "Resolved protected");
         using var provider = Create();
         provider.Start();
 
@@ -439,7 +449,7 @@ public class CameraSensorProviderTests
 
         var usage = Assert.Single(provider.GetActive());
         Assert.Equal("pid:10", usage.AppId);
-        Assert.Equal("PID 10", usage.DisplayName);
+        Assert.Equal("Resolved protected", usage.DisplayName);
     }
 
     [Fact]
@@ -522,6 +532,7 @@ public class CameraSensorProviderTests
     public void Given_CameraWithProcesses_When_Reported_Then_LogsProcessesAndUsageChange()
     {
         _inspector.SetRunning(10, CamPath);
+        _appInfo.SetName("c:\\apps\\cam.exe", "Cam.exe");
         using var provider = Create();
         provider.Start();
 
@@ -536,7 +547,7 @@ public class CameraSensorProviderTests
     public void Given_NoSubscribers_When_UsageChanges_Then_UpdatesActiveWithoutThrowing()
     {
         _inspector.SetRunning(10, CamPath);
-        using var provider = new CameraSensorProvider(_source, _inspector, _log, _time, OwnPid, LivenessInterval);
+        using var provider = new CameraSensorProvider(_source, _inspector, _appInfo, _log, _time, OwnPid, LivenessInterval);
         provider.Start();
 
         _source.Report(Camera("Cam 1", Streaming(10)));
@@ -550,7 +561,7 @@ public class CameraSensorProviderTests
     public void Given_NonPositiveLivenessInterval_When_Constructed_Then_ThrowsArgumentOutOfRangeException(int seconds)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            new CameraSensorProvider(_source, _inspector, _log, _time, OwnPid, TimeSpan.FromSeconds(seconds)));
+            new CameraSensorProvider(_source, _inspector, _appInfo, _log, _time, OwnPid, TimeSpan.FromSeconds(seconds)));
     }
 
     [Fact]
@@ -700,7 +711,7 @@ public class CameraSensorProviderTests
     {
         var time = new CapturingTimeProvider(Start);
         _inspector.SetRunning(10, CamPath);
-        using var provider = new CameraSensorProvider(_source, _inspector, _log, time, OwnPid, LivenessInterval);
+        using var provider = new CameraSensorProvider(_source, _inspector, _appInfo, _log, time, OwnPid, LivenessInterval);
         provider.Start();
         _source.Report(Camera("Cam 1", Streaming(10)));
         provider.Stop();

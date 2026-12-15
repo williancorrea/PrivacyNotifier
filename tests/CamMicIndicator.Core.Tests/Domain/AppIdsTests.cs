@@ -57,4 +57,39 @@ public class AppIdsTests
     {
         Assert.Equal("pid:1234", AppIds.ForProtectedProcess(1234));
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1234)]
+    [InlineData(int.MaxValue)]
+    public void Given_ProtectedProcessId_When_TryGetProtectedProcessId_Then_RoundTrips(int processId)
+    {
+        Assert.True(AppIds.TryGetProtectedProcessId(AppIds.ForProtectedProcess(processId), out var result));
+        Assert.Equal(processId, result);
+    }
+
+    [Theory]
+    [InlineData("c:\\apps\\app.exe")]
+    [InlineData("")]
+    [InlineData("PID:10")]
+    [InlineData(" pid:10")]
+    [InlineData("pid:")]
+    [InlineData("pid:-5")]
+    [InlineData("pid:+5")]
+    [InlineData("pid:abc")]
+    [InlineData("pid:10x")]
+    [InlineData("pid: 10")]
+    [InlineData("pid:2147483648")]
+    [InlineData("pid:99999999999999999999")]
+    public void Given_NotAProtectedProcessId_When_TryGetProtectedProcessId_Then_ReturnsFalse(string appId)
+    {
+        Assert.False(AppIds.TryGetProtectedProcessId(appId, out var processId));
+        Assert.Equal(0, processId);
+    }
+
+    [Fact]
+    public void Given_NullAppId_When_TryGetProtectedProcessId_Then_ThrowsArgumentNullException()
+    {
+        Assert.Throws<ArgumentNullException>(() => AppIds.TryGetProtectedProcessId(null!, out _));
+    }
 }

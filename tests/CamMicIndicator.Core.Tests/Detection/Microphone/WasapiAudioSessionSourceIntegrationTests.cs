@@ -2,6 +2,7 @@ using System.Diagnostics;
 using CamMicIndicator.Core.Detection.Microphone;
 using CamMicIndicator.Core.Diagnostics;
 using CamMicIndicator.Core.Platform;
+using CamMicIndicator.Core.Tests.TestDoubles;
 
 namespace CamMicIndicator.Core.Tests.Detection.Microphone;
 
@@ -15,6 +16,7 @@ public class WasapiAudioSessionSourceIntegrationTests
         using var provider = new AudioSessionProvider(
             source,
             new ProcessInspector(),
+            new FakeAppInfoResolver(),
             NullDebugLog.Instance,
             TimeProvider.System,
             Environment.ProcessId,

@@ -14,6 +14,7 @@ public class MediaFoundationCameraSourceIntegrationTests
         using var provider = new CameraSensorProvider(
             source,
             new FakeProcessInspector(),
+            new FakeAppInfoResolver(),
             NullDebugLog.Instance,
             TimeProvider.System,
             Environment.ProcessId,

@@ -8,6 +8,8 @@ Atividades derivadas de [`docs/Analise.md`](../Analise.md). Cada arquivo traz ob
 
 Quando a atividade tem cenários que dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual, o arquivo termina com a seção **Testes manuais**: preparação, sequência a seguir na ordem e o status de cada teste (⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica). Esses testes são feitos pelo usuário e precisam estar concluídos antes da geração dos testes automatizados. Atividades sem essa seção (ex.: ATV-04, 09 e 10) são validadas só com testes automatizados.
 
+Antes de deixar um cenário como teste manual, verifique se ele pode virar um **teste de integração** automatizado (`[Trait("Category", "Integration")]`) contra arquivos, pacotes, registro ou APIs reais do Windows. O teste termina sem verificar nada quando o recurso não existe na máquina (ex.: Windows Server do CI). Fica manual só o que exige uma pessoa: usar a câmera ou o microfone, um app real em uso, reiniciar o Windows ou conferir algo na tela (ex.: ATV-08).
+
 Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-xx`).
 
 ---

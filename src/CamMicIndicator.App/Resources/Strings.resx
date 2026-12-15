@@ -16,4 +16,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (aba do navegador)</value>
+    <comment>Name of a browser whose tab uses the camera or the microphone; {0} is the browser name (e.g. "Google Chrome").</comment>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Processo protegido (PID {0})</value>
+    <comment>Name of a running process that cannot be inspected; {0} is its process id.</comment>
+  </data>
 </root>

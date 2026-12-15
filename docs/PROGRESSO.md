@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 14/12/2026 (ATV-07, Etapa 2).
+Última atualização: 14/12/2026 (ATV-08, Etapa 2).
 
 ## Como retomar
 
@@ -16,14 +16,28 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-07 — `ProcessResolver`** — Etapas 1 e 2 concluídas (build com 0 avisos; testes e cobertura validados); falta o commit.
+**ATV-08 — `AppInfoResolver`** — Etapas 1 e 2 concluídas (build com 0 avisos; testes e cobertura validados); falta o commit.
+
+- Próximo passo: perguntar "Posso realizar o commit?" e fazer o commit da ATV-08 (sem push, sem co-author).
+- Testes manuais trocados por testes de integração (pedido do usuário, 14/12/2026): R1 (Chrome, Edge, Firefox, Brave), R2 (pacote da Câmera) e R6 (Teams, Discord; OBS e Zoom não instalados, o teste termina sem verificar) rodam com os leitores reais em `Apps/AppInfoResolverIntegrationTests.cs`, mais um teste sobre todos os processos em execução. A atividade não tem mais teste manual.
+- O nome real do pacote da Câmera em pt-BR é "Câmera do Windows" (o enunciado dizia "Câmera"); a atividade foi corrigida.
+- Etapa 2 (14/12/2026): 410 testes (97 novos) aprovados em 5 execuções seguidas do subagente e em mais 4 do agente principal. Cobertura total de 99,6% das linhas e 100% dos branches (272/272); 100% em `AppInfoResolver`, `KnownBrowsers`, `AppIds`, `ProcessUsageBuilder`, `CameraSensorProvider` e `AudioSessionProvider`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03).
+- Testes criados/alterados: `AppInfoResolverTests`, `KnownBrowsersTests`, `AppInfoResolverIntegrationTests`, os dublês `FakeFileVersionReader`, `FakePackageInfoReader`, `FakeAppNameTexts` e `FakeAppInfoResolver` (nome por `AppId`, registro das chamadas), e testes novos em `AppIdsTests`, `ProcessUsageBuilderTests`, `CameraSensorProviderTests` e `AudioSessionProviderTests`.
+- Uma execução isolada do subagente teve *timeout* em `SingleInstanceGuardTests.Given_ClientClosesWithoutWriting_When_Received_Then_EmptyCommandIsIgnored` (ATV-03, logo depois do build); não se repetiu em 9 execuções. Ver pendências.
+- Criado/alterado na Etapa 1:
+  - `src/CamMicIndicator.Core/Apps/`: `IAppInfoResolver` + `AppInfo(DisplayName, IsBrowser)`; `AppInfoResolver` (pacote → `DisplayName` → parte legível do *family name*; Win32 → `FileDescription` → `ProductName` → nome do arquivo; navegador recebe o texto da aba; `pid:<n>` recebe o texto de processo protegido; cache com `ConcurrentDictionary` + `Lazy`; falhas de leitura registradas no log e substituídas pelo próximo nome); `KnownBrowsers` (chrome, msedge, firefox, brave, opera); `IAppNameTexts`.
+  - `src/CamMicIndicator.Core/Platform/`: `IFileVersionReader`/`FileVersionReader` (`FileVersionInfo`) e `IPackageInfoReader`/`PackageInfoReader` (`PackageManager.FindPackagesForUser("", pfn)`), ambos *wrappers* `[ExcludeFromCodeCoverage]`.
+  - `Domain/AppIds.cs`: `TryGetProtectedProcessId`.
+  - `Detection/ProcessUsageBuilder.cs`: novo parâmetro `IAppInfoResolver`; o `DisplayName` de cada uso vem do resolvedor. `CameraSensorProvider` e `AudioSessionProvider` ganharam o parâmetro (depois de `processes`).
+  - App: `AppNameTexts` (implementa `IAppNameTexts` com o `Strings.resx`), textos `AppNameBrowserTab` e `AppNameProtectedProcess` no `Strings.resx`, e `App.xaml.cs` criando o `AppInfoResolver`.
+- Com o app aberto (PID 45852), o `dotnet build` da solução falha só na cópia do DLL para o `bin` do App; o App foi compilado numa pasta temporária (0 avisos).
+
+### ATV-07 (concluída no commit `2830376`)
 
 - Testes manuais (14/12/2026): V6 ✅ e V7 ✅ (o Windows avisou sozinho: usos sumiram em < 1 s; a conferência de 3 s ficou só como segurança). V8 ✅ com o Brave como administrador (a 1ª tentativa usou o Gravador de Som, que não roda elevado). No V8 o uso do microfone piscou (1 → 0 → 1 em 60 ms): o *debounce* do agregador (ATV-09) deve absorver.
 - Etapa 2 concluída (14/12/2026): 313 testes (54 novos) aprovados em 5 execuções seguidas. Cobertura total de 99,5% das linhas e 100% dos branches (232/232); 100% em `ProcessInspector`, `ProcessUsageBuilder`, `ProcessUsages`, `CameraSensorProvider`, `DeviceUsage` e `DeviceUsageSet`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03).
 - Ajustes de produção na Etapa 2: o cache do `ProcessInspector` passou a guardar o horário de criação como `DateTime` não nulo (sem branches inalcançáveis); o `CameraSensorProvider` só cria o temporizador se continuar iniciado depois da fonte, porque um *handler* do primeiro relatório pode chamar `Stop()` dentro do `Start()` (o `Lock` é reentrante) e o temporizador ficaria sem dono.
 - Testes criados/alterados: `ProcessInspectorTests` (V1–V5, cache, *handles*, `IsRunning`), o dublê `FakeProcessQueryApi`/`FakeQueriedProcess`, `FakeProcessInspector` (horário de criação, PFN, `Remove`, `IsRunning` que lança, registro das chamadas) e testes novos em `ProcessUsageBuilderTests`, `ProcessUsagesTests`, `DeviceUsageTests`, `DeviceUsageSetTests` e `CameraSensorProviderTests`.
-- Com o app aberto (PID do teste manual), o `dotnet build` da solução falha só na cópia do DLL para o `bin` do App; o App foi compilado numa pasta temporária (0 avisos).
-- Próximo passo: perguntar "Posso realizar o commit?" e fazer o commit da ATV-07 (sem push, sem co-author).
 - O log fica em `%LOCALAPPDATA%`, que o shell do agente vê numa cópia isolada e desatualizada: para ler o log real, usar o terminal do usuário (só leitura).
 - Criado/alterado na ATV-07 (Etapa 1):
   - `src/CamMicIndicator.Core/Platform/`: `ProcessInspector` reescrito com a lógica (cache por PID + horário de criação, política de acesso negado) sobre a nova `IProcessQueryApi` (`IQueriedProcess`, `ProcessOpenFailure`); `Win32ProcessQueryApi` é o *wrapper* nativo (`[ExcludeFromCodeCoverage]`), agora com `GetPackageFamilyName`.
@@ -48,8 +62,9 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 | 04 | ✅ Concluída — domínio, contrato `IDeviceUsageProvider`, `IRegistryReader`, `IProcessInspector`; 119 testes no total | "ATV-04: adiciona o modelo de domínio e os contratos" |
 | 05 | ✅ Concluída — câmera por Media Foundation; testes manuais C1–C6 aprovados; 175 testes no total | `457fc2f` |
 | 06 | ✅ Concluída (W4 não feito, W5 adiado) | `8a0dcff` |
-| 07 | 🔧 Em andamento — Etapas 1 e 2 concluídas; falta o commit | — |
-| 08–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
+| 07 | ✅ Concluída — `ProcessInspector` completo, conferência periódica da câmera; V6–V8 aprovados; 313 testes no total | `2830376` |
+| 08 | 🔧 Em andamento — Etapas 1 e 2 concluídas; falta o commit | — |
+| 09–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
@@ -77,14 +92,17 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 14/12/2026 | *Package family name* levado no campo opcional `DeviceUsage.PackageFamilyName` (fora da identidade do uso), para a ATV-08 | `DeviceUsage`, `ProcessUsages` |
 | 14/12/2026 | Câmera: conferência dos processos dos usos ativos a cada 3 s por PID + horário de criação; microfone: a leitura de segurança já reinspeciona os processos | `CameraSensorProvider`, `ProcessUsageBuilder.RemoveEnded` |
 | 14/12/2026 | Cache do `ProcessInspector` por PID com o horário de criação (só caminho e pacote; a confirmação de "vivo" é sempre feita); horário ilegível não prova reutilização do PID | `ProcessInspector` |
+| 14/12/2026 | Nome amigável resolvido no provedor (`ProcessUsageBuilder`), fora da thread da UI: os usos já chegam com o `DisplayName` final (análise 7.1 põe o `AppInfoResolver` na camada de detecção) | `ProcessUsageBuilder`, `AppInfoResolver` |
+| 14/12/2026 | Textos "(aba do navegador)" (browser tab) e "Processo protegido (PID n)" (protected process) ficam no `Strings.resx` e chegam ao Core pela interface `IAppNameTexts` (RNF09; o Core não depende do App) | `IAppNameTexts`, `AppNameTexts` |
+| 14/12/2026 | Testes manuais só quando uma pessoa é indispensável (usar câmera/microfone, app real em uso, reinício, conferência visual); o resto vira teste de integração com `[Trait("Category", "Integration")]`, que termina sem verificar quando o recurso não existe | [índice](atividades/README.md), ATV-08 |
 
 ## Pendências conhecidas
 
 - `tools/PocDetection.Tests`: o `ConsentStoreLocationTests` ainda espera 2 capacidades (a PoC passou a ter 4). A PoC é descartável e fica fora do CI; corrigir só se ela voltar a ser usada.
+- `SingleInstanceGuardTests.Given_ClientClosesWithoutWriting_When_Received_Then_EmptyCommandIsIgnored` estourou o *timeout* de 5 s uma vez (máquina carregada, logo depois do build); possível teste instável.
 - `SingleInstanceGuard`: o `catch (AggregateException)` do `WaitForListener` não é coberto por testes (sem forma determinística de provocar).
 - `HKCU\Software\CamMicIndicatorTests\PocDetection` é deixada pelos testes da `tools/PocDetection.Tests`; os testes do produto limpam as próprias subchaves.
 - Até a ATV-15 (bandeja), o app só fecha pelo Gerenciador de Tarefas.
-- O nome "Processo protegido (PID n)" fica para a ATV-08 (`Strings.resx`); até lá o Core usa `PID n`.
 - O teste de integração do C7 termina sem verificar nada quando o Media Foundation não está disponível (ex.: Windows Server do CI); na máquina de desenvolvimento ele roda os 100 ciclos.
 - Com o app aberto, o `dotnet build` em Debug falha ao copiar o `CamMicIndicator.Core.dll` para o `bin` do App (arquivo em uso); feche o app antes de compilar.
 - `Stop()`/`Dispose()` do provedor propagam a exceção de um *handler* do `UsageChanged` (o *callback* do Media Foundation registra e segue); o `Dispose()` libera a fonte mesmo assim.

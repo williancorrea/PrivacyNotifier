@@ -24,11 +24,11 @@ Transformar `AppId` (caminho do executável, com o *family name* do pacote quand
 - Tradução de nomes.
 
 ## Tarefas
-- [ ] Implementar `IAppInfoResolver.Resolve(string appId) → AppInfo(DisplayName, IsBrowser)`.
-- [ ] Tabela de navegadores conhecidos por nome do executável.
-- [ ] Cache em memória (dicionário thread-safe).
-- [ ] Tratar arquivo inexistente ou sem informação de versão.
-- [ ] Testes unitários com resolvedor de arquivo falso.
+- [x] Implementar `IAppInfoResolver.Resolve(string appId) → AppInfo(DisplayName, IsBrowser)` (recebe também o *package family name*, que vem no `DeviceUsage`).
+- [x] Tabela de navegadores conhecidos por nome do executável.
+- [x] Cache em memória (dicionário thread-safe).
+- [x] Tratar arquivo inexistente ou sem informação de versão.
+- [x] Testes unitários com resolvedor de arquivo falso.
 
 ## Fase de teste
 
@@ -36,7 +36,7 @@ Transformar `AppId` (caminho do executável, com o *family name* do pacote quand
 | # | Entrada | Esperado |
 |---|---|---|
 | R1 | `c:\program files\google\chrome\application\chrome.exe` | "Google Chrome (aba do navegador)" |
-| R2 | `c:\program files\windowsapps\microsoft.windowscamera_…\windowscamera.exe` com *family name* `Microsoft.WindowsCamera_8wekyb3d8bbwe` | "Câmera" (nome localizado do pacote) |
+| R2 | `c:\program files\windowsapps\microsoft.windowscamera_…\windowscamera.exe` com *family name* `Microsoft.WindowsCamera_8wekyb3d8bbwe` | "Câmera do Windows" (nome localizado do pacote; o enunciado original dizia "Câmera", mas o pacote em pt-BR se chama assim) |
 | R3 | Executável sem `FileDescription` | Nome do arquivo sem extensão |
 | R4 | Caminho de arquivo que não existe mais | Nome do arquivo, sem exceção |
 | R5 | Mesmo `AppId` resolvido 1000 vezes | Leitura do arquivo só uma vez (cache) |
@@ -53,22 +53,19 @@ Transformar `AppId` (caminho do executável, com o *family name* do pacote quand
 - Fazer consulta de rede (ex.: buscar nome na Store).
 
 ### Resultado esperado
-O tooltip e os toasts mostram nomes como "Microsoft Teams", "Câmera", "Google Chrome (aba do navegador)" em vez de caminhos de arquivo.
+O tooltip e os toasts mostram nomes como "Microsoft Teams", "Câmera do Windows", "Google Chrome (aba do navegador)" em vez de caminhos de arquivo.
 
 ## Definição de pronto
-- [ ] R1–R6 aprovados.
+- [x] R1–R6 aprovados (R1–R5 em testes unitários; R1, R2 e R6 também em testes de integração).
 
-## Testes manuais
+## Testes de integração (substituem os testes manuais)
 
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+Os cenários R1, R2 e R6 dependiam de apps reais, mas o nome não depende de usar a câmera ou o microfone: basta ler o arquivo ou o pacote instalado. Por isso viraram testes automatizados com `[Trait("Category", "Integration")]` em `tests/CamMicIndicator.Core.Tests/Apps/AppInfoResolverIntegrationTests.cs`, com o `FileVersionReader` e o `PackageInfoReader` reais. Cada teste termina sem verificar nada quando o app ou o pacote não está instalado (ex.: Windows Server do CI).
 
-### Preparação
-- Compile a solução na raiz do repositório: `dotnet build CamMicIndicator.slnx`.
-- Abra o app com o log de depuração ligado: `src\CamMicIndicator.App\bin\Debug\net10.0-windows10.0.19041.0\CamMicIndicator.exe --debug-log`.
-- Deixe o log aberto num editor que recarrega o arquivo: `%LOCALAPPDATA%\CamMicIndicator\logs\debug.log`.
-- Teste só os apps que tiver instalados; marque os outros como ➖.
+| Cenário | Teste automatizado |
+|---|---|
+| R1 | Navegadores instalados (Chrome, Edge, Firefox, Brave) → "<nome> (aba do navegador)" |
+| R2 | Pacote `Microsoft.WindowsCamera_8wekyb3d8bbwe` → o nome localizado do pacote ("Câmera do Windows" em pt-BR), igual ao lido pelo `PackageInfoReader` |
+| R6 | Teams (pacote), OBS, Zoom e Discord → nomes legíveis; e todos os processos em execução → nunca lança nem devolve nome vazio |
 
-### Sequência
-1. **R6 — Nomes de apps reais** ⏳
-   1. Use a câmera ou o microfone em cada app: Teams, Zoom, Discord e OBS.
-   2. Esperado: nomes legíveis no log (e no tooltip, depois da ATV-14), como "Microsoft Teams", e nunca o caminho do arquivo.
+Não há teste manual nesta atividade. A conferência do nome no tooltip fica com a ATV-14.

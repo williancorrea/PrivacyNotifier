@@ -12,8 +12,8 @@ public static class ProcessUsages
     /// A process that is running but cannot be inspected keeps its usage, with <see cref="AppIds.ForProtectedProcess"/>.
     /// </summary>
     /// <remarks>
-    /// <see cref="DeviceUsage.DisplayName"/> is provisional (executable file name, or the PID): the AppInfoResolver
-    /// (ATV-08) gives the name shown to the user.
+    /// <see cref="DeviceUsage.DisplayName"/> is provisional (executable file name, or the PID): the
+    /// <see cref="ProcessUsageBuilder"/> replaces it with the name given by the AppInfoResolver (ATV-08).
     /// </remarks>
     public static DeviceUsage? FromSnapshot(DeviceKind kind, ProcessSnapshot snapshot, string source, DateTime sinceUtc)
     {

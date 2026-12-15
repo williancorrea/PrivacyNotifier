@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using CamMicIndicator.Core.Apps;
 using CamMicIndicator.Core.Diagnostics;
 using CamMicIndicator.Core.Domain;
 using CamMicIndicator.Core.Platform;
@@ -13,6 +14,8 @@ namespace CamMicIndicator.Core.Detection;
 /// <remarks>
 /// <list type="bullet">
 /// <item>One usage per process: repeated PIDs (e.g. a process on two devices) are reported once.</item>
+/// <item>The <see cref="DeviceUsage.DisplayName"/> comes from the <see cref="IAppInfoResolver"/>, on the provider's
+/// thread, so the usages arrive already named (ATV-08).</item>
 /// <item>A process that is no longer running, or that cannot be inspected because the inspector throws, is logged and
 /// left out.</item>
 /// <item>A usage already in the previous list keeps its <see cref="DeviceUsage.SinceUtc"/>.</item>
@@ -24,17 +27,20 @@ namespace CamMicIndicator.Core.Detection;
 /// <param name="kind">Device of the usages.</param>
 /// <param name="source">Value of <see cref="DeviceUsage.Source"/>.</param>
 /// <param name="processes">Resolves each PID to its executable.</param>
+/// <param name="appInfo">Gives the name shown to the user of each app.</param>
 /// <param name="log">Debug log.</param>
 /// <param name="activity">What the process is doing with the device, for the debug log (e.g. <c>"streaming"</c>).</param>
 public sealed class ProcessUsageBuilder(
     DeviceKind kind,
     string source,
     IProcessInspector processes,
+    IAppInfoResolver appInfo,
     IDebugLog log,
     string activity)
 {
     private readonly string _source = source ?? throw new ArgumentNullException(nameof(source));
     private readonly IProcessInspector _processes = processes ?? throw new ArgumentNullException(nameof(processes));
+    private readonly IAppInfoResolver _appInfo = appInfo ?? throw new ArgumentNullException(nameof(appInfo));
     private readonly IDebugLog _log = log ?? throw new ArgumentNullException(nameof(log));
     private readonly string _activity = activity ?? throw new ArgumentNullException(nameof(activity));
 
@@ -118,9 +124,11 @@ public sealed class ProcessUsageBuilder(
             if (usage is null)
             {
                 _log.Write(Invariant($"{kind}: pid {processId} is {_activity} but no longer running; ignored."));
+                return (null, snapshot.StartTimeUtc);
             }
 
-            return (usage, snapshot.StartTimeUtc);
+            var app = _appInfo.Resolve(usage.AppId, usage.PackageFamilyName);
+            return (usage with { DisplayName = app.DisplayName }, snapshot.StartTimeUtc);
         }
         catch (Exception ex)
         {

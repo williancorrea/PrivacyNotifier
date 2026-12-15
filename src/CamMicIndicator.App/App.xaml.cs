@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Windows;
 using CamMicIndicator.Core;
+using CamMicIndicator.Core.Apps;
 using CamMicIndicator.Core.Detection.Camera;
 using CamMicIndicator.Core.Detection.Microphone;
 using CamMicIndicator.Core.Diagnostics;
@@ -82,9 +83,11 @@ public partial class App : Application
     private void StartDetection()
     {
         var processes = new ProcessInspector();
+        var appInfo = new AppInfoResolver(new FileVersionReader(), new PackageInfoReader(), new AppNameTexts(), _log);
         _camera = new CameraSensorProvider(
             new MediaFoundationCameraSource(_log),
             processes,
+            appInfo,
             _log,
             TimeProvider.System,
             Environment.ProcessId,
@@ -95,6 +98,7 @@ public partial class App : Application
         _microphone = new AudioSessionProvider(
             new WasapiAudioSessionSource(_log),
             processes,
+            appInfo,
             _log,
             TimeProvider.System,
             Environment.ProcessId,

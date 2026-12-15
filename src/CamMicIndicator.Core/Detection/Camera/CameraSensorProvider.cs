@@ -1,4 +1,5 @@
 using System.Globalization;
+using CamMicIndicator.Core.Apps;
 using CamMicIndicator.Core.Diagnostics;
 using CamMicIndicator.Core.Domain;
 using CamMicIndicator.Core.Platform;
@@ -54,6 +55,7 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
     public CameraSensorProvider(
         ICameraActivitySource source,
         IProcessInspector processes,
+        IAppInfoResolver appInfo,
         IDebugLog log,
         TimeProvider time,
         int ownProcessId,
@@ -61,8 +63,9 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
     {
         _source = source ?? throw new ArgumentNullException(nameof(source));
         ArgumentNullException.ThrowIfNull(processes);
+        ArgumentNullException.ThrowIfNull(appInfo);
         _log = log ?? throw new ArgumentNullException(nameof(log));
-        _usages = new ProcessUsageBuilder(DeviceKind.Camera, SourceName, processes, log, "streaming");
+        _usages = new ProcessUsageBuilder(DeviceKind.Camera, SourceName, processes, appInfo, log, "streaming");
         _time = time ?? throw new ArgumentNullException(nameof(time));
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(livenessInterval, TimeSpan.Zero);
         _ownProcessId = ownProcessId;

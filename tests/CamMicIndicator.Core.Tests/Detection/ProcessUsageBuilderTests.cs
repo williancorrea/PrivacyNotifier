@@ -12,37 +12,70 @@ public class ProcessUsageBuilderTests
     private static readonly DateTime Now = new(2026, 3, 4, 10, 0, 0, DateTimeKind.Utc);
 
     private readonly FakeProcessInspector _inspector = new();
+    private readonly FakeAppInfoResolver _appInfo = new();
     private readonly RecordingDebugLog _log = new();
 
     private ProcessUsageBuilder Create() =>
-        new(DeviceKind.Microphone, "WASAPI", _inspector, _log, "capturing audio");
+        new(DeviceKind.Microphone, "WASAPI", _inspector, _appInfo, _log, "capturing audio");
 
     [Fact]
     public void Given_NullSource_When_Constructed_Then_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() =>
-            new ProcessUsageBuilder(DeviceKind.Microphone, null!, _inspector, _log, "capturing audio"));
+            new ProcessUsageBuilder(DeviceKind.Microphone, null!, _inspector, _appInfo, _log, "capturing audio"));
     }
 
     [Fact]
     public void Given_NullInspector_When_Constructed_Then_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() =>
-            new ProcessUsageBuilder(DeviceKind.Microphone, "WASAPI", null!, _log, "capturing audio"));
+            new ProcessUsageBuilder(DeviceKind.Microphone, "WASAPI", null!, _appInfo, _log, "capturing audio"));
+    }
+
+    [Fact]
+    public void Given_NullAppInfo_When_Constructed_Then_ThrowsArgumentNullException()
+    {
+        Assert.Throws<ArgumentNullException>(() =>
+            new ProcessUsageBuilder(DeviceKind.Microphone, "WASAPI", _inspector, null!, _log, "capturing audio"));
+    }
+
+    [Fact]
+    public void Given_PackagedProcess_When_Built_Then_PassesAppIdAndFamilyNameToResolverAndUsesItsName()
+    {
+        _inspector.SetRunning(10, AppPath, null, "Contoso.Recorder_abc");
+        _inspector.SetRunning(11, OtherPath);
+        _appInfo.SetName("c:\\apps\\rec.exe", "Contoso Recorder");
+
+        var usages = Create().Build([10, 11], [], Now);
+
+        Assert.Equal("Contoso Recorder", usages[0].DisplayName);
+        Assert.Equal("other.exe", usages[1].DisplayName);
+        Assert.Equal([("c:\\apps\\rec.exe", "Contoso.Recorder_abc"), ("c:\\apps\\other.exe", null)], _appInfo.Calls);
+    }
+
+    [Fact]
+    public void Given_NotRunningProcess_When_Built_Then_DoesNotCallResolver()
+    {
+        _inspector.SetRunning(11, OtherPath);
+
+        var usages = Create().Build([10, 11], [], Now);
+
+        Assert.Equal(11, Assert.Single(usages).ProcessId);
+        Assert.Equal([("c:\\apps\\other.exe", null)], _appInfo.Calls);
     }
 
     [Fact]
     public void Given_NullLog_When_Constructed_Then_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() =>
-            new ProcessUsageBuilder(DeviceKind.Microphone, "WASAPI", _inspector, null!, "capturing audio"));
+            new ProcessUsageBuilder(DeviceKind.Microphone, "WASAPI", _inspector, _appInfo, null!, "capturing audio"));
     }
 
     [Fact]
     public void Given_NullActivity_When_Constructed_Then_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() =>
-            new ProcessUsageBuilder(DeviceKind.Microphone, "WASAPI", _inspector, _log, null!));
+            new ProcessUsageBuilder(DeviceKind.Microphone, "WASAPI", _inspector, _appInfo, _log, null!));
     }
 
     [Fact]
@@ -108,11 +141,12 @@ public class ProcessUsageBuilderTests
     public void Given_AccessDeniedProcess_When_Built_Then_KeepsUsageWithProtectedIdentity()
     {
         _inspector.SetAccessDenied(10);
+        _appInfo.SetName("pid:10", "Resolved protected");
 
         var usage = Assert.Single(Create().Build([10], [], Now));
 
         Assert.Equal(AppIds.ForProtectedProcess(10), usage.AppId);
-        Assert.Equal("PID 10", usage.DisplayName);
+        Assert.Equal("Resolved protected", usage.DisplayName);
     }
 
     [Fact]
@@ -158,6 +192,8 @@ public class ProcessUsageBuilderTests
     {
         _inspector.SetRunning(10, AppPath);
         _inspector.SetRunning(11, OtherPath);
+        _appInfo.SetName(AppIds.FromExecutablePath(AppPath), "Rec.exe");
+        _appInfo.SetName(AppIds.FromExecutablePath(OtherPath), "Other.exe");
         var builder = Create();
         var usages = builder.Build([10, 11], [], Now.AddMilliseconds(123));
 
