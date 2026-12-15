@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 15/12/2026 (ATV-12, Etapa 2).
+Última atualização: 15/12/2026 (ATV-13, Etapa 2).
 
 ## Como retomar
 
@@ -16,18 +16,24 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-12 — Ícone flutuante: estados visuais e animação** — Etapas 1 e 2 concluídas; testes manuais I1–I9 aprovados (15/12/2026). Falta o commit.
+**ATV-13 — Ícone flutuante: arrastar, salvar posição, multimonitor e DPI** — Etapas 1 e 2 concluídas; testes manuais D1–D8 aprovados (15/12/2026). Falta o commit.
 
-- Próximo passo: commit "ATV-12: adiciona os estados visuais do ícone flutuante" (com a confirmação do usuário); depois, escolher a próxima atividade (13, 15, 16 e 17 têm as dependências prontas; a 14 depende da 13).
-- Etapa 2 (15/12/2026): 639 testes (21 novos) aprovados em 3 execuções seguidas do agente principal (e 1 do subagente). Cobertura total de 99,7% das linhas e 100% dos branches (454/454); 100% em `IndicatorViewModel`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
-- Testes criados: `Overlay/IndicatorViewModelTests` (valores iniciais, símbolos e visibilidade por estado, contagem de apps distintos e sensível a maiúsculas, `PropertyChanged` dos dependentes e ausência dele em valor repetido, `IsPaused`, `PulseRequested` com e sem uso iniciado, em `Idle`, no evento inicial, depois das propriedades e sem assinante).
-- Capturas de cada estado para o PR (Definição de pronto): não há PR (o projeto não faz push); fica pendente.
+- Próximo passo: commit "ATV-13: adiciona arrastar e posição salva do ícone flutuante" (com a confirmação do usuário); depois, escolher a próxima atividade (14, 15, 16 e 17 têm as dependências prontas).
+- Etapa 2 (15/12/2026): 750 testes (111 novos) aprovados em 1 execução do subagente e 3 do agente principal. Cobertura total de 99,7% das linhas e 100% dos branches (504/504); 100% em `PixelRect`, `MonitorInfo`, `IconPlacement`, `IconLocation` e `DragGesture`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Overlay/PixelGeometryTests`, `MonitorInfoTests`, `IconPlacementTests` (`Locate`, `DefaultRect`, `Drop`, `FindMonitor`, `Snap`, `ClampInto`, ida e volta `Drop` → `Locate`, monitor com origem negativa, DPI 150%) e `DragGestureTests` (limiar, clique × arraste, `Release`, fração da pega com mudança de tamanho).
 - Criado/alterado na Etapa 1:
-  - `src/CamMicIndicator.Core/Overlay/IndicatorViewModel.cs` (`ObservableObject` do CommunityToolkit.Mvvm 8.4.2, que não depende de WPF e por isso fica no Core): `State`, `ActiveApps`, `AppCount` (apps distintos por `AppId`; o mesmo app na câmera e no microfone conta uma vez), `IsPaused` (a bandeja liga na ATV-15), `ShowsCamera`, `ShowsMicrophone`, `ShowsAppCount` (> 1), `IsVisible` (`FloatingIconVisibility`) e `Apply(UsageStateChangedEventArgs)`, que dispara `PulseRequested` quando algum uso começou e o ícone continua visível.
-  - `FloatingIndicatorWindow.xaml`: círculo laranja com microfone, círculo vermelho com câmera, pílula vermelha (68×40) com os dois, contorno branco de 1,5, contador no canto superior direito, marca de pausa no canto inferior direito; tudo vetorial (formas num `Viewbox`), `SizeToContent` e `UseLayoutRounding`. Pulso: `Storyboard` de 3 ciclos de 1 s em `Opacity` e `ScaleTransform` (`FillBehavior=Stop`, 30 fps).
-  - `FloatingIndicatorWindow.xaml.cs`: recebe o ViewModel como `DataContext`; mostra/oculta pelo `IsVisible`; pulso só com `SystemParameters.ClientAreaAnimation` ligado (senão registra no log); para o pulso ao ocultar e ao fechar; mantém a borda direita no lugar quando a largura muda (círculo ↔ pílula). `ShowFor` saiu (a janela segue o ViewModel).
-  - `App.xaml.cs`: cria o `IndicatorViewModel` e chama `Apply` no `Dispatcher.BeginInvoke` do `StateChanged`.
-- Com o app aberto (PID 52404), o `dotnet build` da solução falhou só na cópia do DLL para o `bin` do App; o App foi compilado numa pasta temporária (0 avisos) e o projeto de testes compilou normalmente.
+  - `src/CamMicIndicator.Core/Overlay/PixelGeometry.cs`: `PixelPoint`, `PixelSize`, `PixelRect` (pixels físicos; `Center`, `CenteredOn`, `Contains`, `DistanceSquaredTo`) e `MonitorInfo(DeviceName, Bounds, WorkArea, DpiScale, IsPrimary)` com `ToPixels(dips)`.
+  - `src/CamMicIndicator.Core/Overlay/IconPlacement.cs`: `Locate` (posição salva se o monitor existe e o ponto está dentro dele; senão o padrão, canto superior direito da área de trabalho do monitor principal com margem de 16 DIPs), `Drop` (encaixe a 16 DIPs das bordas do `rcWork` do monitor sob o centro, mantido dentro da área de trabalho, centro relativo ao monitor), `FindMonitor`, `Snap`, `ClampInto`, `DefaultRect`; `IconLocation(Rect, IsDefault)`.
+  - `src/CamMicIndicator.Core/Overlay/DragGesture.cs`: clique × arraste pelo limiar do Windows (`MinimumHorizontal/VerticalDragDistance` em pixels do monitor atual) e ponto de pega guardado como fração do tamanho (o ícone acompanha o cursor sem pular quando o DPI muda); `DragGestureResult` (`None`, `Click`, `Drag`).
+  - `Settings/IconPosition.cs`: só a documentação (o X/Y salvo é o **centro** do ícone).
+  - App: `Win32Interop` ganhou `TryMoveWindow` (`SetWindowPos` com `SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE`), `TryGetWindowRect`, `TryGetCursorPosition`, `GetMonitors` (`EnumDisplayMonitors` com *callback* `UnmanagedCallersOnly`, `GetMonitorInfoW`, `GetDpiForMonitor`) e as constantes de `WM_DISPLAYCHANGE`/`WM_SETTINGCHANGE`/`SPI_SETWORKAREA`. `FloatingIndicatorWindow` recebe o `ISettingsService`; arrasta com captura do mouse e `SetWindowPos` (sem `DragMove`); grava a posição só ao soltar; reposiciona (coalescido no `Dispatcher`) em `SizeChanged`, `DpiChanged`, `WM_DISPLAYCHANGE` e mudança da área de trabalho, e antes de cada `Show`. O clique só é registrado no log até a ATV-14.
+- Com o app aberto (PID 46688), o App foi compilado numa pasta temporária (0 avisos); Core e testes compilaram normalmente.
+
+### ATV-12 (concluída no commit `fbe7365`)
+
+- Etapa 2 (15/12/2026): 639 testes (21 novos) aprovados em 3 execuções seguidas do agente principal (e 1 do subagente). Cobertura total de 99,7% das linhas e 100% dos branches (454/454); 100% em `IndicatorViewModel`. Testes manuais I1–I9 aprovados.
+- Capturas de cada estado para o PR (Definição de pronto): não há PR (o projeto não faz push); fica pendente.
+- Criado: `Overlay/IndicatorViewModel` (estado, apps, contador, pausa, visibilidade, `PulseRequested`), visual vetorial e pulso no `FloatingIndicatorWindow.xaml(.cs)`.
 
 ### ATV-11 (concluída no commit `53915d0`)
 
@@ -110,8 +116,9 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 | 09 | ✅ Concluída — `UsageStateAggregator` (*debounce* 300 ms/1 s, deduplicação por app, evento inicial); 500 testes no total | `5c974f1` |
 | 10 | ✅ Concluída — `SettingsService` (JSON, *clamp*, `.bak`, gravação atômica com *debounce*); 588 testes no total | `1165611` |
 | 11 | ✅ Concluída — janela de sobreposição sem foco, fora da barra e do Alt+Tab, *topmost* reafirmado a cada 5 s; J1–J7 aprovados; 618 testes no total | `53915d0` |
-| 12 | ✅ Concluída — estados visuais vetoriais (microfone, câmera, os dois, pausa), contador de apps, pulso de ~3 s; I1–I9 aprovados; 639 testes no total | "ATV-12: adiciona os estados visuais do ícone flutuante" |
-| 13–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
+| 12 | ✅ Concluída — estados visuais vetoriais (microfone, câmera, os dois, pausa), contador de apps, pulso de ~3 s; I1–I9 aprovados; 639 testes no total | `fbe7365` |
+| 13 | ✅ Concluída — arrastar sem foco, encaixe a 16 DIPs, centro salvo por monitor, restauração e DPI; D1–D8 aprovados; 750 testes no total | "ATV-13: adiciona arrastar e posição salva do ícone flutuante" |
+| 14–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
@@ -156,6 +163,9 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 15/12/2026 | ViewModels no Core com o CommunityToolkit.Mvvm (sem WPF), para serem testáveis; a janela só faz o *binding* | `IndicatorViewModel` |
 | 15/12/2026 | Pulso a cada transição com uso novo (inclusive o evento inicial e um segundo app com o ícone já visível), não só na saída de `Idle`; sem pulso com "Efeitos de animação" desligado | `IndicatorViewModel`, `FloatingIndicatorWindow` |
 | 15/12/2026 | Contador de apps = `AppId`s distintos entre os usos ativos, mostrado só quando > 1 | `IndicatorViewModel` |
+| 15/12/2026 | Posição salva = **centro** do ícone em pixels físicos, relativo ao canto do monitor: a largura (círculo ↔ pílula) e o DPI mudam o tamanho sem mover o centro, e o ícone encostado numa borda continua nela (fica sempre dentro da área de trabalho) | `IconPlacement`, `IconPosition` |
+| 15/12/2026 | Monitor salvo ausente ou ponto fora dele (na abertura ou com o app aberto) → posição padrão no monitor principal; o arquivo só muda num novo arraste | `IconPlacement.Locate` |
+| 15/12/2026 | `WM_DPICHANGED` fica com o WPF (aplica o retângulo sugerido); depois o `DpiChanged` reposiciona pelo centro salvo. Encaixe só ao soltar | `FloatingIndicatorWindow` |
 
 ## Pendências conhecidas
 

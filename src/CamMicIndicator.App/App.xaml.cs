@@ -53,7 +53,7 @@ public partial class App : Application
         _guard.CommandReceived += OnInstanceCommand;
         _log.Write("Running as the first instance.");
         LoadSettings();
-        _floatingIcon = new FloatingIndicatorWindow(_indicator, _log, TimeProvider.System);
+        _floatingIcon = new FloatingIndicatorWindow(_indicator, _settings!, _log, TimeProvider.System);
         StartDetection();
     }
 

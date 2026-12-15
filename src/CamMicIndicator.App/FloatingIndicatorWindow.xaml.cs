@@ -1,12 +1,15 @@
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 using CamMicIndicator.App.Interop;
 using CamMicIndicator.App.Resources;
 using CamMicIndicator.Core.Diagnostics;
 using CamMicIndicator.Core.Overlay;
+using CamMicIndicator.Core.Settings;
 using CamMicIndicator.Core.Threading;
 
 namespace CamMicIndicator.App;
@@ -16,31 +19,37 @@ namespace CamMicIndicator.App;
 /// styles are applied before the first show and clicks answer <c>WM_MOUSEACTIVATE</c> with <c>MA_NOACTIVATE</c>.
 /// While visible, the topmost position is refreshed every 5 s, because another topmost window can cover it. The look
 /// follows the <see cref="IndicatorViewModel"/> (ATV-12), and the window shows or hides itself with its state.
+/// The icon is dragged with the left button without being activated, snaps to the edges of the work area and its
+/// position is saved on drop (ATV-13); <see cref="IconPlacement"/> chooses the place again when the size, the DPI, the
+/// resolution, the monitors or the work area change.
 /// </summary>
 /// <remarks>Every member must be called on the UI thread.</remarks>
-[ExcludeFromCodeCoverage(Justification = "WPF window and Win32 messages; the rules are in IndicatorViewModel, OverlayWindowStyles, FloatingIconVisibility and RecurringAction.")]
+[ExcludeFromCodeCoverage(Justification = "WPF window and Win32 messages; the rules are in IndicatorViewModel, OverlayWindowStyles, FloatingIconVisibility, RecurringAction, IconPlacement and DragGesture.")]
 public partial class FloatingIndicatorWindow : Window
 {
     private static readonly TimeSpan TopmostRefreshInterval = TimeSpan.FromSeconds(5);
 
-    // Provisional distance from the top right corner of the work area, until the saved position (ATV-13).
-    private const double ScreenMargin = 16;
-
     private readonly IDebugLog _log;
     private readonly IndicatorViewModel _viewModel;
+    private readonly ISettingsService _settings;
     private readonly RecurringAction _topmostRefresh;
     private readonly Storyboard _pulse;
+    private DragGesture? _drag;
     private nint _handle;
     private bool _isClosed;
+    private bool _isPlacementQueued;
+    private bool? _lastPlacementWasDefault;
 
-    public FloatingIndicatorWindow(IndicatorViewModel viewModel, IDebugLog log, TimeProvider time)
+    public FloatingIndicatorWindow(IndicatorViewModel viewModel, ISettingsService settings, IDebugLog log, TimeProvider time)
     {
         ArgumentNullException.ThrowIfNull(viewModel);
+        ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(log);
         ArgumentNullException.ThrowIfNull(time);
 
         _log = log;
         _viewModel = viewModel;
+        _settings = settings;
         InitializeComponent();
         Title = Strings.FloatingIconTitle;
         DataContext = viewModel;
@@ -55,8 +64,12 @@ public partial class FloatingIndicatorWindow : Window
         _viewModel.PulseRequested += OnPulseRequested;
         SourceInitialized += OnSourceInitialized;
         SizeChanged += OnSizeChanged;
+        DpiChanged += OnDpiChanged;
+        MouseLeftButtonDown += OnMouseLeftButtonDown;
+        MouseMove += OnMouseMove;
+        MouseLeftButtonUp += OnMouseLeftButtonUp;
+        LostMouseCapture += OnLostMouseCapture;
         Closed += OnClosed;
-        PlaceAtDefaultPosition();
 
         // Creates the window handle now, so the overlay styles are in place before the first show.
         _ = new WindowInteropHelper(this).EnsureHandle();
@@ -74,6 +87,9 @@ public partial class FloatingIndicatorWindow : Window
             return;
         }
 
+        // Places the hidden window first, so it does not show up at the old place and then move.
+        UpdateLayout();
+        ApplyPlacement();
         Show();
         RefreshTopmost();
         _topmostRefresh.Start();
@@ -90,6 +106,7 @@ public partial class FloatingIndicatorWindow : Window
         }
 
         _pulse.Stop(this);
+        CancelDrag();
         Hide();
         _log.Write("Floating icon hidden.");
     }
@@ -140,16 +157,140 @@ public partial class FloatingIndicatorWindow : Window
         HwndSource.FromHwnd(_handle)?.AddHook(WndProc);
     }
 
-    private static nint WndProc(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)
+    private nint WndProc(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)
     {
-        if (msg != OverlayWindowStyles.MouseActivateMessage)
+        switch (msg)
         {
-            return 0;
+            case OverlayWindowStyles.MouseActivateMessage:
+                // The click still reaches the window (ATV-14), but the window under the focus keeps it.
+                handled = true;
+                return OverlayWindowStyles.MouseActivateNoActivate;
+
+            case Win32Interop.DisplayChangeMessage:
+                _log.Write("Display configuration changed; placing the floating icon again.");
+                QueuePlacement();
+                break;
+
+            case Win32Interop.SettingChangeMessage when wParam == Win32Interop.WorkAreaChangedSetting:
+                QueuePlacement();
+                break;
         }
 
-        // The click still reaches the window (ATV-14), but the window under the focus keeps it.
-        handled = true;
-        return OverlayWindowStyles.MouseActivateNoActivate;
+        // WM_DPICHANGED is left to WPF, which applies the rectangle suggested by Windows; DpiChanged places it again.
+        return 0;
+    }
+
+    // Left button down: a click (ATV-14) or the start of a drag, told apart by DragGesture. The window is moved by
+    // hand (SetWindowPos with SWP_NOACTIVATE), because DragMove would activate it.
+    private void OnMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        e.Handled = true;
+        if (!Win32Interop.TryGetCursorPosition(out var cursor, out var error)
+            || !Win32Interop.TryGetWindowRect(_handle, out var window, out error))
+        {
+            _log.Write($"Could not start dragging the floating icon (Win32 error {error}).");
+            return;
+        }
+
+        _drag ??= new DragGesture(DragThreshold());
+        _drag.Press(cursor, window);
+        CaptureMouse();
+    }
+
+    private void OnMouseMove(object sender, MouseEventArgs e)
+    {
+        if (_drag is not { IsPressed: true }
+            || !Win32Interop.TryGetCursorPosition(out var cursor, out _)
+            || !_drag.Move(cursor)
+            || !Win32Interop.TryGetWindowRect(_handle, out var window, out _))
+        {
+            return;
+        }
+
+        // The size of the window may have changed with the DPI of the monitor under it: the grab point follows it.
+        if (!Win32Interop.TryMoveWindow(_handle, _drag.TopLeftFor(cursor, window.Size), out var error))
+        {
+            _log.Write($"Could not move the floating icon (Win32 error {error}).");
+        }
+    }
+
+    private void OnMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (_drag is not { IsPressed: true })
+        {
+            return;
+        }
+
+        e.Handled = true;
+        // Release before giving the capture back: LostMouseCapture then finds the gesture already finished.
+        var result = _drag.Release();
+        ReleaseMouseCapture();
+        FinishGesture(result);
+    }
+
+    // The capture can be taken away (e.g. another window captures the mouse): a drag ends where the icon is.
+    private void OnLostMouseCapture(object sender, MouseEventArgs e)
+    {
+        if (_drag is { IsPressed: true })
+        {
+            FinishGesture(_drag.Release());
+        }
+    }
+
+    private void CancelDrag()
+    {
+        if (_drag is { IsPressed: true })
+        {
+            _ = _drag.Release();
+            ReleaseMouseCapture();
+        }
+    }
+
+    private void FinishGesture(DragGestureResult result)
+    {
+        if (result == DragGestureResult.Click)
+        {
+            // The panel and the menu arrive with ATV-14.
+            _log.Write("Floating icon clicked.");
+            return;
+        }
+
+        if (result == DragGestureResult.Drag)
+        {
+            SaveDroppedPosition();
+        }
+    }
+
+    // The settings file is written only here, on drop, never while dragging (SettingsService saves it a moment later).
+    private void SaveDroppedPosition()
+    {
+        if (!Win32Interop.TryGetWindowRect(_handle, out var window, out var error))
+        {
+            _log.Write($"Could not read where the floating icon was dropped (Win32 error {error}).");
+            return;
+        }
+
+        var position = IconPlacement.Drop(window, Win32Interop.GetMonitors());
+        if (position is null)
+        {
+            _log.Write("Floating icon dropped with no monitor found; position not saved.");
+            return;
+        }
+
+        if (position != _settings.Current.Position)
+        {
+            _settings.Update(s => s with { Position = position });
+            _log.Write($"Floating icon dropped on {position.Monitor} at ({position.X}, {position.Y}).");
+        }
+
+        ApplyPlacement();
+    }
+
+    // Threshold of Windows (SystemParameters.MinimumHorizontalDragDistance, in DIPs) in pixels of the current monitor.
+    private int DragThreshold()
+    {
+        var dips = Math.Max(SystemParameters.MinimumHorizontalDragDistance, SystemParameters.MinimumVerticalDragDistance);
+        return (int)Math.Ceiling(dips * VisualTreeHelper.GetDpi(this).DpiScaleX);
     }
 
     private void RefreshTopmost()
@@ -165,14 +306,86 @@ public partial class FloatingIndicatorWindow : Window
         }
     }
 
-    // The width changes between the circle and the pill: keeps the right edge in place.
-    private void OnSizeChanged(object? sender, SizeChangedEventArgs e) => PlaceAtDefaultPosition();
+    // The width changes between the circle and the pill, and the size changes with the DPI: the center stays.
+    private void OnSizeChanged(object? sender, SizeChangedEventArgs e) => QueuePlacement();
 
-    private void PlaceAtDefaultPosition()
+    // WPF has already applied the rectangle suggested by Windows; the saved center is applied again.
+    private void OnDpiChanged(object? sender, DpiChangedEventArgs e) => QueuePlacement();
+
+    // Several changes in a row (size, DPI, display) are placed once, after WPF finishes its own work on the window.
+    private void QueuePlacement()
     {
-        var workArea = SystemParameters.WorkArea;
-        Left = workArea.Right - ActualWidth - ScreenMargin;
-        Top = workArea.Top + ScreenMargin;
+        if (_isPlacementQueued || _isClosed)
+        {
+            return;
+        }
+
+        _isPlacementQueued = true;
+        Dispatcher.BeginInvoke(() =>
+        {
+            _isPlacementQueued = false;
+            ApplyPlacement();
+        });
+    }
+
+    /// <summary>
+    /// Moves the window to the saved position (or to the default one) with its current size. Nothing moves while the
+    /// icon is dragged: the cursor leads it until the drop.
+    /// </summary>
+    private void ApplyPlacement()
+    {
+        if (_isClosed || _drag is { IsPressed: true })
+        {
+            return;
+        }
+
+        if (!Win32Interop.TryGetWindowRect(_handle, out var window, out var error))
+        {
+            _log.Write($"Could not read the floating icon size (Win32 error {error}).");
+            return;
+        }
+
+        var saved = _settings.Current.Position;
+        if (IconPlacement.Locate(saved, Win32Interop.GetMonitors(), window.Size) is not { } location)
+        {
+            _log.Write("No monitor found to place the floating icon.");
+            return;
+        }
+
+        LogPlacementKind(saved, location.IsDefault);
+        if (location.Rect == window)
+        {
+            return;
+        }
+
+        var topLeft = new PixelPoint(location.Rect.Left, location.Rect.Top);
+        if (!Win32Interop.TryMoveWindow(_handle, topLeft, out error))
+        {
+            _log.Write($"Could not place the floating icon (Win32 error {error}).");
+        }
+    }
+
+    // Logs only when the choice between the saved and the default position changes, not on every placement.
+    private void LogPlacementKind(IconPosition? saved, bool isDefault)
+    {
+        if (_lastPlacementWasDefault == isDefault)
+        {
+            return;
+        }
+
+        _lastPlacementWasDefault = isDefault;
+        if (!isDefault)
+        {
+            _log.Write($"Floating icon placed at the saved position ({saved!.Monitor}, {saved.X}, {saved.Y}).");
+        }
+        else if (saved is null)
+        {
+            _log.Write("Floating icon placed at the default position.");
+        }
+        else
+        {
+            _log.Write($"Saved floating icon position ({saved.Monitor}, {saved.X}, {saved.Y}) is off screen; using the default position.");
+        }
     }
 
     private void OnClosed(object? sender, EventArgs e)
@@ -180,6 +393,7 @@ public partial class FloatingIndicatorWindow : Window
         _isClosed = true;
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.PulseRequested -= OnPulseRequested;
+        CancelDrag();
         _pulse.Stop(this);
         _topmostRefresh.Dispose();
     }

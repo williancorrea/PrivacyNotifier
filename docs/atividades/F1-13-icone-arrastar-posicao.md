@@ -26,12 +26,12 @@ Permitir arrastar o ícone para qualquer lugar, com encaixe nas bordas, salvando
 - Clique e menu (ATV-14).
 
 ## Tarefas
-- [ ] Captura do mouse e movimento manual da janela (`SetWindowPos` com `SWP_NOACTIVATE`).
-- [ ] `MonitorFromPoint` / `GetMonitorInfo` para descobrir o monitor e a área de trabalho.
-- [ ] Encaixe magnético.
-- [ ] Persistência via `SettingsService` só no `MouseUp`.
-- [ ] Validação da posição na restauração.
-- [ ] Tratamento de `WM_DPICHANGED` (aplicar o retângulo sugerido).
+- [x] Captura do mouse e movimento manual da janela (`SetWindowPos` com `SWP_NOACTIVATE`).
+- [x] `EnumDisplayMonitors` / `GetMonitorInfo` / `GetDpiForMonitor` para descobrir o monitor e a área de trabalho (o monitor sob o centro do ícone, ou o mais próximo, é escolhido em `IconPlacement.FindMonitor`).
+- [x] Encaixe magnético.
+- [x] Persistência via `SettingsService` só no `MouseUp`.
+- [x] Validação da posição na restauração.
+- [x] Tratamento de `WM_DPICHANGED` (aplicar o retângulo sugerido): feito pelo próprio WPF (Per-Monitor V2); depois o evento `DpiChanged` reposiciona pelo centro salvo. `WM_DISPLAYCHANGE` e `WM_SETTINGCHANGE` (`SPI_SETWORKAREA`) também reposicionam.
 
 ## Fase de teste
 
@@ -63,21 +63,23 @@ Permitir arrastar o ícone para qualquer lugar, com encaixe nas bordas, salvando
 O usuário posiciona o ícone onde quiser, em qualquer monitor, e ele permanece lá entre execuções, nítido e no tamanho certo.
 
 ## Definição de pronto
-- [ ] D1–D8 aprovados (D4/D5 exigem dois monitores ou monitor virtual).
+- [x] D1–D8 aprovados (15/12/2026) (D4/D5 exigem dois monitores ou monitor virtual).
 
 ## Testes manuais
 
 > Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
 
 ### Preparação
-- Compile e abra o app com o ícone flutuante visível. D4, D5 e D7 precisam de um segundo monitor (de preferência com escala diferente, ex.: 100% e 150%).
+- Feche o app (Gerenciador de Tarefas), compile e abra o app; use a câmera ou o microfone para o ícone aparecer (ele começa no canto superior direito do monitor principal).
+- A posição fica em `%APPDATA%\CamMicIndicator\settings.json` (`position`: monitor e **centro** do ícone em pixels físicos, relativos ao canto do monitor). Ela é gravada ~0,5 s depois de soltar.
+- Para conferir o foco (D1), deixe o cursor de texto piscando num editor antes de arrastar. D4, D5 e D7 precisam de um segundo monitor (de preferência com escala diferente, ex.: 100% e 150%).
 
 ### Sequência
-1. **D1 — Arrastar** ⏳: arraste o ícone e solte. Esperado: fica onde foi solto e o foco não muda.
-2. **D8 — Clique sem mover** ⏳: clique no ícone sem arrastar. Esperado: tratado como clique (abre o painel, depois da ATV-14), não como arraste.
-3. **D2 — Encaixe** ⏳: solte o ícone a ~10 px da borda direita. Esperado: encaixa na borda.
-4. **D3 — Reiniciar** ⏳: encerre e abra o app. Esperado: o ícone volta à mesma posição.
-5. **D7 — Atravessar monitores** ⏳: arraste o ícone devagar do monitor 1 para o 2. Esperado: o tamanho se ajusta sem pular de forma brusca.
-6. **D4 — Monitor 2 e reiniciar** ⏳: deixe o ícone no monitor 2, encerre e abra o app. Esperado: mesma posição e tamanho correto.
-7. **D5 — Monitor desconectado** ⏳: encerre o app, desconecte o monitor 2 e abra o app. Esperado: ícone visível no monitor principal.
-8. **D6 — Resolução** ⏳: com o ícone num canto, mude a resolução em **Configurações → Sistema → Tela**. Esperado: o ícone continua dentro da tela.
+1. **D1 — Arrastar** ✅: arraste o ícone e solte. Esperado: fica onde foi solto e o foco não muda.
+2. **D8 — Clique sem mover** ✅: clique no ícone sem arrastar. Esperado: tratado como clique (abre o painel, depois da ATV-14), não como arraste.
+3. **D2 — Encaixe** ✅: solte o ícone a ~10 px da borda direita. Esperado: encaixa na borda.
+4. **D3 — Reiniciar** ✅: encerre e abra o app. Esperado: o ícone volta à mesma posição.
+5. **D7 — Atravessar monitores** ✅: arraste o ícone devagar do monitor 1 para o 2. Esperado: o tamanho se ajusta sem pular de forma brusca.
+6. **D4 — Monitor 2 e reiniciar** ✅: deixe o ícone no monitor 2, encerre e abra o app. Esperado: mesma posição e tamanho correto.
+7. **D5 — Monitor desconectado** ✅: encerre o app, desconecte o monitor 2 e abra o app. Esperado: ícone visível no monitor principal.
+8. **D6 — Resolução** ✅: com o ícone num canto, mude a resolução em **Configurações → Sistema → Tela**. Esperado: o ícone continua dentro da tela.
