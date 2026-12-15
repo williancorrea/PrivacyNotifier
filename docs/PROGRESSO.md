@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 15/12/2026 (ATV-13, Etapa 2).
+Última atualização: 15/12/2026 (ATV-15, Etapa 2).
 
 ## Como retomar
 
@@ -16,18 +16,22 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-13 — Ícone flutuante: arrastar, salvar posição, multimonitor e DPI** — Etapas 1 e 2 concluídas; testes manuais D1–D8 aprovados (15/12/2026). Falta o commit.
+**ATV-15 — Ícone e menu da bandeja** — Etapas 1 e 2 concluídas; testes manuais B1–B3 e B5–B7 aprovados (15/12/2026; B4 adiado para a ATV-16). Falta o commit.
 
-- Próximo passo: commit "ATV-13: adiciona arrastar e posição salva do ícone flutuante" (com a confirmação do usuário); depois, escolher a próxima atividade (14, 15, 16 e 17 têm as dependências prontas).
-- Etapa 2 (15/12/2026): 750 testes (111 novos) aprovados em 1 execução do subagente e 3 do agente principal. Cobertura total de 99,7% das linhas e 100% dos branches (504/504); 100% em `PixelRect`, `MonitorInfo`, `IconPlacement`, `IconLocation` e `DragGesture`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
-- Testes criados: `Overlay/PixelGeometryTests`, `MonitorInfoTests`, `IconPlacementTests` (`Locate`, `DefaultRect`, `Drop`, `FindMonitor`, `Snap`, `ClampInto`, ida e volta `Drop` → `Locate`, monitor com origem negativa, DPI 150%) e `DragGestureTests` (limiar, clique × arraste, `Release`, fração da pega com mudança de tamanho).
+- Próximo passo: commit "ATV-15: adiciona o ícone e o menu da bandeja" (com a confirmação do usuário); depois, escolher a próxima atividade (14, 16 e 17 têm as dependências prontas).
+- Etapa 2 (15/12/2026): 778 testes (28 novos) aprovados em 1 execução do subagente e 3 do agente principal. Cobertura total de 99,7% das linhas e 100% dos branches (526/526); 100% em `TrayToolTip` e `TrayIconViewModel`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Tray/TrayToolTipTests` (linhas por dispositivo, câmera primeiro, nomes sem repetição, pausa, corte em 127 com reticências e par substituto) e `Tray/TrayIconViewModelTests` (`IconKind` por estado, notificações, `IsPaused`, `ExitCommand`), e o dublê `FakeTrayTexts`.
 - Criado/alterado na Etapa 1:
-  - `src/CamMicIndicator.Core/Overlay/PixelGeometry.cs`: `PixelPoint`, `PixelSize`, `PixelRect` (pixels físicos; `Center`, `CenteredOn`, `Contains`, `DistanceSquaredTo`) e `MonitorInfo(DeviceName, Bounds, WorkArea, DpiScale, IsPrimary)` com `ToPixels(dips)`.
-  - `src/CamMicIndicator.Core/Overlay/IconPlacement.cs`: `Locate` (posição salva se o monitor existe e o ponto está dentro dele; senão o padrão, canto superior direito da área de trabalho do monitor principal com margem de 16 DIPs), `Drop` (encaixe a 16 DIPs das bordas do `rcWork` do monitor sob o centro, mantido dentro da área de trabalho, centro relativo ao monitor), `FindMonitor`, `Snap`, `ClampInto`, `DefaultRect`; `IconLocation(Rect, IsDefault)`.
-  - `src/CamMicIndicator.Core/Overlay/DragGesture.cs`: clique × arraste pelo limiar do Windows (`MinimumHorizontal/VerticalDragDistance` em pixels do monitor atual) e ponto de pega guardado como fração do tamanho (o ícone acompanha o cursor sem pular quando o DPI muda); `DragGestureResult` (`None`, `Click`, `Drag`).
-  - `Settings/IconPosition.cs`: só a documentação (o X/Y salvo é o **centro** do ícone).
-  - App: `Win32Interop` ganhou `TryMoveWindow` (`SetWindowPos` com `SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE`), `TryGetWindowRect`, `TryGetCursorPosition`, `GetMonitors` (`EnumDisplayMonitors` com *callback* `UnmanagedCallersOnly`, `GetMonitorInfoW`, `GetDpiForMonitor`) e as constantes de `WM_DISPLAYCHANGE`/`WM_SETTINGCHANGE`/`SPI_SETWORKAREA`. `FloatingIndicatorWindow` recebe o `ISettingsService`; arrasta com captura do mouse e `SetWindowPos` (sem `DragMove`); grava a posição só ao soltar; reposiciona (coalescido no `Dispatcher`) em `SizeChanged`, `DpiChanged`, `WM_DISPLAYCHANGE` e mudança da área de trabalho, e antes de cada `Show`. O clique só é registrado no log até a ATV-14.
-- Com o app aberto (PID 46688), o App foi compilado numa pasta temporária (0 avisos); Core e testes compilaram normalmente.
+  - `src/CamMicIndicator.Core/Tray/`: `ITrayTexts` (textos do tooltip, implementados no App), `TrayToolTip.Build` (uma linha por dispositivo, câmera primeiro, nomes sem repetição na ordem dos usos; "nada em uso" quando não há; linha de pausa; corte em 127 caracteres com reticências, sem partir par substituto) e `TrayIconViewModel` (`State`, `IconKind` `Idle`/`Active`, `ToolTipText`, `IsPaused`, `ExitCommand` → `ExitRequested`, `Apply`).
+  - App: pacote `H.NotifyIcon.Wpf` 2.4.1; `TrayIconHost` (`TaskbarIcon` criado com `ForceCreate(enablesEfficiencyMode: false)`, menu Pausar notificações / Iniciar com o Windows (desabilitado) / Configurações (desabilitado) / Sair, ícone pelo tamanho `SM_CXSMICON`, `Dispose` remove o ícone); `TrayTexts`; textos `Tray*` no `Strings.resx`; `Win32Interop.GetSmallIconSize`; ícones `Assets/tray-idle.ico` e `Assets/tray-active.ico` (gerados por `tools/TrayIcons/make_tray_icons.py`, com Pillow); `App.xaml.cs` cria a bandeja antes da detecção, repassa as transições a ela, liga a pausa à marca do ícone flutuante e fecha o app pelo "Sair".
+- 1ª rodada dos testes manuais (15/12/2026): o app caiu ao voltar a "nada em uso" (`ObjectDisposedException` em `Icon`): o H.NotifyIcon libera o `Icon` anterior a cada troca. Corrigido: o `TrayIconHost` guarda os ícones como modelos e entrega uma cópia (`Clone`) a cada troca. No reteste (2ª rodada), o app não caiu mais e B1, B2, B5, B6 e B7 passaram. Na primeira gravação o ícone levou ~4 s para aparecer: pelo log, a sessão WASAPI do Gravador só ficou ativa nesse momento (o app mostrou o ícone 410 ms depois de vê-la). O atraso é do Gravador abrindo o microfone sem fio (G435), não da detecção.
+- B3: a marca de pausa ficou longe do círculo. A janela tinha 136×40 px em vez de 40×40: o WPF aplica ao `SizeToContent` o tamanho mínimo de arraste que o Windows dá a toda janela (`SM_CXMINTRACK`). Tratar `WM_GETMINMAXINFO` num *hook* do `HwndSource` não bastou (3ª rodada: continuava 136 px): o WPF copia o `ptMinTrackSize` no próprio procedimento de janela, antes dos *hooks*, e guarda o valor desde a criação da janela. Correção: `Win32Interop.TryRemoveMinimumTrackSize` põe um *subclass* nativo (`GWLP_WNDPROC`) na frente do WPF, que troca o `ptMinTrackSize` por 1×1 antes de o WPF ler, e faz um redimensionamento 1×1 antes do primeiro `Show` para o WPF reler o valor; o *subclass* se retira no `WM_NCDESTROY`. Medido pelo agente: a janela oculta passou de 136×40 para 1×1 (o tamanho final, com o ícone visível, fica para o reteste). Isso também afeta o encaixe nas bordas e a posição do contador (ATV-12/13), que usavam a janela larga; a conferir no reteste.
+- `dotnet build` da solução: 0 avisos, 0 erros. O app abriu e ficou de pé por 5 s (teste rápido do agente; depois foi finalizado).
+
+### ATV-13 (concluída no commit `baeac68`)
+
+- Etapa 2 (15/12/2026): 750 testes (111 novos); cobertura total de 99,7% das linhas e 100% dos branches (504/504). Testes manuais D1–D8 aprovados.
+- Criado: `Overlay/PixelGeometry` (`PixelPoint`, `PixelSize`, `PixelRect`, `MonitorInfo`), `IconPlacement`, `DragGesture`; arrastar, posição salva, multimonitor e DPI no `FloatingIndicatorWindow`.
 
 ### ATV-12 (concluída no commit `fbe7365`)
 
@@ -117,8 +121,10 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 | 10 | ✅ Concluída — `SettingsService` (JSON, *clamp*, `.bak`, gravação atômica com *debounce*); 588 testes no total | `1165611` |
 | 11 | ✅ Concluída — janela de sobreposição sem foco, fora da barra e do Alt+Tab, *topmost* reafirmado a cada 5 s; J1–J7 aprovados; 618 testes no total | `53915d0` |
 | 12 | ✅ Concluída — estados visuais vetoriais (microfone, câmera, os dois, pausa), contador de apps, pulso de ~3 s; I1–I9 aprovados; 639 testes no total | `fbe7365` |
-| 13 | ✅ Concluída — arrastar sem foco, encaixe a 16 DIPs, centro salvo por monitor, restauração e DPI; D1–D8 aprovados; 750 testes no total | "ATV-13: adiciona arrastar e posição salva do ícone flutuante" |
-| 14–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
+| 13 | ✅ Concluída — arrastar sem foco, encaixe a 16 DIPs, centro salvo por monitor, restauração e DPI; D1–D8 aprovados; 750 testes no total | `baeac68` |
+| 14 | ⏳ Pendente | — |
+| 15 | ✅ Concluída — bandeja com H.NotifyIcon (ícone por estado, tooltip, pausa em memória, Sair); B1–B3, B5–B7 aprovados (B4 na ATV-16); 778 testes no total | "ATV-15: adiciona o ícone e o menu da bandeja" |
+| 16–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
@@ -166,6 +172,11 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 15/12/2026 | Posição salva = **centro** do ícone em pixels físicos, relativo ao canto do monitor: a largura (círculo ↔ pílula) e o DPI mudam o tamanho sem mover o centro, e o ícone encostado numa borda continua nela (fica sempre dentro da área de trabalho) | `IconPlacement`, `IconPosition` |
 | 15/12/2026 | Monitor salvo ausente ou ponto fora dele (na abertura ou com o app aberto) → posição padrão no monitor principal; o arquivo só muda num novo arraste | `IconPlacement.Locate` |
 | 15/12/2026 | `WM_DPICHANGED` fica com o WPF (aplica o retângulo sugerido); depois o `DpiChanged` reposiciona pelo centro salvo. Encaixe só ao soltar | `FloatingIndicatorWindow` |
+| 15/12/2026 | "Pausar notificações" só em memória (cada abertura começa com as notificações ligadas); afeta só os toasts e desenha a marca de pausa no ícone flutuante | `TrayIconViewModel` |
+| 15/12/2026 | Bandeja: "Iniciar com o Windows" desabilitado até a ATV-16 (nunca mostrar um estado diferente do registro) e "Configurações" desabilitado até a ATV-19 | `TrayIconHost` |
+| 15/12/2026 | Ícone da bandeja criado com o *efficiency mode* desligado (ele baixaria a prioridade do processo inteiro, inclusive a detecção) | `TrayIconHost` |
+| 15/12/2026 | O H.NotifyIcon libera o `Icon` anterior quando a propriedade muda: entregar sempre uma cópia, nunca o mesmo objeto duas vezes | `TrayIconHost` |
+| 15/12/2026 | Ícone flutuante sem tamanho mínimo de arraste: *subclass* nativo na frente do WPF troca o `ptMinTrackSize` por 1×1 (um *hook* do `HwndSource` chega tarde); sem isso a janela não fica menor que 136 px de largura | `Win32Interop.TryRemoveMinimumTrackSize` |
 
 ## Pendências conhecidas
 
@@ -173,9 +184,10 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 - `SingleInstanceGuardTests.Given_ClientClosesWithoutWriting_When_Received_Then_EmptyCommandIsIgnored` estourou o *timeout* de 5 s uma vez (máquina carregada, logo depois do build); possível teste instável.
 - `SingleInstanceGuard`: o `catch (AggregateException)` do `WaitForListener` não é coberto por testes (sem forma determinística de provocar).
 - `HKCU\Software\CamMicIndicatorTests\PocDetection` é deixada pelos testes da `tools/PocDetection.Tests`; os testes do produto limpam as próprias subchaves.
-- Até a ATV-15 (bandeja), o app só fecha pelo Gerenciador de Tarefas.
+- ATV-15, B4 ("Iniciar com o Windows" na bandeja) fica para a ATV-16; o B3 é refeito com os toasts na ATV-17.
 - O teste de integração do C7 termina sem verificar nada quando o Media Foundation não está disponível (ex.: Windows Server do CI); na máquina de desenvolvimento ele roda os 100 ciclos.
 - Com o app aberto, o `dotnet build` em Debug falha ao copiar o `CamMicIndicator.Core.dll` para o `bin` do App (arquivo em uso); feche o app antes de compilar.
 - `Stop()`/`Dispose()` do provedor propagam a exceção de um *handler* do `UsageChanged` (o *callback* do Media Foundation registra e segue); o `Dispose()` libera a fonte mesmo assim.
+- Primeira gravação do Gravador de Som depois de abri-lo: o ícone aparece ~4 s depois do clique em gravar (as seguintes são instantâneas). O log mostra que a sessão WASAPI só fica ativa nesse momento e o app reage em ~400 ms; provável demora do Gravador/headset sem fio (G435) ao abrir o microfone. Revisar no fim do MVP (ATV-18), por exemplo comparando com um microfone com fio e com o indicador do próprio Windows (pedido do usuário, 15/12/2026).
 - ATV-06, W5 (conectar e desconectar o microfone USB durante o uso) adiado pelo usuário; dá para fazer com o receptor USB do G435.
 - Nome do produto "CamMic Indicator" é provisório (centralizado em `AppConstants`).

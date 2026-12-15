@@ -155,6 +155,16 @@ public partial class FloatingIndicatorWindow : Window
         }
 
         HwndSource.FromHwnd(_handle)?.AddHook(WndProc);
+
+        // Windows gives every window a minimum track size (136x39 px at 100%) and WPF applies it even to SizeToContent,
+        // which made the window wider than the icon and pushed the badges away from the circle.
+        if (!Win32Interop.TryRemoveMinimumTrackSize(_handle, out error))
+        {
+            _log.Write($"Could not remove the minimum size of the floating icon window (Win32 error {error}).");
+        }
+
+        // A resize that WPF did not start can turn SizeToContent off; the icon always fits its content.
+        SizeToContent = SizeToContent.WidthAndHeight;
     }
 
     private nint WndProc(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)

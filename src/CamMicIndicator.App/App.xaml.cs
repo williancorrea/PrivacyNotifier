@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Windows;
 using CamMicIndicator.Core;
@@ -10,12 +11,12 @@ using CamMicIndicator.Core.Overlay;
 using CamMicIndicator.Core.Platform;
 using CamMicIndicator.Core.Settings;
 using CamMicIndicator.Core.Startup;
+using CamMicIndicator.Core.Tray;
 
 namespace CamMicIndicator.App;
 
 /// <summary>
-/// Entry point: single instance, arguments, debug log, camera and microphone detection and the floating icon. The tray
-/// comes in the next activities.
+/// Entry point: single instance, arguments, debug log, camera and microphone detection, the floating icon and the tray.
 /// </summary>
 [ExcludeFromCodeCoverage(Justification = "WPF application shell; the startup logic lives in Core (AppArguments, SingleInstanceGuard).")]
 public partial class App : Application
@@ -30,6 +31,8 @@ public partial class App : Application
     private SettingsService? _settings;
     private readonly IndicatorViewModel _indicator = new();
     private FloatingIndicatorWindow? _floatingIcon;
+    private TrayIconViewModel? _trayViewModel;
+    private TrayIconHost? _tray;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -54,6 +57,7 @@ public partial class App : Application
         _log.Write("Running as the first instance.");
         LoadSettings();
         _floatingIcon = new FloatingIndicatorWindow(_indicator, _settings!, _log, TimeProvider.System);
+        CreateTray();
         StartDetection();
     }
 
@@ -66,6 +70,14 @@ public partial class App : Application
             _aggregator.Dispose();
         }
 
+        if (_trayViewModel is not null)
+        {
+            _trayViewModel.ExitRequested -= OnExitRequested;
+            _trayViewModel.PropertyChanged -= OnTrayPropertyChanged;
+        }
+
+        // Removes the tray icon, so no ghost icon stays in the notification area.
+        _tray?.Dispose();
         _floatingIcon?.Close();
         _microphone?.Dispose();
         _camera?.Dispose();
@@ -110,8 +122,8 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Starts the camera and microphone detection through the aggregator. The floating icon shows up while something is
-    /// in use; the tray (ATV-15) and the notifications (ATV-17) subscribe to the same transitions later.
+    /// Starts the camera and microphone detection through the aggregator. The floating icon and the tray follow its
+    /// transitions; the notifications (ATV-17) subscribe to the same transitions later.
     /// </summary>
     private void StartDetection()
     {
@@ -148,9 +160,41 @@ public partial class App : Application
         _aggregator.Start();
     }
 
-    // Raised on a background thread (IUsageStateAggregator); the view model is bound on the UI thread.
+    /// <summary>
+    /// The tray icon and its menu (ATV-15). "Pausar notificações" (pause notifications) stays only in memory and also
+    /// draws the pause mark on the floating icon; the toasts (ATV-17) will read it from the tray view model.
+    /// </summary>
+    private void CreateTray()
+    {
+        _trayViewModel = new TrayIconViewModel(new TrayTexts());
+        _trayViewModel.ExitRequested += OnExitRequested;
+        _trayViewModel.PropertyChanged += OnTrayPropertyChanged;
+        _tray = new TrayIconHost(_trayViewModel, _log);
+    }
+
+    private void OnTrayPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(TrayIconViewModel.IsPaused))
+        {
+            _indicator.IsPaused = _trayViewModel!.IsPaused;
+            _log.Write($"Notifications paused={_indicator.IsPaused}.");
+        }
+    }
+
+    // "Sair" (Exit): OnExit stops the detection, writes the pending settings and removes the tray icon.
+    private void OnExitRequested(object? sender, EventArgs e)
+    {
+        _log.Write("Exit requested from the tray.");
+        Shutdown();
+    }
+
+    // Raised on a background thread (IUsageStateAggregator); the view models are bound on the UI thread.
     private void OnUsageStateChanged(object? sender, UsageStateChangedEventArgs e) =>
-        Dispatcher.BeginInvoke(() => _indicator.Apply(e));
+        Dispatcher.BeginInvoke(() =>
+        {
+            _indicator.Apply(e);
+            _trayViewModel?.Apply(e);
+        });
 
     private void OnInstanceCommand(InstanceCommand command) =>
         Dispatcher.BeginInvoke(() => HandleInstanceCommand(command));

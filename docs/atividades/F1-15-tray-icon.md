@@ -28,12 +28,13 @@ Dar ao app uma presença permanente na bandeja do sistema, com menu para as aç�
 **Fora**
 
 ## Tarefas
-- [ ] Integrar H.NotifyIcon.Wpf e criar `TrayIconViewModel`.
-- [ ] Ícones `.ico` multirresolução (16, 20, 24, 32 px) para os estados.
-- [ ] Ligar "Pausar notificações" ao `NotificationService` (estado só em memória ou persistido — decidir e documentar).
-- [ ] Ligar "Iniciar com o Windows" ao `StartupService`, refletindo o estado **real**.
-- [ ] Tratar `TaskbarCreated`.
-- [ ] Encerramento limpo em "Sair" (parar provedores, salvar configurações, `Dispose` do ícone).
+- [x] Integrar H.NotifyIcon.Wpf e criar `TrayIconViewModel`.
+- [x] Ícones `.ico` multirresolução (16, 20, 24, 32 px) para os estados (`tools/TrayIcons/make_tray_icons.py`).
+- [x] "Pausar notificações": estado **só em memória** (decisão de 15/12/2026; cada abertura do app começa com as notificações ligadas). Fica no `TrayIconViewModel.IsPaused` e também desenha a marca de pausa no ícone flutuante; o `NotificationService` (ATV-17) vai lê-lo.
+- [ ] Ligar "Iniciar com o Windows" ao `StartupService`, refletindo o estado **real** — o item fica **desabilitado** até a ATV-16 (decisão de 15/12/2026).
+- [x] Tratar `TaskbarCreated` (o H.NotifyIcon recria o ícone sozinho).
+- [x] Encerramento limpo em "Sair" (parar provedores, salvar configurações, `Dispose` do ícone).
+- "Configurações" fica desabilitado até a ATV-19.
 
 ## Fase de teste
 
@@ -63,7 +64,7 @@ Dar ao app uma presença permanente na bandeja do sistema, com menu para as aç�
 Bandeja funcional, com o estado de uso visível e acesso às ações principais do MVP, sincronizada com o registro de inicialização.
 
 ## Definição de pronto
-- [ ] B1–B7 aprovados.
+- [ ] B1–B7 aprovados (B1–B3 e B5–B7 ✅; B4 fica para a ATV-16).
 
 ## Testes manuais
 
@@ -73,10 +74,10 @@ Bandeja funcional, com o estado de uso visível e acesso às ações principais 
 - Compile o app. Abra o Editor do Registro (`regedit`) em `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` para o B4.
 
 ### Sequência
-1. **B1 — Ícone na bandeja** ⏳: abra o app. Esperado: o ícone aparece na bandeja (talvez dentro da seta `^` de ícones ocultos).
-2. **B2 — Uso da câmera** ⏳: abra o app Câmera. Esperado: o ícone da bandeja muda e o tooltip mostra o app. Feche a Câmera.
-3. **B3 — Pausar notificações** ⏳: no menu da bandeja, marque **Pausar notificações** e grave no Gravador de Som. Esperado: nenhum toast, mas o ícone flutuante aparece. Desmarque ao final.
-4. **B4 — Iniciar com o Windows** ⏳: desmarque **Iniciar com o Windows** e atualize o `regedit` (`F5`); depois marque de novo. Esperado: o valor `CamMicIndicator` some e volta.
-5. **B5 — Reiniciar o Explorer** ⏳: no Gerenciador de Tarefas, clique com o botão direito em **Windows Explorer** → **Reiniciar**. Esperado: o ícone volta à bandeja.
-6. **B7 — Tema** ⏳: em **Configurações → Personalização → Cores**, alterne entre claro e escuro. Esperado: o ícone fica visível nos dois.
-7. **B6 — Sair** ⏳: menu da bandeja → **Sair**. Esperado: o processo termina e nenhum ícone fantasma fica na bandeja (passe o mouse sobre ela).
+1. **B1 — Ícone na bandeja** ✅: abra o app. Esperado: o ícone aparece na bandeja (talvez dentro da seta `^` de ícones ocultos).
+2. **B2 — Uso da câmera** ✅: abra o app Câmera. Esperado: o ícone da bandeja muda e o tooltip mostra o app. Feche a Câmera.
+3. **B3 — Pausar notificações** ✅ (1ª rodada ❌: marca de pausa longe do círculo, janela com 136 px de largura; corrigido e aprovado no reteste; toasts refeitos na ATV-17): no menu da bandeja, marque **Pausar notificações** e grave no Gravador de Som. Esperado: nenhum toast, mas o ícone flutuante aparece (com a marca de pausa) e o tooltip da bandeja ganha a linha "Notificações pausadas". Desmarque ao final. Os toasts só chegam na ATV-17; lá o B3 é refeito.
+4. **B4 — Iniciar com o Windows** ⏳ (adiado para a ATV-16: até lá o item aparece desabilitado): desmarque **Iniciar com o Windows** e atualize o `regedit` (`F5`); depois marque de novo. Esperado: o valor `CamMicIndicator` some e volta.
+5. **B5 — Reiniciar o Explorer** ✅: no Gerenciador de Tarefas, clique com o botão direito em **Windows Explorer** → **Reiniciar**. Esperado: o ícone volta à bandeja.
+6. **B7 — Tema** ✅: em **Configurações → Personalização → Cores**, alterne entre claro e escuro. Esperado: o ícone fica visível nos dois.
+7. **B6 — Sair** ✅: menu da bandeja → **Sair**. Esperado: o processo termina e nenhum ícone fantasma fica na bandeja (passe o mouse sobre ela).

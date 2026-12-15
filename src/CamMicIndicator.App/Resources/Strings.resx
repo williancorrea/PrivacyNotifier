@@ -28,4 +28,36 @@
     <value>Indicador de câmera e microfone</value>
     <comment>Accessible name of the floating icon window (it has no title bar and is not listed in the taskbar or Alt+Tab).</comment>
   </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — nada em uso</value>
+    <comment>Tray tooltip when nothing is in use; {0} is the product name.</comment>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Câmera: {0}</value>
+    <comment>Tray tooltip line with the apps using the camera; {0} is the comma-separated list of app names.</comment>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Microfone: {0}</value>
+    <comment>Tray tooltip line with the apps using the microphone; {0} is the comma-separated list of app names.</comment>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Notificações pausadas</value>
+    <comment>Tray tooltip line while the notifications are paused.</comment>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Pausar notificações</value>
+    <comment>Checkable tray menu item: pauses only the toasts, never the floating icon.</comment>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Iniciar com o Windows</value>
+    <comment>Checkable tray menu item: starts the app at logon.</comment>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Configurações</value>
+    <comment>Tray menu item that opens the settings window.</comment>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Sair</value>
+    <comment>Tray menu item that closes the app.</comment>
+  </data>
 </root>

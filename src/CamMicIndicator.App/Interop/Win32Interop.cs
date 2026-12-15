@@ -34,6 +34,19 @@ internal static partial class Win32Interop
     private const int MonitorDpiEffective = 0; // MDT_EFFECTIVE_DPI
     private const double DefaultDpi = 96;
 
+    private const int GetMinMaxInfoMessage = 0x0024; // WM_GETMINMAXINFO
+    private const int NonClientDestroyMessage = 0x0082; // WM_NCDESTROY
+    private const int WindowProcIndex = -4; // GWLP_WNDPROC
+
+    // Window procedure of WPF that the subclass of TryRemoveMinimumTrackSize forwards to.
+    private static nint s_previousWindowProc;
+
+    // MINMAXINFO: ptReserved, ptMaxSize and ptMaxPosition (3 POINTs of 8 bytes) come before ptMinTrackSize.
+    private const int MinTrackSizeOffset = 24;
+
+    private const int SmallIconWidthMetric = 49; // SM_CXSMICON
+    private const int DefaultSmallIconSize = 16;
+
     /// <summary>
     /// Adds the overlay extended styles (<see cref="OverlayWindowStyles.ToOverlay"/>). Returns false with the Win32
     /// error when the styles could not be read or written.
@@ -163,6 +176,72 @@ internal static partial class Win32Interop
             : SetWindowLong(window, OverlayWindowStyles.ExtendedStyleIndex, unchecked((int)style));
         error = previous == 0 ? Marshal.GetLastPInvokeError() : 0;
     }
+
+    /// <summary>
+    /// Lets the window be smaller than the minimum track size of Windows, so SizeToContent fits the content. WPF copies
+    /// <c>MINMAXINFO.ptMinTrackSize</c> into its own limits in its window procedure, and its message hooks run too late,
+    /// so a native subclass placed in front of the WPF procedure sets it to 1x1 px before WPF reads it. A 1x1 resize then
+    /// makes WPF read the new value before the first layout; WPF sizes the window to its content again afterwards.
+    /// Only one window can use it (the floating icon); the subclass removes itself on <c>WM_NCDESTROY</c>.
+    /// </summary>
+    public static unsafe bool TryRemoveMinimumTrackSize(nint window, out int error)
+    {
+        if (s_previousWindowProc != 0)
+        {
+            throw new InvalidOperationException("The minimum track size is already removed from another window.");
+        }
+
+        delegate* unmanaged<nint, uint, nint, nint, nint> procedure = &NoMinimumTrackSizeProc;
+        Marshal.SetLastPInvokeError(0);
+        s_previousWindowProc = SetWindowProc(window, (nint)procedure);
+        if (s_previousWindowProc == 0)
+        {
+            error = Marshal.GetLastPInvokeError();
+            return false;
+        }
+
+        var done = SetWindowPos(window, 0, 0, 0, 1, 1, SwpNoMove | SwpNoZOrder | SwpNoActivate);
+        error = done ? 0 : Marshal.GetLastPInvokeError();
+        return done;
+    }
+
+    [UnmanagedCallersOnly]
+    private static nint NoMinimumTrackSizeProc(nint hWnd, uint msg, nint wParam, nint lParam)
+    {
+        var previous = s_previousWindowProc;
+        if (msg == GetMinMaxInfoMessage)
+        {
+            Marshal.WriteInt32(lParam, MinTrackSizeOffset, 1);
+            Marshal.WriteInt32(lParam, MinTrackSizeOffset + sizeof(int), 1);
+        }
+        else if (msg == NonClientDestroyMessage)
+        {
+            // Puts the WPF procedure back before the window goes away.
+            SetWindowProc(hWnd, previous);
+            s_previousWindowProc = 0;
+        }
+
+        return CallWindowProc(previous, hWnd, msg, wParam, lParam);
+    }
+
+    private static nint SetWindowProc(nint window, nint procedure) => Environment.Is64BitProcess
+        ? SetWindowLongPtr(window, WindowProcIndex, procedure)
+        : SetWindowLong(window, WindowProcIndex, (int)procedure);
+
+    [LibraryImport(User32, EntryPoint = "CallWindowProcW")]
+    private static partial nint CallWindowProc(nint lpPrevWndFunc, nint hWnd, uint msg, nint wParam, nint lParam);
+
+    /// <summary>
+    /// Small icon size of the system DPI (<c>SM_CXSMICON</c>), in pixels: the size the shell uses for the tray icons.
+    /// </summary>
+    public static int GetSmallIconSize()
+    {
+        var size = GetSystemMetrics(SmallIconWidthMetric);
+        return size > 0 ? size : DefaultSmallIconSize;
+    }
+
+    [LibraryImport(User32)]
+    private static partial int GetSystemMetrics(int nIndex);
 
     [LibraryImport(User32, EntryPoint = "GetWindowLongPtrW", SetLastError = true)]
     private static partial nint GetWindowLongPtr(nint hWnd, int nIndex);
