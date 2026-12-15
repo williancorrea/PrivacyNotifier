@@ -530,4 +530,16 @@ public class CameraSensorProviderTests
         Assert.Contains("Camera report: 'Cam 1': pid 10 streaming=True, pid 11 streaming=False.", log);
         Assert.Contains("Camera usages changed (1 active); Cam.exe (pid 10, since 10:00:00.000 UTC) [c:\\apps\\cam.exe].", log);
     }
+
+    [Fact]
+    public void Given_NoSubscribers_When_UsageChanges_Then_UpdatesActiveWithoutThrowing()
+    {
+        _inspector.SetRunning(10, CamPath);
+        using var provider = new CameraSensorProvider(_source, _inspector, _log, _time, OwnPid);
+        provider.Start();
+
+        _source.Report(Camera("Cam 1", Streaming(10)));
+
+        Assert.Single(provider.GetActive());
+    }
 }

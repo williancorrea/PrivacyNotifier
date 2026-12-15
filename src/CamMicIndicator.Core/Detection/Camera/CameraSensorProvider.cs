@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using CamMicIndicator.Core.Diagnostics;
 using CamMicIndicator.Core.Domain;
 using CamMicIndicator.Core.Platform;
@@ -27,7 +26,7 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
     public const string SourceName = "MediaFoundation";
 
     private readonly ICameraActivitySource _source;
-    private readonly IProcessInspector _processes;
+    private readonly ProcessUsageBuilder _usages;
     private readonly IDebugLog _log;
     private readonly TimeProvider _time;
     private readonly int _ownProcessId;
@@ -52,8 +51,9 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
         int ownProcessId)
     {
         _source = source ?? throw new ArgumentNullException(nameof(source));
-        _processes = processes ?? throw new ArgumentNullException(nameof(processes));
+        ArgumentNullException.ThrowIfNull(processes);
         _log = log ?? throw new ArgumentNullException(nameof(log));
+        _usages = new ProcessUsageBuilder(DeviceKind.Camera, SourceName, processes, log, "streaming");
         _time = time ?? throw new ArgumentNullException(nameof(time));
         _ownProcessId = ownProcessId;
     }
@@ -191,50 +191,11 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
 
     private List<DeviceUsage> ToUsages(IReadOnlyList<CameraReport> reports)
     {
-        var now = _time.GetUtcNow().UtcDateTime;
-        var previous = _active.ToDictionary(u => (u.AppId, u.ProcessId), u => u.SinceUtc);
-        var seen = new HashSet<int>();
-        var usages = new List<DeviceUsage>();
-
-        var streamingProcesses = reports
+        var streamingProcessIds = reports
             .SelectMany(r => r.Processes)
-            .Where(p => p.Streaming && p.ProcessId != _ownProcessId);
-        foreach (var process in streamingProcesses)
-        {
-            if (!seen.Add(process.ProcessId))
-            {
-                continue;
-            }
-
-            var usage = TryCreateUsage(process.ProcessId, now);
-            if (usage is not null)
-            {
-                var sinceUtc = previous.GetValueOrDefault((usage.AppId, usage.ProcessId), now);
-                usages.Add(usage with { SinceUtc = sinceUtc });
-            }
-        }
-
-        return usages;
-    }
-
-    private DeviceUsage? TryCreateUsage(int processId, DateTime nowUtc)
-    {
-        try
-        {
-            var snapshot = _processes.Inspect(processId);
-            var usage = ProcessUsages.FromSnapshot(DeviceKind.Camera, snapshot, SourceName, nowUtc);
-            if (usage is null)
-            {
-                _log.Write(Invariant($"Camera: pid {processId} is streaming but no longer running; ignored."));
-            }
-
-            return usage;
-        }
-        catch (Exception ex)
-        {
-            _log.Write(Invariant($"Camera: failed to inspect pid {processId}; ignored."), ex);
-            return null;
-        }
+            .Where(p => p.Streaming && p.ProcessId != _ownProcessId)
+            .Select(p => p.ProcessId);
+        return _usages.Build(streamingProcessIds, _active, _time.GetUtcNow().UtcDateTime);
     }
 
     /// <summary>Replaces the active list and raises the event, only when the set of usages changed. Called under _sync.</summary>
@@ -274,18 +235,10 @@ public sealed class CameraSensorProvider : IDeviceUsageProvider, IDisposable
 
     private void LogUsages(IReadOnlyList<DeviceUsage> usages)
     {
-        if (!_log.IsEnabled)
+        if (_log.IsEnabled)
         {
-            return;
+            _log.Write(_usages.DescribeChange(usages));
         }
-
-        var text = new StringBuilder(Invariant($"Camera usages changed ({usages.Count} active)"));
-        foreach (var usage in usages)
-        {
-            text.Append(Invariant($"; {usage.DisplayName} (pid {usage.ProcessId}, since {usage.SinceUtc:HH:mm:ss.fff} UTC) [{usage.AppId}]"));
-        }
-
-        _log.Write(text.Append('.').ToString());
     }
 
     private static string Invariant(FormattableString text) => text.ToString(CultureInfo.InvariantCulture);

@@ -8,6 +8,22 @@ IMFSensorActivitiesReport
 IMFSensorActivityReport
 IMFSensorProcessActivity
 
+// Core Audio (WASAPI): microphone sessions (ATV-06). Only enumerates sessions and listens to notifications: the app
+// never initializes nor starts an audio client.
+MMDeviceEnumerator
+IMMDeviceEnumerator
+IMMDeviceCollection
+IMMDevice
+IMMNotificationClient
+IAudioSessionManager2
+IAudioSessionEnumerator
+IAudioSessionControl2
+IAudioSessionNotification
+IAudioSessionEvents
+DEVICE_STATE
+PKEY_Device_FriendlyName
+PropVariantClear
+
 // Processes: PID -> executable (ATV-05 minimal, completed in ATV-07).
 OpenProcess
 QueryFullProcessImageName

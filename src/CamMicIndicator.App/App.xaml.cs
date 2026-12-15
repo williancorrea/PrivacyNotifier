@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Windows;
 using CamMicIndicator.Core;
 using CamMicIndicator.Core.Detection.Camera;
+using CamMicIndicator.Core.Detection.Microphone;
 using CamMicIndicator.Core.Diagnostics;
 using CamMicIndicator.Core.Platform;
 using CamMicIndicator.Core.Startup;
@@ -9,8 +10,8 @@ using CamMicIndicator.Core.Startup;
 namespace CamMicIndicator.App;
 
 /// <summary>
-/// Entry point: single instance, arguments, debug log and camera detection. Microphone, icon and tray come in the next
-/// activities.
+/// Entry point: single instance, arguments, debug log and camera and microphone detection. Icon and tray come in the
+/// next activities.
 /// </summary>
 [ExcludeFromCodeCoverage(Justification = "WPF application shell; the startup logic lives in Core (AppArguments, SingleInstanceGuard).")]
 public partial class App : Application
@@ -20,6 +21,7 @@ public partial class App : Application
     private IDebugLog _log = NullDebugLog.Instance;
     private SingleInstanceGuard? _guard;
     private CameraSensorProvider? _camera;
+    private AudioSessionProvider? _microphone;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -47,6 +49,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _microphone?.Dispose();
         _camera?.Dispose();
         _guard?.Dispose();
         _log.Write($"{AppConstants.ProductName} exiting (code {e.ApplicationExitCode}).");
@@ -73,18 +76,29 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Starts the camera provider. Its changes are only written to the debug log until the aggregator (ATV-09) and the
-    /// icon (ATV-12) consume them.
+    /// Starts the camera and microphone providers. Their changes are only written to the debug log until the aggregator
+    /// (ATV-09) and the icon (ATV-12) consume them.
     /// </summary>
     private void StartDetection()
     {
+        var processes = new ProcessInspector();
         _camera = new CameraSensorProvider(
             new MediaFoundationCameraSource(_log),
-            new ProcessInspector(),
+            processes,
             _log,
             TimeProvider.System,
             Environment.ProcessId);
         _camera.Start();
+
+        // The safety interval becomes a setting with the SettingsService (ATV-10).
+        _microphone = new AudioSessionProvider(
+            new WasapiAudioSessionSource(_log),
+            processes,
+            _log,
+            TimeProvider.System,
+            Environment.ProcessId,
+            AudioSessionProvider.DefaultSafetyInterval);
+        _microphone.Start();
     }
 
     private void OnInstanceCommand(InstanceCommand command) =>
