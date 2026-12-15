@@ -13,8 +13,8 @@ using CamMicIndicator.Core.Startup;
 namespace CamMicIndicator.App;
 
 /// <summary>
-/// Entry point: single instance, arguments, debug log and camera and microphone detection. Icon and tray come in the
-/// next activities.
+/// Entry point: single instance, arguments, debug log, camera and microphone detection and the floating icon. The tray
+/// comes in the next activities.
 /// </summary>
 [ExcludeFromCodeCoverage(Justification = "WPF application shell; the startup logic lives in Core (AppArguments, SingleInstanceGuard).")]
 public partial class App : Application
@@ -27,6 +27,7 @@ public partial class App : Application
     private AudioSessionProvider? _microphone;
     private UsageStateAggregator? _aggregator;
     private SettingsService? _settings;
+    private FloatingIndicatorWindow? _floatingIcon;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -50,13 +51,20 @@ public partial class App : Application
         _guard.CommandReceived += OnInstanceCommand;
         _log.Write("Running as the first instance.");
         LoadSettings();
+        _floatingIcon = new FloatingIndicatorWindow(_log, TimeProvider.System);
         StartDetection();
     }
 
     protected override void OnExit(ExitEventArgs e)
     {
         // The aggregator stops the providers; then they release their system resources.
-        _aggregator?.Dispose();
+        if (_aggregator is not null)
+        {
+            _aggregator.StateChanged -= OnUsageStateChanged;
+            _aggregator.Dispose();
+        }
+
+        _floatingIcon?.Close();
         _microphone?.Dispose();
         _camera?.Dispose();
         // Writes the changes still waiting for the delayed save.
@@ -100,8 +108,8 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Starts the camera and microphone detection through the aggregator. Its transitions are only written to the debug
-    /// log until the icon (ATV-12), the tray (ATV-15) and the notifications (ATV-17) subscribe to them.
+    /// Starts the camera and microphone detection through the aggregator. The floating icon shows up while something is
+    /// in use; the tray (ATV-15) and the notifications (ATV-17) subscribe to the same transitions later.
     /// </summary>
     private void StartDetection()
     {
@@ -134,8 +142,13 @@ public partial class App : Application
             TimeProvider.System,
             UsageStateAggregator.DefaultStartDelay,
             UsageStateAggregator.DefaultStopDelay);
+        _aggregator.StateChanged += OnUsageStateChanged;
         _aggregator.Start();
     }
+
+    // Raised on a background thread (IUsageStateAggregator); the window lives on the UI thread.
+    private void OnUsageStateChanged(object? sender, UsageStateChangedEventArgs e) =>
+        Dispatcher.BeginInvoke(() => _floatingIcon?.ShowFor(e.Current));
 
     private void OnInstanceCommand(InstanceCommand command) =>
         Dispatcher.BeginInvoke(() => HandleInstanceCommand(command));

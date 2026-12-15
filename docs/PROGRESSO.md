@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 15/12/2026 (ATV-10, Etapa 2).
+Última atualização: 15/12/2026 (ATV-11, Etapa 2).
 
 ## Como retomar
 
@@ -16,9 +16,21 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-10 — `SettingsService`** — concluída no commit "ATV-10: adiciona o SettingsService (configurações em JSON)". A atividade não tem testes manuais.
+**ATV-11 — `FloatingIndicatorWindow` (janela base)** — Etapas 1 e 2 concluídas; testes manuais J1–J7 aprovados (15/12/2026). Falta o commit.
 
-- Próximo passo: escolher a próxima atividade (11, 15, 16 e 17 têm as dependências prontas). O W5 da ATV-06 segue como pendência.
+- Próximo passo: commit "ATV-11: adiciona a janela base do ícone flutuante" (com a confirmação do usuário); depois, escolher a próxima atividade (12, 15, 16 e 17 têm as dependências prontas).
+- Etapa 2 (15/12/2026): 618 testes (30 novos) aprovados em 3 execuções seguidas do subagente e em mais 3 do agente principal. Cobertura total de 99,7% das linhas e 100% dos branches (444/444); 100% em `RecurringAction`, `OverlayWindowStyles` e `FloatingIconVisibility`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). A janela e o `Win32Interop` são `[ExcludeFromCodeCoverage]`. Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Threading/RecurringActionTests` (argumentos, `Start`/`Stop`/`Dispose`, *tick* de timer antigo ou já parado ignorado, ação que lança registrada no log), `Overlay/OverlayWindowStylesTests` e `Overlay/FloatingIconVisibilityTests`.
+- Testes manuais (15/12/2026): J1–J7 ✅. Na primeira tentativa o usuário não viu o ícone: ele estava no canto superior direito do monitor principal (o da esquerda, 2560×1080), junto da divisa com o segundo monitor; a preparação da atividade passou a dizer isso.
+- Criado/alterado na Etapa 1:
+  - `src/CamMicIndicator.Core/Overlay/`: `OverlayWindowStyles` (valores Win32 e `ToOverlay`, que soma `WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TOPMOST`, tira `WS_EX_APPWINDOW` e mantém o resto, como o `WS_EX_LAYERED`) e `FloatingIconVisibility.ShouldShow` (provisório: visível quando o estado ≠ `Idle`).
+  - `src/CamMicIndicator.Core/Threading/RecurringAction.cs`: ação periódica com `TimeProvider`, só enquanto iniciada (`Start`/`Stop`/`Dispose`), ignora *ticks* de um timer já parado e registra falhas no log.
+  - App: `Interop/Win32Interop` (`LibraryImport` de `Get/SetWindowLongPtrW`, com as versões `*LongW` para processo de 32 bits, e `SetWindowPos`), `FloatingIndicatorWindow.xaml(.cs)` (propriedades da janela, estilos aplicados no `SourceInitialized` antes do primeiro `Show`, *hook* de `WM_MOUSEACTIVATE` → `MA_NOACTIVATE`, `ShowPassive`/`HidePassive`/`ShowFor`, *topmost* reafirmado a cada 5 s só enquanto visível), texto `FloatingIconTitle` no `Strings.resx`, `AllowUnsafeBlocks` no `.csproj` (exigido pelo `LibraryImport`) e `App.xaml.cs` ligando o `StateChanged` do agregador à janela.
+  - Visual provisório (círculo escuro com ponto vermelho, 40×40, no canto superior direito da área de trabalho) até a ATV-12/13.
+- Com o app aberto (PID 45852), o `dotnet build` da solução falhou só na cópia do DLL para o `bin` do App; o App foi compilado numa pasta temporária (0 avisos) e o projeto de testes compilou normalmente.
+
+### ATV-10 (concluída no commit `1165611`)
+
 - Etapa 2 (15/12/2026): 588 testes (88 novos) aprovados em 3 execuções seguidas do subagente e em mais 3 do agente principal. Cobertura total de 99,7% das linhas e 100% dos branches (436/436); 100% em `SettingsService`, `AppSettingsNormalizer`, `AppSettings`, `IconPosition`, `IgnoredApp`, `SettingsChangedEventArgs` e `AppConstants`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Settings/SettingsServiceTests` (C1–C8, *debounce*, `Flush`/`Dispose`, arquivo bloqueado, `.bak` existente ou impossível de criar, versão, formato do JSON, falhas inesperadas no timer e no `Flush`), `AppSettingsNormalizerTests`, `AppSettingsTests`, `SettingsChangedEventArgsTests`, um teste novo em `AppConstantsTests` e o dublê `ThrowingDebugLog` (lança numa mensagem marcada, para chegar ao `catch` do timer e ao `finally` que restaura o *dirty*).
 - Criado/alterado na Etapa 1:
@@ -84,8 +96,9 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 | 07 | ✅ Concluída — `ProcessInspector` completo, conferência periódica da câmera; V6–V8 aprovados; 313 testes no total | `2830376` |
 | 08 | ✅ Concluída — `AppInfoResolver`; testes manuais trocados por testes de integração; 410 testes no total | `b7d80be` |
 | 09 | ✅ Concluída — `UsageStateAggregator` (*debounce* 300 ms/1 s, deduplicação por app, evento inicial); 500 testes no total | `5c974f1` |
-| 10 | ✅ Concluída — `SettingsService` (JSON, *clamp*, `.bak`, gravação atômica com *debounce*); 588 testes no total | "ATV-10: adiciona o SettingsService (configurações em JSON)" |
-| 11–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
+| 10 | ✅ Concluída — `SettingsService` (JSON, *clamp*, `.bak`, gravação atômica com *debounce*); 588 testes no total | `1165611` |
+| 11 | ✅ Concluída — janela de sobreposição sem foco, fora da barra e do Alt+Tab, *topmost* reafirmado a cada 5 s; J1–J7 aprovados; 618 testes no total | "ATV-11: adiciona a janela base do ícone flutuante" |
+| 12–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
@@ -125,6 +138,7 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 15/12/2026 | Configurações: `AppSettings` imutável, alterado por `Update(s => s with {...})`; o valor novo vale na hora e o `SettingsChanged` sai na thread de quem chamou; gravação 500 ms depois da última alteração (cada alteração reinicia o prazo) e no `Dispose` | `SettingsService` |
 | 15/12/2026 | Gravação atômica: `settings.json.tmp` com *flush* em disco + `File.Replace` (ou `File.Move` na primeira vez); falha registrada e repetida na próxima alteração, `Flush` ou `Dispose` | `SettingsService` |
 | 15/12/2026 | JSON inválido, vazio ou `null` → `settings.json.bak` e padrões; arquivo ilegível (bloqueado) → padrões sem mexer no arquivo; números fora da faixa ajustados; enums só como texto (número é JSON inválido) | `SettingsService`, `AppSettingsNormalizer` |
+| 15/12/2026 | Ícone flutuante mostrado pelo `Show()` do WPF com `ShowActivated=False` (que usa `SW_SHOWNA`), em vez de `ShowWindow(SW_SHOWNOACTIVATE)` direto, para o WPF continuar sabendo se a janela está visível; os estilos `WS_EX_NOACTIVATE`/`WS_EX_TOOLWINDOW` entram antes do primeiro `Show` (`EnsureHandle` no construtor) | `FloatingIndicatorWindow` |
 | 15/12/2026 | Intervalos de detecção (leitura de segurança, conferência da câmera) continuam constantes: não fazem parte da seção 8.1 | `App.xaml.cs` |
 
 ## Pendências conhecidas

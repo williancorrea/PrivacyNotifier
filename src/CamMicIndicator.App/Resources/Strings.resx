@@ -24,4 +24,8 @@
     <value>Processo protegido (PID {0})</value>
     <comment>Name of a running process that cannot be inspected; {0} is its process id.</comment>
   </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Indicador de câmera e microfone</value>
+    <comment>Accessible name of the floating icon window (it has no title bar and is not listed in the taskbar or Alt+Tab).</comment>
+  </data>
 </root>

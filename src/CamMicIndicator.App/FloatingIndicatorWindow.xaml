@@ -1,0 +1,24 @@
+<!--
+  Floating icon (ATV-11): borderless, transparent, always on top, out of the taskbar and of Alt+Tab, never activated.
+  The extended styles and WM_MOUSEACTIVATE are handled in the code-behind.
+-->
+<Window x:Class="CamMicIndicator.App.FloatingIndicatorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ShowActivated="False"
+        Focusable="False"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        Width="40"
+        Height="40">
+    <!-- Provisional look until the visual states (ATV-12). -->
+    <Grid>
+        <Ellipse Fill="#CC202020" />
+        <Ellipse Width="14" Height="14" Fill="#FFE53935" />
+    </Grid>
+</Window>

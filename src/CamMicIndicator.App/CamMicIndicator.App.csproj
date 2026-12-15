@@ -10,6 +10,8 @@
     <!-- The executable name ends up in the Run value (analysis, section 8.2.2); keep it equal to AppConstants.AppId. -->
     <AssemblyName>CamMicIndicator</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- The P/Invoke of Win32Interop uses LibraryImport, whose generated code needs unsafe blocks. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- UI texts are written in pt-BR in Strings.resx (RNF09). -->
     <NeutralLanguage>pt-BR</NeutralLanguage>
     <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
