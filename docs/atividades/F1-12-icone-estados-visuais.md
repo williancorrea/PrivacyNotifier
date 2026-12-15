@@ -31,11 +31,11 @@ Desenhar o ícone em cada estado (microfone, câmera, os dois e pausa) com ícon
 - Modo "sempre visível" cinza, tamanho e opacidade configuráveis (ATV-20).
 
 ## Tarefas
-- [ ] Criar o ViewModel e ligá-lo ao `StateChanged` do agregador (`Dispatcher.BeginInvoke`).
-- [ ] Criar os `DataTemplate`s/estilos por estado.
-- [ ] Animação de pulso com `Storyboard` em `Opacity`/`ScaleTransform` (GPU), parada ao final.
-- [ ] Contraste: contorno branco fino para o ícone ficar visível em fundos claros e escuros.
-- [ ] Respeitar "Mostrar animações" do Windows (`SystemParameters.ClientAreaAnimation`) — sem pulso se desligado.
+- [x] Criar o ViewModel e ligá-lo ao `StateChanged` do agregador (`Dispatcher.BeginInvoke`).
+- [x] Criar os `DataTemplate`s/estilos por estado.
+- [x] Animação de pulso com `Storyboard` em `Opacity`/`ScaleTransform` (GPU), parada ao final.
+- [x] Contraste: contorno branco fino para o ícone ficar visível em fundos claros e escuros.
+- [x] Respeitar "Mostrar animações" do Windows (`SystemParameters.ClientAreaAnimation`) — sem pulso se desligado.
 
 ## Fase de teste
 
@@ -67,7 +67,7 @@ Desenhar o ícone em cada estado (microfone, câmera, os dois e pausa) com ícon
 Ícone claro e reconhecível em cada estado, com pulso discreto no início e consumo de CPU próximo de zero quando parado.
 
 ## Definição de pronto
-- [ ] I1–I9 aprovados.
+- [x] I1–I9 aprovados.
 - [ ] Capturas de cada estado anexadas ao PR.
 
 ## Testes manuais
@@ -75,14 +75,15 @@ Desenhar o ícone em cada estado (microfone, câmera, os dois e pausa) com ícon
 > Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
 
 ### Preparação
-- Compile e abra o app; feche os apps que estejam usando a câmera ou o microfone.
+- Feche a instância aberta do app pelo Gerenciador de Tarefas (até a ATV-15 não há outro jeito), compile e abra o app; feche os apps que estejam usando a câmera ou o microfone.
+- O ícone aparece no canto superior direito do monitor principal.
 
 ### Sequência
-1. **I1 e I5 — Microfone** ⏳: grave no Gravador de Som. Esperado: círculo laranja com microfone, com pulso por ~3 s e depois parado.
-2. **I2 — Câmera** ⏳: pare a gravação e abra o app Câmera. Esperado: círculo vermelho com câmera.
-3. **I3 — Câmera e microfone** ⏳: feche a Câmera e entre numa chamada (Teams, ou a pré-visualização do Meet) com câmera e microfone. Esperado: pílula vermelha com os dois ícones.
-4. **I4 — Dois apps no microfone** ⏳: com a chamada aberta, grave também no Gravador de Som. Esperado: contador "2".
-5. **I9 — Ícone parado** ⏳: deixe o uso ativo por 10 min e confira no Gerenciador de Tarefas a CPU do app. Esperado: perto de 0% (sem animação contínua). Encerre os usos.
-6. **I6 — DPI** ⏳: em **Configurações → Sistema → Tela → Escala**, teste 100%, 150% e 200% com o ícone visível. Esperado: ícone nítido, sem serrilhado.
-7. **I7 — Fundos** ⏳: posicione o ícone sobre uma janela branca e depois sobre uma preta. Esperado: legível nos dois.
-8. **I8 — Animações desligadas** ⏳: em **Configurações → Acessibilidade → Efeitos visuais**, desligue **Efeitos de animação** e inicie um uso. Esperado: sem pulso. Religue a opção ao final.
+1. **I1 e I5 — Microfone** ✅: grave no Gravador de Som. Esperado: círculo laranja com microfone, com pulso por ~3 s e depois parado.
+2. **I2 — Câmera** ✅: pare a gravação e abra o app Câmera. Esperado: círculo vermelho com câmera.
+3. **I3 — Câmera e microfone** ✅: feche a Câmera e entre numa chamada (Teams, ou a pré-visualização do Meet) com câmera e microfone. Esperado: pílula vermelha com os dois ícones.
+4. **I4 — Dois apps no microfone** ✅: com a chamada aberta, grave também no Gravador de Som. Esperado: contador "2".
+5. **I9 — Ícone parado** ✅: deixe o uso ativo por 10 min e confira no Gerenciador de Tarefas a CPU do app. Esperado: perto de 0% (sem animação contínua). Encerre os usos.
+6. **I6 — DPI** ✅: em **Configurações → Sistema → Tela → Escala**, teste 100%, 150% e 200% com o ícone visível. Esperado: ícone nítido, sem serrilhado.
+7. **I7 — Fundos** ✅: posicione o ícone sobre uma janela branca e depois sobre uma preta. Esperado: legível nos dois.
+8. **I8 — Animações desligadas** ✅: em **Configurações → Acessibilidade → Efeitos visuais**, desligue **Efeitos de animação** e inicie um uso. Esperado: sem pulso. Religue a opção ao final.

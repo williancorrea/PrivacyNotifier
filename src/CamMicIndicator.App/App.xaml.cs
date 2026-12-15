@@ -6,6 +6,7 @@ using CamMicIndicator.Core.Apps;
 using CamMicIndicator.Core.Detection.Camera;
 using CamMicIndicator.Core.Detection.Microphone;
 using CamMicIndicator.Core.Diagnostics;
+using CamMicIndicator.Core.Overlay;
 using CamMicIndicator.Core.Platform;
 using CamMicIndicator.Core.Settings;
 using CamMicIndicator.Core.Startup;
@@ -27,6 +28,7 @@ public partial class App : Application
     private AudioSessionProvider? _microphone;
     private UsageStateAggregator? _aggregator;
     private SettingsService? _settings;
+    private readonly IndicatorViewModel _indicator = new();
     private FloatingIndicatorWindow? _floatingIcon;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -51,7 +53,7 @@ public partial class App : Application
         _guard.CommandReceived += OnInstanceCommand;
         _log.Write("Running as the first instance.");
         LoadSettings();
-        _floatingIcon = new FloatingIndicatorWindow(_log, TimeProvider.System);
+        _floatingIcon = new FloatingIndicatorWindow(_indicator, _log, TimeProvider.System);
         StartDetection();
     }
 
@@ -146,9 +148,9 @@ public partial class App : Application
         _aggregator.Start();
     }
 
-    // Raised on a background thread (IUsageStateAggregator); the window lives on the UI thread.
+    // Raised on a background thread (IUsageStateAggregator); the view model is bound on the UI thread.
     private void OnUsageStateChanged(object? sender, UsageStateChangedEventArgs e) =>
-        Dispatcher.BeginInvoke(() => _floatingIcon?.ShowFor(e.Current));
+        Dispatcher.BeginInvoke(() => _indicator.Apply(e));
 
     private void OnInstanceCommand(InstanceCommand command) =>
         Dispatcher.BeginInvoke(() => HandleInstanceCommand(command));

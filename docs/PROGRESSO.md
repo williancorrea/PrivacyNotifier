@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 15/12/2026 (ATV-11, Etapa 2).
+Última atualização: 15/12/2026 (ATV-12, Etapa 2).
 
 ## Como retomar
 
@@ -16,9 +16,21 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-11 — `FloatingIndicatorWindow` (janela base)** — Etapas 1 e 2 concluídas; testes manuais J1–J7 aprovados (15/12/2026). Falta o commit.
+**ATV-12 — Ícone flutuante: estados visuais e animação** — Etapas 1 e 2 concluídas; testes manuais I1–I9 aprovados (15/12/2026). Falta o commit.
 
-- Próximo passo: commit "ATV-11: adiciona a janela base do ícone flutuante" (com a confirmação do usuário); depois, escolher a próxima atividade (12, 15, 16 e 17 têm as dependências prontas).
+- Próximo passo: commit "ATV-12: adiciona os estados visuais do ícone flutuante" (com a confirmação do usuário); depois, escolher a próxima atividade (13, 15, 16 e 17 têm as dependências prontas; a 14 depende da 13).
+- Etapa 2 (15/12/2026): 639 testes (21 novos) aprovados em 3 execuções seguidas do agente principal (e 1 do subagente). Cobertura total de 99,7% das linhas e 100% dos branches (454/454); 100% em `IndicatorViewModel`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Overlay/IndicatorViewModelTests` (valores iniciais, símbolos e visibilidade por estado, contagem de apps distintos e sensível a maiúsculas, `PropertyChanged` dos dependentes e ausência dele em valor repetido, `IsPaused`, `PulseRequested` com e sem uso iniciado, em `Idle`, no evento inicial, depois das propriedades e sem assinante).
+- Capturas de cada estado para o PR (Definição de pronto): não há PR (o projeto não faz push); fica pendente.
+- Criado/alterado na Etapa 1:
+  - `src/CamMicIndicator.Core/Overlay/IndicatorViewModel.cs` (`ObservableObject` do CommunityToolkit.Mvvm 8.4.2, que não depende de WPF e por isso fica no Core): `State`, `ActiveApps`, `AppCount` (apps distintos por `AppId`; o mesmo app na câmera e no microfone conta uma vez), `IsPaused` (a bandeja liga na ATV-15), `ShowsCamera`, `ShowsMicrophone`, `ShowsAppCount` (> 1), `IsVisible` (`FloatingIconVisibility`) e `Apply(UsageStateChangedEventArgs)`, que dispara `PulseRequested` quando algum uso começou e o ícone continua visível.
+  - `FloatingIndicatorWindow.xaml`: círculo laranja com microfone, círculo vermelho com câmera, pílula vermelha (68×40) com os dois, contorno branco de 1,5, contador no canto superior direito, marca de pausa no canto inferior direito; tudo vetorial (formas num `Viewbox`), `SizeToContent` e `UseLayoutRounding`. Pulso: `Storyboard` de 3 ciclos de 1 s em `Opacity` e `ScaleTransform` (`FillBehavior=Stop`, 30 fps).
+  - `FloatingIndicatorWindow.xaml.cs`: recebe o ViewModel como `DataContext`; mostra/oculta pelo `IsVisible`; pulso só com `SystemParameters.ClientAreaAnimation` ligado (senão registra no log); para o pulso ao ocultar e ao fechar; mantém a borda direita no lugar quando a largura muda (círculo ↔ pílula). `ShowFor` saiu (a janela segue o ViewModel).
+  - `App.xaml.cs`: cria o `IndicatorViewModel` e chama `Apply` no `Dispatcher.BeginInvoke` do `StateChanged`.
+- Com o app aberto (PID 52404), o `dotnet build` da solução falhou só na cópia do DLL para o `bin` do App; o App foi compilado numa pasta temporária (0 avisos) e o projeto de testes compilou normalmente.
+
+### ATV-11 (concluída no commit `53915d0`)
+
 - Etapa 2 (15/12/2026): 618 testes (30 novos) aprovados em 3 execuções seguidas do subagente e em mais 3 do agente principal. Cobertura total de 99,7% das linhas e 100% dos branches (444/444); 100% em `RecurringAction`, `OverlayWindowStyles` e `FloatingIconVisibility`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). A janela e o `Win32Interop` são `[ExcludeFromCodeCoverage]`. Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Threading/RecurringActionTests` (argumentos, `Start`/`Stop`/`Dispose`, *tick* de timer antigo ou já parado ignorado, ação que lança registrada no log), `Overlay/OverlayWindowStylesTests` e `Overlay/FloatingIconVisibilityTests`.
 - Testes manuais (15/12/2026): J1–J7 ✅. Na primeira tentativa o usuário não viu o ícone: ele estava no canto superior direito do monitor principal (o da esquerda, 2560×1080), junto da divisa com o segundo monitor; a preparação da atividade passou a dizer isso.
@@ -97,8 +109,9 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 | 08 | ✅ Concluída — `AppInfoResolver`; testes manuais trocados por testes de integração; 410 testes no total | `b7d80be` |
 | 09 | ✅ Concluída — `UsageStateAggregator` (*debounce* 300 ms/1 s, deduplicação por app, evento inicial); 500 testes no total | `5c974f1` |
 | 10 | ✅ Concluída — `SettingsService` (JSON, *clamp*, `.bak`, gravação atômica com *debounce*); 588 testes no total | `1165611` |
-| 11 | ✅ Concluída — janela de sobreposição sem foco, fora da barra e do Alt+Tab, *topmost* reafirmado a cada 5 s; J1–J7 aprovados; 618 testes no total | "ATV-11: adiciona a janela base do ícone flutuante" |
-| 12–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
+| 11 | ✅ Concluída — janela de sobreposição sem foco, fora da barra e do Alt+Tab, *topmost* reafirmado a cada 5 s; J1–J7 aprovados; 618 testes no total | `53915d0` |
+| 12 | ✅ Concluída — estados visuais vetoriais (microfone, câmera, os dois, pausa), contador de apps, pulso de ~3 s; I1–I9 aprovados; 639 testes no total | "ATV-12: adiciona os estados visuais do ícone flutuante" |
+| 13–18 | ⏳ Pendentes (Fase 1 — MVP) | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
@@ -140,6 +153,9 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 15/12/2026 | JSON inválido, vazio ou `null` → `settings.json.bak` e padrões; arquivo ilegível (bloqueado) → padrões sem mexer no arquivo; números fora da faixa ajustados; enums só como texto (número é JSON inválido) | `SettingsService`, `AppSettingsNormalizer` |
 | 15/12/2026 | Ícone flutuante mostrado pelo `Show()` do WPF com `ShowActivated=False` (que usa `SW_SHOWNA`), em vez de `ShowWindow(SW_SHOWNOACTIVATE)` direto, para o WPF continuar sabendo se a janela está visível; os estilos `WS_EX_NOACTIVATE`/`WS_EX_TOOLWINDOW` entram antes do primeiro `Show` (`EnsureHandle` no construtor) | `FloatingIndicatorWindow` |
 | 15/12/2026 | Intervalos de detecção (leitura de segurança, conferência da câmera) continuam constantes: não fazem parte da seção 8.1 | `App.xaml.cs` |
+| 15/12/2026 | ViewModels no Core com o CommunityToolkit.Mvvm (sem WPF), para serem testáveis; a janela só faz o *binding* | `IndicatorViewModel` |
+| 15/12/2026 | Pulso a cada transição com uso novo (inclusive o evento inicial e um segundo app com o ícone já visível), não só na saída de `Idle`; sem pulso com "Efeitos de animação" desligado | `IndicatorViewModel`, `FloatingIndicatorWindow` |
+| 15/12/2026 | Contador de apps = `AppId`s distintos entre os usos ativos, mostrado só quando > 1 | `IndicatorViewModel` |
 
 ## Pendências conhecidas
 
