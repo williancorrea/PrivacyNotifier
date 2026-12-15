@@ -240,7 +240,7 @@ As atividades ATV-24 a ATV-28 e ATV-32 foram canceladas. O RF13 (esconder o **í
 | Câmera + microfone | Pílula vermelha com os dois ícones |
 | Notificações pausadas | Ícone com um pequeno "pause" |
 
-- Animação de "pulso" suave por alguns segundos no início do uso, depois parada (para não distrair).
+- Animação de "pulso" suave por alguns segundos no início do uso, depois parada (para não distrair). Opcional, desligado por padrão: manter o pulso enquanto houver uso (ATV-20).
 - Tamanho padrão de 40×40 px (com escala por DPI), ajustável entre 24 e 64 px.
 - Opacidade ajustável entre 40% e 100%.
 - **Tooltip / popup:** "Câmera: Microsoft Teams (desde 14:32) · Microfone: Teams, Discord".
@@ -356,6 +356,7 @@ Cada transição dispara: a atualização do ícone (mostrar, ocultar ou trocar 
   "iconOpacity": 0.9,
   "position": { "monitor": "\\\\.\\DISPLAY1", "x": 1850, "y": 80 },
   "clickThrough": false,
+  "pulseContinuously": false,             // ATV-20: pulso enquanto houver uso
   "hideFromScreenCapture": false,
   "notifyOnStart": true,
   "notifyOnStop": false,

@@ -175,6 +175,7 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 15/12/2026 | "Pausar notificações" só em memória (cada abertura começa com as notificações ligadas); afeta só os toasts e desenha a marca de pausa no ícone flutuante | `TrayIconViewModel` |
 | 15/12/2026 | Bandeja: "Iniciar com o Windows" desabilitado até a ATV-16 (nunca mostrar um estado diferente do registro) e "Configurações" desabilitado até a ATV-19 | `TrayIconHost` |
 | 15/12/2026 | Ícone da bandeja criado com o *efficiency mode* desligado (ele baixaria a prioridade do processo inteiro, inclusive a detecção) | `TrayIconHost` |
+| 15/12/2026 | Opção "pulso contínuo" do ícone flutuante (desligada por padrão; o pulso de ~3 s da ATV-12 continua sendo o padrão) entra na ATV-20, com o campo `pulseContinuously` no `settings.json` | ATV-20, análise 5.4 e 8.1 |
 | 15/12/2026 | O H.NotifyIcon libera o `Icon` anterior quando a propriedade muda: entregar sempre uma cópia, nunca o mesmo objeto duas vezes | `TrayIconHost` |
 | 15/12/2026 | Ícone flutuante sem tamanho mínimo de arraste: *subclass* nativo na frente do WPF troca o `ptMinTrackSize` por 1×1 (um *hook* do `HwndSource` chega tarde); sem isso a janela não fica menor que 136 px de largura | `Win32Interop.TryRemoveMinimumTrackSize` |
 
