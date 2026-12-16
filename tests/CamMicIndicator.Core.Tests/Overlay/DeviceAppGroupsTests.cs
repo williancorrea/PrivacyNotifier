@@ -181,4 +181,23 @@ public sealed class DeviceAppGroupsTests
 
         Assert.Equal(expected, entry.CanIgnore);
     }
+
+    [Fact]
+    public void Given_UsageWithPackageFamilyName_When_Build_Then_EntryCarriesIt()
+    {
+        var usage = Usage(DeviceKind.Camera, "Cam") with { PackageFamilyName = "Contoso.Cam_abc123" };
+
+        var entry = Assert.Single(Assert.Single(DeviceAppGroups.Build([usage], TimeZoneInfo.Utc, Texts)).Apps);
+
+        Assert.Equal("Contoso.Cam_abc123", entry.PackageFamilyName);
+    }
+
+    [Fact]
+    public void Given_UsageWithoutPackageFamilyName_When_Build_Then_EntryHasNone()
+    {
+        var entry = Assert.Single(Assert.Single(DeviceAppGroups.Build([Usage(DeviceKind.Camera, "Cam")], TimeZoneInfo.Utc, Texts)).Apps);
+
+        Assert.Null(entry.PackageFamilyName);
+        Assert.Null(new DeviceAppEntry("id", "Name", "Name", DateTime.MinValue, "since", false).PackageFamilyName);
+    }
 }

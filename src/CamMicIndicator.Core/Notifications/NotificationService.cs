@@ -246,7 +246,7 @@ public sealed class NotificationService : IDisposable
     {
         if (!pending.TryGetValue(usage.AppId, out var toast))
         {
-            toast = new PendingToast(usage.DisplayName, now + _groupWindow);
+            toast = new PendingToast(usage.DisplayName, usage.PackageFamilyName, now + _groupWindow);
             pending.Add(usage.AppId, toast);
         }
 
@@ -401,22 +401,29 @@ public sealed class NotificationService : IDisposable
         }
     }
 
+    // Both carry the app, so the presenter shows its icon (ATV-23).
     private ToastMessage StartedMessage(string appId, PendingToast toast) => new(
         TagFor(appId),
         _texts.Started(toast.Devices, toast.DisplayName),
         PrivacySettings.UriFor(toast.Devices)!,
-        _texts.PrivacySettingsButton);
+        _texts.PrivacySettingsButton,
+        appId,
+        toast.PackageFamilyName);
 
     private ToastMessage StoppedMessage(string appId, PendingToast toast) => new(
         TagFor(appId),
         _texts.Stopped(toast.Devices, toast.DisplayName),
         PrivacySettings.UriFor(toast.Devices)!,
-        ButtonText: null);
+        ButtonText: null,
+        appId,
+        toast.PackageFamilyName);
 
     /// <summary>Devices of one app waiting for the end of the group window.</summary>
-    private sealed class PendingToast(string displayName, DateTimeOffset due)
+    private sealed class PendingToast(string displayName, string? packageFamilyName, DateTimeOffset due)
     {
         public string DisplayName { get; } = displayName;
+
+        public string? PackageFamilyName { get; } = packageFamilyName;
 
         public DateTimeOffset Due { get; } = due;
 

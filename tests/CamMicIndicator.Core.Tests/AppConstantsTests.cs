@@ -55,4 +55,12 @@ public class AppConstantsTests
         Assert.Equal("settings.json", AppConstants.SettingsFileName);
         Assert.Equal(expected, AppConstants.SettingsFilePath);
     }
+
+    [Fact]
+    public void Given_ToastIconsFolder_When_Read_Then_IsInsideLocalData()
+    {
+        var expected = Path.Combine(AppConstants.LocalDataFolder, "toast-icons");
+
+        Assert.Equal(expected, AppConstants.ToastIconsFolder);
+    }
 }

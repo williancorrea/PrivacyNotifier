@@ -2,13 +2,15 @@
   App panel of the floating icon (ATV-14; analysis, section 5.5): the apps using each device, with their start time.
   Opened by a click on the icon, next to it and inside the work area (PanelPlacement). It is activated, so it gets Esc
   and closes when the user clicks elsewhere (RNF04 allows it: the user clicked the icon). Bound to IndicatorViewModel.
-  The app icons arrive with ATV-23. Each app has a context menu with "Não notificar para este app" (do not notify for
+  Each app shows its icon (ATV-23): the generic icon at once, swapped for the icon of the app when it loads (AppIconImage,
+  outside the UI thread). Each app has a context menu with "Não notificar para este app" (do not notify for
   this app; ATV-21); an ignored app stays in the list, marked "(ignorado)" (ignored).
 -->
 <Window x:Class="CamMicIndicator.App.UsagePanelWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:res="clr-namespace:CamMicIndicator.App.Resources"
+        xmlns:local="clr-namespace:CamMicIndicator.App"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -18,6 +20,32 @@
         WindowStartupLocation="Manual"
         SizeToContent="WidthAndHeight"
         UseLayoutRounding="True">
+    <Window.Resources>
+        <!-- Generic app icon (a window): shown while the icon of the app loads and when the app has none (ATV-23). -->
+        <DrawingImage x:Key="GenericAppIcon">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="Transparent" Geometry="M0,0 H20 V20 H0 Z" />
+                    <GeometryDrawing Brush="{x:Static SystemColors.GrayTextBrush}">
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="{x:Static SystemColors.GrayTextBrush}" Thickness="1.5" />
+                        </GeometryDrawing.Pen>
+                        <GeometryDrawing.Geometry>
+                            <RectangleGeometry Rect="3,4.5,14,3" RadiusX="1" RadiusY="1" />
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                    <GeometryDrawing>
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="{x:Static SystemColors.GrayTextBrush}" Thickness="1.5" />
+                        </GeometryDrawing.Pen>
+                        <GeometryDrawing.Geometry>
+                            <RectangleGeometry Rect="3,4.5,14,11" RadiusX="1.5" RadiusY="1.5" />
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+    </Window.Resources>
     <Border MinWidth="220" MaxWidth="360" Margin="0" Padding="12,10" CornerRadius="8"
             Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
             BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}" BorderThickness="1">
@@ -43,9 +71,14 @@
                                                               CommandParameter="{Binding}" />
                                                 </ContextMenu>
                                             </DockPanel.ContextMenu>
+                                            <local:AppIconImage DockPanel.Dock="Left" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                                AppId="{Binding AppId}"
+                                                                PackageFamilyName="{Binding PackageFamilyName}"
+                                                                GenericIcon="{StaticResource GenericAppIcon}" />
                                             <TextBlock DockPanel.Dock="Right" Text="{Binding SinceText}" Margin="12,0,0,0"
+                                                       VerticalAlignment="Center"
                                                        Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
-                                            <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis"
+                                            <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
                                                        Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
                                         </DockPanel>
                                     </DataTemplate>

@@ -24,10 +24,10 @@ Mostrar o ícone de cada app ao lado do nome no painel e nos toasts, para identi
 - Ícones no menu da bandeja.
 
 ## Tarefas
-- [ ] Estender `IAppInfoResolver` com `GetIcon(appId, sizePx)` assíncrono.
-- [ ] Converter `HICON` para `BitmapSource` congelado (`Freeze()`) e liberar o `HICON` (`DestroyIcon`).
-- [ ] Atualizar o template do painel.
-- [ ] Limpar arquivos temporários de ícones de toast ao sair.
+- [x] Estender `IAppInfoResolver` com `GetIcon(appId, sizePx)` assíncrono. *(Feito numa interface própria, `IAppIconResolver<TImage>.GetIconAsync(appId, packageFamilyName, sizePx)`: o Core não depende do WPF, então o tipo da imagem é genérico e o App usa `BitmapSource`.)*
+- [x] Converter `HICON` para `BitmapSource` congelado (`Freeze()`) e liberar o `HICON` (`DestroyIcon`).
+- [x] Atualizar o template do painel.
+- [x] Limpar arquivos temporários de ícones de toast ao sair.
 
 ## Fase de teste
 

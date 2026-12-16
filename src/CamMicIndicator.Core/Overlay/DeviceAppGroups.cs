@@ -3,7 +3,10 @@ using CamMicIndicator.Core.IgnoredApps;
 
 namespace CamMicIndicator.Core.Overlay;
 
-/// <summary>An app using a device, as the panel shows it: its name and since when (local time).</summary>
+/// <summary>
+/// An app using a device, as the panel shows it: its icon (ATV-23, loaded by the window from <see cref="AppId"/> and
+/// <see cref="PackageFamilyName"/>), its name and since when (local time).
+/// </summary>
 /// <param name="AppId">Normalized app id (see <see cref="AppIds"/>), for the ignore list (ATV-21).</param>
 /// <param name="DisplayName">Friendly name of the app (ATV-08).</param>
 /// <param name="Label">
@@ -12,13 +15,17 @@ namespace CamMicIndicator.Core.Overlay;
 /// <param name="LocalSince">When the usage started, in the local time zone.</param>
 /// <param name="SinceText">The start time for the panel, e.g. <c>"desde 14:32"</c> (since).</param>
 /// <param name="IsIgnored">The app is in the ignore list: it raises no toast but is still shown.</param>
+/// <param name="PackageFamilyName">
+/// Package family name when the app is packaged, so the panel shows the logo of the package (ATV-23); null otherwise.
+/// </param>
 public sealed record DeviceAppEntry(
     string AppId,
     string DisplayName,
     string Label,
     DateTime LocalSince,
     string SinceText,
-    bool IsIgnored)
+    bool IsIgnored,
+    string? PackageFamilyName = null)
 {
     /// <summary>"Não notificar para este app" (do not notify for this app) is offered: not ignored yet and allowed.</summary>
     public bool CanIgnore => !IsIgnored && IgnoredAppList.CanIgnore(AppId);
@@ -86,7 +93,14 @@ public static class DeviceAppGroups
             {
                 var local = ToLocal(u.SinceUtc, timeZone);
                 var label = u.IsIgnored ? texts.IgnoredApp(u.DisplayName) : u.DisplayName;
-                return new DeviceAppEntry(u.AppId, u.DisplayName, label, local, texts.Since(local), u.IsIgnored);
+                return new DeviceAppEntry(
+                    u.AppId,
+                    u.DisplayName,
+                    label,
+                    local,
+                    texts.Since(local),
+                    u.IsIgnored,
+                    u.PackageFamilyName);
             })
             .ToList();
         if (apps.Count > 0)

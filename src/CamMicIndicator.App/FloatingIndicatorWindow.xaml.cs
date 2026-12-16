@@ -7,8 +7,10 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Imaging;
 using CamMicIndicator.App.Interop;
 using CamMicIndicator.App.Resources;
+using CamMicIndicator.Core.Apps;
 using CamMicIndicator.Core.Diagnostics;
 using CamMicIndicator.Core.Overlay;
 using CamMicIndicator.Core.Settings;
@@ -55,6 +57,7 @@ public partial class FloatingIndicatorWindow : Window
 
     /// <param name="viewModel">What the icon shows and its preferences.</param>
     /// <param name="settings">Settings of the app; the position is saved on drop.</param>
+    /// <param name="icons">Loads the app icons of the panel (ATV-23).</param>
     /// <param name="log">Debug log.</param>
     /// <param name="time">Clock of the topmost refresh and of the click sequencer.</param>
     /// <param name="isCaptureExclusionSupported">
@@ -63,12 +66,14 @@ public partial class FloatingIndicatorWindow : Window
     public FloatingIndicatorWindow(
         IndicatorViewModel viewModel,
         ISettingsService settings,
+        IAppIconResolver<BitmapSource> icons,
         IDebugLog log,
         TimeProvider time,
         bool isCaptureExclusionSupported)
     {
         ArgumentNullException.ThrowIfNull(viewModel);
         ArgumentNullException.ThrowIfNull(settings);
+        ArgumentNullException.ThrowIfNull(icons);
         ArgumentNullException.ThrowIfNull(log);
         ArgumentNullException.ThrowIfNull(time);
 
@@ -90,7 +95,7 @@ public partial class FloatingIndicatorWindow : Window
         _clicks = new ClickSequencer(Win32Interop.GetDoubleClickTime(), Win32Interop.GetDoubleClickArea(), time, log);
         _clicks.Clicked += OnClicked;
         _clicks.DoubleClicked += OnDoubleClicked;
-        _panel = new UsagePanelWindow(viewModel, log);
+        _panel = new UsagePanelWindow(viewModel, icons, log);
         ContextMenu = BuildMenu(viewModel);
 
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;

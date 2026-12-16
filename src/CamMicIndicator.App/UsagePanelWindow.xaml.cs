@@ -2,8 +2,10 @@ using System.Diagnostics.CodeAnalysis;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media.Imaging;
 using CamMicIndicator.App.Interop;
 using CamMicIndicator.App.Resources;
+using CamMicIndicator.Core.Apps;
 using CamMicIndicator.Core.Diagnostics;
 using CamMicIndicator.Core.Overlay;
 
@@ -13,6 +15,7 @@ namespace CamMicIndicator.App;
 /// App panel of the floating icon (ATV-14). It opens next to the icon (<see cref="PanelPlacement"/>), follows the list of
 /// the <see cref="IndicatorViewModel"/> while open and asks the view model to close it on <c>Esc</c> or when it loses
 /// the activation (a click elsewhere). It is placed again when its size changes, e.g. a new app or another DPI.
+/// Each app shows its icon (<see cref="AppIconImage"/>, ATV-23), loaded by the resolver given to the constructor.
 /// </summary>
 /// <remarks>Every member must be called on the UI thread.</remarks>
 [ExcludeFromCodeCoverage(Justification = "WPF window; the placement rule is in PanelPlacement and the open state in IndicatorViewModel.")]
@@ -24,9 +27,13 @@ public partial class UsagePanelWindow : Window
     private nint _iconHandle;
     private bool _isClosed;
 
-    public UsagePanelWindow(IndicatorViewModel viewModel, IDebugLog log)
+    /// <param name="viewModel">The apps in use and the open state of the panel.</param>
+    /// <param name="icons">Loads the app icons; inherited by every <see cref="AppIconImage"/> of the panel.</param>
+    /// <param name="log">Debug log.</param>
+    public UsagePanelWindow(IndicatorViewModel viewModel, IAppIconResolver<BitmapSource> icons, IDebugLog log)
     {
         ArgumentNullException.ThrowIfNull(viewModel);
+        ArgumentNullException.ThrowIfNull(icons);
         ArgumentNullException.ThrowIfNull(log);
 
         _viewModel = viewModel;
@@ -35,6 +42,7 @@ public partial class UsagePanelWindow : Window
         Title = Strings.IndicatorPanelTitle;
         PanelTitle.Text = Strings.IndicatorPanelTitle;
         DataContext = viewModel;
+        AppIconImage.SetResolver(this, icons);
 
         Deactivated += OnDeactivated;
         KeyDown += OnKeyDown;

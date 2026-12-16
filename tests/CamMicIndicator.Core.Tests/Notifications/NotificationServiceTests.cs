@@ -280,6 +280,69 @@ public sealed class NotificationServiceTests : IDisposable
         Assert.Contains(_log.Messages, m => m.Contains("stop toast", StringComparison.Ordinal) && m.Contains("paused", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public void Given_PackagedApp_When_StartToastDue_Then_ToastCarriesAppIdAndPackageFamilyName()
+    {
+        var service = Create();
+
+        service.OnStateChanged(Started(Cam() with { PackageFamilyName = "Contoso.Teams_abc123" }));
+        _time.Advance(Window);
+
+        var toast = Assert.Single(_presenter.Shown);
+        Assert.Equal(TeamsId, toast.AppId);
+        Assert.Equal("Contoso.Teams_abc123", toast.PackageFamilyName);
+    }
+
+    [Fact]
+    public void Given_UnpackagedApp_When_StartToastDue_Then_ToastCarriesAppIdWithoutPackage()
+    {
+        var service = Create();
+
+        service.OnStateChanged(Started(Cam()));
+        _time.Advance(Window);
+
+        var toast = Assert.Single(_presenter.Shown);
+        Assert.Equal(TeamsId, toast.AppId);
+        Assert.Null(toast.PackageFamilyName);
+    }
+
+    [Fact]
+    public void Given_PackagedApp_When_StopToastDue_Then_ToastCarriesAppIdAndPackageFamilyName()
+    {
+        _settings.Update(s => s with { NotifyOnStop = true });
+        var service = Create();
+
+        service.OnStateChanged(Stopped(Cam() with { PackageFamilyName = "Contoso.Teams_abc123" }));
+        _time.Advance(Window);
+
+        var toast = Assert.Single(_presenter.Shown);
+        Assert.Equal(TeamsId, toast.AppId);
+        Assert.Equal("Contoso.Teams_abc123", toast.PackageFamilyName);
+    }
+
+    [Fact]
+    public void Given_UnpackagedApp_When_StopToastDue_Then_ToastCarriesAppIdWithoutPackage()
+    {
+        _settings.Update(s => s with { NotifyOnStop = true });
+        var service = Create();
+
+        service.OnStateChanged(Stopped(Cam()));
+        _time.Advance(Window);
+
+        var toast = Assert.Single(_presenter.Shown);
+        Assert.Equal(TeamsId, toast.AppId);
+        Assert.Null(toast.PackageFamilyName);
+    }
+
+    [Fact]
+    public void Given_ToastMessageWithoutAppFields_When_Created_Then_AppIdAndPackageAreNull()
+    {
+        var message = new ToastMessage("tag", "text", "ms-settings:privacy-webcam", "button");
+
+        Assert.Null(message.AppId);
+        Assert.Null(message.PackageFamilyName);
+    }
+
     // ---- Initial event ----
 
     [Fact]

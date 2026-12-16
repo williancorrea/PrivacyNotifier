@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Windows;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using CamMicIndicator.App.Interop;
 using CamMicIndicator.Core;
@@ -50,6 +51,8 @@ public partial class App : Application
     private NotificationService? _notifications;
     private SettingsWindow? _settingsWindow;
     private AppInfoResolver? _appInfo;
+    private AppIconResolver<BitmapSource>? _appIcons;
+    private ToastIconFiles? _toastIcons;
     private IgnoredAppsEditor? _ignoredAppsEditor;
 
     // Apps seen using a device in this session, offered by the ignore list of the settings window (ATV-21); memory only.
@@ -88,6 +91,7 @@ public partial class App : Application
         _floatingIcon = new FloatingIndicatorWindow(
             _indicator,
             _settings!,
+            _appIcons!,
             _log,
             TimeProvider.System,
             IsCaptureExclusionSupported());
@@ -133,6 +137,8 @@ public partial class App : Application
 
         // Drops the toasts still waiting and removes the toasts of the app from the notification center.
         _notifications?.Dispose();
+        // The toasts are gone, so their icon files can go too (ATV-23).
+        _toastIcons?.DeleteAll();
         // Removes the tray icon, so no ghost icon stays in the notification area.
         _tray?.Dispose();
         _floatingIcon?.Close();
@@ -261,8 +267,11 @@ public partial class App : Application
     private void CreateDetection()
     {
         var processes = new ProcessInspector();
-        var appInfo = new AppInfoResolver(new FileVersionReader(), new PackageInfoReader(), new AppNameTexts(), _log);
+        var packages = new PackageInfoReader();
+        var appInfo = new AppInfoResolver(new FileVersionReader(), packages, new AppNameTexts(), _log);
         _appInfo = appInfo;
+        // Icons of the panel and of the toasts (ATV-23), loaded on demand outside the UI thread.
+        _appIcons = new AppIconResolver<BitmapSource>(new ShellAppIconLoader(), packages, _log);
         _camera = new CameraSensorProvider(
             new MediaFoundationCameraSource(_log),
             processes,
@@ -310,14 +319,17 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// The toasts (ATV-17). Started with <c>--autostart</c>, the usages of the first read began with the logon and raise no
-    /// toast; opened by the user, the usages already in progress are announced.
+    /// The toasts (ATV-17), with the icon of each app (ATV-23). Started with <c>--autostart</c>, the usages of the first
+    /// read began with the logon and raise no toast; opened by the user, the usages already in progress are announced.
     /// </summary>
     private void CreateNotifications(bool isAutostart)
     {
+        // Icons left behind by a run that did not exit normally.
+        _toastIcons = new ToastIconFiles(AppConstants.ToastIconsFolder, _log);
+        _toastIcons.DeleteAll();
         _notifications = new NotificationService(
             _settings!,
-            new ToastPresenter(_log),
+            new ToastPresenter(_log, _appIcons!, _toastIcons),
             new NotificationTexts(),
             _log,
             TimeProvider.System,

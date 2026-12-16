@@ -33,6 +33,9 @@ public static class AppConstants
 
     public static string DebugLogPath => Path.Combine(LocalDataFolder, "logs", DebugLogFileName);
 
+    /// <summary>%LOCALAPPDATA%\CamMicIndicator\toast-icons: app icons of the toasts, deleted on exit (ATV-23).</summary>
+    public static string ToastIconsFolder => Path.Combine(LocalDataFolder, "toast-icons");
+
     public const string SettingsFileName = "settings.json";
 
     /// <summary>%APPDATA%\CamMicIndicator\settings.json, the only place where the settings are written (ATV-10).</summary>

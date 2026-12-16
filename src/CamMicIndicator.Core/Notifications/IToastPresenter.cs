@@ -8,7 +8,18 @@ namespace CamMicIndicator.Core.Notifications;
 /// <param name="Text">The only line of the toast, e.g. <c>"Câmera em uso: Teams"</c> (camera in use).</param>
 /// <param name="LaunchUri">Opened when the toast is clicked (the Windows privacy page of the device).</param>
 /// <param name="ButtonText">Text of a button that also opens <paramref name="LaunchUri"/>; null for no button.</param>
-public sealed record ToastMessage(string Tag, string Text, string LaunchUri, string? ButtonText);
+/// <param name="AppId">
+/// App the toast is about (see <see cref="Domain.AppIds"/>): the presenter shows its icon on the toast (ATV-23); null for
+/// no app icon.
+/// </param>
+/// <param name="PackageFamilyName">Package family name of the app when it is packaged; null otherwise.</param>
+public sealed record ToastMessage(
+    string Tag,
+    string Text,
+    string LaunchUri,
+    string? ButtonText,
+    string? AppId = null,
+    string? PackageFamilyName = null);
 
 /// <summary>
 /// Shows and removes the toasts of the app. The App implements it with the Windows toast API; Core decides only what to show.

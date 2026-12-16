@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 16/12/2026 (ATV-21 concluída no commit `b7ba48b`; próxima: ATV-23).
+Última atualização: 16/12/2026 (ATV-23 com as Etapas 1 e 2 concluídas; aguardando a confirmação para o commit).
 
 ## Como retomar
 
@@ -16,7 +16,21 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-21 — Lista de apps ignorados** ([atividade](atividades/F2-21-apps-ignorados.md)) — Etapas 1 e 2 concluídas (16/12/2026). Concluída no commit `b7ba48b`. Próximo passo: ATV-23 (ícones dos apps no painel, pela ordem numérica). Testes manuais L1–L4 ficam para a rodada final (L5 é automatizado).
+**ATV-23 — Ícones dos apps no painel** ([atividade](atividades/F2-23-icones-apps-painel.md)) — Etapas 1 e 2 concluídas (16/12/2026). Próximo passo: commit (com o sim do usuário) e depois a ATV-29 (instalador e assinatura, pela ordem numérica). Testes manuais K1–K6 ficam para a rodada final.
+
+- Etapa 2 (16/12/2026): 1281 testes (81 novos) aprovados em 1 execução do subagente e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (884/884); 100% em `AppIconResolver<T>`, `PackageLogoFiles`, `ToastIconFiles`, `NotificationService`, `DeviceAppGroups` e `AppConstants`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Apps/AppIconResolverTests` (validação, `pid:<n>` sem leitura, logo do pacote e cada *fallback* para o executável, exceções registradas, cache por chave inclusive com 32 chamadas concorrentes), `Apps/PackageLogoFilesTests` (arquivos reais em pasta temporária: exato, `targetsize`, `altform-unplated`, `scale`, `contrast-*`, extensão mais longa, qualificadores inválidos), `Notifications/ToastIconFilesTests` (gravação, cache, escritor sem imagem ou que lança, arquivo parcial preso, `DeleteAll` com arquivo preso); casos novos em `NotificationServiceTests` (`AppId`/`PackageFamilyName` nos toasts de início e fim), `DeviceAppGroupsTests` e `AppConstantsTests`; dublês `FakeAppIconLoader`, `FakePackageLogoReader` e `TestImage`.
+
+- Criado/alterado na Etapa 1:
+  - Core, `Apps/`: `IAppIconResolver<TImage>` e `IAppIconLoader<TImage>` (genéricos: o Core não depende do WPF); `AppIconResolver<TImage>` (logo do pacote → ícone do executável → `null` = genérico; `pid:<n>` → `null` sem ler nada; carga no *thread pool* com `Task.Run`, uma vez por `AppId` + pacote + tamanho, cache em memória com `Lazy<Task>`; falhas registradas no log e trocadas pela próxima fonte); `PackageLogoFiles` (o manifesto cita `Assets\CameraStoreLogo.png`, mas o pacote só tem `CameraStoreLogo.scale-200.png`: escolhe o arquivo exato, senão o `targetsize` mais próximo por cima com preferência pelo `altform-unplated`, senão o maior `scale`; nunca `contrast-*`).
+  - Core, `Platform/`: `IPackageLogoReader` (interface separada do `IPackageInfoReader`, para não mexer nos dublês existentes), implementada pelo `PackageInfoReader` com `Package.Logo`.
+  - Core, painel e toasts: `DeviceAppEntry.PackageFamilyName` (parâmetro opcional no fim); `ToastMessage.AppId`/`PackageFamilyName` (opcionais), preenchidos pelo `NotificationService` nos toasts de início e de fim; `ToastIconFiles` (um PNG por app em `%LOCALAPPDATA%\CamMicIndicator\toast-icons`, nome = hash do `TagFor`; falha registrada e tentada de novo no próximo toast; `DeleteAll`); `AppConstants.ToastIconsFolder`.
+  - App: `ShellAppIconLoader` (`SHDefExtractIcon` → `Imaging.CreateBitmapSourceFromHIcon` → `Freeze` → `DestroyIcon` no `finally`; logo por `BitmapImage` com `DecodePixelWidth` e `OnLoad`, sem arquivo travado); `Interop/ShellIconInterop`; `AppIconImage` (controle `Image` de 20 DIPs: mostra o genérico na hora e troca quando o ícone chega; pede o tamanho em pixels físicos do DPI atual e de novo no `OnDpiChanged`; resposta antiga descartada; o resolvedor é uma *attached property* herdada, definida uma vez na janela); `UsagePanelWindow` com o ícone à esquerda de cada app e o ícone genérico vetorial (janela cinza) nos recursos; `FloatingIndicatorWindow` repassa o resolvedor; `ToastPresenter` com `AddAppLogoOverride` (ícone de 96 px salvo uma vez por app; espera até 2 s no *thread* do *timer*, senão o toast sai sem o ícone); `App.xaml.cs` cria o resolvedor com o mesmo `PackageInfoReader`, apaga os PNGs na abertura (sobras de uma queda) e ao sair, depois de tirar os toasts.
+- `dotnet build` da solução: 0 avisos, 0 erros. Teste rápido do agente: o app abriu com `--debug-log` e ficou de pé por 6 s, sem exceção no log (nada em uso); a pasta `toast-icons` não ficou para trás. Conferido no PowerShell que o logo do app Câmera só existe como variante `scale-200`.
+
+### ATV-21 (concluída no commit `b7ba48b`)
+
+Etapas 1 e 2 concluídas (16/12/2026). Concluída no commit `b7ba48b`. Próximo passo: ATV-23 (ícones dos apps no painel, pela ordem numérica). Testes manuais L1–L4 ficam para a rodada final (L5 é automatizado).
 
 - Etapa 2 (16/12/2026): 1200 testes (90 novos) aprovados em 1 execução do subagente e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (826/826); 100% em `UsageStateAggregator`, `NotificationService`, `DeviceAppGroups`, `IndicatorViewModel`, `IgnoreAppRequestedEventArgs`, `SettingsViewModel` e em todas as classes de `IgnoredApps/`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `IgnoredApps/IgnoredAppListTests`, `IgnoredAppsFilterTests`, `IgnoredAppsEditorTests`, `SessionAppsTests`, `IgnoredAppsViewModelTests`, `Overlay/IgnoreAppRequestedEventArgsTests`; testes do filtro do agregador reescritos para a marca (`IsIgnored` publicado, evento sem inícios/fins no `Refresh`, filtro que lança); casos novos em `NotificationServiceTests` (sem toast de início/fim para ignorado, toast pendente descartado), `DeviceAppGroupsTests`, `IndicatorViewModelTests` (`IgnoreAppCommand`) e `SettingsViewModelTests` (novo padrão do `NotifyOnStart`); dublês `FakeIgnoreAppConfirmation` e `FakeExecutablePicker`.
@@ -224,7 +238,8 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 19 | 🔧 Etapas 1 e 2 concluídas — janela de Configurações (abas, efeito imediato, restaurar padrões, janela única, tema do Windows); 1052 testes no total | `64393f8` |
 | 20 | 🔧 Etapas 1 e 2 concluídas — tamanho, opacidade, sempre visível, pulso contínuo, click-through (com saída pela bandeja), ocultar da captura; 1112 testes no total | `321df14` |
 | 21 | 🔧 Etapas 1 e 2 concluídas — lista de apps ignorados (marca no agregador, sem toast, painel "(ignorado)", Configurações); 1200 testes no total | `b7ba48b` |
-| 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
+| 23 | 🔧 Etapas 1 e 2 concluídas — ícone de cada app no painel (genérico na hora, troca ao carregar, nítido no DPI) e nos toasts (`AppLogoOverride`, PNGs apagados ao sair); 1281 testes no total | — |
+| 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
 
@@ -299,6 +314,9 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 16/12/2026 | App ignorado só perde os toasts: o agregador marca `IsIgnored` e o uso continua no ícone, no painel ("(ignorado)") e na bandeja; mudança da marca gera um evento sem inícios/fins | `UsageStateAggregator`, `NotificationService`, ATV-21 |
 | 16/12/2026 | Ignorar: `AppId` exato sem diferenciar maiúsculas; `pid:<n>` não pode; navegador pede confirmação (vale para todas as abas); apps da sessão só em memória | `IgnoredAppList`, `IgnoredAppsEditor`, `SessionApps` |
 | 16/12/2026 | Toasts de início ligados por padrão de novo (`notifyOnStart` = `true`), com a opção mantida nas Configurações: apps confiáveis vão para a lista de ignorados (pedido do usuário) | `AppSettings`, análise 8.1 |
+| 16/12/2026 | Ícones dos apps por `IAppIconResolver<TImage>` próprio (genérico, o Core não depende do WPF), e não dentro do `IAppInfoResolver`; o App usa `BitmapSource` congelado | `AppIconResolver`, ATV-23 |
+| 16/12/2026 | Ícone do painel com 20 DIPs, pedido no tamanho exato em pixels físicos (20 px a 100 %, 40 px a 200 %); sem ícone legível (arquivo ausente, processo protegido) fica o genérico vetorial | `AppIconImage`, `AppIconResolver` |
+| 16/12/2026 | Ícone do toast: PNG de 96 px por app em `%LOCALAPPDATA%\CamMicIndicator\toast-icons`, apagado na abertura e ao sair; sem ícone, o toast fica com o logo do próprio app | `ToastIconFiles`, `ToastPresenter` |
 | 15/12/2026 | Textos no XAML por `{x:Static res:Strings...}`: a classe `Strings` é pública e o código do `.resx` é gerado antes do assembly temporário do WPF | `CamMicIndicator.App.csproj` |
 
 ## Pendências conhecidas
