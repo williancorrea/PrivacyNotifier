@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 16/12/2026 (ATV-23 com as Etapas 1 e 2 concluídas; aguardando a confirmação para o commit).
+Última atualização: 16/12/2026 (ATV-23 concluída no commit `52ec045`; próxima: ATV-29).
 
 ## Como retomar
 
@@ -16,7 +16,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-23 — Ícones dos apps no painel** ([atividade](atividades/F2-23-icones-apps-painel.md)) — Etapas 1 e 2 concluídas (16/12/2026). Próximo passo: commit (com o sim do usuário) e depois a ATV-29 (instalador e assinatura, pela ordem numérica). Testes manuais K1–K6 ficam para a rodada final.
+**ATV-23 — Ícones dos apps no painel** ([atividade](atividades/F2-23-icones-apps-painel.md)) — Etapas 1 e 2 concluídas (16/12/2026). Concluída no commit `52ec045`. Próximo passo: ATV-29 (instalador e assinatura, pela ordem numérica). Testes manuais K1–K6 ficam para a rodada final.
 
 - Etapa 2 (16/12/2026): 1281 testes (81 novos) aprovados em 1 execução do subagente e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (884/884); 100% em `AppIconResolver<T>`, `PackageLogoFiles`, `ToastIconFiles`, `NotificationService`, `DeviceAppGroups` e `AppConstants`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Apps/AppIconResolverTests` (validação, `pid:<n>` sem leitura, logo do pacote e cada *fallback* para o executável, exceções registradas, cache por chave inclusive com 32 chamadas concorrentes), `Apps/PackageLogoFilesTests` (arquivos reais em pasta temporária: exato, `targetsize`, `altform-unplated`, `scale`, `contrast-*`, extensão mais longa, qualificadores inválidos), `Notifications/ToastIconFilesTests` (gravação, cache, escritor sem imagem ou que lança, arquivo parcial preso, `DeleteAll` com arquivo preso); casos novos em `NotificationServiceTests` (`AppId`/`PackageFamilyName` nos toasts de início e fim), `DeviceAppGroupsTests` e `AppConstantsTests`; dublês `FakeAppIconLoader`, `FakePackageLogoReader` e `TestImage`.
@@ -238,7 +238,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 19 | 🔧 Etapas 1 e 2 concluídas — janela de Configurações (abas, efeito imediato, restaurar padrões, janela única, tema do Windows); 1052 testes no total | `64393f8` |
 | 20 | 🔧 Etapas 1 e 2 concluídas — tamanho, opacidade, sempre visível, pulso contínuo, click-through (com saída pela bandeja), ocultar da captura; 1112 testes no total | `321df14` |
 | 21 | 🔧 Etapas 1 e 2 concluídas — lista de apps ignorados (marca no agregador, sem toast, painel "(ignorado)", Configurações); 1200 testes no total | `b7ba48b` |
-| 23 | 🔧 Etapas 1 e 2 concluídas — ícone de cada app no painel (genérico na hora, troca ao carregar, nítido no DPI) e nos toasts (`AppLogoOverride`, PNGs apagados ao sair); 1281 testes no total | — |
+| 23 | 🔧 Etapas 1 e 2 concluídas — ícone de cada app no painel (genérico na hora, troca ao carregar, nítido no DPI) e nos toasts (`AppLogoOverride`, PNGs apagados ao sair); 1281 testes no total | `52ec045` |
 | 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
