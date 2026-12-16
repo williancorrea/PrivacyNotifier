@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 16/12/2026 (ATV-20: Etapas 1 e 2 concluídas; aguardando a confirmação do commit).
+Última atualização: 16/12/2026 (ATV-20 concluída no commit `321df14`; próxima: ATV-21).
 
 ## Como retomar
 
@@ -16,7 +16,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-20 — Personalização do ícone** ([atividade](atividades/F2-20-personalizacao-icone.md)) — Etapas 1 e 2 concluídas (16/12/2026). Próximo passo: commit (com a confirmação do usuário) e depois a ATV-21 (apps ignorados, pela ordem numérica). Testes manuais P1–P12 ficam para a rodada final.
+**ATV-20 — Personalização do ícone** ([atividade](atividades/F2-20-personalizacao-icone.md)) — Etapas 1 e 2 concluídas (16/12/2026). Concluída no commit `321df14`. Próximo passo: ATV-21 (apps ignorados, pela ordem numérica). Testes manuais P1–P12 ficam para a rodada final.
 
 - Etapa 2 (16/12/2026): 1112 testes (60 novos) aprovados em 1 execução do subagente e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (762/762); 100% em `IndicatorViewModel`, `TrayIconViewModel`, `SettingsViewModel`, `FloatingIconVisibility`, `OverlayWindowStyles`, `ScreenCaptureExclusion` e `AppSettings`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Overlay/ScreenCaptureExclusionTests` (novo) e casos novos em `FloatingIconVisibilityTests`, `OverlayWindowStylesTests`, `IndicatorViewModelTests` (`ApplySettings`, `IsIdle`, visibilidade pelas configurações, painel e click-through, matriz do pulso contínuo e do `PulseRequested`), `TrayIconViewModelTests` (`DisableClickThroughCommand`), `AppSettingsTests`, `SettingsServiceTests` (`pulseContinuously` no JSON) e `SettingsViewModelTests`.
@@ -207,7 +207,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 17 | ✅ Concluída — toasts com agrupamento, silêncio contra repetição e pausa; N2, N3, N5, N7, N8 aprovados (N1, N4, N6 na ATV-18); 982 testes no total | `73d8548` |
 | 18 | 🔧 Etapas 1 e 2 concluídas — composição final, tratadores globais de exceção, publicação self-contained; 1004 testes no total. Testes manuais, relatório e tag `v0.1.0-mvp` na rodada final | `31c899b` |
 | 19 | 🔧 Etapas 1 e 2 concluídas — janela de Configurações (abas, efeito imediato, restaurar padrões, janela única, tema do Windows); 1052 testes no total | `64393f8` |
-| 20 | 🔧 Etapas 1 e 2 concluídas — tamanho, opacidade, sempre visível, pulso contínuo, click-through (com saída pela bandeja), ocultar da captura; 1112 testes no total | — |
+| 20 | 🔧 Etapas 1 e 2 concluídas — tamanho, opacidade, sempre visível, pulso contínuo, click-through (com saída pela bandeja), ocultar da captura; 1112 testes no total | `321df14` |
 | 21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
