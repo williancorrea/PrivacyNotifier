@@ -18,6 +18,10 @@ namespace CamMicIndicator.Core.Domain;
 /// Package family name when the process is a packaged app (e.g. <c>Microsoft.WindowsCamera_8wekyb3d8bbwe</c>), for the
 /// AppInfoResolver (ATV-08); null for other processes. Not part of the usage identity (see <see cref="DeviceUsageSet"/>).
 /// </param>
+/// <param name="IsIgnored">
+/// The app is in the ignore list (RF12, ATV-21): set by the aggregator, never by the providers. An ignored usage raises
+/// no toast but is still shown by the floating icon, the panel and the tray. Not part of the usage identity.
+/// </param>
 public sealed record DeviceUsage(
     DeviceKind Kind,
     string AppId,
@@ -25,4 +29,5 @@ public sealed record DeviceUsage(
     DateTime SinceUtc,
     string Source,
     int? ProcessId,
-    string? PackageFamilyName = null);
+    string? PackageFamilyName = null,
+    bool IsIgnored = false);

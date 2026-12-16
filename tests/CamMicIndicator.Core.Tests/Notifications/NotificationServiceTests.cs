@@ -786,6 +786,83 @@ public sealed class NotificationServiceTests : IDisposable
         Assert.NotEqual(tag, NotificationService.TagFor(ZoomId));
     }
 
+    // ---- Ignored apps (ATV-21) ----
+
+    private static DeviceUsage Ignored(DeviceUsage usage) => usage with { IsIgnored = true };
+
+    [Fact]
+    public void Given_IgnoredApp_When_Started_Then_NoToastAndLogged()
+    {
+        var service = Create();
+
+        service.OnStateChanged(Started(Ignored(Cam())));
+        _time.Advance(Window);
+
+        Assert.Empty(_presenter.Shown);
+        Assert.Contains(_log.Messages, m => m.Contains("app ignored, no toast", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Given_PendingStartToast_When_AppBecomesIgnored_Then_ToastIsDropped()
+    {
+        var service = Create();
+        service.OnStateChanged(Started(Cam(), Mic()));
+
+        service.OnStateChanged(Change(active: [Ignored(Cam()), Ignored(Mic())]));
+        _time.Advance(Window);
+
+        Assert.Empty(_presenter.Shown);
+    }
+
+    [Fact]
+    public void Given_PendingStartToasts_When_OtherAppBecomesIgnored_Then_OnlyIgnoredAppIsDropped()
+    {
+        var service = Create();
+        service.OnStateChanged(Started(Cam(), Cam(ZoomId, "Zoom")));
+
+        service.OnStateChanged(Change(active: [Ignored(Cam()), Cam(ZoomId, "Zoom")]));
+        _time.Advance(Window);
+
+        var toast = Assert.Single(_presenter.Shown);
+        Assert.Equal("started:Camera:Zoom", toast.Text);
+    }
+
+    [Fact]
+    public void Given_NotifyOnStopOn_When_IgnoredAppStops_Then_NoStopToastAndLogged()
+    {
+        _settings.Update(s => s with { NotifyOnStop = true });
+        var service = Create();
+
+        service.OnStateChanged(Stopped(Ignored(Cam())));
+        _time.Advance(Window);
+
+        Assert.Empty(_presenter.Shown);
+        Assert.Contains(_log.Messages, m => m.Contains("released; app ignored, no toast", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Given_IgnoredApp_When_StoppedWithNoOtherUsage_Then_StillRemovesItsToast()
+    {
+        var service = Create();
+
+        service.OnStateChanged(Stopped(Ignored(Cam())));
+
+        Assert.Equal([NotificationService.TagFor(TeamsId)], _presenter.Removed);
+    }
+
+    [Fact]
+    public void Given_IgnoredAppStopped_When_StartsAgainNotIgnored_Then_StartIsWithinQuietPeriod()
+    {
+        var service = Create();
+        service.OnStateChanged(Stopped(Ignored(Cam())));
+
+        service.OnStateChanged(Started(Cam()));
+        _time.Advance(Window);
+
+        Assert.Empty(_presenter.Shown);
+        Assert.Contains(_log.Messages, m => m.Contains("within the quiet period", StringComparison.Ordinal));
+    }
+
     // ---- Helpers ----
 
     private NotificationService Create(

@@ -27,10 +27,18 @@ Permitir que o usuário deixe de receber **toasts** de apps em que confia (ex.: 
 - Ignorar por dispositivo (ex.: ignorar só o microfone do Teams) — pode entrar depois.
 
 ## Tarefas
-- [ ] Aplicar a lista no agregador (marcar `IsIgnored` em `DeviceUsage`).
-- [ ] `NotificationService` pula apps ignorados.
-- [ ] UI de lista nas Configurações e no menu do painel.
-- [ ] Testes unitários do filtro.
+- [x] Aplicar a lista no agregador (marcar `IsIgnored` em `DeviceUsage`).
+- [x] `NotificationService` pula apps ignorados.
+- [x] UI de lista nas Configurações e no menu do painel.
+- [x] Testes unitários do filtro (Etapa 2).
+
+### Decisões da implementação (16/12/2026)
+- O agregador só **marca** o uso (`DeviceUsage.IsIgnored`): o uso continua publicado, conta no estado e aparece no ícone, no painel ("Teams (ignorado)") e na bandeja. Quando a marca de um uso já publicado muda, sai um evento sem inícios nem fins, com a lista nova.
+- Comparação exata do `AppId`, sem diferenciar maiúsculas (`IgnoredAppList.AppIdComparer`).
+- Processos protegidos (`pid:<n>`) não podem ser ignorados (o id muda a cada execução).
+- Navegador (Chrome, Edge, Firefox, Brave, Opera): confirmação antes de ignorar, avisando que vale para todas as abas e sites.
+- "Apps vistos na sessão" ficam só em memória (`SessionApps`); nada sobre o uso dos dispositivos vai para o disco.
+- Toasts de início voltaram a ser ligados por padrão (`notifyOnStart` = `true`), já que os apps confiáveis podem ser silenciados aqui (pedido do usuário, 16/12/2026). A opção continua na aba Geral das Configurações.
 
 ## Fase de teste
 

@@ -11,6 +11,7 @@ using CamMicIndicator.Core.Apps;
 using CamMicIndicator.Core.Detection.Camera;
 using CamMicIndicator.Core.Detection.Microphone;
 using CamMicIndicator.Core.Diagnostics;
+using CamMicIndicator.Core.IgnoredApps;
 using CamMicIndicator.Core.Notifications;
 using CamMicIndicator.Core.Overlay;
 using CamMicIndicator.Core.Platform;
@@ -22,7 +23,7 @@ namespace CamMicIndicator.App;
 
 /// <summary>
 /// Entry point: single instance, arguments, debug log, camera and microphone detection, the floating icon, the tray,
-/// the toasts and the settings window.
+/// the toasts, the settings window and the ignore list.
 /// </summary>
 /// <remarks>
 /// Startup order (analysis, section 7.4; ATV-18): single instance → settings → startup reconcile → providers →
@@ -48,6 +49,11 @@ public partial class App : Application
     private StartWithWindowsOption? _startWithWindows;
     private NotificationService? _notifications;
     private SettingsWindow? _settingsWindow;
+    private AppInfoResolver? _appInfo;
+    private IgnoredAppsEditor? _ignoredAppsEditor;
+
+    // Apps seen using a device in this session, offered by the ignore list of the settings window (ATV-21); memory only.
+    private readonly SessionApps _sessionApps = new();
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -75,8 +81,10 @@ public partial class App : Application
         LoadSettings();
         ReconcileStartup();
         CreateDetection();
+        _ignoredAppsEditor = new IgnoredAppsEditor(_settings!, new IgnoreAppConfirmation(), _log);
         _indicator.ExitRequested += OnExitRequested;
         _indicator.SettingsRequested += OnSettingsRequested;
+        _indicator.IgnoreAppRequested += OnIgnoreAppRequested;
         _floatingIcon = new FloatingIndicatorWindow(
             _indicator,
             _settings!,
@@ -109,6 +117,7 @@ public partial class App : Application
         _settingsWindow?.Close();
         _indicator.ExitRequested -= OnExitRequested;
         _indicator.SettingsRequested -= OnSettingsRequested;
+        _indicator.IgnoreAppRequested -= OnIgnoreAppRequested;
         if (_trayViewModel is not null)
         {
             _trayViewModel.ExitRequested -= OnExitRequested;
@@ -253,6 +262,7 @@ public partial class App : Application
     {
         var processes = new ProcessInspector();
         var appInfo = new AppInfoResolver(new FileVersionReader(), new PackageInfoReader(), new AppNameTexts(), _log);
+        _appInfo = appInfo;
         _camera = new CameraSensorProvider(
             new MediaFoundationCameraSource(_log),
             processes,
@@ -272,10 +282,10 @@ public partial class App : Application
             Environment.ProcessId,
             AudioSessionProvider.DefaultSafetyInterval);
 
-        // The ignore list (ATV-21) replaces NoUsageFilter.
+        // The ignore list (ATV-21) only marks the usages: they are still shown, but raise no toast.
         _aggregator = new UsageStateAggregator(
             [_camera, _microphone],
-            NoUsageFilter.Instance,
+            new IgnoredAppsFilter(_settings!),
             _log,
             TimeProvider.System,
             UsageStateAggregator.DefaultStartDelay,
@@ -339,6 +349,13 @@ public partial class App : Application
     /// </summary>
     private void OnSettingsChanged(object? sender, SettingsChangedEventArgs e)
     {
+        if (!e.Previous.IgnoredApps.SequenceEqual(e.Current.IgnoredApps))
+        {
+            // The usages in progress get the new mark at once (the aggregator is thread-safe).
+            _log.Write($"Ignore list changed ({e.Current.IgnoredApps.Count} app(s)); usages marked again.");
+            _aggregator?.Refresh();
+        }
+
         if (Dispatcher.CheckAccess())
         {
             ApplySettings(e.Current);
@@ -373,6 +390,7 @@ public partial class App : Application
     private void OnUsageStateChanged(object? sender, UsageStateChangedEventArgs e)
     {
         _notifications?.OnStateChanged(e);
+        _sessionApps.Record(e.Started);
         Dispatcher.BeginInvoke(() =>
         {
             _indicator.Apply(e);
@@ -393,6 +411,13 @@ public partial class App : Application
         }
     }
 
+    // "Não notificar para este app" (do not notify for this app) in the panel of the floating icon (ATV-21).
+    private void OnIgnoreAppRequested(object? sender, IgnoreAppRequestedEventArgs e)
+    {
+        var result = _ignoredAppsEditor!.Add(e.AppId, e.DisplayName);
+        _log.Write($"Ignore requested from the panel: {result}.");
+    }
+
     private void OnSettingsRequested(object? sender, EventArgs e)
     {
         _log.Write(sender == _indicator ? "Settings requested from the floating icon." : "Settings requested from the tray.");
@@ -411,10 +436,18 @@ public partial class App : Application
             {
                 IsHideFromScreenCaptureSupported = IsCaptureExclusionSupported(),
             };
-            var window = new SettingsWindow(viewModel);
+            var ignoredApps = new IgnoredAppsViewModel(
+                _settings!,
+                _ignoredAppsEditor!,
+                _sessionApps,
+                new ExecutablePicker(),
+                _appInfo!,
+                _log);
+            var window = new SettingsWindow(viewModel, ignoredApps);
             window.Closed += (_, _) =>
             {
                 viewModel.Dispose();
+                ignoredApps.Dispose();
                 _settingsWindow = null;
                 _log.Write("Settings window closed.");
             };

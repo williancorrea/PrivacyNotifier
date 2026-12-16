@@ -175,11 +175,6 @@ public sealed class SettingsViewModel : ObservableObject, IDisposable
         set => Change(value != _settings.Current.HideFromScreenCapture, s => s with { HideFromScreenCapture = value });
     }
 
-    /// <summary>RF12: apps that raise no toast (adding and removing them arrives with ATV-21).</summary>
-    public IReadOnlyList<IgnoredApp> IgnoredApps => _settings.Current.IgnoredApps;
-
-    public bool HasIgnoredApps => _settings.Current.IgnoredApps.Count > 0;
-
     /// <summary>Version line of the "Sobre" (About) section.</summary>
     public string VersionText { get; }
 

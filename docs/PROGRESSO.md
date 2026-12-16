@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 16/12/2026 (ATV-20 concluída no commit `321df14`; próxima: ATV-21).
+Última atualização: 16/12/2026 (ATV-21: Etapas 1 e 2 concluídas; aguardando a confirmação para o commit).
 
 ## Como retomar
 
@@ -16,7 +16,22 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-20 — Personalização do ícone** ([atividade](atividades/F2-20-personalizacao-icone.md)) — Etapas 1 e 2 concluídas (16/12/2026). Concluída no commit `321df14`. Próximo passo: ATV-21 (apps ignorados, pela ordem numérica). Testes manuais P1–P12 ficam para a rodada final.
+**ATV-21 — Lista de apps ignorados** ([atividade](atividades/F2-21-apps-ignorados.md)) — Etapas 1 e 2 concluídas (16/12/2026). Próximo passo: commit; depois, ATV-23 (ícones dos apps no painel, pela ordem numérica). Testes manuais L1–L4 ficam para a rodada final (L5 é automatizado).
+
+- Etapa 2 (16/12/2026): 1200 testes (90 novos) aprovados em 1 execução do subagente e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (826/826); 100% em `UsageStateAggregator`, `NotificationService`, `DeviceAppGroups`, `IndicatorViewModel`, `IgnoreAppRequestedEventArgs`, `SettingsViewModel` e em todas as classes de `IgnoredApps/`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `IgnoredApps/IgnoredAppListTests`, `IgnoredAppsFilterTests`, `IgnoredAppsEditorTests`, `SessionAppsTests`, `IgnoredAppsViewModelTests`, `Overlay/IgnoreAppRequestedEventArgsTests`; testes do filtro do agregador reescritos para a marca (`IsIgnored` publicado, evento sem inícios/fins no `Refresh`, filtro que lança); casos novos em `NotificationServiceTests` (sem toast de início/fim para ignorado, toast pendente descartado), `DeviceAppGroupsTests`, `IndicatorViewModelTests` (`IgnoreAppCommand`) e `SettingsViewModelTests` (novo padrão do `NotifyOnStart`); dublês `FakeIgnoreAppConfirmation` e `FakeExecutablePicker`.
+
+- Criado/alterado na Etapa 1:
+  - Core: `DeviceUsage.IsIgnored` (fora da identidade); `UsageStateAggregator` marca em vez de tirar (filtro chamado depois da junção por app; `Refresh` publica um evento sem inícios/fins quando a marca de um uso publicado muda; filtro que lança → uso não marcado); `IUsageFilter` com a nova semântica; `NotificationService` pula toasts de início e de fim de apps ignorados e descarta o toast pendente de um app que acabou de ser ignorado.
+  - Core, `IgnoredApps/`: `IgnoredAppList` (comparação sem maiúsculas, `CanIgnore` recusa `pid:<n>`, `IsBrowser`), `IgnoredAppsFilter` (`IUsageFilter` sobre o `ISettingsService`, com *lookup* refeito só quando a lista muda), `IgnoredAppsEditor` (`Add` com confirmação para navegador → `Added`/`AlreadyIgnored`/`NotAllowed`/`Cancelled`; `Remove`), `SessionApps` (apps vistos na sessão, só em memória), `IIgnoreAppConfirmation`, `IExecutablePicker`, `IgnoredAppsViewModel` (lista, remover, adicionar da sessão ou por `.exe`, segue o `SettingsChanged`).
+  - Painel: `DeviceAppEntry` com `AppId`, `Label` ("Teams (ignorado)"), `IsIgnored` e `CanIgnore`; `IIndicatorTexts.IgnoredApp`; `IndicatorViewModel.IgnoreAppCommand` → `IgnoreAppRequested`. `SettingsViewModel` perdeu `IgnoredApps`/`HasIgnoredApps` (foram para o `IgnoredAppsViewModel`; os 2 testes deles saíram).
+  - App: menu de botão direito em cada app do painel ("Não notificar para este app"); aba "Apps ignorados" com remover, adicionar da sessão e "Procurar programa..."; parágrafo da decisão no "Sobre"; `IgnoreAppConfirmation` (caixa de mensagem, padrão "Não"), `ExecutablePicker`, `ActiveWindow`; `App.xaml.cs` usa o `IgnoredAppsFilter`, chama `Refresh` do agregador quando a lista muda e registra os apps da sessão; textos novos no `Strings.resx`.
+  - `notifyOnStart` voltou a ser `true` por padrão (pedido do usuário, 16/12/2026; a opção continua nas Configurações): `AppSettings`, análise 8.1 e as asserções de padrão em `AppSettingsTests`, `SettingsServiceTests` e `SettingsViewModelTests`.
+- `dotnet build` da solução: 0 avisos, 0 erros. Teste rápido do agente: o app abriu com `--debug-log`, uma segunda instância abriu as Configurações (XAML da aba nova carregado sem exceção) e o processo foi finalizado.
+
+### ATV-20 (concluída no commit `321df14`)
+
+Etapas 1 e 2 concluídas (16/12/2026). Concluída no commit `321df14`. Próximo passo: ATV-21 (apps ignorados, pela ordem numérica). Testes manuais P1–P12 ficam para a rodada final.
 
 - Etapa 2 (16/12/2026): 1112 testes (60 novos) aprovados em 1 execução do subagente e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (762/762); 100% em `IndicatorViewModel`, `TrayIconViewModel`, `SettingsViewModel`, `FloatingIconVisibility`, `OverlayWindowStyles`, `ScreenCaptureExclusion` e `AppSettings`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Overlay/ScreenCaptureExclusionTests` (novo) e casos novos em `FloatingIconVisibilityTests`, `OverlayWindowStylesTests`, `IndicatorViewModelTests` (`ApplySettings`, `IsIdle`, visibilidade pelas configurações, painel e click-through, matriz do pulso contínuo e do `PulseRequested`), `TrayIconViewModelTests` (`DisableClickThroughCommand`), `AppSettingsTests`, `SettingsServiceTests` (`pulseContinuously` no JSON) e `SettingsViewModelTests`.
@@ -208,7 +223,8 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 18 | 🔧 Etapas 1 e 2 concluídas — composição final, tratadores globais de exceção, publicação self-contained; 1004 testes no total. Testes manuais, relatório e tag `v0.1.0-mvp` na rodada final | `31c899b` |
 | 19 | 🔧 Etapas 1 e 2 concluídas — janela de Configurações (abas, efeito imediato, restaurar padrões, janela única, tema do Windows); 1052 testes no total | `64393f8` |
 | 20 | 🔧 Etapas 1 e 2 concluídas — tamanho, opacidade, sempre visível, pulso contínuo, click-through (com saída pela bandeja), ocultar da captura; 1112 testes no total | `321df14` |
-| 21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
+| 21 | 🔧 Etapas 1 e 2 concluídas — lista de apps ignorados (marca no agregador, sem toast, painel "(ignorado)", Configurações); 1200 testes no total | — |
+| 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
 
@@ -241,7 +257,7 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 14/12/2026 | Uso visto por menos de 300 ms é publicado assim mesmo (e para 1 s depois): o indicador não esconde um uso, por mais curto que seja | `UsageStateAggregator` |
 | 14/12/2026 | Duplicatas juntadas por `(Kind, AppId)`; o representante é o uso mais antigo (depois o menor PID e a fonte). Eventos só quando o conjunto de apps muda; troca de PID do mesmo app não gera evento | `AppUsages`, `UsageStateAggregator` |
 | 14/12/2026 | O agregador liga e desliga os provedores (não os libera); o `Start()` publica sempre o evento inicial (`IsInitial`, inclusive `Idle`), sem *debounce*; o `Stop()` publica a volta a `Idle` quando havia uso | `UsageStateAggregator` |
-| 14/12/2026 | Lista de ignorados (ATV-21) entra pelo `IUsageFilter` e o `Refresh()` reaplica o filtro; filtro que lança é registrado e o uso fica | `IUsageFilter`, `UsageStateAggregator` |
+| 14/12/2026 | Lista de ignorados (ATV-21) entra pelo `IUsageFilter` e o `Refresh()` reaplica o filtro; filtro que lança é registrado e o uso fica (sem marca) | `IUsageFilter`, `UsageStateAggregator` |
 | 14/12/2026 | Testes manuais só quando uma pessoa é indispensável (usar câmera/microfone, app real em uso, reinício, conferência visual); o resto vira teste de integração com `[Trait("Category", "Integration")]`, que termina sem verificar quando o recurso não existe | [índice](atividades/README.md), ATV-08 |
 
 | 15/12/2026 | Configurações: `AppSettings` imutável, alterado por `Update(s => s with {...})`; o valor novo vale na hora e o `SettingsChanged` sai na thread de quem chamou; gravação 500 ms depois da última alteração (cada alteração reinicia o prazo) e no `Dispose` | `SettingsService` |
@@ -268,7 +284,7 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 15/12/2026 | Toasts: com `--autostart`, os usos da leitura inicial não geram toast (começaram com o logon); aberto pelo usuário, os usos em andamento são anunciados | `NotificationService`, ATV-17 |
 | 15/12/2026 | Toasts agrupados por app numa janela de 500 ms; silêncio de 15 s contra repetição por app e dispositivo; toast não mostrado (pausa, configuração) é descartado, nunca guardado | `NotificationService` |
 | 15/12/2026 | Clique e botão do toast usam ativação de protocolo (página de privacidade do Windows): o app não é ativado por toasts. O toast do app sai da central quando o uso termina e todos saem ao fechar o app | `ToastPresenter`, `NotificationService` |
-| 15/12/2026 | Toasts desligados por padrão (`notifyOnStart` = `false`; pedido do usuário): o ícone e a bandeja já mostram o uso | `AppSettings`, análise 8.1 |
+| 15/12/2026 | ~~Toasts desligados por padrão (`notifyOnStart` = `false`)~~ — revertida em 16/12/2026 (ver abaixo) | `AppSettings`, análise 8.1 |
 | 15/12/2026 | Tempo do toast na tela fica com o Windows ("Ignorar notificações após", mínimo de 5 s): o app não remove o toast antes, porque ele sumiria também da central (pedido do usuário) | `ToastPresenter` |
 | 15/12/2026 | Publicação self-contained em arquivo único `win-x64`, sem compressão (ela dobrava a memória privada): o destino final é a Microsoft Store, cujo MSIX não instala o runtime do .NET 10. Formato da Store (MSIX × EXE) decidido na ATV-29 | `win-x64.pubxml`, ATV-18, ATV-29 |
 | 15/12/2026 | Testes manuais de **todas** as atividades adiados para o fim do projeto: a seção **Testes manuais** fica no arquivo de cada atividade como roteiro (itens ⏳) e não bloqueia a Etapa 2 nem o commit (pedido do usuário) | `AGENTS.md`, [índice](atividades/README.md) |
@@ -280,6 +296,9 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 16/12/2026 | Click-through liga `WS_EX_TRANSPARENT \| WS_EX_LAYERED` e desliga só o `WS_EX_TRANSPARENT` (o WPF precisa do `WS_EX_LAYERED`); a saída fica no item "Desligar click-through" da bandeja | `OverlayWindowStyles`, `TrayIconViewModel` |
 | 16/12/2026 | "Ocultar da captura" só com build ≥ 19041 (`Environment.OSVersion`, lido por `RtlGetVersion`); sem suporte, opção desabilitada com explicação e valor salvo ignorado; nunca `WDA_MONITOR` | `ScreenCaptureExclusion` |
 | 16/12/2026 | Pulso contínuo substitui o pulso curto enquanto toca; para em `Idle`, ao desligar a opção, ao esconder o ícone e quando "Efeitos de animação" do Windows são desligados | `IndicatorViewModel`, `FloatingIndicatorWindow` |
+| 16/12/2026 | App ignorado só perde os toasts: o agregador marca `IsIgnored` e o uso continua no ícone, no painel ("(ignorado)") e na bandeja; mudança da marca gera um evento sem inícios/fins | `UsageStateAggregator`, `NotificationService`, ATV-21 |
+| 16/12/2026 | Ignorar: `AppId` exato sem diferenciar maiúsculas; `pid:<n>` não pode; navegador pede confirmação (vale para todas as abas); apps da sessão só em memória | `IgnoredAppList`, `IgnoredAppsEditor`, `SessionApps` |
+| 16/12/2026 | Toasts de início ligados por padrão de novo (`notifyOnStart` = `true`), com a opção mantida nas Configurações: apps confiáveis vão para a lista de ignorados (pedido do usuário) | `AppSettings`, análise 8.1 |
 | 15/12/2026 | Textos no XAML por `{x:Static res:Strings...}`: a classe `Strings` é pública e o código do `.resx` é gerado antes do assembly temporário do WPF | `CamMicIndicator.App.csproj` |
 
 ## Pendências conhecidas

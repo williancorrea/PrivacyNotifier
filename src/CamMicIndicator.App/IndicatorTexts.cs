@@ -21,4 +21,7 @@ internal sealed class IndicatorTexts : IIndicatorTexts
 
     public string Since(DateTime localSince) =>
         string.Format(CultureInfo.CurrentCulture, Strings.IndicatorSince, localSince);
+
+    public string IgnoredApp(string app) =>
+        string.Format(CultureInfo.CurrentCulture, Strings.IndicatorIgnoredApp, app);
 }

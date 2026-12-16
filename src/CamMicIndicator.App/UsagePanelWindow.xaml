@@ -2,11 +2,13 @@
   App panel of the floating icon (ATV-14; analysis, section 5.5): the apps using each device, with their start time.
   Opened by a click on the icon, next to it and inside the work area (PanelPlacement). It is activated, so it gets Esc
   and closes when the user clicks elsewhere (RNF04 allows it: the user clicked the icon). Bound to IndicatorViewModel.
-  The app icons arrive with ATV-23.
+  The app icons arrive with ATV-23. Each app has a context menu with "Não notificar para este app" (do not notify for
+  this app; ATV-21); an ignored app stays in the list, marked "(ignorado)" (ignored).
 -->
 <Window x:Class="CamMicIndicator.App.UsagePanelWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:CamMicIndicator.App.Resources"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -31,10 +33,19 @@
                             <ItemsControl ItemsSource="{Binding Apps}" Focusable="False">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <DockPanel Margin="10,2,0,0" LastChildFill="True">
+                                        <!-- The context menu is outside the visual tree: the Tag carries the view model to it. -->
+                                        <DockPanel Margin="10,2,0,0" LastChildFill="True" Background="Transparent"
+                                                   Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
+                                            <DockPanel.ContextMenu>
+                                                <ContextMenu>
+                                                    <MenuItem Header="{x:Static res:Strings.IndicatorMenuIgnoreApp}"
+                                                              Command="{Binding PlacementTarget.Tag.IgnoreAppCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                              CommandParameter="{Binding}" />
+                                                </ContextMenu>
+                                            </DockPanel.ContextMenu>
                                             <TextBlock DockPanel.Dock="Right" Text="{Binding SinceText}" Margin="12,0,0,0"
                                                        Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
-                                            <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis"
+                                            <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis"
                                                        Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
                                         </DockPanel>
                                     </DataTemplate>

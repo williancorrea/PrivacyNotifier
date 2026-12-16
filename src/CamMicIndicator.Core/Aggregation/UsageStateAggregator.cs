@@ -6,8 +6,8 @@ using CamMicIndicator.Core.Domain;
 namespace CamMicIndicator.Core.Aggregation;
 
 /// <summary>
-/// Joins the device usage providers into one usage state (analysis, sections 7.2 to 7.4): merges duplicates, applies
-/// the ignore filter, computes the <see cref="UsageState"/> and debounces the transitions.
+/// Joins the device usage providers into one usage state (analysis, sections 7.2 to 7.4): merges duplicates, marks the
+/// apps of the ignore list, computes the <see cref="UsageState"/> and debounces the transitions.
 /// </summary>
 /// <remarks>
 /// <list type="bullet">
@@ -16,6 +16,10 @@ namespace CamMicIndicator.Core.Aggregation;
 /// <item>Asymmetric debounce: a new usage is published after <c>startDelay</c> (short, so the total stays under 1 s,
 /// RNF05), and every usage that started in that window goes in the same event; a usage that ends is kept for
 /// <c>stopDelay</c> and is not stopped if it comes back in that time (no blinking, analysis 4.5).</item>
+/// <item>The ignore list (<see cref="IUsageFilter"/>, ATV-21) only marks a usage (<see cref="DeviceUsage.IsIgnored"/>):
+/// an ignored usage is published and counts in the state like any other, so the indicator never hides a device in use.
+/// When the mark of a published usage changes (<see cref="Refresh"/>), an event without started or stopped usages
+/// carries the new active list.</item>
 /// <item>A usage seen for less than <c>startDelay</c> is still published (and stopped after <c>stopDelay</c>): a privacy
 /// indicator must not hide a usage, however short.</item>
 /// <item><see cref="Start"/> starts the providers and raises the initial event with the usages already in progress,
@@ -60,10 +64,13 @@ public sealed class UsageStateAggregator : IUsageStateAggregator, IDisposable
     private ITimer? _timer;
     private bool _started;
     private bool _initialized;
+
+    // A published usage got or lost the ignore mark since the last event: the next evaluation publishes the active list.
+    private bool _ignoreMarkChanged;
     private bool _disposed;
 
     /// <param name="providers">Detection sources (camera, microphone).</param>
-    /// <param name="filter">Ignore list (ATV-21); <see cref="NoUsageFilter.Instance"/> keeps every usage.</param>
+    /// <param name="filter">Ignore list (ATV-21); <see cref="NoUsageFilter.Instance"/> marks no usage.</param>
     /// <param name="log">Debug log.</param>
     /// <param name="time">Clock and timer.</param>
     /// <param name="startDelay">Delay before a new usage is published (<see cref="DefaultStartDelay"/>).</param>
@@ -158,8 +165,9 @@ public sealed class UsageStateAggregator : IUsageStateAggregator, IDisposable
     }
 
     /// <summary>
-    /// Applies the filter again to the usages being reported, e.g. after the ignore list changed (ATV-21). The usages
-    /// that are no longer ignored go through the start delay, and the ones now ignored through the stop delay.
+    /// Applies the filter again to the usages being reported, e.g. after the ignore list changed (ATV-21). When the mark
+    /// of a published usage changes, an event without started or stopped usages carries the new active list at once;
+    /// the usages themselves keep running and raise no start or stop.
     /// </summary>
     public void Refresh()
     {
@@ -215,6 +223,7 @@ public sealed class UsageStateAggregator : IUsageStateAggregator, IDisposable
             // Changes and timer ticks still in flight see _started = false and are dropped.
             _started = false;
             _initialized = false;
+            _ignoreMarkChanged = false;
             _timer?.Dispose();
             _timer = null;
         }
@@ -321,11 +330,17 @@ public sealed class UsageStateAggregator : IUsageStateAggregator, IDisposable
     /// <summary>Marks the usages that appeared, came back or ended. Called under _sync.</summary>
     private void Track(DateTimeOffset now)
     {
-        var current = AppUsages.Merge(_providerUsages.SelectMany(u => u).Where(u => !IsIgnored(u)));
-        foreach (var (key, usage) in current)
+        var current = AppUsages.Merge(_providerUsages.SelectMany(u => u));
+        foreach (var (key, reported) in current)
         {
+            var usage = Mark(reported);
             if (_tracked.TryGetValue(key, out var tracked))
             {
+                if (tracked.IsPublished && tracked.Usage.IsIgnored != usage.IsIgnored)
+                {
+                    _ignoreMarkChanged = true;
+                }
+
                 tracked.See(usage);
             }
             else
@@ -375,7 +390,7 @@ public sealed class UsageStateAggregator : IUsageStateAggregator, IDisposable
         }
 
         ScheduleTimer(now);
-        if (started.Count > 0 || stopped.Count > 0)
+        if (started.Count > 0 || stopped.Count > 0 || _ignoreMarkChanged)
         {
             Publish(started, stopped, isInitial: false);
         }
@@ -400,6 +415,7 @@ public sealed class UsageStateAggregator : IUsageStateAggregator, IDisposable
     /// <summary>Replaces the active list and state and raises the event. Called under _sync.</summary>
     private void Publish(IReadOnlyList<DeviceUsage> started, IReadOnlyList<DeviceUsage> stopped, bool isInitial)
     {
+        _ignoreMarkChanged = false;
         var previous = State;
         var active = AppUsages.Sort(_tracked.Values.Where(t => t.IsPublished).Select(t => t.Usage));
         var current = UsageStates.FromUsages(active);
@@ -417,6 +433,13 @@ public sealed class UsageStateAggregator : IUsageStateAggregator, IDisposable
         StateChanged?.Invoke(this, args);
     }
 
+    /// <summary>The usage with the ignore mark of the filter; the providers never set it.</summary>
+    private DeviceUsage Mark(DeviceUsage usage)
+    {
+        var isIgnored = IsIgnored(usage);
+        return usage.IsIgnored == isIgnored ? usage : usage with { IsIgnored = isIgnored };
+    }
+
     private bool IsIgnored(DeviceUsage usage)
     {
         try
@@ -425,7 +448,7 @@ public sealed class UsageStateAggregator : IUsageStateAggregator, IDisposable
         }
         catch (Exception ex)
         {
-            _log.Write($"Usage filter failed for '{usage.AppId}'; the usage is kept.", ex);
+            _log.Write($"Usage filter failed for '{usage.AppId}'; the usage is not marked as ignored.", ex);
             return false;
         }
     }
@@ -472,7 +495,9 @@ public sealed class UsageStateAggregator : IUsageStateAggregator, IDisposable
     }
 
     private static string Describe(IReadOnlyList<DeviceUsage> usages) =>
-        usages.Count == 0 ? "none" : string.Join(", ", usages.Select(u => $"{u.DisplayName} ({u.Kind})"));
+        usages.Count == 0
+            ? "none"
+            : string.Join(", ", usages.Select(u => u.IsIgnored ? $"{u.DisplayName} ({u.Kind}, ignored)" : $"{u.DisplayName} ({u.Kind})"));
 
     /// <summary>A usage followed by the debounce. Only used under _sync.</summary>
     private sealed class TrackedUsage(DeviceUsage usage, DateTimeOffset firstSeen)

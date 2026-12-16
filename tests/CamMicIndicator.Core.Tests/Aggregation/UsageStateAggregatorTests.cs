@@ -964,7 +964,7 @@ public class UsageStateAggregatorTests
     }
 
     [Fact]
-    public void Given_PublishedUsageNowIgnored_When_Refreshed_Then_StopsAfterStopDelay()
+    public void Given_PublishedUsageNowIgnored_When_Refreshed_Then_PublishesMarkedUsageWithoutStartOrStop()
     {
         var ignored = false;
         var filter = new DelegateUsageFilter(_ => ignored);
@@ -976,40 +976,106 @@ public class UsageStateAggregatorTests
 
         ignored = true;
         aggregator.Refresh();
-        Assert.Empty(_events);
-        _time.Advance(Ms(999));
-        Assert.Empty(_events);
-        _time.Advance(Ms(1));
 
         var e = Assert.Single(_events);
-        Assert.Equal(UsageState.Idle, e.Current);
-        AssertUsages(e.Stopped, mic);
+        Assert.Empty(e.Started);
+        Assert.Empty(e.Stopped);
+        AssertUsages(e.Active, mic with { IsIgnored = true });
+        Assert.Equal(UsageState.Microphone, e.Current);
+        Assert.Equal(UsageState.Microphone, aggregator.State);
     }
 
     [Fact]
-    public void Given_IgnoredUsageNowAllowed_When_Refreshed_Then_StartsAfterStartDelay()
+    public void Given_PublishedIgnoredUsageNowAllowed_When_Refreshed_Then_PublishesUnmarkedUsageWithoutStartOrStop()
     {
         var ignored = true;
         var filter = new DelegateUsageFilter(_ => ignored);
         var aggregator = CreateStarted(filter: filter);
         var mic = Mic();
         _micProvider.SetActive(mic);
-        _time.Advance(TimeSpan.FromSeconds(5));
-        Assert.Empty(_events);
+        _time.Advance(StartDelay);
+        _events.Clear();
 
         ignored = false;
         aggregator.Refresh();
-        _time.Advance(Ms(299));
-        Assert.Empty(_events);
-        _time.Advance(Ms(1));
 
         var e = Assert.Single(_events);
-        AssertUsages(e.Started, mic);
-        Assert.Equal(UsageState.Microphone, e.Current);
+        Assert.Empty(e.Started);
+        Assert.Empty(e.Stopped);
+        AssertUsages(e.Active, mic);
     }
 
     [Fact]
-    public void Given_FilterThatThrows_When_UsageReported_Then_UsageIsKeptAndFailureLogged()
+    public void Given_IgnoredUsage_When_Reported_Then_IsPublishedMarkedAndCountsInTheState()
+    {
+        var filter = new DelegateUsageFilter(u => u.AppId == "mic-app");
+        var aggregator = CreateStarted(filter: filter);
+        var mic = Mic();
+
+        _micProvider.SetActive(mic);
+        _time.Advance(StartDelay);
+
+        var e = Assert.Single(_events);
+        AssertUsages(e.Started, mic with { IsIgnored = true });
+        Assert.Equal(UsageState.Microphone, aggregator.State);
+        Assert.Contains(_log.Messages, m => m.Contains("Microphone, ignored", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Given_UsageNotYetPublished_When_MarkChangesAndRefreshed_Then_RaisesNoExtraEvent()
+    {
+        var ignored = false;
+        var filter = new DelegateUsageFilter(_ => ignored);
+        var aggregator = CreateStarted(filter: filter);
+        var mic = Mic();
+        _micProvider.SetActive(mic);
+
+        ignored = true;
+        aggregator.Refresh();
+        Assert.Empty(_events);
+        _time.Advance(StartDelay);
+
+        var e = Assert.Single(_events);
+        AssertUsages(e.Started, mic with { IsIgnored = true });
+    }
+
+    [Fact]
+    public void Given_PublishedUsage_When_RefreshedWithSameMark_Then_RaisesNoEvent()
+    {
+        var filter = new DelegateUsageFilter(_ => true);
+        var aggregator = CreateStarted(filter: filter);
+        _micProvider.SetActive(Mic());
+        _time.Advance(StartDelay);
+        _events.Clear();
+
+        aggregator.Refresh();
+
+        Assert.Empty(_events);
+    }
+
+    [Fact]
+    public void Given_MarkChangedThenAggregatorRestarted_When_Started_Then_MarkChangeIsForgotten()
+    {
+        var ignored = false;
+        var filter = new DelegateUsageFilter(_ => ignored);
+        var aggregator = CreateStarted(filter: filter);
+        _micProvider.SetActive(Mic());
+        _time.Advance(StartDelay);
+        ignored = true;
+        aggregator.Refresh();
+        aggregator.Stop();
+        _micProvider.SetActive();
+        aggregator.Start();
+        _events.Clear();
+
+        aggregator.Refresh();
+        _time.Advance(StopDelay);
+
+        Assert.Empty(_events);
+    }
+
+    [Fact]
+    public void Given_FilterThatThrows_When_UsageReported_Then_UsageIsPublishedUnmarkedAndFailureLogged()
     {
         var filter = new DelegateUsageFilter(_ => throw new InvalidOperationException("Filter failed."));
         var aggregator = CreateStarted(filter: filter);
@@ -1018,7 +1084,9 @@ public class UsageStateAggregatorTests
         _micProvider.SetActive(mic);
         _time.Advance(StartDelay);
 
-        AssertUsages(Assert.Single(_events).Started, mic);
+        var e = Assert.Single(_events);
+        AssertUsages(e.Started, mic);
+        Assert.False(e.Started[0].IsIgnored);
         Assert.Equal(UsageState.Microphone, aggregator.State);
         Assert.Contains(_log.Exceptions, ex => ex.Message == "Filter failed.");
         Assert.Contains(_log.Messages, m => m.Contains("Usage filter failed", StringComparison.Ordinal));

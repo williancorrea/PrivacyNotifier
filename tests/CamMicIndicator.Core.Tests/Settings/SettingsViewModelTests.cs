@@ -119,14 +119,14 @@ public sealed class SettingsViewModelTests
     {
         var (viewModel, settings, _, _) = Create();
 
-        viewModel.NotifyOnStart = true;
+        viewModel.NotifyOnStart = false;
         viewModel.NotifyOnStop = true;
         viewModel.ShowFloatingIcon = false;
         viewModel.ClickThrough = true;
         viewModel.HideFromScreenCapture = true;
 
         Assert.Equal(5, settings.UpdateCalls);
-        Assert.True(settings.Current.NotifyOnStart);
+        Assert.False(settings.Current.NotifyOnStart);
         Assert.True(settings.Current.NotifyOnStop);
         Assert.False(settings.Current.ShowFloatingIcon);
         Assert.True(settings.Current.ClickThrough);
@@ -138,7 +138,7 @@ public sealed class SettingsViewModelTests
     {
         var (viewModel, settings, _, _) = Create();
 
-        viewModel.NotifyOnStart = false;
+        viewModel.NotifyOnStart = true;
         viewModel.NotifyOnStop = false;
         viewModel.ShowFloatingIcon = true;
         viewModel.ClickThrough = false;
@@ -254,25 +254,6 @@ public sealed class SettingsViewModelTests
     }
 
     [Fact]
-    public void Given_NoIgnoredApps_When_Read_Then_HasIgnoredAppsIsFalse()
-    {
-        var (viewModel, _, _, _) = Create();
-
-        Assert.Empty(viewModel.IgnoredApps);
-        Assert.False(viewModel.HasIgnoredApps);
-    }
-
-    [Fact]
-    public void Given_IgnoredApps_When_Read_Then_HasIgnoredAppsIsTrue()
-    {
-        var apps = new[] { new IgnoredApp("id", "Name") };
-        var (viewModel, _, _, _) = Create(new AppSettings { IgnoredApps = apps });
-
-        Assert.Equal(apps, viewModel.IgnoredApps);
-        Assert.True(viewModel.HasIgnoredApps);
-    }
-
-    [Fact]
     public void Given_StartupDisabled_When_StartWithWindowsSetTrue_Then_EnablesIt()
     {
         var (viewModel, _, startup, _) = Create(state: StartupState.Disabled);
@@ -383,7 +364,7 @@ public sealed class SettingsViewModelTests
         var apps = new[] { new IgnoredApp("id", "Name") };
         var (viewModel, settings, _, _) = Create(new AppSettings
         {
-            NotifyOnStart = true,
+            NotifyOnStart = false,
             IconSize = 60,
             IconOpacity = 0.5,
             FloatingIconMode = FloatingIconMode.Always,
@@ -394,7 +375,7 @@ public sealed class SettingsViewModelTests
 
         viewModel.RestoreDefaultsCommand.Execute(null);
 
-        Assert.False(settings.Current.NotifyOnStart);
+        Assert.True(settings.Current.NotifyOnStart);
         Assert.Equal(AppSettings.DefaultIconSize, settings.Current.IconSize);
         Assert.Equal(AppSettings.DefaultIconOpacity, settings.Current.IconOpacity);
         Assert.Equal(FloatingIconMode.OnlyWhenActive, settings.Current.FloatingIconMode);

@@ -358,7 +358,7 @@ Cada transição dispara: a atualização do ícone (mostrar, ocultar ou trocar 
   "clickThrough": false,
   "pulseContinuously": false,             // ATV-20: pulso enquanto houver uso
   "hideFromScreenCapture": false,
-  "notifyOnStart": false,                 // toasts desligados por padrão (ATV-17)
+  "notifyOnStart": true,                  // toasts ligados por padrão (ATV-21: apps confiáveis vão para a lista de ignorados)
   "notifyOnStop": false,
   "startWithWindows": true,
   "ignoredApps": []

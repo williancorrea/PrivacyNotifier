@@ -53,10 +53,10 @@ public sealed record AppSettings
     public bool HideFromScreenCapture { get; init; }
 
     /// <summary>
-    /// RF08: toast when an app starts using a device (ATV-17). Off by default (user's choice, 15/12/2026): the floating
-    /// icon and the tray already show every use; whoever wants the toasts turns them on.
+    /// RF08: toast when an app starts using a device (ATV-17). On by default again since the ignore list exists
+    /// (user's choice, 16/12/2026, ATV-21): the apps the user trusts are silenced there instead.
     /// </summary>
-    public bool NotifyOnStart { get; init; }
+    public bool NotifyOnStart { get; init; } = true;
 
     public bool NotifyOnStop { get; init; }
 

@@ -23,4 +23,7 @@ public interface IIndicatorTexts
 
     /// <summary>Start time of an app in the panel, e.g. <c>"desde 14:32"</c> (since).</summary>
     string Since(DateTime localSince);
+
+    /// <summary>An app of the ignore list in the panel, e.g. <c>"Teams (ignorado)"</c> (ignored; ATV-21).</summary>
+    string IgnoredApp(string app);
 }

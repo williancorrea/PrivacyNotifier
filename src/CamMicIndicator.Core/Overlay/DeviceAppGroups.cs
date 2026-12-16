@@ -1,12 +1,28 @@
 using CamMicIndicator.Core.Domain;
+using CamMicIndicator.Core.IgnoredApps;
 
 namespace CamMicIndicator.Core.Overlay;
 
 /// <summary>An app using a device, as the panel shows it: its name and since when (local time).</summary>
+/// <param name="AppId">Normalized app id (see <see cref="AppIds"/>), for the ignore list (ATV-21).</param>
 /// <param name="DisplayName">Friendly name of the app (ATV-08).</param>
+/// <param name="Label">
+/// Text of the panel: the name, or <c>"Teams (ignorado)"</c> (ignored) when the app is in the ignore list.
+/// </param>
 /// <param name="LocalSince">When the usage started, in the local time zone.</param>
 /// <param name="SinceText">The start time for the panel, e.g. <c>"desde 14:32"</c> (since).</param>
-public sealed record DeviceAppEntry(string DisplayName, DateTime LocalSince, string SinceText);
+/// <param name="IsIgnored">The app is in the ignore list: it raises no toast but is still shown.</param>
+public sealed record DeviceAppEntry(
+    string AppId,
+    string DisplayName,
+    string Label,
+    DateTime LocalSince,
+    string SinceText,
+    bool IsIgnored)
+{
+    /// <summary>"Não notificar para este app" (do not notify for this app) is offered: not ignored yet and allowed.</summary>
+    public bool CanIgnore => !IsIgnored && IgnoredAppList.CanIgnore(AppId);
+}
 
 /// <summary>The apps using one device, oldest first.</summary>
 /// <param name="Kind">The device.</param>
@@ -69,7 +85,8 @@ public static class DeviceAppGroups
             .Select(u =>
             {
                 var local = ToLocal(u.SinceUtc, timeZone);
-                return new DeviceAppEntry(u.DisplayName, local, texts.Since(local));
+                var label = u.IsIgnored ? texts.IgnoredApp(u.DisplayName) : u.DisplayName;
+                return new DeviceAppEntry(u.AppId, u.DisplayName, label, local, texts.Since(local), u.IsIgnored);
             })
             .ToList();
         if (apps.Count > 0)

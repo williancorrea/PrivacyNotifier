@@ -45,6 +45,7 @@ public sealed class IndicatorViewModel : ObservableObject
         HideUntilNextUseCommand = new RelayCommand(HideUntilNextUse);
         ExitCommand = new RelayCommand(() => ExitRequested?.Invoke(this, EventArgs.Empty));
         SettingsCommand = new RelayCommand(() => SettingsRequested?.Invoke(this, EventArgs.Empty));
+        IgnoreAppCommand = new RelayCommand<DeviceAppEntry>(RequestIgnoreApp, entry => entry?.CanIgnore == true);
     }
 
     /// <summary>
@@ -62,6 +63,12 @@ public sealed class IndicatorViewModel : ObservableObject
     /// opens (ATV-19).
     /// </summary>
     public event EventHandler? SettingsRequested;
+
+    /// <summary>
+    /// Raised by <see cref="IgnoreAppCommand"/> ("Não notificar para este app" (do not notify for this app) in the panel;
+    /// ATV-21): the app goes into the ignore list.
+    /// </summary>
+    public event EventHandler<IgnoreAppRequestedEventArgs>? IgnoreAppRequested;
 
     /// <summary>Devices in use; <see cref="UsageState.Idle"/> hides the icon (<see cref="FloatingIconVisibility"/>).</summary>
     public UsageState State
@@ -218,6 +225,12 @@ public sealed class IndicatorViewModel : ObservableObject
     public ICommand SettingsCommand { get; }
 
     /// <summary>
+    /// "Não notificar para este app" (do not notify for this app): raises <see cref="IgnoreAppRequested"/> for the
+    /// <see cref="DeviceAppEntry"/> given as the parameter; disabled when it cannot be ignored or already is.
+    /// </summary>
+    public ICommand IgnoreAppCommand { get; }
+
+    /// <summary>
     /// Takes a transition of the aggregator. A pulse is requested whenever a usage started and the icon stays visible,
     /// including the initial event with usages already in progress, so a new app is noticed even if the icon was shown.
     /// </summary>
@@ -292,6 +305,12 @@ public sealed class IndicatorViewModel : ObservableObject
         {
             IsHiddenUntilNextUse = true;
         }
+    }
+
+    private void RequestIgnoreApp(DeviceAppEntry? entry)
+    {
+        // CanExecute leaves out null, ignored and protected apps.
+        IgnoreAppRequested?.Invoke(this, new IgnoreAppRequestedEventArgs(entry!.AppId, entry.DisplayName));
     }
 
     private void UpdateVisibility()

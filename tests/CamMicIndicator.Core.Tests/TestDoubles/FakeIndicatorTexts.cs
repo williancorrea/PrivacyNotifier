@@ -17,4 +17,6 @@ internal sealed class FakeIndicatorTexts : IIndicatorTexts
 
     public string Since(DateTime localSince) =>
         $"since {localSince.ToString("HH:mm", CultureInfo.InvariantCulture)}";
+
+    public string IgnoredApp(string app) => $"{app} (ignored)";
 }

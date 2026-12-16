@@ -512,6 +512,72 @@ public sealed class IndicatorViewModelTests
         Assert.Null(exception);
     }
 
+    // ---- ATV-21: ignore an app from the panel ----
+
+    private static DeviceAppEntry Entry(string appId = "c:\\apps\\teams.exe", bool isIgnored = false) =>
+        new(appId, "Teams", "Teams", Since, "since 12:00", isIgnored);
+
+    [Fact]
+    public void Given_AllowedApp_When_IgnoreAppCommandExecuted_Then_RaisesIgnoreAppRequested()
+    {
+        var viewModel = NewViewModel();
+        object? sender = null;
+        IgnoreAppRequestedEventArgs? args = null;
+        viewModel.IgnoreAppRequested += (s, e) =>
+        {
+            sender = s;
+            args = e;
+        };
+
+        viewModel.IgnoreAppCommand.Execute(Entry());
+
+        Assert.Same(viewModel, sender);
+        Assert.Equal("c:\\apps\\teams.exe", args!.AppId);
+        Assert.Equal("Teams", args.DisplayName);
+    }
+
+    [Fact]
+    public void Given_NoSubscriber_When_IgnoreAppCommandExecuted_Then_DoesNotThrow()
+    {
+        var viewModel = NewViewModel();
+
+        var exception = Record.Exception(() => viewModel.IgnoreAppCommand.Execute(Entry()));
+
+        Assert.Null(exception);
+    }
+
+    [Fact]
+    public void Given_AllowedApp_When_IgnoreAppCommandCanExecute_Then_ReturnsTrue()
+    {
+        var viewModel = NewViewModel();
+
+        Assert.True(viewModel.IgnoreAppCommand.CanExecute(Entry()));
+    }
+
+    [Fact]
+    public void Given_IgnoredApp_When_IgnoreAppCommandCanExecute_Then_ReturnsFalse()
+    {
+        var viewModel = NewViewModel();
+
+        Assert.False(viewModel.IgnoreAppCommand.CanExecute(Entry(isIgnored: true)));
+    }
+
+    [Fact]
+    public void Given_ProtectedProcess_When_IgnoreAppCommandCanExecute_Then_ReturnsFalse()
+    {
+        var viewModel = NewViewModel();
+
+        Assert.False(viewModel.IgnoreAppCommand.CanExecute(Entry("pid:42")));
+    }
+
+    [Fact]
+    public void Given_NullEntry_When_IgnoreAppCommandCanExecute_Then_ReturnsFalse()
+    {
+        var viewModel = NewViewModel();
+
+        Assert.False(viewModel.IgnoreAppCommand.CanExecute(null));
+    }
+
     // ---- ATV-20: settings ----
 
     private static IndicatorViewModel NewSettingsViewModel(AppSettings? settings = null)

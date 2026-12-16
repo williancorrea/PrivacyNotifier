@@ -16,6 +16,9 @@ namespace CamMicIndicator.Core.Notifications;
 /// <remarks>
 /// <list type="bullet">
 /// <item>Only transitions of the aggregator raise toasts, never raw provider events (analysis, section 7.2).</item>
+/// <item>Ignored apps (<see cref="DeviceUsage.IsIgnored"/>, RF12, ATV-21) raise no toast, neither "in use" nor
+/// "released"; a toast still waiting for an app that has just been ignored is dropped. The floating icon keeps showing
+/// them.</item>
 /// <item>Grouping: the devices an app starts (or stops) within the group window (~500 ms) share one toast, e.g.
 /// "Câmera e microfone em uso: Teams" (camera and microphone in use).</item>
 /// <item>No spam: a device that the same app released less than the quiet period ago starts again without a toast,
@@ -140,6 +143,7 @@ public sealed class NotificationService : IDisposable
                 HandleStop(usage, change.Active, now, removals);
             }
 
+            DropIgnored(change.Active);
             ScheduleTimer(now);
         }
 
@@ -178,6 +182,12 @@ public sealed class NotificationService : IDisposable
 
     private void QueueStart(DeviceUsage usage, DateTimeOffset now)
     {
+        if (usage.IsIgnored)
+        {
+            _log.Write($"Notifications: {usage.Kind} of '{usage.DisplayName}' started; app ignored, no toast.");
+            return;
+        }
+
         // Prune already dropped the releases older than the quiet period.
         if (_lastStop.ContainsKey((usage.AppId, usage.Kind)))
         {
@@ -208,6 +218,12 @@ public sealed class NotificationService : IDisposable
             return;
         }
 
+        if (usage.IsIgnored)
+        {
+            _log.Write($"Notifications: {usage.Kind} of '{usage.DisplayName}' released; app ignored, no toast.");
+            return;
+        }
+
         if (_lastStopToast.ContainsKey(key))
         {
             _log.Write($"Notifications: {usage.Kind} of '{usage.DisplayName}' released again within the quiet period, no toast.");
@@ -215,6 +231,15 @@ public sealed class NotificationService : IDisposable
         }
 
         AddDevice(_pendingStops, usage, now);
+    }
+
+    // An app ignored while its "in use" toast waits for the group window: the toast is no longer wanted.
+    private void DropIgnored(IReadOnlyList<DeviceUsage> active)
+    {
+        foreach (var usage in active.Where(u => u.IsIgnored))
+        {
+            RemoveDevice(_pendingStarts, usage);
+        }
     }
 
     private void AddDevice(Dictionary<string, PendingToast> pending, DeviceUsage usage, DateTimeOffset now)

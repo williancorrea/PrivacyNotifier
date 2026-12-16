@@ -100,6 +100,14 @@
     <value>Sair</value>
     <comment>Floating icon menu item that closes the app.</comment>
   </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (ignorado)</value>
+    <comment>An app of the ignore list in the panel of the floating icon; {0} is the app name (ATV-21).</comment>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Não notificar para este app</value>
+    <comment>Context menu item of an app in the panel: adds the app to the ignore list (ATV-21).</comment>
+  </data>
   <data name="ToastCameraStarted" xml:space="preserve">
     <value>Câmera em uso: {0}</value>
     <comment>Toast when an app starts using the camera; {0} is the app name.</comment>
@@ -244,6 +252,48 @@
     <value>Nenhum app ignorado.</value>
     <comment>Text shown when the ignored apps list is empty.</comment>
   </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Remover</value>
+    <comment>Button that removes an app from the ignore list.</comment>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Adicionar um app</value>
+    <comment>Group title of the ways to add an app to the ignore list.</comment>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Apps que usaram a câmera ou o microfone desde que o app foi aberto</value>
+    <comment>Accessible name and label of the list of apps seen in this session.</comment>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>Nenhum outro app usou a câmera ou o microfone desde que o app foi aberto.</value>
+    <comment>Shown when no app seen in this session can be added.</comment>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Adicionar</value>
+    <comment>Button that adds the selected app of this session to the ignore list.</comment>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Procurar programa...</value>
+    <comment>Button that opens the file dialog to choose an executable for the ignore list.</comment>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Escolher o programa que não deve gerar notificações</value>
+    <comment>Title of the open file dialog of the ignore list.</comment>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Programas (*.exe)|*.exe</value>
+    <comment>Filter of the open file dialog of the ignore list (description|pattern).</comment>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Ignorar um navegador</value>
+    <comment>Title of the confirmation shown before ignoring a browser.</comment>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} é um navegador. Ignorá-lo vale para todas as abas e sites abertos nele: nenhum deles vai gerar notificações (o ícone flutuante continua mostrando o uso).
+
+Ignorar mesmo assim?</value>
+    <comment>Confirmation before ignoring a browser; {0} is the browser name.</comment>
+  </data>
   <data name="SettingsAboutVersion" xml:space="preserve">
     <value>Versão {0}</value>
     <comment>Version line of the about section; {0} is the version.</comment>
@@ -255,6 +305,14 @@
   <data name="SettingsAboutPrivacy" xml:space="preserve">
     <value>Nada sai da máquina: o app não usa a rede, não envia telemetria e nunca abre a câmera, o microfone ou a tela. Ele só observa quais apps estão usando esses dispositivos.</value>
     <comment>Privacy statement of the about section.</comment>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Apps ignorados</value>
+    <comment>Group title of the ignore list behavior in the about section.</comment>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>Um app ignorado não gera notificações, mas continua acendendo o ícone flutuante e aparece no painel e na bandeja, marcado como "ignorado" no painel. Esconder o uso de um dispositivo contrariaria o propósito do indicador.</value>
+    <comment>Decision about ignored apps (ATV-21) shown in the about section.</comment>
   </data>
   <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
     <value>Limitações conhecidas</value>

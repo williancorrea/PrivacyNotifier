@@ -156,26 +156,73 @@
                 </ScrollViewer>
             </TabItem>
 
-            <!-- 3. Apps ignorados (ignored apps): adding and removing them arrives with ATV-21. -->
-            <TabItem Header="{x:Static res:Strings.SettingsSectionIgnoredApps}">
-                <DockPanel Margin="16,12,16,16">
-                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource HelpText}"
-                               Text="{x:Static res:Strings.SettingsIgnoredAppsHelp}" />
-                    <TextBlock DockPanel.Dock="Top" Text="{x:Static res:Strings.SettingsIgnoredAppsEmpty}" Margin="0,8,0,0">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding HasIgnoredApps}" Value="True">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                    <ListBox Margin="0,8,0,0" ItemsSource="{Binding IgnoredApps}" DisplayMemberPath="DisplayName"
-                             AutomationProperties.Name="{x:Static res:Strings.SettingsIgnoredAppsList}"
-                             Visibility="{Binding HasIgnoredApps, Converter={StaticResource VisibleWhenTrue}}" />
-                </DockPanel>
+            <!--
+              3. Apps ignorados (ignored apps; ATV-21): the list with a remove button per app, and two ways to add one: an
+              app seen in this session or an .exe chosen in the file dialog. Bound to IgnoredAppsViewModel (set in the
+              code-behind as the DataContext of this tab).
+            -->
+            <TabItem x:Name="IgnoredAppsTab" Header="{x:Static res:Strings.SettingsSectionIgnoredApps}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel Style="{StaticResource SectionContent}">
+                        <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsIgnoredAppsHelp}" />
+                        <TextBlock Text="{x:Static res:Strings.SettingsIgnoredAppsEmpty}" Margin="0,8,0,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasApps}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <ItemsControl x:Name="IgnoredAppsList" Margin="0,8,0,0" ItemsSource="{Binding Apps}" Focusable="False"
+                                      AutomationProperties.Name="{x:Static res:Strings.SettingsIgnoredAppsList}"
+                                      Visibility="{Binding HasApps, Converter={StaticResource VisibleWhenTrue}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,6" LastChildFill="True">
+                                        <Button DockPanel.Dock="Right" Margin="12,0,0,0" MinWidth="96"
+                                                Content="{x:Static res:Strings.SettingsIgnoredAppsRemove}"
+                                                AutomationProperties.HelpText="{Binding DisplayName}"
+                                                Command="{Binding DataContext.RemoveCommand, ElementName=IgnoredAppsList}"
+                                                CommandParameter="{Binding}" />
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding AppId}" TextTrimming="CharacterEllipsis" Opacity="0.7"
+                                                       FontSize="11" ToolTip="{Binding AppId}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsIgnoredAppsAddHeader}" />
+                        <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsIgnoredAppsSessionApps}" />
+                        <TextBlock Text="{x:Static res:Strings.SettingsIgnoredAppsNoSessionApps}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource HelpText}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasAvailableApps}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <DockPanel LastChildFill="True" Visibility="{Binding HasAvailableApps, Converter={StaticResource VisibleWhenTrue}}">
+                            <Button DockPanel.Dock="Right" Margin="12,0,0,0" MinWidth="96" VerticalAlignment="Center"
+                                    Content="{x:Static res:Strings.SettingsIgnoredAppsAdd}"
+                                    Command="{Binding AddSelectedCommand}" />
+                            <ComboBox ItemsSource="{Binding AvailableApps}" DisplayMemberPath="DisplayName"
+                                      SelectedItem="{Binding SelectedAvailableApp, Mode=TwoWay}"
+                                      AutomationProperties.Name="{x:Static res:Strings.SettingsIgnoredAppsSessionApps}" />
+                        </DockPanel>
+                        <Button HorizontalAlignment="Left" Margin="0,12,0,0"
+                                Content="{x:Static res:Strings.SettingsIgnoredAppsBrowse}"
+                                Command="{Binding BrowseCommand}" />
+                    </StackPanel>
+                </ScrollViewer>
             </TabItem>
 
             <!-- 4. Sobre (About): version, privacy statement and known limitations (analysis, section 4.5). -->
@@ -187,6 +234,9 @@
 
                         <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsAboutPrivacyHeader}" />
                         <TextBlock Style="{StaticResource Paragraph}" Text="{x:Static res:Strings.SettingsAboutPrivacy}" />
+
+                        <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsAboutIgnoredAppsHeader}" />
+                        <TextBlock Style="{StaticResource Paragraph}" Text="{x:Static res:Strings.SettingsAboutIgnoredApps}" />
 
                         <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsAboutLimitationsHeader}" />
                         <DockPanel Margin="0,0,0,8">

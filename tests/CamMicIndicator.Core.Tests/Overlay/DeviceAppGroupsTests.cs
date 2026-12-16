@@ -151,4 +151,34 @@ public sealed class DeviceAppGroupsTests
             "Camera: Zoom (since 10:00), Teams (since 11:00)\nMicrophone: Teams (since 11:00)",
             text);
     }
+
+    [Fact]
+    public void Given_NormalAndIgnoredApps_When_Build_Then_EntriesCarryIdLabelAndIgnoredFlag()
+    {
+        var normal = Usage(DeviceKind.Camera, "Teams");
+        var ignored = Usage(DeviceKind.Camera, "Zoom") with { IsIgnored = true };
+
+        var apps = Assert.Single(DeviceAppGroups.Build([normal, ignored], TimeZoneInfo.Utc, Texts)).Apps;
+
+        var normalEntry = Assert.Single(apps, a => a.AppId == "teams");
+        Assert.Equal("Teams", normalEntry.DisplayName);
+        Assert.Equal("Teams", normalEntry.Label);
+        Assert.False(normalEntry.IsIgnored);
+        var ignoredEntry = Assert.Single(apps, a => a.AppId == "zoom");
+        Assert.Equal("Zoom", ignoredEntry.DisplayName);
+        Assert.Equal("Zoom (ignored)", ignoredEntry.Label);
+        Assert.True(ignoredEntry.IsIgnored);
+    }
+
+    [Theory]
+    [InlineData("c:\\apps\\teams.exe", false, true)]
+    [InlineData("c:\\apps\\teams.exe", true, false)]
+    [InlineData("pid:1234", false, false)]
+    [InlineData("  ", false, false)]
+    public void Given_Entry_When_ReadCanIgnore_Then_RequiresAllowedAndNotIgnoredApp(string appId, bool isIgnored, bool expected)
+    {
+        var entry = new DeviceAppEntry(appId, "Name", "Name", DateTime.MinValue, "since", isIgnored);
+
+        Assert.Equal(expected, entry.CanIgnore);
+    }
 }
