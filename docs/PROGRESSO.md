@@ -16,7 +16,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-18 — Integração e validação do MVP** ([atividade](atividades/F1-18-validacao-mvp.md), [relatório](testes/relatorio-mvp.md)) — Etapas 1 e 2 concluídas (15/12/2026). Os testes manuais (blocos 1–7, inclusive os adiados N1, N4, N6, B3, S2–S4, W5) foram adiados para o fim do projeto, como os de todas as atividades. Próximo passo: commit; depois a ATV-19 (Fase 2, pela ordem numérica). O relatório, os critérios da seção 13 e a tag `v0.1.0-mvp` ficam para a rodada final de testes manuais.
+**ATV-18 — Integração e validação do MVP** ([atividade](atividades/F1-18-validacao-mvp.md), [relatório](testes/relatorio-mvp.md)) — Etapas 1 e 2 concluídas (15/12/2026). Os testes manuais (blocos 1–7, inclusive os adiados N1, N4, N6, B3, S2–S4, W5) foram adiados para o fim do projeto, como os de todas as atividades. Concluída no commit `31c899b`. Próximo passo: ATV-19 (Fase 2, pela ordem numérica). O relatório, os critérios da seção 13 e a tag `v0.1.0-mvp` ficam para a rodada final de testes manuais.
 
 - Criado/alterado na Etapa 1:
   - `src/CamMicIndicator.Core/Diagnostics/UnhandledExceptionPolicy.cs`: registra toda exceção não tratada; na thread da UI devolve "tratada" (app continua), salvo mais de 5 em 1 min (janela deslizante com `TimeProvider`), quando deixa o app fechar; `UnobservedTaskException` só registra; `AppDomain.UnhandledException` só registra (o processo termina de qualquer jeito).
@@ -179,7 +179,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 15 | ✅ Concluída — bandeja com H.NotifyIcon (ícone por estado, tooltip, pausa em memória, Sair); B1–B3, B5–B7 aprovados (B4 na ATV-16); 778 testes no total | `c564fb8` |
 | 16 | ✅ Concluída — `StartupService`, `--autostart`, item "Iniciar com o Windows"; S1, S4b, S5, S6, S8 e B4 aprovados (S2–S4 com reinício adiados); 920 testes no total | `d21432d` |
 | 17 | ✅ Concluída — toasts com agrupamento, silêncio contra repetição e pausa; N2, N3, N5, N7, N8 aprovados (N1, N4, N6 na ATV-18); 982 testes no total | `73d8548` |
-| 18 | 🔧 Etapas 1 e 2 concluídas — composição final, tratadores globais de exceção, publicação self-contained; 1004 testes no total. Testes manuais, relatório e tag `v0.1.0-mvp` na rodada final | — |
+| 18 | 🔧 Etapas 1 e 2 concluídas — composição final, tratadores globais de exceção, publicação self-contained; 1004 testes no total. Testes manuais, relatório e tag `v0.1.0-mvp` na rodada final | `31c899b` |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
