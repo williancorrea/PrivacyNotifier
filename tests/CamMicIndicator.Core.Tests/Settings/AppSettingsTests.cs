@@ -17,7 +17,7 @@ public class AppSettingsTests
         Assert.Null(settings.Position);
         Assert.False(settings.ClickThrough);
         Assert.False(settings.HideFromScreenCapture);
-        Assert.True(settings.NotifyOnStart);
+        Assert.False(settings.NotifyOnStart);
         Assert.False(settings.NotifyOnStop);
         Assert.True(settings.StartWithWindows);
         Assert.Empty(settings.IgnoredApps);

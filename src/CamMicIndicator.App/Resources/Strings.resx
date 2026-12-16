@@ -96,4 +96,32 @@
     <value>Sair</value>
     <comment>Floating icon menu item that closes the app.</comment>
   </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Câmera em uso: {0}</value>
+    <comment>Toast when an app starts using the camera; {0} is the app name.</comment>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Microfone em uso: {0}</value>
+    <comment>Toast when an app starts using the microphone; {0} is the app name.</comment>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Câmera e microfone em uso: {0}</value>
+    <comment>Toast when an app starts using the camera and the microphone together; {0} is the app name.</comment>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Câmera liberada: {0}</value>
+    <comment>Toast when an app stops using the camera (only with notifyOnStop); {0} is the app name.</comment>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Microfone liberado: {0}</value>
+    <comment>Toast when an app stops using the microphone (only with notifyOnStop); {0} is the app name.</comment>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Câmera e microfone liberados: {0}</value>
+    <comment>Toast when an app stops using the camera and the microphone together; {0} is the app name.</comment>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Configurações de privacidade</value>
+    <comment>Button of the "in use" toast that opens the Windows privacy page of the device.</comment>
+  </data>
 </root>

@@ -8,6 +8,7 @@ using CamMicIndicator.Core.Apps;
 using CamMicIndicator.Core.Detection.Camera;
 using CamMicIndicator.Core.Detection.Microphone;
 using CamMicIndicator.Core.Diagnostics;
+using CamMicIndicator.Core.Notifications;
 using CamMicIndicator.Core.Overlay;
 using CamMicIndicator.Core.Platform;
 using CamMicIndicator.Core.Settings;
@@ -17,7 +18,8 @@ using CamMicIndicator.Core.Tray;
 namespace CamMicIndicator.App;
 
 /// <summary>
-/// Entry point: single instance, arguments, debug log, camera and microphone detection, the floating icon and the tray.
+/// Entry point: single instance, arguments, debug log, camera and microphone detection, the floating icon, the tray and
+/// the toasts.
 /// </summary>
 [ExcludeFromCodeCoverage(Justification = "WPF application shell; the startup logic lives in Core (AppArguments, SingleInstanceGuard).")]
 public partial class App : Application
@@ -35,6 +37,7 @@ public partial class App : Application
     private TrayIconViewModel? _trayViewModel;
     private TrayIconHost? _tray;
     private StartWithWindowsOption? _startWithWindows;
+    private NotificationService? _notifications;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -62,6 +65,7 @@ public partial class App : Application
         _indicator.ExitRequested += OnExitRequested;
         _floatingIcon = new FloatingIndicatorWindow(_indicator, _settings!, _log, TimeProvider.System);
         CreateTray();
+        CreateNotifications(arguments.IsAutostart);
         StartDetection();
     }
 
@@ -86,6 +90,8 @@ public partial class App : Application
             _startWithWindows.OpenWindowsStartupSettingsRequested -= OnOpenWindowsStartupSettingsRequested;
         }
 
+        // Drops the toasts still waiting and removes the toasts of the app from the notification center.
+        _notifications?.Dispose();
         // Removes the tray icon, so no ghost icon stays in the notification area.
         _tray?.Dispose();
         _floatingIcon?.Close();
@@ -166,8 +172,8 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Starts the camera and microphone detection through the aggregator. The floating icon and the tray follow its
-    /// transitions; the notifications (ATV-17) subscribe to the same transitions later.
+    /// Starts the camera and microphone detection through the aggregator. The floating icon, the tray and the toasts follow
+    /// its transitions.
     /// </summary>
     private void StartDetection()
     {
@@ -206,7 +212,7 @@ public partial class App : Application
 
     /// <summary>
     /// The tray icon and its menu (ATV-15). "Pausar notificações" (pause notifications) stays only in memory and also
-    /// draws the pause mark on the floating icon; the toasts (ATV-17) will read it from the tray view model. "Iniciar com o
+    /// draws the pause mark on the floating icon and stops the toasts (ATV-17). "Iniciar com o
     /// Windows" (start with Windows) uses the StartupService (ATV-16).
     /// </summary>
     private void CreateTray()
@@ -217,11 +223,29 @@ public partial class App : Application
         _tray = new TrayIconHost(_trayViewModel, _startWithWindows!, _log);
     }
 
+    /// <summary>
+    /// The toasts (ATV-17). Started with <c>--autostart</c>, the usages of the first read began with the logon and raise no
+    /// toast; opened by the user, the usages already in progress are announced.
+    /// </summary>
+    private void CreateNotifications(bool isAutostart)
+    {
+        _notifications = new NotificationService(
+            _settings!,
+            new ToastPresenter(_log),
+            new NotificationTexts(),
+            _log,
+            TimeProvider.System,
+            notifyInitialUsages: !isAutostart,
+            NotificationService.DefaultGroupWindow,
+            NotificationService.DefaultQuietPeriod);
+    }
+
     private void OnTrayPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(TrayIconViewModel.IsPaused))
         {
             _indicator.IsPaused = _trayViewModel!.IsPaused;
+            _notifications!.IsPaused = _trayViewModel.IsPaused;
             _log.Write($"Notifications paused={_indicator.IsPaused}.");
         }
     }
@@ -234,13 +258,17 @@ public partial class App : Application
         Shutdown();
     }
 
-    // Raised on a background thread (IUsageStateAggregator); the view models are bound on the UI thread.
-    private void OnUsageStateChanged(object? sender, UsageStateChangedEventArgs e) =>
+    // Raised on a background thread (IUsageStateAggregator); the view models are bound on the UI thread. The toasts do not
+    // need the UI thread.
+    private void OnUsageStateChanged(object? sender, UsageStateChangedEventArgs e)
+    {
+        _notifications?.OnStateChanged(e);
         Dispatcher.BeginInvoke(() =>
         {
             _indicator.Apply(e);
             _trayViewModel?.Apply(e);
         });
+    }
 
     private void OnInstanceCommand(InstanceCommand command) =>
         Dispatcher.BeginInvoke(() => HandleInstanceCommand(command));

@@ -42,7 +42,11 @@ public sealed record AppSettings
     /// <summary>RF13: hide the icon from screen recordings and screen sharing.</summary>
     public bool HideFromScreenCapture { get; init; }
 
-    public bool NotifyOnStart { get; init; } = true;
+    /// <summary>
+    /// RF08: toast when an app starts using a device (ATV-17). Off by default (user's choice, 15/12/2026): the floating
+    /// icon and the tray already show every use; whoever wants the toasts turns them on.
+    /// </summary>
+    public bool NotifyOnStart { get; init; }
 
     public bool NotifyOnStop { get; init; }
 

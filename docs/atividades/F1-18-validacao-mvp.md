@@ -72,6 +72,7 @@ Relatório `docs/testes/relatorio-mvp.md` com todos os critérios de aceite marc
 - Gere o executável publicado (`dotnet publish`, conforme a decisão registrada nesta atividade) e use-o em todos os testes.
 - Abra o app com `--debug-log` para ter evidência de cada cenário; anote os resultados em `docs/testes/relatorio-mvp.md`, com "OK / Falhou / N.A." e evidência.
 - Os cenários são os da matriz da seção 11.1 da análise.
+- Os toasts vêm desligados por padrão (ATV-17): com o app fechado, ponha `"notifyOnStart": true` em `%APPDATA%\CamMicIndicator\settings.json` antes do bloco 1.
 
 ### Sequência
 1. **Detecção (T01–T09)** ⏳
@@ -94,9 +95,14 @@ Relatório `docs/testes/relatorio-mvp.md` com todos os critérios de aceite marc
    4. T18: mova a pasta do app e abra-o à mão → valor de `Run` atualizado.
    5. T19: desligue a opção pela bandeja → valor removido de `Run`.
    6. T20: só depois do instalador (ATV-29); até lá ➖.
-4. **Versões do Windows (T14)** ⏳: repita os blocos 1 e 2 no Windows 10 22H2, se houver máquina ou VM; senão ➖.
-5. **Longa duração (T13)** ⏳ (deixe por último)
+4. **Toasts (adiados da ATV-17)** ⏳
+   1. N1: abra o app Câmera → toast "Câmera em uso: Câmera do Windows"; o clique abre a página de privacidade da câmera.
+   2. N4: com `"notifyOnStop": true` (app fechado ao editar), espere 15 s depois do uso anterior, abra e feche a Câmera → toast "Câmera liberada: Câmera do Windows". Volte para `false`.
+   3. N6: com **Não perturbe** ligado, abra a Câmera → nenhum toast na tela, só na central. Desligue ao final.
+   4. B3 (ATV-15): ligue **Pausar notificações** na bandeja e use o microfone → nenhum toast; a marca de pausa fica junto do círculo do ícone flutuante. Desligue ao final.
+5. **Versões do Windows (T14)** ⏳: repita os blocos 1 e 2 no Windows 10 22H2, se houver máquina ou VM; senão ➖.
+6. **Longa duração (T13)** ⏳ (deixe por último)
    1. No Process Explorer, anote CPU, *Handles* e *Private Bytes* do app.
    2. Use o PC normalmente por 8 h, com alguns usos de câmera e microfone.
    3. Esperado: CPU média < 0,5%, RAM < ~50 MB e sem crescimento contínuo de memória ou *handles*.
-6. **Sem rede**: durante os blocos acima, mantenha o `resmon` → **Rede** filtrado no app → nenhuma conexão.
+7. **Sem rede** (inclui o N8 da ATV-17): durante os blocos acima, mantenha o `resmon` → **Rede** filtrado no app → nenhuma conexão.
