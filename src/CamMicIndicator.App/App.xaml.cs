@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Windows;
+using System.Windows.Threading;
 using CamMicIndicator.Core;
 using CamMicIndicator.Core.Aggregation;
 using CamMicIndicator.Core.Apps;
@@ -21,12 +22,18 @@ namespace CamMicIndicator.App;
 /// Entry point: single instance, arguments, debug log, camera and microphone detection, the floating icon, the tray and
 /// the toasts.
 /// </summary>
+/// <remarks>
+/// Startup order (analysis, section 7.4; ATV-18): single instance → settings → startup reconcile → providers →
+/// aggregator → UI (floating icon, tray, toasts) → first read. The first read comes last, so its transition finds
+/// every listener already in place.
+/// </remarks>
 [ExcludeFromCodeCoverage(Justification = "WPF application shell; the startup logic lives in Core (AppArguments, SingleInstanceGuard).")]
 public partial class App : Application
 {
     private static readonly TimeSpan SendTimeout = TimeSpan.FromSeconds(2);
 
     private IDebugLog _log = NullDebugLog.Instance;
+    private UnhandledExceptionPolicy? _exceptionPolicy;
     private SingleInstanceGuard? _guard;
     private CameraSensorProvider? _camera;
     private AudioSessionProvider? _microphone;
@@ -51,6 +58,8 @@ public partial class App : Application
             _log.Write($"Ignored unknown arguments: {string.Join(' ', arguments.UnknownArguments)}");
         }
 
+        RegisterExceptionHandlers();
+
         _guard = SingleInstanceGuard.CreateDefault(_log);
         if (!_guard.TryAcquire())
         {
@@ -62,11 +71,13 @@ public partial class App : Application
         _log.Write("Running as the first instance.");
         LoadSettings();
         ReconcileStartup();
+        CreateDetection();
         _indicator.ExitRequested += OnExitRequested;
         _floatingIcon = new FloatingIndicatorWindow(_indicator, _settings!, _log, TimeProvider.System);
         CreateTray();
         CreateNotifications(arguments.IsAutostart);
-        StartDetection();
+        // First read: publishes the usages already in progress (analysis, section 7.4, step 2).
+        _aggregator!.Start();
     }
 
     protected override void OnExit(ExitEventArgs e)
@@ -100,8 +111,44 @@ public partial class App : Application
         // Writes the changes still waiting for the delayed save.
         _settings?.Dispose();
         _guard?.Dispose();
+        UnregisterExceptionHandlers();
         _log.Write($"{AppConstants.ProductName} exiting (code {e.ApplicationExitCode}).");
         base.OnExit(e);
+    }
+
+    /// <summary>
+    /// Logs every exception nobody caught and keeps the app alive when possible (ATV-18): the indicator must not close by
+    /// itself and leave the user without warning.
+    /// </summary>
+    private void RegisterExceptionHandlers()
+    {
+        _exceptionPolicy = new UnhandledExceptionPolicy(
+            _log,
+            TimeProvider.System,
+            UnhandledExceptionPolicy.DefaultMaxFailures,
+            UnhandledExceptionPolicy.DefaultWindow);
+        DispatcherUnhandledException += OnDispatcherUnhandledException;
+        AppDomain.CurrentDomain.UnhandledException += OnProcessUnhandledException;
+        TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
+    }
+
+    private void UnregisterExceptionHandlers()
+    {
+        DispatcherUnhandledException -= OnDispatcherUnhandledException;
+        AppDomain.CurrentDomain.UnhandledException -= OnProcessUnhandledException;
+        TaskScheduler.UnobservedTaskException -= OnUnobservedTaskException;
+    }
+
+    private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e) =>
+        e.Handled = _exceptionPolicy!.OnUiThreadException(e.Exception);
+
+    private void OnProcessUnhandledException(object sender, UnhandledExceptionEventArgs e) =>
+        _exceptionPolicy!.OnProcessException(e.ExceptionObject, e.IsTerminating);
+
+    private void OnUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
+    {
+        _exceptionPolicy!.OnUnobservedTaskException(e.Exception);
+        e.SetObserved();
     }
 
     /// <summary>
@@ -172,10 +219,10 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Starts the camera and microphone detection through the aggregator. The floating icon, the tray and the toasts follow
-    /// its transitions.
+    /// Creates the camera and microphone providers and the aggregator, without starting them: the floating icon, the tray
+    /// and the toasts follow its transitions, and <c>Start</c> runs only after they exist.
     /// </summary>
-    private void StartDetection()
+    private void CreateDetection()
     {
         var processes = new ProcessInspector();
         var appInfo = new AppInfoResolver(new FileVersionReader(), new PackageInfoReader(), new AppNameTexts(), _log);
@@ -207,7 +254,6 @@ public partial class App : Application
             UsageStateAggregator.DefaultStartDelay,
             UsageStateAggregator.DefaultStopDelay);
         _aggregator.StateChanged += OnUsageStateChanged;
-        _aggregator.Start();
     }
 
     /// <summary>

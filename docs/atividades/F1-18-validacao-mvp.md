@@ -19,14 +19,15 @@ Montar o fluxo completo (7.4), executar a matriz de testes da seção 11.1 aplic
 - Execução da matriz T01–T20 (exceto T12, que é da Fase 2).
 - Teste de longa duração T13 (8 h).
 - Publicação `dotnet publish -r win-x64 -p:PublishSingleFile=true` (decidir *framework-dependent* × *self-contained* e registrar a decisão).
+  - **Decisão (15/12/2026): self-contained**, arquivo único, sem compressão, pelo perfil `src/CamMicIndicator.App/Properties/PublishProfiles/win-x64.pubxml` (saída em `publish\win-x64\`). O destino final é a Microsoft Store, e o MSIX não tem o runtime do .NET 10 como dependência instalável. A compressão foi desligada porque dobrava a memória privada (~72 → ~137 MB). O formato da Store fica para a ATV-29.
 - Relatório em `docs/testes/relatorio-mvp.md`.
 
 **Fora**
 - Instalador (ATV-29).
 
 ## Tarefas
-- [ ] Composição e ordem de inicialização.
-- [ ] Tratadores globais de exceção.
+- [x] Composição e ordem de inicialização.
+- [x] Tratadores globais de exceção (`UnhandledExceptionPolicy`: registra; na thread da UI mantém o app vivo, salvo mais de 5 exceções em 1 min).
 - [ ] Rodar a matriz em Windows 11 (e Windows 10 22H2, se disponível — T14).
 - [ ] Medir CPU/RAM em repouso e com uso ativo (Process Explorer / `dotnet-counters`).
 - [ ] Verificar que não há conexões de rede (Resource Monitor / `netstat -b`).
@@ -66,10 +67,12 @@ Relatório `docs/testes/relatorio-mvp.md` com todos os critérios de aceite marc
 
 ## Testes manuais
 
+> **Adiados para o fim do projeto** (pedido do usuário, 15/12/2026), junto com os testes manuais de todas as outras atividades; não bloqueiam a Etapa 2 nem o commit desta atividade. Os critérios da seção 13, o relatório e a tag `v0.1.0-mvp` ficam para essa rodada final.
+>
 > Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
 
 ### Preparação
-- Gere o executável publicado (`dotnet publish`, conforme a decisão registrada nesta atividade) e use-o em todos os testes.
+- Gere o executável publicado e use-o em todos os testes: `dotnet publish src/CamMicIndicator.App/CamMicIndicator.App.csproj -p:PublishProfile=win-x64` → `publish\win-x64\CamMicIndicator.exe`. Feche qualquer outra cópia do app antes.
 - Abra o app com `--debug-log` para ter evidência de cada cenário; anote os resultados em `docs/testes/relatorio-mvp.md`, com "OK / Falhou / N.A." e evidência.
 - Os cenários são os da matriz da seção 11.1 da análise.
 - Os toasts vêm desligados por padrão (ATV-17): com o app fechado, ponha `"notifyOnStart": true` em `%APPDATA%\CamMicIndicator\settings.json` antes do bloco 1.

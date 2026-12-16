@@ -31,7 +31,8 @@ Distribuir o app com um instalador por usuário, sem administrador, com a opçã
 - Distribuição MSIX (futuro; exigiria `StartupTask`, ver 8.2.1).
 
 ## Tarefas
-- [ ] Decidir *framework-dependent* (exige .NET Desktop Runtime 8 — o instalador detecta e orienta) × *self-contained* (~60 MB). Registrar a decisão.
+- [x] Decidir *framework-dependent* × *self-contained*: **self-contained** (ATV-18, 15/12/2026), por causa da Microsoft Store.
+- [ ] Decidir o caminho da Microsoft Store: MSIX (assinatura gratuita pela Store; exige trocar a chave `Run` pelo `StartupTask` e rever toasts e escrita em HKCU/`%APPDATA%`, que são virtualizados) × instalador EXE/MSI (mantém o desenho atual; exige certificado de assinatura pago). Registrar a decisão.
 - [ ] Escrever o script Inno Setup.
 - [ ] Argumentos de linha de comando de suporte (`--enable-startup`, `--disable-startup`, `--uninstall-cleanup`).
 - [ ] Obter certificado de assinatura (ou documentar o uso temporário sem assinatura e o impacto no SmartScreen).

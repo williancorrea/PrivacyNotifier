@@ -87,8 +87,8 @@
 
 ## Etapa 2 — Testes (somente após confirmação)
 
-- Se a atividade tiver a seção **Testes manuais** com itens pendentes (⏳), ao terminar a Etapa 1 peça ao utilizador que execute a sequência e aguarde o resultado de cada teste. Atualize o status na seção (✅/❌/➖); se algum reprovar, corrija na Etapa 1 e peça o reteste.
-- Só depois que os testes manuais estiverem concluídos (ou se a atividade não tiver essa seção), pergunte ao utilizador, uma única vez por tarefa (usando `AskUserQuestion`):
+- Testes manuais ficam **todos adiados para o fim do projeto**, de todas as atividades (pedido do utilizador, 15/12/2026). Ao terminar a Etapa 1, não peça a execução: mantenha a seção **Testes manuais** da atividade com os itens ⏳ (para a rodada final) e siga para a pergunta abaixo. Quando o utilizador fizer a rodada final, atualize os status (✅/❌/➖) e corrija o que reprovar.
+- Ao terminar a Etapa 1, pergunte ao utilizador, uma única vez por tarefa (usando `AskUserQuestion`):
   "A implementação está concluída? Posso gerar os testes?"
   Opções: "Sim, gerar testes" / "Ainda não, vou pedir ajustes" / "Não gerar testes".
 - Só inicie a Etapa 2 com resposta afirmativa. Se o utilizador pedir ajustes, volte à Etapa 1 e repita a pergunta ao concluir.

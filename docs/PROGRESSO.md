@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 15/12/2026 (ATV-17: Etapa 2 concluída; testes reais N1, N4 e N6 adiados para a ATV-18).
+Última atualização: 15/12/2026 (ATV-18: Etapas 1 e 2 concluídas; testes manuais de todas as atividades adiados para o fim do projeto).
 
 ## Como retomar
 
@@ -12,11 +12,25 @@ Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **A
 4. Confira o estado do repositório com `git status` e `git log --oneline -5`, e compile com `dotnet build CamMicIndicator.slnx`.
 
 Fluxo de cada atividade (detalhes no `AGENTS.md`):
-**Etapa 1** implementação (só `dotnet build`) → **testes manuais** pelo usuário, se a atividade tiver a seção → pergunta "Posso gerar os testes?" → **Etapa 2** testes automatizados (Sonnet) e cobertura → pergunta "Posso realizar o commit?" → commit (sem push, sem co-author).
+**Etapa 1** implementação (só `dotnet build`) → pergunta "Posso gerar os testes?" → **Etapa 2** testes automatizados (Sonnet) e cobertura → pergunta "Posso realizar o commit?" → commit (sem push, sem co-author).
 
 ## Em andamento
 
-**ATV-17 — `NotificationService`: notificações toast** ([atividade](atividades/F1-17-notification-service.md)) — Etapas 1 e 2 concluídas (15/12/2026). A Etapa 2 foi adiantada a pedido do usuário, que faz só os testes manuais que o agente não consegue validar. Os testes reais que sobraram (N1, N4, N6) foram adiados para a ATV-18, no fim do projeto (pedido do usuário). Concluída no commit `73d8548`. Próximo passo: ATV-18 (validação do MVP, com os testes reais adiados).
+**ATV-18 — Integração e validação do MVP** ([atividade](atividades/F1-18-validacao-mvp.md), [relatório](testes/relatorio-mvp.md)) — Etapas 1 e 2 concluídas (15/12/2026). Os testes manuais (blocos 1–7, inclusive os adiados N1, N4, N6, B3, S2–S4, W5) foram adiados para o fim do projeto, como os de todas as atividades. Próximo passo: commit; depois a ATV-19 (Fase 2, pela ordem numérica). O relatório, os critérios da seção 13 e a tag `v0.1.0-mvp` ficam para a rodada final de testes manuais.
+
+- Criado/alterado na Etapa 1:
+  - `src/CamMicIndicator.Core/Diagnostics/UnhandledExceptionPolicy.cs`: registra toda exceção não tratada; na thread da UI devolve "tratada" (app continua), salvo mais de 5 em 1 min (janela deslizante com `TimeProvider`), quando deixa o app fechar; `UnobservedTaskException` só registra; `AppDomain.UnhandledException` só registra (o processo termina de qualquer jeito).
+  - `App.xaml.cs`: tratadores globais registrados logo depois do log (e removidos no `OnExit`); ordem de inicialização da seção 7.4: instância única → configurações → `Reconcile` → provedores e agregador (`CreateDetection`, sem iniciar) → ícone, bandeja e toasts → `_aggregator.Start()` (leitura inicial) por último.
+  - Publicação: perfil `src/CamMicIndicator.App/Properties/PublishProfiles/win-x64.pubxml` (self-contained, arquivo único, nativos do WPF embutidos, sem compressão, sem *trimming*, PDB embutido, só o `.exe` na saída) → `publish\win-x64\CamMicIndicator.exe` (~151 MB); `publish/` no `.gitignore`.
+  - Documentos: `docs/testes/relatorio-mvp.md` (modelo do relatório, com as medições rápidas); decisão de publicação na ATV-18; na ATV-29, a decisão marcada e a nova escolha do caminho da Store (MSIX × EXE).
+- `dotnet build` da solução: 0 avisos, 0 erros. `dotnet publish` com o perfil: sem avisos. O executável publicado abriu e ficou de pé por 8 s (depois foi finalizado). Ao abrir, ele regravou o valor `Run` com o caminho de `publish\win-x64\` (esperado pelo `Reconcile`).
+- Etapa 2 (15/12/2026): 1004 testes (22 novos) aprovados em 1 execução do subagente e 3 do agente principal. Cobertura total de 99,8% das linhas e 100% dos branches (710/710); 100% em `UnhandledExceptionPolicy`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Diagnostics/UnhandledExceptionPolicyTests` (argumentos, padrões, limite de falhas na janela, borda da janela, remoção das falhas antigas, volta a tratar depois da janela, 32 threads com `Barrier`, tarefas não observadas, exceção do processo com `Exception`, outro objeto e `null`), com os dublês existentes `RecordingDebugLog` e `ManualTimeProvider`.
+- Medições rápidas (8 s depois de abrir, sem uso): Debug 71 MB privados; publicado com compressão 136 MB; sem compressão 73 MB, 22 threads, 774 *handles*. Já acima da meta de ~50 MB da seção 13: confirmar no T13.
+
+### ATV-17 (concluída no commit `73d8548`)
+
+Etapas 1 e 2 concluídas (15/12/2026). A Etapa 2 foi adiantada a pedido do usuário, que faz só os testes manuais que o agente não consegue validar. Os testes reais que sobraram (N1, N4, N6) foram adiados para a ATV-18, no fim do projeto (pedido do usuário). Concluída no commit `73d8548`. Próximo passo: ATV-18 (validação do MVP, com os testes reais adiados).
 
 - Criado/alterado na Etapa 1:
   - `src/CamMicIndicator.Core/Notifications/`: `INotificationTexts` (textos dos toasts, implementados no App), `IToastPresenter` + `ToastMessage(Tag, Text, LaunchUri, ButtonText)` e `NotificationService` (`OnStateChanged` na thread do agregador; agrupamento por app numa janela de 500 ms; silêncio de 15 s: dispositivo liberado pelo mesmo app que volta nesse prazo não gera toast, e o toast de "liberada" do mesmo app e dispositivo não se repete; `NotifyOnStart`/`NotifyOnStop` e a pausa lidos na hora de mostrar, toast não mostrado é descartado; quando o app libera todos os dispositivos, o toast dele sai da central; `Dispose` limpa todos; *tag* = hash SHA-256 curto do `AppId`).
@@ -164,8 +178,8 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 14 | ✅ Concluída — tooltip com horário, painel de apps, clique/clique duplo, menu (ocultar até o próximo uso, Sair); T-1 a T-9 aprovados; 848 testes no total | `afd0f08` |
 | 15 | ✅ Concluída — bandeja com H.NotifyIcon (ícone por estado, tooltip, pausa em memória, Sair); B1–B3, B5–B7 aprovados (B4 na ATV-16); 778 testes no total | `c564fb8` |
 | 16 | ✅ Concluída — `StartupService`, `--autostart`, item "Iniciar com o Windows"; S1, S4b, S5, S6, S8 e B4 aprovados (S2–S4 com reinício adiados); 920 testes no total | `d21432d` |
-| 17 | 🔧 Etapas 1 e 2 concluídas — toasts com agrupamento, silêncio contra repetição e pausa; N2, N3, N5, N7, N8 aprovados (N1, N4, N6 na ATV-18); 982 testes no total | `73d8548` |
-| 18 | ⏳ Pendente (Fase 1 — MVP) | — |
+| 17 | ✅ Concluída — toasts com agrupamento, silêncio contra repetição e pausa; N2, N3, N5, N7, N8 aprovados (N1, N4, N6 na ATV-18); 982 testes no total | `73d8548` |
+| 18 | 🔧 Etapas 1 e 2 concluídas — composição final, tratadores globais de exceção, publicação self-contained; 1004 testes no total. Testes manuais, relatório e tag `v0.1.0-mvp` na rodada final | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
@@ -228,9 +242,14 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 15/12/2026 | Clique e botão do toast usam ativação de protocolo (página de privacidade do Windows): o app não é ativado por toasts. O toast do app sai da central quando o uso termina e todos saem ao fechar o app | `ToastPresenter`, `NotificationService` |
 | 15/12/2026 | Toasts desligados por padrão (`notifyOnStart` = `false`; pedido do usuário): o ícone e a bandeja já mostram o uso | `AppSettings`, análise 8.1 |
 | 15/12/2026 | Tempo do toast na tela fica com o Windows ("Ignorar notificações após", mínimo de 5 s): o app não remove o toast antes, porque ele sumiria também da central (pedido do usuário) | `ToastPresenter` |
+| 15/12/2026 | Publicação self-contained em arquivo único `win-x64`, sem compressão (ela dobrava a memória privada): o destino final é a Microsoft Store, cujo MSIX não instala o runtime do .NET 10. Formato da Store (MSIX × EXE) decidido na ATV-29 | `win-x64.pubxml`, ATV-18, ATV-29 |
+| 15/12/2026 | Testes manuais de **todas** as atividades adiados para o fim do projeto: a seção **Testes manuais** fica no arquivo de cada atividade como roteiro (itens ⏳) e não bloqueia a Etapa 2 nem o commit (pedido do usuário) | `AGENTS.md`, [índice](atividades/README.md) |
+| 15/12/2026 | Exceções não tratadas: registradas; na thread da UI o app continua, salvo mais de 5 em 1 min; tarefas não observadas nunca fecham o app | `UnhandledExceptionPolicy` |
 | 15/12/2026 | Ícone flutuante sem tamanho mínimo de arraste: *subclass* nativo na frente do WPF troca o `ptMinTrackSize` por 1×1 (um *hook* do `HwndSource` chega tarde); sem isso a janela não fica menor que 136 px de largura | `Win32Interop.TryRemoveMinimumTrackSize` |
 
 ## Pendências conhecidas
+
+- **Rodada final de testes manuais** (fim do projeto): seções **Testes manuais** com itens ⏳ de todas as atividades, a começar pela ATV-18 (relatório `docs/testes/relatorio-mvp.md`, critérios da seção 13, tag `v0.1.0-mvp`), que já reúne os adiados da ATV-06 (W5), 15 (B3), 16 (S2–S4) e 17 (N1, N4, N6).
 
 - `tools/PocDetection.Tests`: o `ConsentStoreLocationTests` ainda espera 2 capacidades (a PoC passou a ter 4). A PoC é descartável e fica fora do CI; corrigir só se ela voltar a ser usada.
 - `SingleInstanceGuardTests.Given_ClientClosesWithoutWriting_When_Received_Then_EmptyCommandIsIgnored` estourou o *timeout* de 5 s uma vez (máquina carregada, logo depois do build); possível teste instável.
@@ -245,3 +264,4 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 - ATV-16: testes manuais com reinício (passos 3, 4 e o reinício do 5: S2, S3, S4) adiados pelo usuário (15/12/2026); fazer quando puder reiniciar o PC, no máximo na ATV-18.
 - ATV-06, W5 (conectar e desconectar o microfone USB durante o uso) adiado pelo usuário; dá para fazer com o receptor USB do G435.
 - Nome do produto "CamMic Indicator" é provisório (centralizado em `AppConstants`).
+- ATV-18: memória privada de ~73 MB logo depois de abrir (meta da seção 13: ~50 MB). Confirmar no T13; se continuar acima, criar uma atividade de otimização antes da Fase 2.

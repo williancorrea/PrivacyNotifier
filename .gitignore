@@ -14,3 +14,6 @@ TestResults/
 
 # PoC logs
 *.log
+
+# Published executable (ATV-18)
+publish/
