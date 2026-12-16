@@ -16,7 +16,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-19 — Janela de Configurações** ([atividade](atividades/F2-19-janela-configuracoes.md)) — Etapas 1 e 2 concluídas (15/12/2026). Próximo passo: commit (com a confirmação do usuário) e depois a ATV-20. Testes manuais G1–G9 ficam para a rodada final (G2 depende da ATV-20).
+**ATV-19 — Janela de Configurações** ([atividade](atividades/F2-19-janela-configuracoes.md)) — Etapas 1 e 2 concluídas (15/12/2026). Concluída no commit `64393f8`. Próximo passo: ATV-20 (personalização do ícone, pela ordem numérica). Testes manuais G1–G9 ficam para a rodada final (G2 depende da ATV-20).
 
 - Etapa 2 (15/12/2026): 1052 testes (48 novos) aprovados em 1 execução do subagente e 4 do agente principal (3 sem cobertura e 1 com). Cobertura total de 99,8% das linhas e 100% dos branches (728/728); 100% em `SettingsViewModel`, `StartWithWindowsOption`, `TrayIconViewModel` e `IndicatorViewModel`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2. Numa execução com cobertura do subagente, 1 teste falhou (não identificado; provavelmente o teste instável da `SingleInstanceGuard`, ver pendências); não se repetiu nas execuções seguintes.
 - Testes criados: `Settings/SettingsViewModelTests` (argumentos, leitura de cada preferência, alterações e não alterações com o mesmo valor, *radio buttons*, faixas de tamanho e opacidade, arredondamento e `NaN`, ignorados, "Iniciar com o Windows" ligado/desligado/desativado pelo Windows, eventos de mudança, "Restaurar padrões" nos três estados da inicialização, `Dispose`), testes novos em `StartWithWindowsOptionTests`, `TrayIconViewModelTests` e `IndicatorViewModelTests` (comandos de Configurações) e o dublê `FakeSettingsTexts`.
@@ -194,7 +194,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 16 | ✅ Concluída — `StartupService`, `--autostart`, item "Iniciar com o Windows"; S1, S4b, S5, S6, S8 e B4 aprovados (S2–S4 com reinício adiados); 920 testes no total | `d21432d` |
 | 17 | ✅ Concluída — toasts com agrupamento, silêncio contra repetição e pausa; N2, N3, N5, N7, N8 aprovados (N1, N4, N6 na ATV-18); 982 testes no total | `73d8548` |
 | 18 | 🔧 Etapas 1 e 2 concluídas — composição final, tratadores globais de exceção, publicação self-contained; 1004 testes no total. Testes manuais, relatório e tag `v0.1.0-mvp` na rodada final | `31c899b` |
-| 19 | 🔧 Etapas 1 e 2 concluídas — janela de Configurações (abas, efeito imediato, restaurar padrões, janela única, tema do Windows); 1052 testes no total | — |
+| 19 | 🔧 Etapas 1 e 2 concluídas — janela de Configurações (abas, efeito imediato, restaurar padrões, janela única, tema do Windows); 1052 testes no total | `64393f8` |
 | 20, 21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
