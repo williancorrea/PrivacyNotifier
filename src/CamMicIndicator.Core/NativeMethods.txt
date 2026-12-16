@@ -31,3 +31,6 @@ GetExitCodeProcess
 GetProcessTimes
 WIN32_ERROR
 GetPackageFamilyName
+
+// Package identity of the app itself (ATV-29): packaged (MSIX) or not.
+GetCurrentPackageFullName

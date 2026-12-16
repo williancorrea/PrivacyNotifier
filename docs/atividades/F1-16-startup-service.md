@@ -84,11 +84,11 @@ O app passa a abrir em silêncio em todo logon (padrão ligado), o usuário cont
 
 ### Sequência
 
-> Os passos 3, 4 e o reinício do passo 5 foram adiados pelo usuário (15/12/2026), para uma ocasião em que possa reiniciar o PC (no máximo na ATV-18). O passo 6 não precisa de reinício: basta desativar o app no Gerenciador de Tarefas antes.
+> Os passos 3, 4 e o reinício do passo 5 foram adiados pelo usuário (15/12/2026), para uma ocasião em que possa reiniciar o PC (no máximo na ATV-18). O passo 3 (S2) foi aprovado num reinício real em 16/12/2026. O passo 6 não precisa de reinício: basta desativar o app no Gerenciador de Tarefas antes.
 
 1. **S1 — Primeira execução** ✅: apague o valor `CamMicIndicator` em `Run`, se existir, e abra o app. Esperado: o valor é criado com o caminho entre aspas e `--autostart`.
 2. **S5 e S8 — Mover para um caminho com espaços e acentos** ✅ (S5 primeiro com `C:\Temp\net10.0-windows10.0.19041.0`, S8 com `C:\Temp\Pasta de Teste ção\`): encerre o app, copie a pasta `bin\Debug\net10.0-windows10.0.19041.0` para `C:\Temp\Pasta de Teste ção\` e abra o executável de lá. Esperado: o valor em `Run` aponta para o novo caminho, entre aspas.
-3. **S2 — Reiniciar com a opção ligada** ⏳: reinicie o PC e faça logon. Esperado: o app abre só na bandeja, sem janela e sem toast.
+3. **S2 — Reiniciar com a opção ligada** ✅ (16/12/2026): reinicie o PC e faça logon. Esperado: o app abre só na bandeja, sem janela e sem toast.
 4. **S3 — Uso já em andamento no logon** ⏳: configure o Teams para abrir no logon e entrar numa reunião (ou deixe o app Câmera aberto ao reiniciar, com "reabrir apps" ligado no Windows) e reinicie. Esperado: o uso é detectado logo na leitura inicial.
 5. **S4 — Desativado pelo Windows** ⏳: no Gerenciador de Tarefas → **Aplicativos de inicialização**, desative o app e reinicie. Esperado: o app não abre, o estado é `DisabledByWindows` e o app não se reativa sozinho.
 6. **S4b — Clique na bandeja com o app desativado pelo Windows** ✅: com o app ainda desativado no Gerenciador de Tarefas, abra-o manualmente e clique em **Iniciar com o Windows** na bandeja. Esperado: o item aparece desmarcado, o clique abre *Configurações → Apps → Inicialização* e nada muda no `regedit`.

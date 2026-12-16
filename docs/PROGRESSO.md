@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 16/12/2026 (ATV-23 concluída no commit `52ec045`; próxima: ATV-29).
+Última atualização: 16/12/2026 (ATV-29, Etapas 1 e 2 concluídas: distribuição só por MSIX; aguardando a confirmação do commit).
 
 ## Como retomar
 
@@ -16,7 +16,23 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-23 — Ícones dos apps no painel** ([atividade](atividades/F2-23-icones-apps-painel.md)) — Etapas 1 e 2 concluídas (16/12/2026). Concluída no commit `52ec045`. Próximo passo: ATV-29 (instalador e assinatura, pela ordem numérica). Testes manuais K1–K6 ficam para a rodada final.
+**ATV-29 — Instalador (MSIX) e assinatura** ([atividade](atividades/F2-29-instalador-assinatura.md)) — Etapas 1 e 2 concluídas (16/12/2026). Próximo passo: commit (com a confirmação do usuário); depois, ATV-30 (validação da Fase 2, pela ordem numérica). Testes manuais Q1–Q10 ficam para a rodada final.
+
+- Etapa 2 (16/12/2026): 1346 testes (65 novos) aprovados em 1 execução do subagente (com filtro) e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (915/915); 100% em `PackagedStartupService`, `ToastIconLocation` e `AppConstants`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Startup/PackagedStartupServiceTests` (construtor, os 5 estados em `IsRegistered`/`IsDisabledByWindows`/`GetEffectiveState`, valor fora do enum, `Enable`, os 3 caminhos do `Disable`, `Reconcile` nas 10 combinações), `Notifications/ToastIconLocationTests` (validação, pastas, URI `file:///` e `ms-appdata:///local/` com escape); casos novos em `AppConstantsTests` (`StartupTaskId`, `ToastIconsFolderName` e o manifesto: `TaskId` igual ao `StartupTaskId`, `Executable`, nenhuma capacidade de câmera, microfone ou rede e só `runFullTrust`); dublê `FakeStartupTask`.
+
+- Decisões do usuário (16/12/2026): caminho da Store = **MSIX**, e **só MSIX** (o Inno Setup foi descartado). Era "Fora" do escopo; a atividade foi reescrita (escopo, cenários Q1–Q10, Q6 ➖, testes manuais).
+- Criado/alterado na Etapa 1:
+  - Core, `Startup/`: `IStartupTask` + `StartupTaskStatus` (mesmos valores do `StartupTaskState` do WinRT); `PackagedStartupService` (`IStartupService` sobre a tarefa: `Enabled`/`EnabledByPolicy` → `Enabled`; `DisabledByUser`/`DisabledByPolicy` → `DisabledByWindows`, nunca reativada; `Reconcile` liga só a partir de `Disabled` e desliga só de `Enabled`). Comentário do `IStartupService` atualizado.
+  - Core, `Platform/`: `WindowsStartupTask` (`StartupTask.GetAsync` no *thread pool*, esperado de forma síncrona; falha registrada → `Disabled`); `PackagedApp` (`IsPackaged` por `GetCurrentPackageFullName`, `IsStartupTaskActivation` por `AppInstance.GetActivatedEventArgs`, `LocalFolderPath`), ambos com `[ExcludeFromCodeCoverage]`. `GetCurrentPackageFullName` no `NativeMethods.txt`.
+  - Core: `Notifications/ToastIconLocation` (sem pacote: `%LOCALAPPDATA%` + `file:///`; no pacote: `LocalFolder\toast-icons` + `ms-appdata:///local/toast-icons/`, porque o `%LOCALAPPDATA%` é redirecionado e a plataforma de notificações não vê a cópia); `AppConstants.StartupTaskId` (`CamMicIndicatorStartup`) e `ToastIconsFolderName`.
+  - App: `App.xaml.cs` escolhe `PackagedStartupService` ou `StartupService` pela identidade; `autostart` = `--autostart` ou ativação pela tarefa; `RegisterApplicationRestart("--autostart")` no pacote (sem reinício em queda, travamento ou reboot), para reabrir depois de uma atualização; `ToastPresenter` recebe o `ToastIconLocation`. `Win32Interop.RegisterRestartAfterUpdate` (kernel32).
+  - Empacotamento: `installer/msix/AppxManifest.xml` (modelo com `$IdentityName$`, `$Publisher$`, `$PublisherDisplayName$`, `$Version$`; `runFullTrust`, sem capacidade de câmera, microfone ou rede; `desktop:StartupTask` com `Enabled="true"`); `installer/msix/make_msix_assets.py` + `Assets/` (30 PNGs: escalas 100–400 e `targetsize` 16–256 com `altform-unplated`); `installer/msix/tools/MsixTools.csproj` (só restaurado: `Microsoft.Windows.SDK.BuildTools` 10.0.28000.3231 traz `makeappx`, `makepri` e `signtool`; fora da solução); perfil `win-x64-msix.pubxml` (self-contained em pasta, sem arquivo único); `installer/build-msix.ps1` (versão do `Directory.Build.props` + `.0` ou `-Version`; *publish* com a mesma versão no executável; `resources.pri` sem divisão por escala; assinatura opcional por `-CertificateThumbprint` ou `-PfxPath`, com *timestamp* e `signtool verify /pa`); `installer/New-DevCertificate.ps1` (autoassinado em `CurrentUser\My`, exporta o `.cer`; a confiança em `LocalMachine\TrustedPeople` é feita pelo usuário, como administrador).
+  - CI: `.github/workflows/release.yml` (tag `v*` → testes → MSIX → artefato e *release* em rascunho; assina se houver o *secret* `MSIX_PFX_BASE64`; identidade pelas variáveis `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER`, `MSIX_PUBLISHER_DISPLAY_NAME`).
+  - Documentos: análise (6.1, RF10, 8.2.1, 8.2.5, 8.2.6), índice das atividades (linha 29 e nota 6), `AGENTS.md` (pasta `installer/`), ATV-35 (pacote multilíngue).
+- Validação: `dotnet build` do Core, do App (em pasta temporária) e dos testes com 0 avisos e 0 erros. A solução inteira não compilou em `bin\Debug` porque havia um CamMic Indicator aberto (PID 50992) prendendo a DLL. `./installer/build-msix.ps1 -Version 0.2.0.0` gerou o `publish\msix\CamMicIndicator_0.2.0.0_x64.msix` (~68 MB, sem assinatura; o `makeappx` validou o manifesto) e o executável saiu com a versão 0.2.0. Não testados pelo agente: assinatura (exige criar um certificado na máquina do usuário), instalação e execução do pacote (ficam para Q1–Q10).
+
+### ATV-23 (concluída no commit `52ec045`)
 
 - Etapa 2 (16/12/2026): 1281 testes (81 novos) aprovados em 1 execução do subagente e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (884/884); 100% em `AppIconResolver<T>`, `PackageLogoFiles`, `ToastIconFiles`, `NotificationService`, `DeviceAppGroups` e `AppConstants`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Apps/AppIconResolverTests` (validação, `pid:<n>` sem leitura, logo do pacote e cada *fallback* para o executável, exceções registradas, cache por chave inclusive com 32 chamadas concorrentes), `Apps/PackageLogoFilesTests` (arquivos reais em pasta temporária: exato, `targetsize`, `altform-unplated`, `scale`, `contrast-*`, extensão mais longa, qualificadores inválidos), `Notifications/ToastIconFilesTests` (gravação, cache, escritor sem imagem ou que lança, arquivo parcial preso, `DeleteAll` com arquivo preso); casos novos em `NotificationServiceTests` (`AppId`/`PackageFamilyName` nos toasts de início e fim), `DeviceAppGroupsTests` e `AppConstantsTests`; dublês `FakeAppIconLoader`, `FakePackageLogoReader` e `TestImage`.
@@ -101,6 +117,7 @@ Etapas 1 e 2 concluídas (15/12/2026). A Etapa 2 foi adiantada a pedido do usuá
 Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3–5) ficam adiados até no máximo a ATV-18.
 
 - Testes manuais sem reinício (15/12/2026): S1, S5, S8 (`C:\Temp\Pasta de Teste ção\`), S4b e S6/B4 (B4 da ATV-15) ✅. Os com reinício (S2, S3, S4) continuam adiados.
+- S2 (reinício com a opção ligada) ✅ em 16/12/2026, num reinício real: o app abriu com o Windows só na bandeja e no ícone, sem janela nem toast. Também aprova o T15 da ATV-18. S3 e S4 continuam para a rodada final.
 - Etapa 2 (15/12/2026): 920 testes (72 novos) aprovados em 1 execução do subagente e 3 do agente principal. Cobertura total de 99,8% das linhas e 100% dos branches (634/634); 100% em `CurrentUserRegistryWriter`, `StartupService` e `StartWithWindowsOption`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Platform/CurrentUserRegistryWriterTests` (registro real em `HKCU\Software\CamMicIndicatorTests\<guid>`, falhas por chave com acesso negado), `Startup/StartupServiceTests` (S1, S5, S7, S8, `BuildCommand`, `IsDisabledByWindows`, todos os casos do `Reconcile`, nenhuma escrita fora da chave `Run`), `Startup/StartWithWindowsOptionTests` e os dublês `InMemoryRegistryWriter` (sobre o `InMemoryRegistryReader`, que ganhou `RemoveValue`), `FakeStartupService` e `FakeSettingsService`. Os testes nunca tocam a chave `Run` real.
 
@@ -232,16 +249,17 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 13 | ✅ Concluída — arrastar sem foco, encaixe a 16 DIPs, centro salvo por monitor, restauração e DPI; D1–D8 aprovados; 750 testes no total | `baeac68` |
 | 14 | ✅ Concluída — tooltip com horário, painel de apps, clique/clique duplo, menu (ocultar até o próximo uso, Sair); T-1 a T-9 aprovados; 848 testes no total | `afd0f08` |
 | 15 | ✅ Concluída — bandeja com H.NotifyIcon (ícone por estado, tooltip, pausa em memória, Sair); B1–B3, B5–B7 aprovados (B4 na ATV-16); 778 testes no total | `c564fb8` |
-| 16 | ✅ Concluída — `StartupService`, `--autostart`, item "Iniciar com o Windows"; S1, S4b, S5, S6, S8 e B4 aprovados (S2–S4 com reinício adiados); 920 testes no total | `d21432d` |
+| 16 | ✅ Concluída — `StartupService`, `--autostart`, item "Iniciar com o Windows"; S1, S2, S4b, S5, S6, S8 e B4 aprovados (S3 e S4 com reinício adiados); 920 testes no total | `d21432d` |
 | 17 | ✅ Concluída — toasts com agrupamento, silêncio contra repetição e pausa; N2, N3, N5, N7, N8 aprovados (N1, N4, N6 na ATV-18); 982 testes no total | `73d8548` |
 | 18 | 🔧 Etapas 1 e 2 concluídas — composição final, tratadores globais de exceção, publicação self-contained; 1004 testes no total. Testes manuais, relatório e tag `v0.1.0-mvp` na rodada final | `31c899b` |
 | 19 | 🔧 Etapas 1 e 2 concluídas — janela de Configurações (abas, efeito imediato, restaurar padrões, janela única, tema do Windows); 1052 testes no total | `64393f8` |
 | 20 | 🔧 Etapas 1 e 2 concluídas — tamanho, opacidade, sempre visível, pulso contínuo, click-through (com saída pela bandeja), ocultar da captura; 1112 testes no total | `321df14` |
 | 21 | 🔧 Etapas 1 e 2 concluídas — lista de apps ignorados (marca no agregador, sem toast, painel "(ignorado)", Configurações); 1200 testes no total | `b7ba48b` |
 | 23 | 🔧 Etapas 1 e 2 concluídas — ícone de cada app no painel (genérico na hora, troca ao carregar, nítido no DPI) e nos toasts (`AppLogoOverride`, PNGs apagados ao sair); 1281 testes no total | `52ec045` |
-| 29, 30 | ⏳ Pendentes (Fase 2) | — |
+| 29 | 🔧 Etapas 1 e 2 concluídas — pacote MSIX (só MSIX), `StartupTask` no pacote, ícones dos toasts em `ms-appdata`, reinício após atualização, script de empacotamento e *release*; 1346 testes no total | — |
+| 30 | ⏳ Pendente (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
-| 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
+| 31, 33–36 | ⏳ Pendentes (Fase 3, opcional); a 36 (forçar o encerramento do app em uso) foi criada em 16/12/2026 | — |
 
 Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 16 (serviços); 11 → 13 (UI). Ver o [índice](atividades/README.md#trilhas-que-podem-andar-em-paralelo-fase-1).
 
@@ -317,6 +335,8 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 16/12/2026 | Ícones dos apps por `IAppIconResolver<TImage>` próprio (genérico, o Core não depende do WPF), e não dentro do `IAppInfoResolver`; o App usa `BitmapSource` congelado | `AppIconResolver`, ATV-23 |
 | 16/12/2026 | Ícone do painel com 20 DIPs, pedido no tamanho exato em pixels físicos (20 px a 100 %, 40 px a 200 %); sem ícone legível (arquivo ausente, processo protegido) fica o genérico vetorial | `AppIconImage`, `AppIconResolver` |
 | 16/12/2026 | Ícone do toast: PNG de 96 px por app em `%LOCALAPPDATA%\CamMicIndicator\toast-icons`, apagado na abertura e ao sair; sem ícone, o toast fica com o logo do próprio app | `ToastIconFiles`, `ToastPresenter` |
+| 16/12/2026 | Distribuição só por MSIX (Store), sem Inno Setup: `StartupTask` no pacote e chave `Run` só fora dele; desinstalação limpa feita pelo Windows (configurações vão junto, sem pergunta) | ATV-29, análise 6.1 e 8.2.1 |
+| 16/12/2026 | MSIX self-contained em pasta (perfil `win-x64-msix`), não em arquivo único; ferramentas do SDK pelo NuGet `Microsoft.Windows.SDK.BuildTools`; pacote da Store sem assinatura (a Store assina) e certificado autoassinado só para testes locais | `build-msix.ps1`, ATV-29 |
 | 15/12/2026 | Textos no XAML por `{x:Static res:Strings...}`: a classe `Strings` é pública e o código do `.resx` é gerado antes do assembly temporário do WPF | `CamMicIndicator.App.csproj` |
 
 ## Pendências conhecidas
@@ -333,7 +353,8 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 - Com o app aberto, o `dotnet build` em Debug falha ao copiar o `CamMicIndicator.Core.dll` para o `bin` do App (arquivo em uso); feche o app antes de compilar.
 - `Stop()`/`Dispose()` do provedor propagam a exceção de um *handler* do `UsageChanged` (o *callback* do Media Foundation registra e segue); o `Dispose()` libera a fonte mesmo assim.
 - Primeira gravação do Gravador de Som depois de abri-lo: o ícone aparece ~4 s depois do clique em gravar (as seguintes são instantâneas). O log mostra que a sessão WASAPI só fica ativa nesse momento e o app reage em ~400 ms; provável demora do Gravador/headset sem fio (G435) ao abrir o microfone. Revisar no fim do MVP (ATV-18), por exemplo comparando com um microfone com fio e com o indicador do próprio Windows (pedido do usuário, 15/12/2026).
-- ATV-16: testes manuais com reinício (passos 3, 4 e o reinício do 5: S2, S3, S4) adiados pelo usuário (15/12/2026); fazer quando puder reiniciar o PC, no máximo na ATV-18.
+- ATV-16: testes manuais com reinício (passos 4 e o reinício do 5: S3, S4) adiados pelo usuário (15/12/2026) para a rodada final; o S2 foi aprovado em 16/12/2026 (com o T15 da ATV-18).
 - ATV-06, W5 (conectar e desconectar o microfone USB durante o uso) adiado pelo usuário; dá para fazer com o receptor USB do G435.
-- Nome do produto "CamMic Indicator" é provisório (centralizado em `AppConstants`).
+- Nome do produto "CamMic Indicator" é provisório (centralizado em `AppConstants`; no MSIX também no `DisplayName` do `installer/msix/AppxManifest.xml`).
+- ATV-29: antes de publicar na Store, reservar o nome no Partner Center e preencher as variáveis `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` e `MSIX_PUBLISHER_DISPLAY_NAME` do repositório (ou os parâmetros do `build-msix.ps1`). No pacote, o log de depuração fica em `%LOCALAPPDATA%\Packages\<pacote>\LocalCache\Local\CamMicIndicator\logs`.
 - ATV-18: memória privada de ~73 MB logo depois de abrir (meta da seção 13: ~50 MB). Confirmar no T13; se continuar acima, criar uma atividade de otimização antes da Fase 2.

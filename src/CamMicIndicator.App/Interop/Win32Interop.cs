@@ -6,10 +6,10 @@ namespace CamMicIndicator.App.Interop;
 
 /// <summary>
 /// P/Invoke of the App windows (ATV-11, ATV-13, ATV-14, ATV-20): overlay styles, click-through, display affinity, topmost,
-/// window position, cursor, monitors and the double-click settings. The values and the rules are in
+/// window position, cursor, monitors and the double-click settings; and the restart after an update (ATV-29). The values and the rules are in
 /// <see cref="OverlayWindowStyles"/>, <see cref="ScreenCaptureExclusion"/> and <see cref="IconPlacement"/>.
 /// </summary>
-[ExcludeFromCodeCoverage(Justification = "Thin P/Invoke wrapper over user32 and shcore; the rules are in OverlayWindowStyles, ScreenCaptureExclusion and IconPlacement.")]
+[ExcludeFromCodeCoverage(Justification = "Thin P/Invoke wrapper over user32, shcore and kernel32; the rules are in OverlayWindowStyles, ScreenCaptureExclusion and IconPlacement.")]
 internal static partial class Win32Interop
 {
     /// <summary><c>WM_SETTINGCHANGE</c>: sent to the top-level windows when a system setting changes.</summary>
@@ -23,6 +23,11 @@ internal static partial class Win32Interop
 
     private const string User32 = "user32.dll";
     private const string Shcore = "shcore.dll";
+    private const string Kernel32 = "kernel32.dll";
+
+    private const uint RestartNoCrash = 0x1; // RESTART_NO_CRASH
+    private const uint RestartNoHang = 0x2; // RESTART_NO_HANG
+    private const uint RestartNoReboot = 0x8; // RESTART_NO_REBOOT
 
     private static readonly nint HwndTopmost = -1; // HWND_TOPMOST
 
@@ -322,6 +327,16 @@ internal static partial class Win32Interop
     [LibraryImport(User32, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool AllowSetForegroundWindow(uint dwProcessId);
+
+    /// <summary>
+    /// Asks the Restart Manager to open the app again with <paramref name="commandLine"/> after an installer closed it to
+    /// update it (ATV-29). Crashes, hangs and reboots never restart it. Returns the HRESULT (0 on success).
+    /// </summary>
+    public static int RegisterRestartAfterUpdate(string commandLine) =>
+        RegisterApplicationRestart(commandLine, RestartNoCrash | RestartNoHang | RestartNoReboot);
+
+    [LibraryImport(Kernel32, StringMarshalling = StringMarshalling.Utf16)]
+    private static partial int RegisterApplicationRestart(string pwzCommandline, uint dwFlags);
 
     [LibraryImport(User32, EntryPoint = "GetDoubleClickTime")]
     private static partial uint GetDoubleClickTimeNative();

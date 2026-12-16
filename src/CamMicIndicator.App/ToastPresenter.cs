@@ -9,7 +9,8 @@ using Microsoft.Toolkit.Uwp.Notifications;
 namespace CamMicIndicator.App;
 
 /// <summary>
-/// <see cref="IToastPresenter"/> with the Windows toasts of an unpackaged app (Microsoft.Toolkit.Uwp.Notifications).
+/// <see cref="IToastPresenter"/> with the Windows toasts (Microsoft.Toolkit.Uwp.Notifications), in the MSIX package or
+/// unpackaged (ATV-29).
 /// The click and the button use protocol activation (the Windows privacy page), so the app itself is never activated by
 /// a toast. Windows decides how to show them ("Não perturbe" (do not disturb), focus modes, notification settings).
 /// The toast shows the icon of its app as the logo (ATV-23): the icon is saved once as a PNG in
@@ -19,11 +20,13 @@ namespace CamMicIndicator.App;
 /// <param name="log">Debug log.</param>
 /// <param name="icons">Loads the app icons.</param>
 /// <param name="iconFiles">The PNG files of the icons, deleted on exit.</param>
+/// <param name="iconLocation">Turns an icon file into the URI the toast can read.</param>
 [ExcludeFromCodeCoverage(Justification = "Thin wrapper over the Windows toast API; the decisions are in NotificationService, AppIconResolver and ToastIconFiles.")]
 internal sealed class ToastPresenter(
     IDebugLog log,
     IAppIconResolver<BitmapSource> icons,
-    ToastIconFiles iconFiles) : IToastPresenter
+    ToastIconFiles iconFiles,
+    ToastIconLocation iconLocation) : IToastPresenter
 {
     // Every toast of the app is in one group; the tag tells the apps apart.
     private const string Group = "usage";
@@ -50,7 +53,7 @@ internal sealed class ToastPresenter(
             var logo = IconFileFor(message);
             if (logo is not null)
             {
-                builder.AddAppLogoOverride(new Uri(logo, UriKind.Absolute), ToastGenericAppLogoCrop.Default);
+                builder.AddAppLogoOverride(iconLocation.ToUri(logo), ToastGenericAppLogoCrop.Default);
             }
 
             builder.Show(toast =>

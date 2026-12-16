@@ -1,0 +1,69 @@
+name: Release
+
+# Builds the MSIX package (ATV-29) when a version tag is pushed (e.g. v0.2.0) and attaches it to a draft GitHub release.
+# The package for the Microsoft Store goes unsigned: the Store signs it. When the MSIX_PFX_BASE64 secret exists, the
+# package is also signed (with MSIX_PFX_PASSWORD), for installs outside the Store; the publisher of the package
+# (MSIX_PUBLISHER variable) must then be equal to the subject of the certificate.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  msix:
+    runs-on: windows-latest
+
+    env:
+      MSIX_IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME || 'CamMicIndicator' }}
+      MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=CamMicIndicator Dev' }}
+      MSIX_PUBLISHER_DISPLAY_NAME: ${{ vars.MSIX_PUBLISHER_DISPLAY_NAME || 'CamMic Indicator (dev)' }}
+      MSIX_PFX_BASE64: ${{ secrets.MSIX_PFX_BASE64 }}
+      MSIX_PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Test
+        run: dotnet test tests/CamMicIndicator.Core.Tests/CamMicIndicator.Core.Tests.csproj --configuration Release
+
+      - name: Build the MSIX package
+        shell: pwsh
+        run: |
+          $version = '${{ github.ref_name }}'.TrimStart('v') + '.0'
+          $arguments = @{
+            Version = $version
+            IdentityName = $env:MSIX_IDENTITY_NAME
+            Publisher = $env:MSIX_PUBLISHER
+            PublisherDisplayName = $env:MSIX_PUBLISHER_DISPLAY_NAME
+          }
+          if ($env:MSIX_PFX_BASE64) {
+            $pfx = Join-Path $env:RUNNER_TEMP 'signing.pfx'
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:MSIX_PFX_BASE64))
+            $arguments.PfxPath = $pfx
+            $arguments.PfxPassword = ConvertTo-SecureString $env:MSIX_PFX_PASSWORD -AsPlainText -Force
+          }
+          try {
+            ./installer/build-msix.ps1 @arguments
+          }
+          finally {
+            if ($pfx) { Remove-Item -Force $pfx -ErrorAction SilentlyContinue }
+          }
+
+      - name: Upload the package
+        uses: actions/upload-artifact@v4
+        with:
+          name: msix
+          path: publish/msix/*.msix
+
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: gh release create '${{ github.ref_name }}' (Get-ChildItem publish/msix/*.msix).FullName --draft --title '${{ github.ref_name }}' --generate-notes

@@ -1,3 +1,5 @@
+using System.Xml.Linq;
+
 namespace CamMicIndicator.Core.Tests;
 
 public class AppConstantsTests
@@ -62,5 +64,68 @@ public class AppConstantsTests
         var expected = Path.Combine(AppConstants.LocalDataFolder, "toast-icons");
 
         Assert.Equal(expected, AppConstants.ToastIconsFolder);
+    }
+
+    [Fact]
+    public void Given_StartupTaskId_When_Read_Then_IsExpectedValue()
+    {
+        Assert.Equal("CamMicIndicatorStartup", AppConstants.StartupTaskId);
+    }
+
+    [Fact]
+    public void Given_ToastIconsFolderName_When_Read_Then_IsSuffixOfToastIconsFolder()
+    {
+        Assert.Equal("toast-icons", AppConstants.ToastIconsFolderName);
+        Assert.EndsWith(AppConstants.ToastIconsFolderName, AppConstants.ToastIconsFolder, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Given_PackageManifest_When_ReadStartupTask_Then_TaskIdMatchesConstant()
+    {
+        var manifest = LoadManifest();
+
+        var taskIds = manifest.Descendants().Where(e => e.Name.LocalName == "StartupTask")
+            .Select(e => (string?)e.Attribute("TaskId")).ToList();
+
+        Assert.Equal([AppConstants.StartupTaskId], taskIds);
+    }
+
+    [Fact]
+    public void Given_PackageManifest_When_ReadApplication_Then_ExecutableIsTheApp()
+    {
+        var manifest = LoadManifest();
+
+        var application = Assert.Single(manifest.Descendants(), e => e.Name.LocalName == "Application");
+
+        Assert.Equal("CamMicIndicator.exe", (string?)application.Attribute("Executable"));
+    }
+
+    [Fact]
+    public void Given_PackageManifest_When_ReadCapabilities_Then_NoDeviceOrNetworkAccessAndOnlyRunFullTrust()
+    {
+        var manifest = LoadManifest();
+        var forbidden = new[] { "webcam", "microphone", "internetClient", "internetClientServer", "privateNetworkClientServer" };
+
+        var capabilities = manifest.Descendants()
+            .Where(e => e.Name.LocalName is "Capability" or "DeviceCapability")
+            .ToList();
+
+        Assert.DoesNotContain(capabilities, e => forbidden.Contains((string?)e.Attribute("Name")));
+        var restricted = capabilities
+            .Where(e => e.Name.NamespaceName.EndsWith("restrictedcapabilities", StringComparison.Ordinal))
+            .Select(e => (string?)e.Attribute("Name")).ToList();
+        Assert.Equal(["runFullTrust"], restricted);
+    }
+
+    private static XDocument LoadManifest()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "CamMicIndicator.slnx")))
+        {
+            directory = directory.Parent;
+        }
+
+        Assert.NotNull(directory);
+        return XDocument.Load(Path.Combine(directory.FullName, "installer", "msix", "AppxManifest.xml"));
     }
 }

@@ -15,6 +15,11 @@ public static class AppConstants
     /// <summary>Value name under HKCU\Software\Microsoft\Windows\CurrentVersion\Run (analysis, section 8.2.2).</summary>
     public const string RunValueName = AppId;
 
+    /// <summary>
+    /// <c>TaskId</c> of the <c>desktop:StartupTask</c> in the package manifest (ATV-29; <c>installer/msix/AppxManifest.xml</c>).
+    /// </summary>
+    public const string StartupTaskId = $"{AppId}Startup";
+
     /// <summary>Per-session mutex: each RDP session can run its own copy.</summary>
     public const string SingleInstanceMutexName = $@"Local\{AppId}.SingleInstance";
 
@@ -33,8 +38,11 @@ public static class AppConstants
 
     public static string DebugLogPath => Path.Combine(LocalDataFolder, "logs", DebugLogFileName);
 
+    /// <summary>Name of the folder of the toast icons, in the local data folder of the app or of the package.</summary>
+    public const string ToastIconsFolderName = "toast-icons";
+
     /// <summary>%LOCALAPPDATA%\CamMicIndicator\toast-icons: app icons of the toasts, deleted on exit (ATV-23).</summary>
-    public static string ToastIconsFolder => Path.Combine(LocalDataFolder, "toast-icons");
+    public static string ToastIconsFolder => Path.Combine(LocalDataFolder, ToastIconsFolderName);
 
     public const string SettingsFileName = "settings.json";
 

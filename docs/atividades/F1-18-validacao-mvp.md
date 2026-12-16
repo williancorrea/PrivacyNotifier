@@ -92,7 +92,7 @@ Relatório `docs/testes/relatorio-mvp.md` com todos os critérios de aceite marc
    1. T10: arraste o ícone para o segundo monitor (DPI diferente) e reinicie o app → mesma posição, tamanho certo.
    2. T11: vídeo ou jogo em *borderless fullscreen* → ícone visível.
 3. **Inicialização com o Windows (T15–T20)** ⏳ (reinicia o PC)
-   1. T15: ligue "Iniciar com o Windows" e reinicie → app só na bandeja, sem janela nem toast.
+   1. T15 ✅ (16/12/2026): ligue "Iniciar com o Windows" e reinicie → app só na bandeja, sem janela nem toast.
    2. T16: reinicie com uma chamada que abre sozinha no logon → uso detectado na leitura inicial.
    3. T17: desative no Gerenciador de Tarefas → Inicialização → Configurações mostram "Desativado pelo Windows"; o app não reativa sozinho.
    4. T18: mova a pasta do app e abra-o à mão → valor de `Run` atualizado.

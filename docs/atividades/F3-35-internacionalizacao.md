@@ -17,7 +17,7 @@ Adicionar inglês (e, depois, espanhol) usando os arquivos de recursos que exist
 - `Strings.en.resx` (e `Strings.es.resx`).
 - Idioma segue o do Windows por padrão; opção de escolher nas Configurações (aplicar após reiniciar é aceitável).
 - Formatos de hora/data pela cultura atual (`"desde 14:32"` × `"since 2:32 PM"`).
-- Instalador multilíngue (Inno Setup).
+- Pacote MSIX multilíngue (nome e descrição do manifesto por idioma, no `resources.pri`).
 - Verificação automática de chaves faltando entre os `.resx` (teste unitário).
 
 ## Fase de teste

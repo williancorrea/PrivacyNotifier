@@ -14,7 +14,7 @@
   - `src/CamMicIndicator.App` — WPF, janelas, bandeja, toasts.
   - `tests/CamMicIndicator.Core.Tests` — xUnit.
   - `tools/` — provas de conceito (ex.: `tools/PocDetection`).
-  - `installer/` — script do Inno Setup.
+  - `installer/` — empacotamento MSIX (`build-msix.ps1`, manifesto e logos em `installer/msix/`).
 - Executar os comandos `dotnet` a partir da raiz do repositório, apontando para a solução ou para o projeto alvo (`dotnet build <projeto>.csproj`).
 - Foi instalado o Python no PowerShell; para utilizar, use `py`.
 
@@ -101,7 +101,7 @@
 # Testes e cobertura (C#)
 
 - A geração dos testes ocorre na Etapa 2.
-- Não gere arquivos de testes para scripts (PowerShell, Inno Setup), exceto se solicitado.
+- Não gere arquivos de testes para scripts (PowerShell, Python, manifesto MSIX), exceto se solicitado.
 - Framework: xUnit. Nomeie os métodos de teste no padrão `Given_When_Then`, por exemplo `Given_StopTimeIsZero_When_ReadActive_Then_ReturnsUsage`.
 - Busque 100% de cobertura (classes, métodos, linhas e branches) do código novo ou alterado na tarefa, e de todas as classes explicitamente solicitadas. Cubra todos os fluxos condicionais.
 - O código de `Core` deve ser testável sem registro, processos, COM (Media Foundation, WASAPI) ou relógio reais: usar as abstrações `IRegistryReader` e `IProcessInspector` (ATV-04), o `TimeProvider` do .NET para hora e temporizadores (falso nos testes) e as fontes falsas dos provedores (ATV-05, ATV-06). Sem `Thread.Sleep` nos testes.

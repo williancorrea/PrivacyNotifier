@@ -58,7 +58,7 @@ Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-
 | 26 | ~~[ShareTargetTracker e seleção de área/janela](F2-26-share-target-tracker.md)~~ — cancelada, borda fora do escopo | — |
 | 27 | ~~[Borda — modos automático e manual](F2-27-borda-modos-automatico-manual.md)~~ — cancelada, borda fora do escopo | — |
 | 28 | ~~[HotkeyService](F2-28-hotkey-service.md)~~ — cancelada; o serviço passou para a ATV-34 | — |
-| 29 | [Instalador e assinatura](F2-29-instalador-assinatura.md) | 16, 18 |
+| 29 | [Instalador (MSIX) e assinatura](F2-29-instalador-assinatura.md) | 16, 18 |
 | 30 | [Integração e validação da Fase 2](F2-30-validacao-fase2.md) | 19, 20, 21, 23, 29 |
 
 ## Fase 3 — Extras (opcional)
@@ -70,6 +70,7 @@ Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-
 | 33 | [Monitorar localização](F3-33-sensor-localizacao.md) | 04, 09, 12 |
 | 34 | [HotkeyService e atalho para mostrar/ocultar o ícone](F3-34-atalho-mostrar-ocultar-icone.md) | 14 |
 | 35 | [Internacionalização](F3-35-internacionalizacao.md) | 03, 30 |
+| 36 | [Forçar o encerramento do app em uso](F3-36-encerrar-app-em-uso.md) | 07, 09, 14, 21 |
 
 ---
 
@@ -92,10 +93,11 @@ Itens que a análise deixa implícitos ou em conflito. Já estão tratados nas a
 3. **`Process.MainModule` na resolução do PID** (4.5): lança exceção para processos elevados quando o app roda sem admin. Trocado por `QueryFullProcessImageName`, e a política passou a ser "acesso negado = manter o uso" (ATV-07).
 4. **Kill → ícone some** (7.4 diz ~1 s, T07 diz ~5 s): se o Windows não avisar sozinho quando um app encerrado à força libera o dispositivo, quem detecta é a leitura de segurança. O valor realista é ≤ 5 s (ATV-06, ATV-07).
 5. **`WDA_EXCLUDEFROMCAPTURE` × RNF06**: a análise aceita o Windows 10 1903, mas esse recurso exige o 2004. Nas versões antigas a opção fica desabilitada; **não** usar `WDA_MONITOR` (ATV-20).
-6. **Toasts em app não empacotado**: exigem TFM `net10.0-windows10.0.19041.0`, um atalho no Menu Iniciar (AUMID) e limpeza na desinstalação (ATV-03, ATV-17, ATV-29).
+6. **Toasts**: exigem TFM `net10.0-windows10.0.19041.0` (ATV-03, ATV-17). No pacote MSIX (ATV-29), a identidade vem do pacote e o Windows limpa o registro na desinstalação; os ícones dos toasts ficam na pasta local do pacote (`ms-appdata:///local/`).
 7. **JSON com comentários** (8.1): o exemplo usa `//`, que não é JSON válido. O leitor ignora comentários e o app grava sem eles (ATV-10).
 8. ~~**Padrões diferentes para a captura** (ícone × borda)~~: resolvido com a remoção da borda em 14/12/2026.
 9. **Apps ignorados** (RF12): a recomendação é suprimir **só o toast** e manter o ícone aceso. Esconder o uso contraria o propósito do app (ATV-21).
 10. **Toast no logon**: decidir se usos já em andamento na leitura inicial do `--autostart` geram toast (ATV-17).
 11. **Nome do produto**: "CamMic Indicator" é provisório (o repositório se chama *PrivacyNotifier*). Ele está centralizado em `AppConstants` porque aparece na chave `Run`, no mutex, na pasta `%APPDATA%` e no instalador (ATV-03).
 12. **Atalho global**: usar `RegisterHotKey`, nunca *hook* de teclado de baixo nível, que antivírus tratam como *keylogger* (ATV-34).
+13. **Encerrar o app em uso**: só com confirmação, sem administrador (processos elevados dão acesso negado) e conferindo a hora de início do PID; nunca o próprio app nem processos críticos do sistema (ATV-36).

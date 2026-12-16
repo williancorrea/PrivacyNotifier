@@ -64,7 +64,8 @@ public partial class App : Application
 
         var arguments = AppArguments.Parse(e.Args);
         _log = arguments.IsDebugLogEnabled ? new FileDebugLog(AppConstants.DebugLogPath) : NullDebugLog.Instance;
-        _log.Write($"{AppConstants.ProductName} starting (pid {Environment.ProcessId}, autostart={arguments.IsAutostart}).");
+        var isAutostart = arguments.IsAutostart || IsStartupTaskActivation();
+        _log.Write($"{AppConstants.ProductName} starting (pid {Environment.ProcessId}, packaged={PackagedApp.IsPackaged}, autostart={isAutostart}).");
         if (arguments.UnknownArguments.Count > 0)
         {
             _log.Write($"Ignored unknown arguments: {string.Join(' ', arguments.UnknownArguments)}");
@@ -75,12 +76,13 @@ public partial class App : Application
         _guard = SingleInstanceGuard.CreateDefault(_log);
         if (!_guard.TryAcquire())
         {
-            ExitAsSecondInstance(arguments.IsAutostart);
+            ExitAsSecondInstance(isAutostart);
             return;
         }
 
         _guard.CommandReceived += OnInstanceCommand;
         _log.Write("Running as the first instance.");
+        RegisterRestartAfterUpdate();
         LoadSettings();
         ReconcileStartup();
         CreateDetection();
@@ -99,7 +101,7 @@ public partial class App : Application
         // After the floating icon and the tray exist, so the "always visible" mode shows the gray icon at once (ATV-20).
         ApplySettings(_settings!.Current);
         _settings.SettingsChanged += OnSettingsChanged;
-        CreateNotifications(arguments.IsAutostart);
+        CreateNotifications(isAutostart);
         // First read: publishes the usages already in progress (analysis, section 7.4, step 2).
         _aggregator!.Start();
     }
@@ -188,6 +190,40 @@ public partial class App : Application
     }
 
     /// <summary>
+    /// The MSIX startup task passes no arguments (ATV-29): a logon start is told by the activation kind instead of
+    /// <c>--autostart</c>.
+    /// </summary>
+    private bool IsStartupTaskActivation()
+    {
+        try
+        {
+            return PackagedApp.IsStartupTaskActivation();
+        }
+        catch (Exception exception)
+        {
+            // Without the activation kind the app opens as if started by the user: it announces the usages in progress.
+            _log.Write("Could not read the activation kind of the package.", exception);
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// When the MSIX package is updated while the app runs, Windows closes it through the Restart Manager; registered for
+    /// restart, it is opened again after the update, silently (<c>--autostart</c>). Crashes, hangs and reboots never restart
+    /// it (ATV-29, Q4).
+    /// </summary>
+    private void RegisterRestartAfterUpdate()
+    {
+        if (!PackagedApp.IsPackaged)
+        {
+            return;
+        }
+
+        var result = Win32Interop.RegisterRestartAfterUpdate(AppArguments.AutostartSwitch);
+        _log.Write($"Restart after update registered (HRESULT 0x{result:X8}).");
+    }
+
+    /// <summary>
     /// Started by Windows at logon: leave silently. Opened by the user: ask the running instance to show its
     /// settings, so the user sees that the app is already running (analysis, section 8.2.3).
     /// </summary>
@@ -227,8 +263,9 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Keeps the Run value in step with the saved preference (on by default, so the first run registers the app) and with
-    /// the current path of the executable (analysis, section 8.2.5). A disable made in Windows is left as it is.
+    /// Keeps the start with Windows in step with the saved preference (on by default, so the first run registers the app):
+    /// the startup task in the MSIX package (ATV-29), or the Run value with the current path of the executable when the app
+    /// runs unpackaged, e.g. from <c>bin/</c> (analysis, section 8.2.5). A disable made in Windows is left as it is.
     /// </summary>
     /// <remarks>
     /// Started with <c>--autostart</c>, the app shows no window and no "started" toast: only the tray icon, plus the floating
@@ -236,12 +273,14 @@ public partial class App : Application
     /// </remarks>
     private void ReconcileStartup()
     {
-        var startup = new StartupService(
-            new CurrentUserRegistryReader(_log),
-            new CurrentUserRegistryWriter(_log),
-            _log,
-            AppConstants.RunValueName,
-            Environment.ProcessPath);
+        IStartupService startup = PackagedApp.IsPackaged
+            ? new PackagedStartupService(new WindowsStartupTask(AppConstants.StartupTaskId, _log), _log)
+            : new StartupService(
+                new CurrentUserRegistryReader(_log),
+                new CurrentUserRegistryWriter(_log),
+                _log,
+                AppConstants.RunValueName,
+                Environment.ProcessPath);
         startup.Reconcile(_settings!.Current.StartWithWindows);
         _startWithWindows = new StartWithWindowsOption(startup, _settings, _log);
         _startWithWindows.OpenWindowsStartupSettingsRequested += OnOpenWindowsStartupSettingsRequested;
@@ -324,12 +363,15 @@ public partial class App : Application
     /// </summary>
     private void CreateNotifications(bool isAutostart)
     {
+        var location = PackagedApp.IsPackaged
+            ? ToastIconLocation.ForPackaged(PackagedApp.LocalFolderPath)
+            : ToastIconLocation.ForUnpackaged(AppConstants.ToastIconsFolder);
         // Icons left behind by a run that did not exit normally.
-        _toastIcons = new ToastIconFiles(AppConstants.ToastIconsFolder, _log);
+        _toastIcons = new ToastIconFiles(location.Folder, _log);
         _toastIcons.DeleteAll();
         _notifications = new NotificationService(
             _settings!,
-            new ToastPresenter(_log, _appIcons!, _toastIcons),
+            new ToastPresenter(_log, _appIcons!, _toastIcons, location),
             new NotificationTexts(),
             _log,
             TimeProvider.System,

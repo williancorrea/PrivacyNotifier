@@ -47,7 +47,7 @@ Executável publicado, aberto sem uso de câmera ou microfone, lido 8 s depois d
 | T12 | Ocultar da captura | N.A. (Fase 2, ATV-23) | |
 | T13 | 8 h → CPU < 0,5%, sem vazamento | ⏳ | |
 | T14 | Windows 10 22H2 e Windows 11 | ⏳ | |
-| T15 | "Iniciar com o Windows" e reinício → só bandeja, sem janela nem toast | ⏳ | |
+| T15 | "Iniciar com o Windows" e reinício → só bandeja, sem janela nem toast | ✅ | Reinício real em 16/12/2026: app abriu com o Windows, sem janela nem toast (também aprova o S2 da ATV-16) |
 | T16 | Chamada que abre no logon → uso detectado na leitura inicial | ⏳ | |
 | T17 | Desativado no Gerenciador de Tarefas → "Desativado pelo Windows"; não reativa | ⏳ | |
 | T18 | Pasta movida, app aberto à mão → `Run` atualizado | ⏳ | |
@@ -62,7 +62,7 @@ Executável publicado, aberto sem uso de câmera ou microfone, lido 8 s depois d
 | N4 (ATV-17) | Toast "Câmera liberada" com `notifyOnStop` | ⏳ | |
 | N6 (ATV-17) | Não perturbe: toast só na central | ⏳ | |
 | B3 (ATV-15) | Pausa: nenhum toast; marca de pausa junto do círculo | ⏳ | |
-| S2–S4 (ATV-16) | Testes de inicialização com reinício (cobertos por T15–T18) | ⏳ | |
+| S2–S4 (ATV-16) | Testes de inicialização com reinício (cobertos por T15–T18) | ⏳ | S2 ✅ em 16/12/2026 (junto com o T15); S3 e S4 pendentes |
 | W5 (ATV-06) | Microfone USB conectado/desconectado durante o uso | ⏳ | |
 | — | Atraso de ~4 s na 1ª gravação do Gravador com o G435 (comparar com microfone com fio e com o indicador do Windows) | ⏳ | |
 

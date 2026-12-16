@@ -62,7 +62,7 @@ Aplicativo leve para Windows cuja **única** função é avisar o usuário quand
 | RF07 | Passar o mouse ou clicar no ícone mostra a lista de apps em uso. | Média |
 | RF08 | Notificação toast quando o uso começa (e, opcionalmente, quando termina). | Média |
 | RF09 | Ícone na bandeja com menu: Configurações, Pausar notificações, Sair. | Alta |
-| RF10 | Opção de **iniciar junto com o Windows** (ligada por padrão), que pode ser alterada na bandeja, nas Configurações e no instalador. Ao iniciar com o Windows, o app abre de forma silenciosa, sem janela. Detalhes na seção 8.2. | Alta |
+| RF10 | Opção de **iniciar junto com o Windows** (ligada por padrão), que pode ser alterada na bandeja, nas Configurações e nas configurações de inicialização do Windows. Ao iniciar com o Windows, o app abre de forma silenciosa, sem janela. Detalhes na seção 8.2. | Alta |
 | RF11 | Opção de "ícone sempre visível" (cinza quando nada está em uso) ou "só quando em uso" (padrão). | Baixa |
 | RF12 | Lista de apps ignorados (ex.: não notificar o Teams). | Baixa |
 | RF13 | Opção para o ícone não aparecer em gravações e compartilhamentos de tela. | Baixa |
@@ -272,7 +272,7 @@ As atividades ATV-24 a ATV-28 e ATV-32 foram canceladas. O RF13 (esconder o **í
 - **Microsoft.Windows.CsWin32** para gerar o interop com Media Foundation, Core Audio e Win32 (P/Invoke e COM)
 - Configurações em JSON em `%APPDATA%\CamMicIndicator\settings.json`
 - Publicação: `dotnet publish -r win-x64 -p:PublishSingleFile=true` (framework-dependent para um executável pequeno, ou self-contained)
-- Instalador: **MSIX** ou **Inno Setup** (por usuário, sem administrador)
+- Instalador: **MSIX**, por usuário e sem administrador, distribuído pela Microsoft Store, que assina o pacote. Decisão da ATV-29 (16/12/2026); o Inno Setup foi descartado.
 
 ---
 
@@ -381,7 +381,7 @@ Um indicador de privacidade só é útil se estiver rodando **antes** de qualque
 | **`StartupTask` do MSIX** (`windows.startupTask` no manifesto + `StartupTask.RequestEnableAsync()`) | Não | Forma oficial para apps empacotados; integra com as Configurações do Windows | Só funciona se o app for distribuído como MSIX | ✅ **Obrigatório** se o instalador for MSIX |
 | Serviço do Windows | Sim | Roda antes do logon | Serviços não podem mostrar interface na sessão do usuário; exagero para este caso | ❌ |
 
-**Decisão:** usar a chave `Run` do HKCU na versão Win32. Se no futuro houver distribuição MSIX, trocar a implementação do `StartupService` por `StartupTask`, mantendo a mesma interface.
+**Decisão:** a distribuição é MSIX (ATV-29, 16/12/2026), então o app instalado usa o `StartupTask` (`PackagedStartupService`), atrás da mesma interface `IStartupService`. A chave `Run` do HKCU (`StartupService`) continua só para o app sem pacote, rodando de `bin/` ou de `publish/` no desenvolvimento. O app escolhe a implementação pela identidade do pacote (`PackagedApp.IsPackaged`). As seções 8.2.2 a 8.2.5 descrevem a chave `Run`; no pacote, o Windows guarda o estado da tarefa (`StartupTaskState`) e o app nunca reativa uma tarefa desativada pelo usuário (`DisabledByUser`) ou por política.
 
 #### 8.2.2 Como fica no registro
 
@@ -412,13 +412,13 @@ Regras:
 #### 8.2.5 Manter o caminho correto
 - A cada execução, o `StartupService` compara o caminho gravado na chave `Run` com o caminho atual do executável (`Environment.ProcessPath`).
 - Se a preferência estiver ligada e o caminho for diferente (o app foi movido ou atualizado para outra pasta), o valor é **regravado** com o caminho novo.
-- O **desinstalador** remove o valor `CamMicIndicator` da chave `Run` (e da `StartupApproved\Run`, se existir).
+- No pacote MSIX não há chave `Run`: a desinstalação feita pelo Windows remove a tarefa de inicialização, o registro de notificações e os dados do pacote.
 
 #### 8.2.6 Onde o usuário controla
 
 | Local | Controle |
 |---|---|
-| **Instalador** | Caixa "Iniciar junto com o Windows", marcada por padrão |
+| **Pacote MSIX** | Tarefa de inicialização declarada no manifesto, ligada por padrão (`Enabled="true"`) |
 | **Menu da bandeja** | Item marcável "Iniciar com o Windows" |
 | **Janela de Configurações** | Interruptor "Iniciar junto com o Windows", com o aviso de 8.2.4 quando aplicável |
 

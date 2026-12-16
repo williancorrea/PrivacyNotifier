@@ -1,4 +1,4 @@
-# ATV-29 — Instalador (Inno Setup) e assinatura de código
+# ATV-29 — Instalador (MSIX) e assinatura de código
 
 | Campo | Valor |
 |---|---|
@@ -10,83 +10,93 @@
 | Depende de | ATV-16, ATV-18 |
 
 ## Objetivo
-Distribuir o app com um instalador por usuário, sem administrador, com a opção "Iniciar junto com o Windows", desinstalação limpa e executáveis assinados.
+Distribuir o app num pacote MSIX por usuário, sem administrador, com "Iniciar junto com o Windows" ligado por padrão, desinstalação limpa e pacote assinado. A Microsoft Store assina o pacote dela; para testes locais, usa-se um certificado de desenvolvimento.
+
+> **Mudança de escopo (16/12/2026):** o caminho da Store escolhido foi o **MSIX**, e o MSIX substituiu o Inno Setup (decisão do usuário). Antes, o MSIX estava em "Fora" e o escopo previa um script Inno Setup. Os itens próprios do Inno saíram: a caixa no instalador, os argumentos `--enable-startup`/`--disable-startup`/`--uninstall-cleanup` e a pergunta sobre manter as configurações.
 
 ## Escopo
 **Dentro**
-- Script Inno Setup (`installer/CamMicIndicator.iss`):
-  - `PrivilegesRequired=lowest`, instalação em `{localappdata}\Programs\CamMicIndicator`.
-  - Atalho no Menu Iniciar (necessário também para o AUMID dos toasts).
-  - Caixa **"Iniciar junto com o Windows"**, marcada por padrão → grava a chave `Run` com `--autostart` (ou chama o executável com `--enable-startup`, para manter uma só implementação).
-  - "Abrir o CamMic Indicator ao concluir".
-  - Fechar a instância em execução antes de atualizar (mutex `AppMutex`).
-- Desinstalador:
-  - Remover o valor da chave `Run` e da `StartupApproved\Run`, se existir (8.2.5).
-  - Remover o registro de notificações (`--uninstall-cleanup` → `ToastNotificationManagerCompat.Uninstall()`).
-  - Perguntar se remove as configurações em `%APPDATA%\CamMicIndicator`.
-- Assinatura Authenticode do `.exe` e do instalador (`signtool` com *timestamp*).
-- Pipeline de *release* que publica, assina e gera o instalador.
+- Manifesto do pacote (`installer/msix/AppxManifest.xml`):
+  - `runFullTrust`. Nenhuma capacidade de câmera, microfone ou rede: o app nunca abre os dispositivos e não usa a rede (RNF03).
+  - `desktop:StartupTask` (`TaskId` = `AppConstants.StartupTaskId`) com `Enabled="true"`: "Iniciar junto com o Windows" fica ligado por padrão.
+  - Logos com variantes de escala e de `targetsize`, indexadas no `resources.pri` (`installer/msix/make_msix_assets.py`).
+- App:
+  - `PackagedStartupService` (`StartupTask`), atrás do `IStartupService`, quando o app tem identidade de pacote. Fora do pacote continua o `StartupService` da chave `Run`.
+  - Início pelo logon detectado pela ativação (`ActivationKind.StartupTask`), porque a tarefa não passa argumentos.
+  - Ícones dos toasts na pasta local do pacote, com URI `ms-appdata:///local/`. A pasta `%LOCALAPPDATA%` é redirecionada no pacote, e a plataforma de notificações não vê a cópia.
+  - `RegisterApplicationRestart("--autostart")`: depois de uma atualização com o app aberto, o Windows o abre de novo, em silêncio.
+- Empacotamento: `installer/build-msix.ps1`, que faz o *publish* self-contained em pasta (perfil `win-x64-msix`), o `makepri`, o `makeappx` e, se houver certificado, o `signtool` com *timestamp*. As ferramentas vêm do pacote NuGet `Microsoft.Windows.SDK.BuildTools` (`installer/msix/tools/MsixTools.csproj`).
+- Certificado de desenvolvimento autoassinado: `installer/New-DevCertificate.ps1`.
+- Pipeline de *release*: `.github/workflows/release.yml` (tag `v*` → testes → MSIX → artefato e *release* em rascunho; assina se houver o *secret* `MSIX_PFX_BASE64`).
 
 **Fora**
-- Distribuição MSIX (futuro; exigiria `StartupTask`, ver 8.2.1).
+- Instalador Inno Setup / EXE (descartado em 16/12/2026).
+- Envio à Microsoft Store (reservar o nome no Partner Center e submeter o pacote): é feito pelo usuário.
+- Pacote `arm64` e `.msixbundle`.
 
 ## Tarefas
 - [x] Decidir *framework-dependent* × *self-contained*: **self-contained** (ATV-18, 15/12/2026), por causa da Microsoft Store.
-- [ ] Decidir o caminho da Microsoft Store: MSIX (assinatura gratuita pela Store; exige trocar a chave `Run` pelo `StartupTask` e rever toasts e escrita em HKCU/`%APPDATA%`, que são virtualizados) × instalador EXE/MSI (mantém o desenho atual; exige certificado de assinatura pago). Registrar a decisão.
-- [ ] Escrever o script Inno Setup.
-- [ ] Argumentos de linha de comando de suporte (`--enable-startup`, `--disable-startup`, `--uninstall-cleanup`).
-- [ ] Obter certificado de assinatura (ou documentar o uso temporário sem assinatura e o impacto no SmartScreen).
-- [ ] Workflow de *release*.
-- [ ] Enviar o binário para análise de falso positivo nos principais antivírus, se houver alerta.
+- [x] Decidir o caminho da Microsoft Store: **MSIX** (16/12/2026), e só MSIX: o Inno Setup não será mantido. No pacote, as escritas em HKCU e `%APPDATA%`/`%LOCALAPPDATA%` vão para a cópia privada do pacote, que o Windows apaga na desinstalação.
+- [x] Escrever o manifesto e o script de empacotamento.
+- [x] Trocar o `StartupService` pelo `StartupTask` no pacote, mantendo a interface.
+- [x] Certificado: a Store assina o pacote dela; os testes locais usam o certificado autoassinado do `New-DevCertificate.ps1`. Não há certificado pago.
+- [x] Workflow de *release*.
+- [ ] Enviar o binário para análise de falso positivo nos principais antivírus, se houver alerta (na rodada final, Q9).
 
 ## Fase de teste
 
 ### Cenários
 | # | Ação | Esperado |
 |---|---|---|
-| Q1 | Instalar como usuário comum | Sem UAC; instalado em `%LOCALAPPDATA%\Programs` |
-| Q2 | Instalar com a caixa marcada e reiniciar | App abre em silêncio (T15) |
-| Q3 | Instalar com a caixa desmarcada | Nenhum valor na chave `Run` |
-| Q4 | Atualizar com o app rodando | Instância fechada, atualização concluída, app reaberto |
-| Q5 | Desinstalar | Nenhuma entrada em `Run`/`StartupApproved` (T20); toasts removidos |
-| Q6 | Desinstalar escolhendo manter configurações | `settings.json` preservado |
-| Q7 | Verificar assinatura (`signtool verify /pa`, propriedades do arquivo) | Assinatura válida com *timestamp* |
-| Q8 | Baixar e executar o instalador num Windows limpo | Sem bloqueio do SmartScreen (com certificado com reputação) |
+| Q1 | Instalar o `.msix` assinado como usuário comum | Sem UAC; o app aparece no Menu Iniciar com o logo |
+| Q2 | Instalar, abrir uma vez e reiniciar | O app abre em silêncio, só na bandeja (T15), e a tarefa "CamMic Indicator" aparece em *Configurações → Apps → Inicialização* |
+| Q3 | Desligar "Iniciar com o Windows" no app e reiniciar; depois desativar em *Configurações → Apps → Inicialização* | No primeiro caso o app não abre; no segundo, o app mostra o aviso de 8.2.4 e não reativa sozinho |
+| Q4 | Atualizar com o app rodando (versão maior, `Add-AppxPackage -ForceApplicationShutdown`) | Instância fechada, atualização concluída, app reaberto em silêncio |
+| Q5 | Desinstalar | Nenhuma entrada de inicialização (T20); toasts e registro de notificações removidos; nenhum processo restante |
+| Q6 | Desinstalar e reinstalar | ➖ Não se aplica: o MSIX apaga as configurações do pacote ao desinstalar, sem perguntar |
+| Q7 | Verificar a assinatura (`signtool verify /pa`, propriedades do `.msix`) | Assinatura válida com *timestamp* |
+| Q8 | Instalar pela Microsoft Store num Windows limpo | Instala sem SmartScreen (pacote assinado pela Store) |
 | Q9 | Windows Defender e VirusTotal | Sem detecção |
+| Q10 | Toast de um app (ex.: Câmera) com o app empacotado | O toast mostra o ícone do app (ícone salvo na pasta do pacote) |
 
 ### DEVE
-- Instalar e desinstalar sem administrador.
-- Oferecer "Iniciar junto com o Windows" marcado por padrão.
+- Instalar e desinstalar sem administrador (exceto a confiança no certificado de desenvolvimento, feita uma vez na máquina de teste).
+- Ligar "Iniciar junto com o Windows" por padrão.
 - Remover todas as entradas de inicialização na desinstalação.
-- Entregar executável e instalador assinados.
+- Entregar o pacote assinado (pela Store ou pelo certificado de teste).
 
 ### NÃO DEVE
 - Escrever em HKLM ou em `Program Files`.
-- Deixar processo, chave `Run` ou registro de notificações após desinstalar.
+- Deixar processo, tarefa de inicialização ou registro de notificações após desinstalar.
+- Declarar capacidades de câmera, microfone ou rede.
 - Instalar componentes extras, *toolbars* ou serviços.
-- Embutir qualquer telemetria no instalador.
+- Embutir qualquer telemetria no pacote.
 
 ### Resultado esperado
-Instalador por usuário, assinado, que deixa o app pronto para iniciar com o Windows e é removido sem deixar rastros.
+Pacote MSIX por usuário, assinado, que deixa o app pronto para iniciar com o Windows e é removido sem deixar rastros.
 
 ## Definição de pronto
-- [ ] Q1–Q9 aprovados.
-- [ ] *Release* `v0.2.0` publicada com o instalador.
+- [ ] Q1–Q10 aprovados (Q6 ➖).
+- [ ] *Release* `v0.2.0` publicada com o pacote.
 
 ## Testes manuais
 
 > Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
 
 ### Preparação
-- Gere o instalador assinado. Use uma conta de usuário **comum** (sem administrador) e, para o Q8, um Windows limpo (VM).
+1. Feche o app que estiver rodando de `bin/` ou `publish/`. Fora do pacote, ele usa a chave `Run`: apague o valor `CamMicIndicator` em `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` pelo próprio app (desmarque "Iniciar com o Windows" antes de fechar), para não abrir duas cópias no logon.
+2. Gere o certificado: `./installer/New-DevCertificate.ps1`. Em um PowerShell **como administrador**, rode uma vez o `Import-Certificate` que o script mostra (confiança em `LocalMachine\TrustedPeople`).
+3. Gere o pacote assinado: `./installer/build-msix.ps1 -CertificateThumbprint <impressão digital>`. Para o Q4, gere também um segundo pacote com `-Version 0.2.1.0`.
+4. Use uma conta de usuário **comum** para instalar. Para o Q8, use um Windows limpo (VM) e a Store.
 
 ### Sequência
-1. **Q1 — Instalar** ⏳: execute o instalador. Esperado: nenhum UAC; arquivos em `%LOCALAPPDATA%\Programs`.
-2. **Q3 — Caixa desmarcada** ⏳: desinstale, instale de novo **desmarcando** "Iniciar junto com o Windows". Esperado: nenhum valor em `HKCU\...\Run`.
-3. **Q2 — Caixa marcada e reiniciar** ⏳: reinstale com a caixa marcada e reinicie. Esperado: o app abre em silêncio, só na bandeja.
-4. **Q4 — Atualizar com o app rodando** ⏳: com o app aberto, execute o instalador de uma versão mais nova. Esperado: a instância é fechada, a atualização conclui e o app reabre.
-5. **Q6 — Desinstalar mantendo configurações** ⏳: desinstale escolhendo manter as configurações. Esperado: `%APPDATA%\CamMicIndicator\settings.json` preservado.
-6. **Q5 — Desinstalar** ⏳: reinstale e desinstale sem manter. Esperado: nada em `Run` nem em `StartupApproved`; toasts do app removidos; nenhum processo restante.
-7. **Q7 — Assinatura** ⏳: rode `signtool verify /pa <arquivo>` no executável e no instalador e veja **Propriedades → Assinaturas Digitais**. Esperado: assinatura válida, com *timestamp*.
-8. **Q8 — SmartScreen** ⏳: na VM limpa, baixe o instalador e execute. Esperado: sem bloqueio do SmartScreen (depende da reputação do certificado).
-9. **Q9 — Antivírus** ⏳: analise o instalador e o executável com o Windows Defender e envie ao VirusTotal. Esperado: nenhuma detecção.
+1. **Q1 — Instalar** ⏳: `Add-AppxPackage -Path publish\msix\CamMicIndicator_<versão>_x64.msix` (ou clique duas vezes no arquivo). Esperado: nenhum UAC; "CamMic Indicator" no Menu Iniciar, com o logo vermelho.
+2. **Q10 — Toast com ícone** ⏳: abra o app pelo Menu Iniciar e abra a Câmera. Esperado: o toast mostra o ícone da Câmera.
+3. **Q2 — Reiniciar** ⏳: reinicie o Windows. Esperado: o app abre em silêncio, só na bandeja, e aparece em *Configurações → Apps → Inicialização*, ligado.
+4. **Q3 — Desligar** ⏳: desmarque "Iniciar com o Windows" na bandeja e reinicie (o app não abre). Abra-o, marque de novo, desative-o em *Configurações → Apps → Inicialização* e abra as Configurações do app. Esperado: o aviso "desativado nas configurações de inicialização do Windows"; o app não reativa sozinho.
+5. **Q4 — Atualizar com o app rodando** ⏳: com o app aberto, `Add-AppxPackage -Path <pacote 0.2.1.0> -ForceApplicationShutdown`. Esperado: o app fecha, a atualização conclui e o app reabre sozinho, em silêncio; o "Sobre" mostra a versão nova.
+6. **Q5 — Desinstalar** ⏳: desinstale em *Configurações → Apps*. Esperado: nada em *Inicialização*; nenhum toast do app na central; nenhum processo `CamMicIndicator.exe`; a pasta `%LOCALAPPDATA%\Packages\<pacote>` removida.
+7. **Q6 — Manter configurações** ➖: não se aplica ao MSIX.
+8. **Q7 — Assinatura** ⏳: `signtool verify /pa <pacote>` (o `signtool.exe` está na pasta do pacote NuGet `microsoft.windows.sdk.buildtools`) e **Propriedades → Assinaturas Digitais** do `.msix`. Esperado: assinatura válida, com *timestamp*.
+9. **Q8 — Store** ⏳: depois da publicação, instale pela Store numa VM limpa. Esperado: sem SmartScreen nem aviso de editor desconhecido.
+10. **Q9 — Antivírus** ⏳: analise o `.msix` e o `CamMicIndicator.exe` com o Windows Defender e envie ao VirusTotal. Esperado: nenhuma detecção.

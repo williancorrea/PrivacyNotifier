@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MSIX package of the app (ATV-29). Template: build-msix.ps1 replaces the $...$ tokens. For the Microsoft Store, the
+  identity name, the publisher and the publisher display name are the ones reserved in Partner Center.
+  - runFullTrust: a desktop app (WPF), outside the AppContainer.
+  - No webcam, microphone or internetClient capability: the app never opens a device and has no network (RNF03).
+  - The startup task replaces the Run key of HKCU (analysis, section 8.2.1). Its TaskId is AppConstants.StartupTaskId.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap desktop rescap">
+
+  <Identity
+    Name="$IdentityName$"
+    Publisher="$Publisher$"
+    Version="$Version$"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>CamMic Indicator</DisplayName>
+    <PublisherDisplayName>$PublisherDisplayName$</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <!-- Windows 10 1903 is the minimum supported version (RNF06). -->
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.18362.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <!-- UI language of the app (RNF09). -->
+  <Resources>
+    <Resource Language="pt-BR" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="CamMicIndicator.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="CamMic Indicator"
+        Description="Mostra quando um app usa a câmera ou o microfone."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- "Iniciar junto com o Windows" (start with Windows), on by default (analysis, section 8.2). -->
+        <desktop:Extension Category="windows.startupTask" Executable="CamMicIndicator.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="CamMicIndicatorStartup" Enabled="true" DisplayName="CamMic Indicator" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

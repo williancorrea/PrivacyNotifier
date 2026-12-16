@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Only restored, never built (ATV-29): brings makeappx, makepri and signtool from the Windows SDK build tools package,
+    so packaging needs no Windows SDK installation. build-msix.ps1 reads PkgMicrosoft_Windows_SDK_BuildTools.
+    Not part of CamMicIndicator.slnx.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" GeneratePathProperty="true" ExcludeAssets="all" />
+  </ItemGroup>
+
+</Project>

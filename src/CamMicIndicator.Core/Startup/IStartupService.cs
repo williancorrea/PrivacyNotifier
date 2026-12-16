@@ -17,8 +17,9 @@ public enum StartupState
 }
 
 /// <summary>
-/// Starts the app with Windows (RF10). The Win32 version uses the Run key of HKCU (<see cref="StartupService"/>); an MSIX
-/// version would use <c>StartupTask</c> behind the same interface (analysis, section 8.2.1).
+/// Starts the app with Windows (RF10). The MSIX package uses its startup task (<see cref="PackagedStartupService"/>,
+/// ATV-29); the unpackaged app, e.g. run from <c>bin/</c>, uses the Run key of HKCU (<see cref="StartupService"/>). The
+/// member docs speak of the Run value; in the package, read "the startup task" (analysis, section 8.2.1).
 /// </summary>
 public interface IStartupService
 {
