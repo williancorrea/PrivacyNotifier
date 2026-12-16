@@ -16,7 +16,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-17 — `NotificationService`: notificações toast** ([atividade](atividades/F1-17-notification-service.md)) — Etapas 1 e 2 concluídas (15/12/2026). A Etapa 2 foi adiantada a pedido do usuário, que faz só os testes manuais que o agente não consegue validar. Os testes reais que sobraram (N1, N4, N6) foram adiados para a ATV-18, no fim do projeto (pedido do usuário). Próximo passo: commit e seguir para a ATV-18.
+**ATV-17 — `NotificationService`: notificações toast** ([atividade](atividades/F1-17-notification-service.md)) — Etapas 1 e 2 concluídas (15/12/2026). A Etapa 2 foi adiantada a pedido do usuário, que faz só os testes manuais que o agente não consegue validar. Os testes reais que sobraram (N1, N4, N6) foram adiados para a ATV-18, no fim do projeto (pedido do usuário). Concluída no commit `73d8548`. Próximo passo: ATV-18 (validação do MVP, com os testes reais adiados).
 
 - Criado/alterado na Etapa 1:
   - `src/CamMicIndicator.Core/Notifications/`: `INotificationTexts` (textos dos toasts, implementados no App), `IToastPresenter` + `ToastMessage(Tag, Text, LaunchUri, ButtonText)` e `NotificationService` (`OnStateChanged` na thread do agregador; agrupamento por app numa janela de 500 ms; silêncio de 15 s: dispositivo liberado pelo mesmo app que volta nesse prazo não gera toast, e o toast de "liberada" do mesmo app e dispositivo não se repete; `NotifyOnStart`/`NotifyOnStop` e a pausa lidos na hora de mostrar, toast não mostrado é descartado; quando o app libera todos os dispositivos, o toast dele sai da central; `Dispose` limpa todos; *tag* = hash SHA-256 curto do `AppId`).
@@ -164,7 +164,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 14 | ✅ Concluída — tooltip com horário, painel de apps, clique/clique duplo, menu (ocultar até o próximo uso, Sair); T-1 a T-9 aprovados; 848 testes no total | `afd0f08` |
 | 15 | ✅ Concluída — bandeja com H.NotifyIcon (ícone por estado, tooltip, pausa em memória, Sair); B1–B3, B5–B7 aprovados (B4 na ATV-16); 778 testes no total | `c564fb8` |
 | 16 | ✅ Concluída — `StartupService`, `--autostart`, item "Iniciar com o Windows"; S1, S4b, S5, S6, S8 e B4 aprovados (S2–S4 com reinício adiados); 920 testes no total | `d21432d` |
-| 17 | 🔧 Etapas 1 e 2 concluídas — toasts com agrupamento, silêncio contra repetição e pausa; N2, N3, N5, N7, N8 aprovados (N1, N4, N6 na ATV-18); 982 testes no total | — |
+| 17 | 🔧 Etapas 1 e 2 concluídas — toasts com agrupamento, silêncio contra repetição e pausa; N2, N3, N5, N7, N8 aprovados (N1, N4, N6 na ATV-18); 982 testes no total | `73d8548` |
 | 18 | ⏳ Pendente (Fase 1 — MVP) | — |
 | 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
