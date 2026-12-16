@@ -1,6 +1,7 @@
 using System.Windows.Input;
 using CamMicIndicator.Core.Aggregation;
 using CamMicIndicator.Core.Domain;
+using CamMicIndicator.Core.Settings;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -37,6 +38,7 @@ public sealed class TrayIconViewModel : ObservableObject
     private UsageState _state;
     private bool _isPaused;
     private string _toolTipText;
+    private bool _isClickThrough;
 
     public TrayIconViewModel(ITrayTexts texts)
     {
@@ -46,6 +48,9 @@ public sealed class TrayIconViewModel : ObservableObject
         _toolTipText = BuildToolTip();
         ExitCommand = new RelayCommand(() => ExitRequested?.Invoke(this, EventArgs.Empty));
         SettingsCommand = new RelayCommand(() => SettingsRequested?.Invoke(this, EventArgs.Empty));
+        DisableClickThroughCommand = new RelayCommand(
+            () => DisableClickThroughRequested?.Invoke(this, EventArgs.Empty),
+            () => _isClickThrough);
     }
 
     /// <summary>Raised by <see cref="ExitCommand"/> ("Sair" (Exit) in the menu): the app shuts down.</summary>
@@ -53,6 +58,12 @@ public sealed class TrayIconViewModel : ObservableObject
 
     /// <summary>Raised by <see cref="SettingsCommand"/> ("Configurações" (Settings) in the menu): the settings window opens.</summary>
     public event EventHandler? SettingsRequested;
+
+    /// <summary>
+    /// Raised by <see cref="DisableClickThroughCommand"/> ("Desligar click-through" (turn click-through off) in the menu):
+    /// the app turns <see cref="AppSettings.ClickThrough"/> off, so the floating icon gets clicks again (ATV-20).
+    /// </summary>
+    public event EventHandler? DisableClickThroughRequested;
 
     /// <summary>Devices in use, as the last transition of the aggregator gave them.</summary>
     public UsageState State
@@ -90,6 +101,25 @@ public sealed class TrayIconViewModel : ObservableObject
         }
     }
 
+    /// <summary>
+    /// Click-through of the floating icon is on: the menu shows "Desligar click-through" (turn click-through off), so the
+    /// user always has a way back to an icon that gets clicks (ATV-20).
+    /// </summary>
+    public bool IsClickThrough
+    {
+        get => _isClickThrough;
+        private set
+        {
+            if (SetProperty(ref _isClickThrough, value))
+            {
+                DisableClickThroughCommand.NotifyCanExecuteChanged();
+            }
+        }
+    }
+
+    /// <summary>"Desligar click-through" (turn click-through off): raises <see cref="DisableClickThroughRequested"/>.</summary>
+    public IRelayCommand DisableClickThroughCommand { get; }
+
     /// <summary>"Sair" (Exit): raises <see cref="ExitRequested"/>.</summary>
     public ICommand ExitCommand { get; }
 
@@ -104,6 +134,14 @@ public sealed class TrayIconViewModel : ObservableObject
         _active = change.Active;
         State = change.Current;
         ToolTipText = BuildToolTip();
+    }
+
+    /// <summary>Takes the settings the tray depends on (at startup and on every change of the settings).</summary>
+    public void ApplySettings(AppSettings settings)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+
+        IsClickThrough = settings.ClickThrough;
     }
 
     private string BuildToolTip() => TrayToolTip.Build(_active, _isPaused, _texts);

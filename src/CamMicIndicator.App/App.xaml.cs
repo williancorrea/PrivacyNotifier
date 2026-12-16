@@ -77,8 +77,16 @@ public partial class App : Application
         CreateDetection();
         _indicator.ExitRequested += OnExitRequested;
         _indicator.SettingsRequested += OnSettingsRequested;
-        _floatingIcon = new FloatingIndicatorWindow(_indicator, _settings!, _log, TimeProvider.System);
+        _floatingIcon = new FloatingIndicatorWindow(
+            _indicator,
+            _settings!,
+            _log,
+            TimeProvider.System,
+            IsCaptureExclusionSupported());
         CreateTray();
+        // After the floating icon and the tray exist, so the "always visible" mode shows the gray icon at once (ATV-20).
+        ApplySettings(_settings!.Current);
+        _settings.SettingsChanged += OnSettingsChanged;
         CreateNotifications(arguments.IsAutostart);
         // First read: publishes the usages already in progress (analysis, section 7.4, step 2).
         _aggregator!.Start();
@@ -93,6 +101,11 @@ public partial class App : Application
             _aggregator.Dispose();
         }
 
+        if (_settings is not null)
+        {
+            _settings.SettingsChanged -= OnSettingsChanged;
+        }
+
         _settingsWindow?.Close();
         _indicator.ExitRequested -= OnExitRequested;
         _indicator.SettingsRequested -= OnSettingsRequested;
@@ -100,6 +113,7 @@ public partial class App : Application
         {
             _trayViewModel.ExitRequested -= OnExitRequested;
             _trayViewModel.SettingsRequested -= OnSettingsRequested;
+            _trayViewModel.DisableClickThroughRequested -= OnDisableClickThroughRequested;
             _trayViewModel.PropertyChanged -= OnTrayPropertyChanged;
         }
 
@@ -280,6 +294,7 @@ public partial class App : Application
         _trayViewModel = new TrayIconViewModel(new TrayTexts());
         _trayViewModel.ExitRequested += OnExitRequested;
         _trayViewModel.SettingsRequested += OnSettingsRequested;
+        _trayViewModel.DisableClickThroughRequested += OnDisableClickThroughRequested;
         _trayViewModel.PropertyChanged += OnTrayPropertyChanged;
         _tray = new TrayIconHost(_trayViewModel, _startWithWindows!, _log);
     }
@@ -310,6 +325,40 @@ public partial class App : Application
             _log.Write($"Notifications paused={_indicator.IsPaused}.");
         }
     }
+
+    // "Desligar click-through" (turn click-through off) in the tray: the floating icon gets clicks again (ATV-20).
+    private void OnDisableClickThroughRequested(object? sender, EventArgs e)
+    {
+        _log.Write("Click-through turned off from the tray.");
+        _settings!.Update(s => s with { ClickThrough = false });
+    }
+
+    /// <summary>
+    /// The settings window, the tray and the drag of the icon change the settings on the UI thread; a change from another
+    /// thread is marshaled there, where the view models are bound.
+    /// </summary>
+    private void OnSettingsChanged(object? sender, SettingsChangedEventArgs e)
+    {
+        if (Dispatcher.CheckAccess())
+        {
+            ApplySettings(e.Current);
+        }
+        else
+        {
+            Dispatcher.BeginInvoke(() => ApplySettings(_settings!.Current));
+        }
+    }
+
+    // The preferences of the floating icon (ATV-20) and the click-through item of the tray apply at once.
+    private void ApplySettings(AppSettings settings)
+    {
+        _indicator.ApplySettings(settings);
+        _trayViewModel?.ApplySettings(settings);
+    }
+
+    // RF13: WDA_EXCLUDEFROMCAPTURE exists since Windows 10 2004; .NET reads the real version with RtlGetVersion.
+    private static bool IsCaptureExclusionSupported() =>
+        ScreenCaptureExclusion.IsSupported(Environment.OSVersion.Version);
 
     // "Sair" (Exit) in the tray or in the menu of the floating icon: OnExit stops the detection, writes the pending
     // settings and removes the tray icon.
@@ -358,7 +407,10 @@ public partial class App : Application
     {
         if (_settingsWindow is null)
         {
-            var viewModel = new SettingsViewModel(_settings!, _startWithWindows!, new SettingsTexts(), AppVersion(), _log);
+            var viewModel = new SettingsViewModel(_settings!, _startWithWindows!, new SettingsTexts(), AppVersion(), _log)
+            {
+                IsHideFromScreenCaptureSupported = IsCaptureExclusionSupported(),
+            };
             var window = new SettingsWindow(viewModel);
             window.Closed += (_, _) =>
             {

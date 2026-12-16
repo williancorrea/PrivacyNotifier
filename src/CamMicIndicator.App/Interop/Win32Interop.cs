@@ -5,11 +5,11 @@ using CamMicIndicator.Core.Overlay;
 namespace CamMicIndicator.App.Interop;
 
 /// <summary>
-/// P/Invoke of the App windows (ATV-11, ATV-13, ATV-14): overlay styles, topmost, window position, cursor, monitors and
-/// the double-click settings. The
-/// values and the rules are in <see cref="OverlayWindowStyles"/> and <see cref="IconPlacement"/>.
+/// P/Invoke of the App windows (ATV-11, ATV-13, ATV-14, ATV-20): overlay styles, click-through, display affinity, topmost,
+/// window position, cursor, monitors and the double-click settings. The values and the rules are in
+/// <see cref="OverlayWindowStyles"/>, <see cref="ScreenCaptureExclusion"/> and <see cref="IconPlacement"/>.
 /// </summary>
-[ExcludeFromCodeCoverage(Justification = "Thin P/Invoke wrapper over user32 and shcore; the rules are in OverlayWindowStyles and IconPlacement.")]
+[ExcludeFromCodeCoverage(Justification = "Thin P/Invoke wrapper over user32 and shcore; the rules are in OverlayWindowStyles, ScreenCaptureExclusion and IconPlacement.")]
 internal static partial class Win32Interop
 {
     /// <summary><c>WM_SETTINGCHANGE</c>: sent to the top-level windows when a system setting changes.</summary>
@@ -75,6 +75,39 @@ internal static partial class Win32Interop
 
         SetExtendedStyle(window, overlay, out error);
         return error == 0;
+    }
+
+    /// <summary>
+    /// Turns click-through on or off in place (<see cref="OverlayWindowStyles.WithClickThrough"/>), without recreating the
+    /// window. Returns false with the Win32 error when the styles could not be read or written.
+    /// </summary>
+    public static bool TrySetClickThrough(nint window, bool enabled, out int error)
+    {
+        var current = GetExtendedStyle(window, out error);
+        if (error != 0)
+        {
+            return false;
+        }
+
+        var updated = OverlayWindowStyles.WithClickThrough(current, enabled);
+        if (updated == current)
+        {
+            return true;
+        }
+
+        SetExtendedStyle(window, updated, out error);
+        return error == 0;
+    }
+
+    /// <summary>
+    /// Sets the display affinity of the window (<see cref="ScreenCaptureExclusion.AffinityFor"/>): left out of screen
+    /// captures or shown in them. Returns false with the Win32 error on failure.
+    /// </summary>
+    public static bool TrySetDisplayAffinity(nint window, uint affinity, out int error)
+    {
+        var done = SetWindowDisplayAffinity(window, affinity);
+        error = done ? 0 : Marshal.GetLastPInvokeError();
+        return done;
     }
 
     /// <summary>
@@ -281,6 +314,10 @@ internal static partial class Win32Interop
         error = allowed ? 0 : Marshal.GetLastPInvokeError();
         return allowed;
     }
+
+    [LibraryImport(User32, SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetWindowDisplayAffinity(nint hWnd, uint dwAffinity);
 
     [LibraryImport(User32, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

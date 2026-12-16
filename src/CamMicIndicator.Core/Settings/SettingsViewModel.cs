@@ -153,6 +153,21 @@ public sealed class SettingsViewModel : ObservableObject, IDisposable
         set => Change(value != _settings.Current.ClickThrough, s => s with { ClickThrough = value });
     }
 
+    /// <summary>
+    /// Keeps the floating icon pulsing while something is in use, instead of the short pulse of ~3 s (ATV-20).
+    /// </summary>
+    public bool PulseContinuously
+    {
+        get => _settings.Current.PulseContinuously;
+        set => Change(value != _settings.Current.PulseContinuously, s => s with { PulseContinuously = value });
+    }
+
+    /// <summary>
+    /// RF13: Windows can hide a window from captures (Windows 10 2004 or later, <see cref="Overlay.ScreenCaptureExclusion"/>).
+    /// When false the option is disabled, with an explanation. True by default.
+    /// </summary>
+    public bool IsHideFromScreenCaptureSupported { get; init; } = true;
+
     /// <summary>RF13: hide the icon from screen recordings and screen sharing.</summary>
     public bool HideFromScreenCapture
     {

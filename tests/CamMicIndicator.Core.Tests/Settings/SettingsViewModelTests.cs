@@ -465,4 +465,54 @@ public sealed class SettingsViewModelTests
 
         Assert.Null(exception);
     }
+
+    [Fact]
+    public void Given_PulseContinuously_When_Set_Then_UpdatesOnlyWhenDifferent()
+    {
+        var (viewModel, settings, _, _) = Create();
+        Assert.False(viewModel.PulseContinuously);
+
+        viewModel.PulseContinuously = false;
+        Assert.Equal(0, settings.UpdateCalls);
+
+        viewModel.PulseContinuously = true;
+        Assert.Equal(1, settings.UpdateCalls);
+        Assert.True(settings.Current.PulseContinuously);
+        Assert.True(viewModel.PulseContinuously);
+    }
+
+    [Fact]
+    public void Given_PulseContinuously_When_Set_Then_RaisesPropertyChanged()
+    {
+        var (viewModel, _, _, _) = Create();
+        var names = TrackChanges(viewModel);
+
+        viewModel.PulseContinuously = true;
+
+        Assert.Contains(string.Empty, names);
+    }
+
+    [Fact]
+    public void Given_NewViewModel_When_ReadIsHideFromScreenCaptureSupported_Then_DefaultsToTrueAndAcceptsInit()
+    {
+        var (viewModel, settings, _, option) = Create();
+        Assert.True(viewModel.IsHideFromScreenCaptureSupported);
+
+        var unsupported = new SettingsViewModel(settings, option, new FakeSettingsTexts(), "1", _log)
+        {
+            IsHideFromScreenCaptureSupported = false,
+        };
+
+        Assert.False(unsupported.IsHideFromScreenCaptureSupported);
+    }
+
+    [Fact]
+    public void Given_PulseContinuouslyOn_When_RestoreDefaults_Then_TurnsItOff()
+    {
+        var (viewModel, settings, _, _) = Create(new AppSettings { PulseContinuously = true }, StartupState.Enabled);
+
+        viewModel.RestoreDefaultsCommand.Execute(null);
+
+        Assert.False(settings.Current.PulseContinuously);
+    }
 }

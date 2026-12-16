@@ -60,6 +60,10 @@
     <value>Sair</value>
     <comment>Tray menu item that closes the app.</comment>
   </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Desligar click-through</value>
+    <comment>Tray menu item shown only while clicks go through the floating icon; turns that option off (ATV-20).</comment>
+  </data>
   <data name="IndicatorCamera" xml:space="preserve">
     <value>Câmera</value>
     <comment>Camera, in the floating icon tooltip and as a header of the app panel.</comment>
@@ -209,12 +213,24 @@
     <comment>Check box of the click-through mode.</comment>
   </data>
   <data name="SettingsClickThroughHelp" xml:space="preserve">
-    <value>Com esta opção, o painel e o menu ficam disponíveis pela bandeja.</value>
+    <value>Com esta opção, o ícone não recebe cliques. Para desligá-la, use o menu do ícone na bandeja.</value>
     <comment>Explanation under the click-through check box.</comment>
   </data>
   <data name="SettingsHideFromScreenCapture" xml:space="preserve">
     <value>Ocultar o ícone de gravações e compartilhamentos de tela</value>
     <comment>Check box that hides the icon from screen captures.</comment>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Disponível a partir do Windows 10 versão 2004.</value>
+    <comment>Shown under the disabled check box when Windows cannot hide a window from captures.</comment>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Manter o ícone pulsando enquanto houver uso</value>
+    <comment>Check box of the continuous pulse of the floating icon (ATV-20).</comment>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Desligada, o ícone pulsa por alguns segundos quando um uso começa. Sem pulso se os efeitos de animação do Windows estiverem desligados.</value>
+    <comment>Explanation under the continuous pulse check box.</comment>
   </data>
   <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
     <value>Apps desta lista não geram notificações. O ícone flutuante e a bandeja continuam mostrando quando eles usam a câmera ou o microfone.</value>

@@ -1,6 +1,7 @@
 using CamMicIndicator.Core.Aggregation;
 using CamMicIndicator.Core.Domain;
 using CamMicIndicator.Core.Overlay;
+using CamMicIndicator.Core.Settings;
 using CamMicIndicator.Core.Tests.TestDoubles;
 
 namespace CamMicIndicator.Core.Tests.Overlay;
@@ -509,5 +510,280 @@ public sealed class IndicatorViewModelTests
         var exception = Record.Exception(() => viewModel.SettingsCommand.Execute(null));
 
         Assert.Null(exception);
+    }
+
+    // ---- ATV-20: settings ----
+
+    private static IndicatorViewModel NewSettingsViewModel(AppSettings? settings = null)
+    {
+        var viewModel = new IndicatorViewModel(new FakeIndicatorTexts(), TimeProvider.System);
+        if (settings is not null)
+        {
+            viewModel.ApplySettings(settings);
+        }
+
+        return viewModel;
+    }
+
+    private static UsageStateChangedEventArgs Started(UsageState state) =>
+        Change(state, [Usage(DeviceKind.Camera, "a.exe")], [Usage(DeviceKind.Camera, "a.exe")]);
+
+    [Fact]
+    public void Given_NullSettings_When_ApplySettings_Then_ThrowsArgumentNullException()
+    {
+        var viewModel = NewSettingsViewModel();
+
+        Assert.Throws<ArgumentNullException>(() => viewModel.ApplySettings(null!));
+    }
+
+    [Fact]
+    public void Given_NewViewModel_When_Created_Then_HasDefaultSettingsValues()
+    {
+        var viewModel = NewSettingsViewModel();
+
+        Assert.Equal(1.0, viewModel.IconScale);
+        Assert.Equal(AppSettings.DefaultIconOpacity, viewModel.IconOpacity);
+        Assert.False(viewModel.IsClickThrough);
+        Assert.False(viewModel.HidesFromScreenCapture);
+        Assert.False(viewModel.IsPulsingContinuously);
+        Assert.True(viewModel.IsIdle);
+    }
+
+    [Fact]
+    public void Given_Settings_When_ApplySettings_Then_ExposesScaleOpacityClickThroughAndCapture()
+    {
+        var viewModel = NewSettingsViewModel();
+
+        viewModel.ApplySettings(new AppSettings
+        {
+            IconSize = 60,
+            IconOpacity = 0.5,
+            ClickThrough = true,
+            HideFromScreenCapture = true,
+        });
+
+        Assert.Equal(1.5, viewModel.IconScale);
+        Assert.Equal(0.5, viewModel.IconOpacity);
+        Assert.True(viewModel.IsClickThrough);
+        Assert.True(viewModel.HidesFromScreenCapture);
+    }
+
+    [Fact]
+    public void Given_ChangedValues_When_ApplySettings_Then_RaisesOnlyWhatChanged()
+    {
+        var viewModel = NewSettingsViewModel();
+        var names = TrackChanges(viewModel);
+
+        viewModel.ApplySettings(AppSettings.Default with { IconSize = 48 });
+        Assert.Equal([nameof(IndicatorViewModel.IconScale)], names);
+
+        names.Clear();
+        viewModel.ApplySettings(AppSettings.Default with { IconSize = 48, IconOpacity = 0.6 });
+        Assert.Equal([nameof(IndicatorViewModel.IconOpacity)], names);
+
+        names.Clear();
+        viewModel.ApplySettings(AppSettings.Default with { IconSize = 48, IconOpacity = 0.6, ClickThrough = true });
+        Assert.Equal([nameof(IndicatorViewModel.IsClickThrough)], names);
+
+        names.Clear();
+        viewModel.ApplySettings(
+            AppSettings.Default with { IconSize = 48, IconOpacity = 0.6, ClickThrough = true, HideFromScreenCapture = true });
+        Assert.Equal([nameof(IndicatorViewModel.HidesFromScreenCapture)], names);
+    }
+
+    [Fact]
+    public void Given_SameSettings_When_ApplySettings_Then_RaisesNoPropertyChanged()
+    {
+        var viewModel = NewSettingsViewModel(new AppSettings { IconSize = 48, ClickThrough = true });
+        var names = TrackChanges(viewModel);
+
+        viewModel.ApplySettings(new AppSettings { IconSize = 48, ClickThrough = true });
+
+        Assert.Empty(names);
+    }
+
+    [Fact]
+    public void Given_ClickThroughTurnedOff_When_ApplySettings_Then_RaisesIsClickThroughChanged()
+    {
+        var viewModel = NewSettingsViewModel(new AppSettings { ClickThrough = true });
+        var names = TrackChanges(viewModel);
+
+        viewModel.ApplySettings(new AppSettings { ClickThrough = false });
+
+        Assert.Equal([nameof(IndicatorViewModel.IsClickThrough)], names);
+        Assert.False(viewModel.IsClickThrough);
+    }
+
+    [Fact]
+    public void Given_StateChanges_When_Apply_Then_IsIdleFollowsAndRaisesChanged()
+    {
+        var viewModel = NewSettingsViewModel();
+        var names = TrackChanges(viewModel);
+
+        viewModel.Apply(Started(UsageState.Camera));
+
+        Assert.False(viewModel.IsIdle);
+        Assert.Contains(nameof(IndicatorViewModel.IsIdle), names);
+
+        viewModel.Apply(Change(UsageState.Idle, []));
+
+        Assert.True(viewModel.IsIdle);
+    }
+
+    [Fact]
+    public void Given_ShowFloatingIconOff_When_UsageInProgress_Then_IsHiddenAndPanelClosed()
+    {
+        var viewModel = NewSettingsViewModel();
+        viewModel.Apply(Started(UsageState.Camera));
+        viewModel.IsPanelOpen = true;
+        Assert.True(viewModel.IsPanelOpen);
+
+        viewModel.ApplySettings(new AppSettings { ShowFloatingIcon = false });
+
+        Assert.False(viewModel.IsVisible);
+        Assert.False(viewModel.IsPanelOpen);
+    }
+
+    [Fact]
+    public void Given_AlwaysMode_When_Idle_Then_IsVisible()
+    {
+        var viewModel = NewSettingsViewModel();
+
+        viewModel.ApplySettings(new AppSettings { FloatingIconMode = FloatingIconMode.Always });
+
+        Assert.True(viewModel.IsVisible);
+        Assert.True(viewModel.IsIdle);
+    }
+
+    [Fact]
+    public void Given_AlwaysModeAndHiddenUntilNextUse_When_UsageEndsAndStartsAgain_Then_ShowsAgain()
+    {
+        var viewModel = NewSettingsViewModel(new AppSettings { FloatingIconMode = FloatingIconMode.Always });
+        viewModel.Apply(Started(UsageState.Camera));
+        viewModel.HideUntilNextUse();
+        Assert.False(viewModel.IsVisible);
+
+        viewModel.Apply(Change(UsageState.Idle, []));
+        Assert.True(viewModel.IsVisible);
+
+        viewModel.Apply(Started(UsageState.Camera));
+        Assert.True(viewModel.IsVisible);
+    }
+
+    [Fact]
+    public void Given_ClickThroughOn_When_PanelOpenRequested_Then_StaysClosed()
+    {
+        var viewModel = NewSettingsViewModel(new AppSettings { ClickThrough = true });
+        viewModel.Apply(Started(UsageState.Camera));
+
+        viewModel.IsPanelOpen = true;
+        viewModel.TogglePanel();
+
+        Assert.False(viewModel.IsPanelOpen);
+    }
+
+    [Fact]
+    public void Given_OpenPanel_When_ClickThroughTurnedOn_Then_ClosesPanel()
+    {
+        var viewModel = NewSettingsViewModel();
+        viewModel.Apply(Started(UsageState.Camera));
+        viewModel.IsPanelOpen = true;
+
+        viewModel.ApplySettings(new AppSettings { ClickThrough = true });
+
+        Assert.False(viewModel.IsPanelOpen);
+    }
+
+    [Fact]
+    public void Given_PulseContinuouslyOn_When_UsageStarts_Then_IsPulsingAndNoPulseRequested()
+    {
+        var viewModel = NewSettingsViewModel(new AppSettings { PulseContinuously = true });
+        var pulses = 0;
+        viewModel.PulseRequested += (_, _) => pulses++;
+
+        viewModel.Apply(Started(UsageState.Camera));
+
+        Assert.True(viewModel.IsPulsingContinuously);
+        Assert.Equal(0, pulses);
+    }
+
+    [Fact]
+    public void Given_PulseContinuouslyOff_When_UsageStarts_Then_PulseRequestedAndNotContinuous()
+    {
+        var viewModel = NewSettingsViewModel();
+        var pulses = 0;
+        viewModel.PulseRequested += (_, _) => pulses++;
+
+        viewModel.Apply(Started(UsageState.Camera));
+
+        Assert.False(viewModel.IsPulsingContinuously);
+        Assert.Equal(1, pulses);
+    }
+
+    [Fact]
+    public void Given_ContinuousPulse_When_OptionTurnedOff_Then_StopsPulsing()
+    {
+        var viewModel = NewSettingsViewModel(new AppSettings { PulseContinuously = true });
+        viewModel.Apply(Started(UsageState.Camera));
+        Assert.True(viewModel.IsPulsingContinuously);
+
+        viewModel.ApplySettings(new AppSettings { PulseContinuously = false });
+
+        Assert.False(viewModel.IsPulsingContinuously);
+    }
+
+    [Fact]
+    public void Given_ContinuousPulse_When_StateGoesIdle_Then_StopsPulsing()
+    {
+        var viewModel = NewSettingsViewModel(new AppSettings { PulseContinuously = true, FloatingIconMode = FloatingIconMode.Always });
+        viewModel.Apply(Started(UsageState.Camera));
+        Assert.True(viewModel.IsPulsingContinuously);
+
+        viewModel.Apply(Change(UsageState.Idle, []));
+
+        Assert.True(viewModel.IsVisible);
+        Assert.False(viewModel.IsPulsingContinuously);
+    }
+
+    [Fact]
+    public void Given_ContinuousPulse_When_HiddenUntilNextUse_Then_StopsPulsing()
+    {
+        var viewModel = NewSettingsViewModel(new AppSettings { PulseContinuously = true });
+        viewModel.Apply(Started(UsageState.Camera));
+
+        viewModel.HideUntilNextUse();
+
+        Assert.False(viewModel.IsPulsingContinuously);
+    }
+
+    [Fact]
+    public void Given_ContinuousPulse_When_ShowFloatingIconOff_Then_StopsPulsing()
+    {
+        var viewModel = NewSettingsViewModel(new AppSettings { PulseContinuously = true });
+        viewModel.Apply(Started(UsageState.Camera));
+
+        viewModel.ApplySettings(new AppSettings { PulseContinuously = true, ShowFloatingIcon = false });
+
+        Assert.False(viewModel.IsPulsingContinuously);
+    }
+
+    [Fact]
+    public void Given_PulseContinuouslyOnInAlwaysMode_When_Idle_Then_IsNotPulsing()
+    {
+        var viewModel = NewSettingsViewModel(new AppSettings { PulseContinuously = true, FloatingIconMode = FloatingIconMode.Always });
+
+        Assert.True(viewModel.IsVisible);
+        Assert.False(viewModel.IsPulsingContinuously);
+    }
+
+    [Fact]
+    public void Given_UsageInProgress_When_PulseContinuouslyTurnedOn_Then_StartsPulsing()
+    {
+        var viewModel = NewSettingsViewModel();
+        viewModel.Apply(Started(UsageState.Microphone));
+
+        viewModel.ApplySettings(new AppSettings { PulseContinuously = true });
+
+        Assert.True(viewModel.IsPulsingContinuously);
     }
 }

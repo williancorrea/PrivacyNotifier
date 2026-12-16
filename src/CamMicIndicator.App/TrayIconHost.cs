@@ -114,12 +114,28 @@ internal sealed class TrayIconHost : IDisposable
 
         var settings = new MenuItem { Header = Strings.TrayMenuSettings, Command = viewModel.SettingsCommand };
 
+        // Shown only while click-through is on: the floating icon no longer gets clicks, so the way back is here (ATV-20).
+        var disableClickThrough = new MenuItem
+        {
+            Header = Strings.TrayMenuDisableClickThrough,
+            Command = viewModel.DisableClickThroughCommand,
+        };
+        disableClickThrough.SetBinding(
+            UIElement.VisibilityProperty,
+            new Binding(nameof(TrayIconViewModel.IsClickThrough))
+            {
+                Source = viewModel,
+                Mode = BindingMode.OneWay,
+                Converter = new BooleanToVisibilityConverter(),
+            });
+
         var exit = new MenuItem { Header = Strings.TrayMenuExit, Command = viewModel.ExitCommand };
 
         var menu = new ContextMenu();
         menu.Items.Add(pause);
         menu.Items.Add(startWithWindowsItem);
         menu.Items.Add(settings);
+        menu.Items.Add(disableClickThrough);
         menu.Items.Add(new Separator());
         menu.Items.Add(exit);
         return menu;

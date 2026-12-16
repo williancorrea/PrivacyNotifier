@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 15/12/2026 (ATV-19: Etapas 1 e 2 concluídas; testes manuais de todas as atividades adiados para o fim do projeto).
+Última atualização: 16/12/2026 (ATV-20: Etapas 1 e 2 concluídas; aguardando a confirmação do commit).
 
 ## Como retomar
 
@@ -16,7 +16,19 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-19 — Janela de Configurações** ([atividade](atividades/F2-19-janela-configuracoes.md)) — Etapas 1 e 2 concluídas (15/12/2026). Concluída no commit `64393f8`. Próximo passo: ATV-20 (personalização do ícone, pela ordem numérica). Testes manuais G1–G9 ficam para a rodada final (G2 depende da ATV-20).
+**ATV-20 — Personalização do ícone** ([atividade](atividades/F2-20-personalizacao-icone.md)) — Etapas 1 e 2 concluídas (16/12/2026). Próximo passo: commit (com a confirmação do usuário) e depois a ATV-21 (apps ignorados, pela ordem numérica). Testes manuais P1–P12 ficam para a rodada final.
+
+- Etapa 2 (16/12/2026): 1112 testes (60 novos) aprovados em 1 execução do subagente e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (762/762); 100% em `IndicatorViewModel`, `TrayIconViewModel`, `SettingsViewModel`, `FloatingIconVisibility`, `OverlayWindowStyles`, `ScreenCaptureExclusion` e `AppSettings`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Overlay/ScreenCaptureExclusionTests` (novo) e casos novos em `FloatingIconVisibilityTests`, `OverlayWindowStylesTests`, `IndicatorViewModelTests` (`ApplySettings`, `IsIdle`, visibilidade pelas configurações, painel e click-through, matriz do pulso contínuo e do `PulseRequested`), `TrayIconViewModelTests` (`DisableClickThroughCommand`), `AppSettingsTests`, `SettingsServiceTests` (`pulseContinuously` no JSON) e `SettingsViewModelTests`.
+
+- Criado/alterado na Etapa 1:
+  - Core: `AppSettings.PulseContinuously` (`pulseContinuously`, padrão `false`); `FloatingIconVisibility.ShouldShow(state, settings)` ("Mostrar o ícone flutuante" e modo "sempre visível"); `OverlayWindowStyles.Transparent`/`Layered`/`WithClickThrough`; `ScreenCaptureExclusion` (build ≥ 19041, `WDA_EXCLUDEFROMCAPTURE`, nunca `WDA_MONITOR`); `IndicatorViewModel.ApplySettings` com `IsIdle`, `IconScale`, `IconOpacity`, `IsClickThrough`, `HidesFromScreenCapture` e `IsPulsingContinuously` (pulso curto não é pedido enquanto o contínuo toca; painel não abre com click-through); `TrayIconViewModel.ApplySettings`, `IsClickThrough`, `DisableClickThroughCommand` → `DisableClickThroughRequested`; `SettingsViewModel.PulseContinuously` e `IsHideFromScreenCaptureSupported` (`init`).
+  - App: `FloatingIndicatorWindow` (escala por `LayoutTransform`, opacidade da janela, círculo cinza em `Idle`, `Storyboard` do pulso contínuo, click-through e afinidade de exibição aplicados no lugar, reação a "Efeitos de animação" por `SystemParameters.StaticPropertyChanged`); `Win32Interop.TrySetClickThrough` e `TrySetDisplayAffinity`; item "Desligar click-through" da bandeja (só com a opção ligada); `App.xaml.cs` aplica as configurações depois de criar o ícone e a bandeja e segue o `SettingsChanged`; Configurações com "Manter o ícone pulsando enquanto houver uso" e o aviso de versão do "Ocultar da captura"; textos novos no `Strings.resx` (e o texto de ajuda do click-through corrigido: o painel não fica na bandeja).
+- `dotnet build` da solução: 0 avisos, 0 erros. Teste rápido do agente: o app abriu com `--debug-log` e ficou de pé por 6 s, sem exceção no log (modo padrão, nada em uso).
+
+### ATV-19 (concluída no commit `64393f8`)
+
+Etapas 1 e 2 concluídas (15/12/2026). Concluída no commit `64393f8`. Testes manuais G1–G9 ficam para a rodada final (G2 depende da ATV-20).
 
 - Etapa 2 (15/12/2026): 1052 testes (48 novos) aprovados em 1 execução do subagente e 4 do agente principal (3 sem cobertura e 1 com). Cobertura total de 99,8% das linhas e 100% dos branches (728/728); 100% em `SettingsViewModel`, `StartWithWindowsOption`, `TrayIconViewModel` e `IndicatorViewModel`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2. Numa execução com cobertura do subagente, 1 teste falhou (não identificado; provavelmente o teste instável da `SingleInstanceGuard`, ver pendências); não se repetiu nas execuções seguintes.
 - Testes criados: `Settings/SettingsViewModelTests` (argumentos, leitura de cada preferência, alterações e não alterações com o mesmo valor, *radio buttons*, faixas de tamanho e opacidade, arredondamento e `NaN`, ignorados, "Iniciar com o Windows" ligado/desligado/desativado pelo Windows, eventos de mudança, "Restaurar padrões" nos três estados da inicialização, `Dispose`), testes novos em `StartWithWindowsOptionTests`, `TrayIconViewModelTests` e `IndicatorViewModelTests` (comandos de Configurações) e o dublê `FakeSettingsTexts`.
@@ -195,7 +207,8 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 17 | ✅ Concluída — toasts com agrupamento, silêncio contra repetição e pausa; N2, N3, N5, N7, N8 aprovados (N1, N4, N6 na ATV-18); 982 testes no total | `73d8548` |
 | 18 | 🔧 Etapas 1 e 2 concluídas — composição final, tratadores globais de exceção, publicação self-contained; 1004 testes no total. Testes manuais, relatório e tag `v0.1.0-mvp` na rodada final | `31c899b` |
 | 19 | 🔧 Etapas 1 e 2 concluídas — janela de Configurações (abas, efeito imediato, restaurar padrões, janela única, tema do Windows); 1052 testes no total | `64393f8` |
-| 20, 21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
+| 20 | 🔧 Etapas 1 e 2 concluídas — tamanho, opacidade, sempre visível, pulso contínuo, click-through (com saída pela bandeja), ocultar da captura; 1112 testes no total | — |
+| 21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
 
@@ -263,6 +276,10 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 15/12/2026 | Ícone flutuante sem tamanho mínimo de arraste: *subclass* nativo na frente do WPF troca o `ptMinTrackSize` por 1×1 (um *hook* do `HwndSource` chega tarde); sem isso a janela não fica menor que 136 px de largura | `Win32Interop.TryRemoveMinimumTrackSize` |
 | 15/12/2026 | "Restaurar padrões" volta as preferências da seção 8.1 e mantém a posição do ícone e a lista de apps ignorados (pedido do usuário); religa a inicialização só quando ela está desligada (nunca reverte a desativação do Windows) | `SettingsViewModel` |
 | 15/12/2026 | Janela de Configurações única, com tema Fluent do WPF seguindo o Windows (`ThemeMode="System"`) só nela; a segunda instância libera o primeiro plano (`AllowSetForegroundWindow`) antes de pedir a janela | `SettingsWindow`, `App.xaml.cs` |
+| 16/12/2026 | Tamanho do ícone por escala do desenho de 40 DIPs (`LayoutTransform`) e opacidade na janela inteira; em `Idle` no modo "sempre visível", círculo cinza translúcido com os dois símbolos | `FloatingIndicatorWindow`, `IndicatorViewModel` |
+| 16/12/2026 | Click-through liga `WS_EX_TRANSPARENT \| WS_EX_LAYERED` e desliga só o `WS_EX_TRANSPARENT` (o WPF precisa do `WS_EX_LAYERED`); a saída fica no item "Desligar click-through" da bandeja | `OverlayWindowStyles`, `TrayIconViewModel` |
+| 16/12/2026 | "Ocultar da captura" só com build ≥ 19041 (`Environment.OSVersion`, lido por `RtlGetVersion`); sem suporte, opção desabilitada com explicação e valor salvo ignorado; nunca `WDA_MONITOR` | `ScreenCaptureExclusion` |
+| 16/12/2026 | Pulso contínuo substitui o pulso curto enquanto toca; para em `Idle`, ao desligar a opção, ao esconder o ícone e quando "Efeitos de animação" do Windows são desligados | `IndicatorViewModel`, `FloatingIndicatorWindow` |
 | 15/12/2026 | Textos no XAML por `{x:Static res:Strings...}`: a classe `Strings` é pública e o código do `.resx` é gerado antes do assembly temporário do WPF | `CamMicIndicator.App.csproj` |
 
 ## Pendências conhecidas

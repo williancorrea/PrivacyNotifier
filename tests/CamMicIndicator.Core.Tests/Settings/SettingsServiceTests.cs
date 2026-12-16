@@ -789,4 +789,21 @@ public sealed class SettingsServiceTests : IDisposable
         var savedAfter = log.Messages.Count(m => m.Contains("Settings saved", StringComparison.Ordinal));
         Assert.Equal(savedBefore + 1, savedAfter);
     }
+
+    [Fact]
+    public void Given_PulseContinuously_When_FlushedAndLoaded_Then_UsesCamelCaseName()
+    {
+        using (var first = Create())
+        {
+            first.Update(s => s with { PulseContinuously = true });
+            Assert.True(first.Flush());
+        }
+
+        using var document = JsonDocument.Parse(File.ReadAllText(FilePath));
+        Assert.True(document.RootElement.GetProperty("pulseContinuously").GetBoolean());
+
+        using var second = Create();
+        second.Load();
+        Assert.True(second.Current.PulseContinuously);
+    }
 }

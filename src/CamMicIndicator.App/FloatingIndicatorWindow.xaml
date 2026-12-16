@@ -7,6 +7,10 @@
   backgrounds. The symbol changes with the state, not only the color.
   Tooltip with the apps and their start time (ATV-14), bound to ToolTipText; the panel and the menu are in the
   code-behind.
+  Preferences (ATV-20): the whole icon is scaled from its 40 DIPs design (LayoutTransform, so the window follows the
+  size and the shapes are drawn again, sharp) and the window takes the opacity. In the "always visible" mode, nothing in
+  use is a translucent gray circle with both symbols. Click-through, the capture exclusion and the continuous pulse are
+  applied in the code-behind.
 -->
 <Window x:Class="CamMicIndicator.App.FloatingIndicatorWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -23,11 +27,13 @@
         WindowStartupLocation="Manual"
         SizeToContent="WidthAndHeight"
         UseLayoutRounding="True"
+        Opacity="{Binding IconOpacity}"
         ToolTip="{Binding ToolTipText}">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
         <SolidColorBrush x:Key="CameraBrush" Color="#FFE53935" />
         <SolidColorBrush x:Key="MicrophoneBrush" Color="#FFF57C00" />
+        <SolidColorBrush x:Key="IdleBrush" Color="#99757575" />
         <SolidColorBrush x:Key="BadgeBrush" Color="#F0202020" />
         <SolidColorBrush x:Key="GlyphBrush" Color="White" />
 
@@ -42,9 +48,43 @@
                              Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
                              From="1" To="0.88" Duration="0:0:0.5" AutoReverse="True" RepeatBehavior="3x" />
         </Storyboard>
+
+        <!--
+          Continuous pulse (ATV-20): the same animation and frame rate as the short pulse, repeated while something is in
+          use. The code-behind stops it on Idle, when the option is turned off and when the Windows animations are off.
+        -->
+        <Storyboard x:Key="ContinuousPulseStoryboard" FillBehavior="Stop" RepeatBehavior="Forever"
+                    Timeline.DesiredFrameRate="30">
+            <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity"
+                             From="1" To="0.55" Duration="0:0:0.5" AutoReverse="True" />
+            <DoubleAnimation Storyboard.TargetName="Root"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                             From="1" To="0.88" Duration="0:0:0.5" AutoReverse="True" />
+            <DoubleAnimation Storyboard.TargetName="Root"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                             From="1" To="0.88" Duration="0:0:0.5" AutoReverse="True" />
+        </Storyboard>
+
+        <!-- A device symbol: 22 DIPs while in use; 15 DIPs on the gray circle, where both symbols are drawn. -->
+        <Style x:Key="GlyphBox" TargetType="Viewbox">
+            <Setter Property="Width" Value="22" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="Margin" Value="1,0" />
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsIdle}" Value="True">
+                    <Setter Property="Width" Value="15" />
+                    <Setter Property="Height" Value="15" />
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
 
     <Grid x:Name="Root" RenderTransformOrigin="0.5,0.5">
+        <Grid.LayoutTransform>
+            <ScaleTransform ScaleX="{Binding IconScale}" ScaleY="{Binding IconScale}" />
+        </Grid.LayoutTransform>
         <Grid.RenderTransform>
             <ScaleTransform />
         </Grid.RenderTransform>
@@ -56,6 +96,9 @@
                     <Setter Property="Width" Value="40" />
                     <Setter Property="Background" Value="{StaticResource CameraBrush}" />
                     <Style.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="{x:Static domain:UsageState.Idle}">
+                            <Setter Property="Background" Value="{StaticResource IdleBrush}" />
+                        </DataTrigger>
                         <DataTrigger Binding="{Binding State}" Value="{x:Static domain:UsageState.Microphone}">
                             <Setter Property="Background" Value="{StaticResource MicrophoneBrush}" />
                         </DataTrigger>
@@ -68,8 +111,16 @@
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <!-- Camera: body and lens, on a 24x24 grid. -->
-                <Viewbox Width="22" Height="22" Margin="1,0"
-                         Visibility="{Binding ShowsCamera, Converter={StaticResource VisibleWhenTrue}}">
+                <Viewbox>
+                    <Viewbox.Style>
+                        <Style TargetType="Viewbox" BasedOn="{StaticResource GlyphBox}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ShowsCamera}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Viewbox.Style>
                     <Canvas Width="24" Height="24">
                         <Rectangle Canvas.Left="2" Canvas.Top="6" Width="14" Height="12" RadiusX="2.5" RadiusY="2.5"
                                    Fill="{StaticResource GlyphBrush}" />
@@ -79,8 +130,16 @@
                 </Viewbox>
 
                 <!-- Microphone: capsule, holder, stem and base, on a 24x24 grid. -->
-                <Viewbox Width="22" Height="22" Margin="1,0"
-                         Visibility="{Binding ShowsMicrophone, Converter={StaticResource VisibleWhenTrue}}">
+                <Viewbox>
+                    <Viewbox.Style>
+                        <Style TargetType="Viewbox" BasedOn="{StaticResource GlyphBox}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ShowsMicrophone}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Viewbox.Style>
                     <Canvas Width="24" Height="24">
                         <Rectangle Canvas.Left="9" Canvas.Top="2" Width="6" Height="12" RadiusX="3" RadiusY="3"
                                    Fill="{StaticResource GlyphBrush}" />

@@ -27,9 +27,12 @@ namespace CamMicIndicator.App;
 /// A click opens or closes the app panel (<see cref="UsagePanelWindow"/>), a double click opens the privacy page of
 /// Windows and the right button opens the menu (ATV-14); <see cref="ClickSequencer"/> tells the click from the double
 /// click, so the first click of a double click does not open the panel.
+/// The preferences of the icon (ATV-20) arrive through the view model: size and opacity by binding; click-through and
+/// the capture exclusion change the window in place; the continuous pulse plays while
+/// <see cref="IndicatorViewModel.IsPulsingContinuously"/> is true and the Windows animations are on.
 /// </summary>
 /// <remarks>Every member must be called on the UI thread.</remarks>
-[ExcludeFromCodeCoverage(Justification = "WPF window and Win32 messages; the rules are in IndicatorViewModel, OverlayWindowStyles, FloatingIconVisibility, RecurringAction, IconPlacement, DragGesture, ClickSequencer and PrivacySettings.")]
+[ExcludeFromCodeCoverage(Justification = "WPF window and Win32 messages; the rules are in IndicatorViewModel, OverlayWindowStyles, ScreenCaptureExclusion, FloatingIconVisibility, RecurringAction, IconPlacement, DragGesture, ClickSequencer and PrivacySettings.")]
 public partial class FloatingIndicatorWindow : Window
 {
     private static readonly TimeSpan TopmostRefreshInterval = TimeSpan.FromSeconds(5);
@@ -39,6 +42,8 @@ public partial class FloatingIndicatorWindow : Window
     private readonly ISettingsService _settings;
     private readonly RecurringAction _topmostRefresh;
     private readonly Storyboard _pulse;
+    private readonly Storyboard _continuousPulse;
+    private readonly bool _isCaptureExclusionSupported;
     private readonly ClickSequencer _clicks;
     private readonly UsagePanelWindow _panel;
     private DragGesture? _drag;
@@ -46,8 +51,21 @@ public partial class FloatingIndicatorWindow : Window
     private bool _isClosed;
     private bool _isPlacementQueued;
     private bool? _lastPlacementWasDefault;
+    private bool _isContinuousPulsePlaying;
 
-    public FloatingIndicatorWindow(IndicatorViewModel viewModel, ISettingsService settings, IDebugLog log, TimeProvider time)
+    /// <param name="viewModel">What the icon shows and its preferences.</param>
+    /// <param name="settings">Settings of the app; the position is saved on drop.</param>
+    /// <param name="log">Debug log.</param>
+    /// <param name="time">Clock of the topmost refresh and of the click sequencer.</param>
+    /// <param name="isCaptureExclusionSupported">
+    /// Windows can leave the window out of captures (<see cref="ScreenCaptureExclusion.IsSupported"/>).
+    /// </param>
+    public FloatingIndicatorWindow(
+        IndicatorViewModel viewModel,
+        ISettingsService settings,
+        IDebugLog log,
+        TimeProvider time,
+        bool isCaptureExclusionSupported)
     {
         ArgumentNullException.ThrowIfNull(viewModel);
         ArgumentNullException.ThrowIfNull(settings);
@@ -57,10 +75,12 @@ public partial class FloatingIndicatorWindow : Window
         _log = log;
         _viewModel = viewModel;
         _settings = settings;
+        _isCaptureExclusionSupported = isCaptureExclusionSupported;
         InitializeComponent();
         Title = Strings.FloatingIconTitle;
         DataContext = viewModel;
         _pulse = (Storyboard)FindResource("PulseStoryboard");
+        _continuousPulse = (Storyboard)FindResource("ContinuousPulseStoryboard");
         _topmostRefresh = new RecurringAction(
             () => Dispatcher.BeginInvoke(RefreshTopmost),
             TopmostRefreshInterval,
@@ -75,6 +95,8 @@ public partial class FloatingIndicatorWindow : Window
 
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
         _viewModel.PulseRequested += OnPulseRequested;
+        // "Animation effects" of Windows can be turned off while the icon pulses without stopping.
+        SystemParameters.StaticPropertyChanged += OnSystemParameterChanged;
         SourceInitialized += OnSourceInitialized;
         SizeChanged += OnSizeChanged;
         DpiChanged += OnDpiChanged;
@@ -106,6 +128,7 @@ public partial class FloatingIndicatorWindow : Window
         Show();
         RefreshTopmost();
         _topmostRefresh.Start();
+        UpdateContinuousPulse();
         _log.Write("Floating icon shown.");
     }
 
@@ -119,6 +142,8 @@ public partial class FloatingIndicatorWindow : Window
         }
 
         _pulse.Stop(this);
+        _continuousPulse.Stop(this);
+        _isContinuousPulsePlaying = false;
         _clicks.Cancel();
         CancelDrag();
         Hide();
@@ -141,18 +166,27 @@ public partial class FloatingIndicatorWindow : Window
             return;
         }
 
-        if (e.PropertyName != nameof(IndicatorViewModel.IsVisible))
+        switch (e.PropertyName)
         {
-            return;
-        }
+            case nameof(IndicatorViewModel.IsVisible) when _viewModel.IsVisible:
+                ShowPassive();
+                break;
 
-        if (_viewModel.IsVisible)
-        {
-            ShowPassive();
-        }
-        else
-        {
-            HidePassive();
+            case nameof(IndicatorViewModel.IsVisible):
+                HidePassive();
+                break;
+
+            case nameof(IndicatorViewModel.IsPulsingContinuously):
+                UpdateContinuousPulse();
+                break;
+
+            case nameof(IndicatorViewModel.IsClickThrough):
+                ApplyClickThrough();
+                break;
+
+            case nameof(IndicatorViewModel.HidesFromScreenCapture):
+                ApplyCaptureExclusion();
+                break;
         }
     }
 
@@ -174,6 +208,110 @@ public partial class FloatingIndicatorWindow : Window
         _pulse.Begin(this, isControllable: true);
     }
 
+    /// <summary>
+    /// Plays the continuous pulse while the view model asks for it and the Windows animations are on; otherwise stops it,
+    /// so it never runs with nothing in use, with the option off or with the icon hidden (ATV-20).
+    /// </summary>
+    private void UpdateContinuousPulse()
+    {
+        if (_isClosed)
+        {
+            return;
+        }
+
+        var shouldPulse = _viewModel.IsPulsingContinuously && IsVisible && SystemParameters.ClientAreaAnimation;
+        if (shouldPulse == _isContinuousPulsePlaying)
+        {
+            return;
+        }
+
+        _isContinuousPulsePlaying = shouldPulse;
+        if (shouldPulse)
+        {
+            // The short pulse would fight the continuous one over the same properties.
+            _pulse.Stop(this);
+            _continuousPulse.Begin(this, isControllable: true);
+            _log.Write("Floating icon continuous pulse started.");
+        }
+        else
+        {
+            _continuousPulse.Stop(this);
+            _log.Write("Floating icon continuous pulse stopped.");
+        }
+    }
+
+    // Raised on the UI thread after WPF read the changed system setting again.
+    private void OnSystemParameterChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(SystemParameters.ClientAreaAnimation))
+        {
+            return;
+        }
+
+        if (!SystemParameters.ClientAreaAnimation)
+        {
+            _pulse.Stop(this);
+        }
+
+        UpdateContinuousPulse();
+    }
+
+    /// <summary>
+    /// Click-through on: clicks reach the window under the icon, so the panel closes and a pending click or drag is
+    /// dropped. The tray offers the way back (ATV-20).
+    /// </summary>
+    private void ApplyClickThrough()
+    {
+        if (_isClosed || _handle == 0)
+        {
+            return;
+        }
+
+        var enabled = _viewModel.IsClickThrough;
+        if (enabled)
+        {
+            _clicks.Cancel();
+            CancelDrag();
+        }
+
+        if (Win32Interop.TrySetClickThrough(_handle, enabled, out var error))
+        {
+            _log.Write($"Floating icon click-through={enabled}.");
+        }
+        else
+        {
+            _log.Write($"Could not set click-through={enabled} on the floating icon (Win32 error {error}).");
+        }
+    }
+
+    /// <summary>
+    /// RF13: leaves the icon out of screen captures with <c>WDA_EXCLUDEFROMCAPTURE</c>, only when Windows supports it.
+    /// <c>WDA_MONITOR</c> is never used (it shows a black box in the capture).
+    /// </summary>
+    private void ApplyCaptureExclusion()
+    {
+        if (_isClosed || _handle == 0)
+        {
+            return;
+        }
+
+        var wanted = _viewModel.HidesFromScreenCapture;
+        if (wanted && !_isCaptureExclusionSupported)
+        {
+            _log.Write("Hiding the floating icon from captures needs Windows 10 2004 or later; option ignored.");
+        }
+
+        var affinity = ScreenCaptureExclusion.AffinityFor(wanted, _isCaptureExclusionSupported);
+        if (Win32Interop.TrySetDisplayAffinity(_handle, affinity, out var error))
+        {
+            _log.Write($"Floating icon display affinity set to 0x{affinity:X}.");
+        }
+        else
+        {
+            _log.Write($"Could not set the display affinity 0x{affinity:X} of the floating icon (Win32 error {error}).");
+        }
+    }
+
     private void OnSourceInitialized(object? sender, EventArgs e)
     {
         _handle = new WindowInteropHelper(this).Handle;
@@ -193,6 +331,17 @@ public partial class FloatingIndicatorWindow : Window
 
         // A resize that WPF did not start can turn SizeToContent off; the icon always fits its content.
         SizeToContent = SizeToContent.WidthAndHeight;
+
+        // Preferences of ATV-20 that need the window handle; their later changes arrive through the view model.
+        if (_viewModel.IsClickThrough)
+        {
+            ApplyClickThrough();
+        }
+
+        if (_viewModel.HidesFromScreenCapture)
+        {
+            ApplyCaptureExclusion();
+        }
     }
 
     private nint WndProc(nint hwnd, int msg, nint wParam, nint lParam, ref bool handled)
@@ -499,12 +648,14 @@ public partial class FloatingIndicatorWindow : Window
         _isClosed = true;
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.PulseRequested -= OnPulseRequested;
+        SystemParameters.StaticPropertyChanged -= OnSystemParameterChanged;
         _clicks.Clicked -= OnClicked;
         _clicks.DoubleClicked -= OnDoubleClicked;
         _clicks.Dispose();
         _panel.Close();
         CancelDrag();
         _pulse.Stop(this);
+        _continuousPulse.Stop(this);
         _topmostRefresh.Dispose();
     }
 }

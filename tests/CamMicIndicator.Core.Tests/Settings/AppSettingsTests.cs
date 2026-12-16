@@ -39,4 +39,10 @@ public class AppSettingsTests
         Assert.Equal(new IconPosition("M1", 1, 2), new IconPosition("M1", 1, 2));
         Assert.Equal(new IgnoredApp("a", "A"), new IgnoredApp("a", "A"));
     }
+
+    [Fact]
+    public void Given_Defaults_When_ReadPulseContinuously_Then_IsFalse()
+    {
+        Assert.False(AppSettings.Default.PulseContinuously);
+    }
 }

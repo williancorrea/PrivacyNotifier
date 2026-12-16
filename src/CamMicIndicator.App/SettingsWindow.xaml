@@ -82,7 +82,7 @@
                 </ScrollViewer>
             </TabItem>
 
-            <!-- 2. Ícone flutuante (floating icon): the effect of each option arrives with ATV-20. -->
+            <!-- 2. Ícone flutuante (floating icon): every option applies to the icon at once (ATV-20). -->
             <TabItem Header="{x:Static res:Strings.SettingsSectionFloatingIcon}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                     <StackPanel Style="{StaticResource SectionContent}">
@@ -128,12 +128,29 @@
                                     AutomationProperties.Name="{x:Static res:Strings.SettingsIconOpacity}"
                                     AutomationProperties.ItemStatus="{Binding IconOpacityText}" />
 
-                            <CheckBox Content="{x:Static res:Strings.SettingsClickThrough}" Margin="0,20,0,0"
+                            <CheckBox Content="{x:Static res:Strings.SettingsPulseContinuously}" Margin="0,20,0,0"
+                                      IsChecked="{Binding PulseContinuously, Mode=TwoWay}" />
+                            <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsPulseContinuouslyHelp}" />
+
+                            <CheckBox Content="{x:Static res:Strings.SettingsClickThrough}" Margin="0,8,0,0"
                                       IsChecked="{Binding ClickThrough, Mode=TwoWay}" />
                             <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsClickThroughHelp}" />
 
+                            <!-- RF13: disabled, with the reason, before Windows 10 2004 (no WDA_EXCLUDEFROMCAPTURE). -->
                             <CheckBox Content="{x:Static res:Strings.SettingsHideFromScreenCapture}" Margin="0,8,0,0"
-                                      IsChecked="{Binding HideFromScreenCapture, Mode=TwoWay}" />
+                                      IsChecked="{Binding HideFromScreenCapture, Mode=TwoWay}"
+                                      IsEnabled="{Binding IsHideFromScreenCaptureSupported}" />
+                            <TextBlock Text="{x:Static res:Strings.SettingsHideFromScreenCaptureUnsupported}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource HelpText}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsHideFromScreenCaptureSupported}" Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </StackPanel>
                     </StackPanel>
                 </ScrollViewer>

@@ -28,12 +28,21 @@ Permitir que o usuário ajuste o ícone ao seu uso: tamanho, opacidade, modo "se
 **Fora**
 
 ## Tarefas
-- [ ] Ligar tamanho/opacidade ao ViewModel do ícone.
-- [ ] Pulso contínuo: campo `PulseContinuously` em `AppSettings`, item nas Configurações, `Storyboard` com repetição infinita enquanto houver uso (mesma animação e mesma taxa de 30 quadros por segundo do pulso da ATV-12), parado em `Idle`, ao desligar a opção e ao pausar a animação do Windows; mudança aplicada na hora.
-- [ ] Estado `Idle` visual para "sempre visível".
-- [ ] Alternância de click-through sem recriar a janela.
-- [ ] Detecção de versão do Windows (`RtlGetVersion` / build ≥ 19041) para habilitar "ocultar da captura".
-- [ ] Item na bandeja "Desligar click-through" quando ele estiver ligado (para o usuário não "perder" o ícone).
+- [x] Ligar tamanho/opacidade ao ViewModel do ícone.
+- [x] Pulso contínuo: campo `PulseContinuously` em `AppSettings`, item nas Configurações, `Storyboard` com repetição infinita enquanto houver uso (mesma animação e mesma taxa de 30 quadros por segundo do pulso da ATV-12), parado em `Idle`, ao desligar a opção e ao pausar a animação do Windows; mudança aplicada na hora.
+- [x] Estado `Idle` visual para "sempre visível".
+- [x] Alternância de click-through sem recriar a janela.
+- [x] Detecção de versão do Windows (`RtlGetVersion` / build ≥ 19041) para habilitar "ocultar da captura".
+- [x] Item na bandeja "Desligar click-through" quando ele estiver ligado (para o usuário não "perder" o ícone).
+
+### Decisões da implementação (16/12/2026)
+- Tamanho por escala do desenho de 40 DIPs (`LayoutTransform`): a janela acompanha o tamanho e as formas são redesenhadas, nítidas. Os selos (contador e pausa) escalam junto.
+- Opacidade aplicada à janela inteira; o pulso continua animando a opacidade do conteúdo (os dois se multiplicam).
+- `Idle` no modo "sempre visível": círculo cinza translúcido com os dois símbolos (câmera e microfone) menores.
+- "Mostrar o ícone flutuante" (desligado esconde o ícone em qualquer estado) também passou a valer, junto com o modo (`FloatingIconVisibility`).
+- Click-through: liga `WS_EX_TRANSPARENT | WS_EX_LAYERED` e, ao desligar, tira só o `WS_EX_TRANSPARENT` (o WPF precisa do `WS_EX_LAYERED` na janela transparente). Ligado, fecha o painel e cancela clique ou arraste pendente.
+- Versão do Windows por `Environment.OSVersion` (o .NET lê com `RtlGetVersion`), build ≥ 19041. Sem suporte, a opção fica desabilitada com o texto "Disponível a partir do Windows 10 versão 2004." e o valor salvo é ignorado.
+- Pulso contínuo: `Storyboard` próprio com repetição infinita (mesma animação e 30 qps do pulso curto). Enquanto ele toca, o pulso curto não é pedido. "Efeitos de animação" desligados com o ícone pulsando param o pulso na hora (`SystemParameters.StaticPropertyChanged`).
 
 ## Fase de teste
 

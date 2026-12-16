@@ -37,7 +37,17 @@ public sealed record AppSettings
     /// <summary>RF06: last position of the icon; <see langword="null"/> until it is dragged (default position).</summary>
     public IconPosition? Position { get; init; }
 
+    /// <summary>
+    /// RF14: clicks go through the icon to the window under it (<c>WS_EX_TRANSPARENT</c>); the tray then offers a way to
+    /// turn it off (ATV-20).
+    /// </summary>
     public bool ClickThrough { get; init; }
+
+    /// <summary>
+    /// Keeps the floating icon pulsing while something is in use, instead of the short pulse of ~3 s (ATV-20; user's
+    /// request, 15/12/2026). Off by default; the tray icon never animates.
+    /// </summary>
+    public bool PulseContinuously { get; init; }
 
     /// <summary>RF13: hide the icon from screen recordings and screen sharing.</summary>
     public bool HideFromScreenCapture { get; init; }

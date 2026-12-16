@@ -1,5 +1,6 @@
 using CamMicIndicator.Core.Aggregation;
 using CamMicIndicator.Core.Domain;
+using CamMicIndicator.Core.Settings;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -9,7 +10,8 @@ namespace CamMicIndicator.Core.Overlay;
 /// <summary>
 /// What the floating icon shows (ATV-12; analysis, section 5.4): the device symbols, the app counter, the pause mark and
 /// when to pulse. Also the tooltip, the app panel and the menu actions (ATV-14; analysis, section 5.5). The window only
-/// binds to it, so the rules stay testable without WPF.
+/// binds to it, so the rules stay testable without WPF. The preferences of the icon (ATV-20: shown or not, mode, size,
+/// opacity, click-through, hidden from captures and continuous pulse) come from <see cref="ApplySettings"/>.
 /// </summary>
 /// <remarks>
 /// Not thread-safe: every member must be called on the UI thread, because the bindings read the properties there. The
@@ -28,6 +30,8 @@ public sealed class IndicatorViewModel : ObservableObject
     private bool _isHiddenUntilNextUse;
     private bool _isVisible;
     private bool _isPanelOpen;
+    private AppSettings _settings = AppSettings.Default;
+    private bool _isPulsingContinuously;
 
     /// <param name="texts">Texts of the tooltip and the panel (Strings.resx in the App).</param>
     /// <param name="time">Its <see cref="TimeProvider.LocalTimeZone"/> turns the start times into local time.</param>
@@ -45,7 +49,8 @@ public sealed class IndicatorViewModel : ObservableObject
 
     /// <summary>
     /// Raised by <see cref="Apply"/> after the properties changed, when a usage started and the icon is shown: the
-    /// window plays the short pulse (it skips it when the Windows animations are off).
+    /// window plays the short pulse (it skips it when the Windows animations are off). Not raised while
+    /// <see cref="IsPulsingContinuously"/>: the icon is already pulsing.
     /// </summary>
     public event EventHandler? PulseRequested;
 
@@ -68,6 +73,7 @@ public sealed class IndicatorViewModel : ObservableObject
             {
                 OnPropertyChanged(nameof(ShowsCamera));
                 OnPropertyChanged(nameof(ShowsMicrophone));
+                OnPropertyChanged(nameof(IsIdle));
                 OnPropertyChanged(nameof(PrivacySettingsUri));
             }
         }
@@ -129,12 +135,18 @@ public sealed class IndicatorViewModel : ObservableObject
     /// <summary>The microphone symbol is drawn (alone, orange circle; with the camera, red pill).</summary>
     public bool ShowsMicrophone => _state.HasFlag(UsageState.Microphone);
 
+    /// <summary>
+    /// Nothing is in use: the icon is visible only in the "always visible" mode, as a translucent gray circle with both
+    /// symbols (RF11; analysis, section 5.4).
+    /// </summary>
+    public bool IsIdle => _state == UsageState.Idle;
+
     /// <summary>The counter is drawn only when more than one app is in use.</summary>
     public bool ShowsAppCount => _appCount > 1;
 
     /// <summary>
-    /// The icon is shown: the state asks for it (<see cref="FloatingIconVisibility"/>) and the user did not hide it until
-    /// the next use.
+    /// The icon is shown: the state and the settings ask for it (<see cref="FloatingIconVisibility"/>) and the user did not
+    /// hide it until the next use.
     /// </summary>
     public bool IsVisible
     {
@@ -164,11 +176,33 @@ public sealed class IndicatorViewModel : ObservableObject
         }
     }
 
+    /// <summary>
+    /// The icon pulses without stopping (<see cref="AppSettings.PulseContinuously"/>): the option is on, something is in
+    /// use and the icon is shown. The window still skips the pulse when the Windows animations are off.
+    /// </summary>
+    public bool IsPulsingContinuously
+    {
+        get => _isPulsingContinuously;
+        private set => SetProperty(ref _isPulsingContinuously, value);
+    }
+
+    /// <summary>RF14: scale of the icon, drawn at <see cref="AppSettings.DefaultIconSize"/> DIPs high.</summary>
+    public double IconScale => (double)_settings.IconSize / AppSettings.DefaultIconSize;
+
+    /// <summary>RF14: opacity of the whole icon.</summary>
+    public double IconOpacity => _settings.IconOpacity;
+
+    /// <summary>Clicks go through the icon to the window under it; the tray offers a way to turn it off.</summary>
+    public bool IsClickThrough => _settings.ClickThrough;
+
+    /// <summary>RF13: the icon asks to be left out of screen recordings and screen sharing (when Windows supports it).</summary>
+    public bool HidesFromScreenCapture => _settings.HideFromScreenCapture;
+
     /// <summary>The app panel is open. Closed by itself when the icon hides.</summary>
     public bool IsPanelOpen
     {
         get => _isPanelOpen;
-        set => SetProperty(ref _isPanelOpen, value && _isVisible);
+        set => SetProperty(ref _isPanelOpen, value && _isVisible && !_settings.ClickThrough);
     }
 
     /// <summary>Privacy page of Windows for a double click (<see cref="PrivacySettings"/>); null when nothing is in use.</summary>
@@ -202,10 +236,47 @@ public sealed class IndicatorViewModel : ObservableObject
 
         UpdateVisibility();
 
-        if (change.Started.Count > 0 && IsVisible)
+        if (change.Started.Count > 0 && IsVisible && !IsPulsingContinuously)
         {
             PulseRequested?.Invoke(this, EventArgs.Empty);
         }
+    }
+
+    /// <summary>
+    /// Takes the preferences of the icon (at startup and on every change of the settings; ATV-20). Every change applies at
+    /// once. Turning click-through on closes the panel, since the icon no longer gets clicks.
+    /// </summary>
+    public void ApplySettings(AppSettings settings)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+
+        var previous = _settings;
+        _settings = settings;
+        if (previous.IconSize != settings.IconSize)
+        {
+            OnPropertyChanged(nameof(IconScale));
+        }
+
+        if (!previous.IconOpacity.Equals(settings.IconOpacity))
+        {
+            OnPropertyChanged(nameof(IconOpacity));
+        }
+
+        if (previous.ClickThrough != settings.ClickThrough)
+        {
+            OnPropertyChanged(nameof(IsClickThrough));
+            if (settings.ClickThrough)
+            {
+                IsPanelOpen = false;
+            }
+        }
+
+        if (previous.HideFromScreenCapture != settings.HideFromScreenCapture)
+        {
+            OnPropertyChanged(nameof(HidesFromScreenCapture));
+        }
+
+        UpdateVisibility();
     }
 
     /// <summary>Opens the panel when it is closed and closes it when it is open (a click on the icon).</summary>
@@ -223,8 +294,11 @@ public sealed class IndicatorViewModel : ObservableObject
         }
     }
 
-    private void UpdateVisibility() =>
-        IsVisible = FloatingIconVisibility.ShouldShow(_state) && !_isHiddenUntilNextUse;
+    private void UpdateVisibility()
+    {
+        IsVisible = FloatingIconVisibility.ShouldShow(_state, _settings) && !_isHiddenUntilNextUse;
+        IsPulsingContinuously = _settings.PulseContinuously && _state != UsageState.Idle && _isVisible;
+    }
 
     private static int CountApps(IReadOnlyList<DeviceUsage> usages) =>
         usages.Select(u => u.AppId).Distinct(StringComparer.Ordinal).Count();

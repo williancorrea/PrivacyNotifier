@@ -1,5 +1,6 @@
 using CamMicIndicator.Core.Aggregation;
 using CamMicIndicator.Core.Domain;
+using CamMicIndicator.Core.Settings;
 using CamMicIndicator.Core.Tests.TestDoubles;
 using CamMicIndicator.Core.Tray;
 
@@ -191,6 +192,81 @@ public sealed class TrayIconViewModelTests
         var viewModel = new TrayIconViewModel(new FakeTrayTexts());
 
         var exception = Record.Exception(() => viewModel.SettingsCommand.Execute(null));
+
+        Assert.Null(exception);
+    }
+
+    [Fact]
+    public void Given_NullSettings_When_ApplySettings_Then_ThrowsArgumentNullException()
+    {
+        var viewModel = new TrayIconViewModel(new FakeTrayTexts());
+
+        Assert.Throws<ArgumentNullException>(() => viewModel.ApplySettings(null!));
+    }
+
+    [Fact]
+    public void Given_ClickThroughSetting_When_ApplySettings_Then_IsClickThroughFollowsAndRaisesOnlyOnChange()
+    {
+        var viewModel = new TrayIconViewModel(new FakeTrayTexts());
+        var names = TrackChanges(viewModel);
+
+        viewModel.ApplySettings(new AppSettings { ClickThrough = false });
+        Assert.False(viewModel.IsClickThrough);
+        Assert.Empty(names);
+
+        viewModel.ApplySettings(new AppSettings { ClickThrough = true });
+        Assert.True(viewModel.IsClickThrough);
+        Assert.Equal([nameof(TrayIconViewModel.IsClickThrough)], names);
+
+        viewModel.ApplySettings(new AppSettings { ClickThrough = true });
+        Assert.Single(names);
+
+        viewModel.ApplySettings(new AppSettings { ClickThrough = false });
+        Assert.False(viewModel.IsClickThrough);
+        Assert.Equal(2, names.Count);
+    }
+
+    [Fact]
+    public void Given_ClickThroughToggles_When_ApplySettings_Then_DisableCommandCanExecuteFollowsAndNotifies()
+    {
+        var viewModel = new TrayIconViewModel(new FakeTrayTexts());
+        var notifications = 0;
+        viewModel.DisableClickThroughCommand.CanExecuteChanged += (_, _) => notifications++;
+        Assert.False(viewModel.DisableClickThroughCommand.CanExecute(null));
+
+        viewModel.ApplySettings(new AppSettings { ClickThrough = true });
+        Assert.True(viewModel.DisableClickThroughCommand.CanExecute(null));
+        Assert.Equal(1, notifications);
+
+        viewModel.ApplySettings(new AppSettings { ClickThrough = false });
+        Assert.False(viewModel.DisableClickThroughCommand.CanExecute(null));
+        Assert.Equal(2, notifications);
+    }
+
+    [Fact]
+    public void Given_Subscriber_When_DisableClickThroughCommandExecuted_Then_RaisesDisableClickThroughRequested()
+    {
+        var viewModel = new TrayIconViewModel(new FakeTrayTexts());
+        object? sender = null;
+        var count = 0;
+        viewModel.DisableClickThroughRequested += (s, _) =>
+        {
+            sender = s;
+            count++;
+        };
+
+        viewModel.DisableClickThroughCommand.Execute(null);
+
+        Assert.Equal(1, count);
+        Assert.Same(viewModel, sender);
+    }
+
+    [Fact]
+    public void Given_NoSubscriber_When_DisableClickThroughCommandExecuted_Then_DoesNotThrow()
+    {
+        var viewModel = new TrayIconViewModel(new FakeTrayTexts());
+
+        var exception = Record.Exception(() => viewModel.DisableClickThroughCommand.Execute(null));
 
         Assert.Null(exception);
     }

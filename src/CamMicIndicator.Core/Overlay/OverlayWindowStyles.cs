@@ -12,11 +12,17 @@ public static class OverlayWindowStyles
     /// <summary><c>WS_EX_TOPMOST</c>.</summary>
     public const long Topmost = 0x0000_0008;
 
+    /// <summary><c>WS_EX_TRANSPARENT</c>: with <see cref="Layered"/>, mouse input goes to the window under it (click-through).</summary>
+    public const long Transparent = 0x0000_0020;
+
     /// <summary><c>WS_EX_TOOLWINDOW</c>: no taskbar button and no Alt+Tab entry.</summary>
     public const long ToolWindow = 0x0000_0080;
 
     /// <summary><c>WS_EX_APPWINDOW</c>: forces a taskbar button; removed from the overlay.</summary>
     public const long AppWindow = 0x0004_0000;
+
+    /// <summary><c>WS_EX_LAYERED</c>: already set by WPF on a transparent window (<c>AllowsTransparency</c>).</summary>
+    public const long Layered = 0x0008_0000;
 
     /// <summary><c>WS_EX_NOACTIVATE</c>: showing or clicking the window does not take the focus (RNF04).</summary>
     public const long NoActivate = 0x0800_0000;
@@ -33,4 +39,12 @@ public static class OverlayWindowStyles
     /// </summary>
     public static long ToOverlay(long extendedStyle) =>
         (extendedStyle | ToolWindow | NoActivate | Topmost) & ~AppWindow;
+
+    /// <summary>
+    /// Turns click-through on (<see cref="Transparent"/> and <see cref="Layered"/>) or off (<see cref="Transparent"/>
+    /// removed) without recreating the window (ATV-20). <see cref="Layered"/> is never removed: WPF draws the transparent
+    /// window through it.
+    /// </summary>
+    public static long WithClickThrough(long extendedStyle, bool enabled) =>
+        enabled ? extendedStyle | Transparent | Layered : extendedStyle & ~Transparent;
 }
