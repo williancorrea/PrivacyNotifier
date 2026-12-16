@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 16/12/2026 (ATV-21: Etapas 1 e 2 concluídas; aguardando a confirmação para o commit).
+Última atualização: 16/12/2026 (ATV-21 concluída no commit `b7ba48b`; próxima: ATV-23).
 
 ## Como retomar
 
@@ -16,7 +16,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-21 — Lista de apps ignorados** ([atividade](atividades/F2-21-apps-ignorados.md)) — Etapas 1 e 2 concluídas (16/12/2026). Próximo passo: commit; depois, ATV-23 (ícones dos apps no painel, pela ordem numérica). Testes manuais L1–L4 ficam para a rodada final (L5 é automatizado).
+**ATV-21 — Lista de apps ignorados** ([atividade](atividades/F2-21-apps-ignorados.md)) — Etapas 1 e 2 concluídas (16/12/2026). Concluída no commit `b7ba48b`. Próximo passo: ATV-23 (ícones dos apps no painel, pela ordem numérica). Testes manuais L1–L4 ficam para a rodada final (L5 é automatizado).
 
 - Etapa 2 (16/12/2026): 1200 testes (90 novos) aprovados em 1 execução do subagente e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (826/826); 100% em `UsageStateAggregator`, `NotificationService`, `DeviceAppGroups`, `IndicatorViewModel`, `IgnoreAppRequestedEventArgs`, `SettingsViewModel` e em todas as classes de `IgnoredApps/`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `IgnoredApps/IgnoredAppListTests`, `IgnoredAppsFilterTests`, `IgnoredAppsEditorTests`, `SessionAppsTests`, `IgnoredAppsViewModelTests`, `Overlay/IgnoreAppRequestedEventArgsTests`; testes do filtro do agregador reescritos para a marca (`IsIgnored` publicado, evento sem inícios/fins no `Refresh`, filtro que lança); casos novos em `NotificationServiceTests` (sem toast de início/fim para ignorado, toast pendente descartado), `DeviceAppGroupsTests`, `IndicatorViewModelTests` (`IgnoreAppCommand`) e `SettingsViewModelTests` (novo padrão do `NotifyOnStart`); dublês `FakeIgnoreAppConfirmation` e `FakeExecutablePicker`.
@@ -223,7 +223,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 18 | 🔧 Etapas 1 e 2 concluídas — composição final, tratadores globais de exceção, publicação self-contained; 1004 testes no total. Testes manuais, relatório e tag `v0.1.0-mvp` na rodada final | `31c899b` |
 | 19 | 🔧 Etapas 1 e 2 concluídas — janela de Configurações (abas, efeito imediato, restaurar padrões, janela única, tema do Windows); 1052 testes no total | `64393f8` |
 | 20 | 🔧 Etapas 1 e 2 concluídas — tamanho, opacidade, sempre visível, pulso contínuo, click-through (com saída pela bandeja), ocultar da captura; 1112 testes no total | `321df14` |
-| 21 | 🔧 Etapas 1 e 2 concluídas — lista de apps ignorados (marca no agregador, sem toast, painel "(ignorado)", Configurações); 1200 testes no total | — |
+| 21 | 🔧 Etapas 1 e 2 concluídas — lista de apps ignorados (marca no agregador, sem toast, painel "(ignorado)", Configurações); 1200 testes no total | `b7ba48b` |
 | 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
