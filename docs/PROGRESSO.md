@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 16/12/2026 (ATV-29, Etapas 1 e 2 concluídas: distribuição só por MSIX; aguardando a confirmação do commit).
+Última atualização: 16/12/2026 (ATV-29 concluída no commit `2e6b2cd`: distribuição só por MSIX; próxima: ATV-30).
 
 ## Como retomar
 
@@ -16,7 +16,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-29 — Instalador (MSIX) e assinatura** ([atividade](atividades/F2-29-instalador-assinatura.md)) — Etapas 1 e 2 concluídas (16/12/2026). Próximo passo: commit (com a confirmação do usuário); depois, ATV-30 (validação da Fase 2, pela ordem numérica). Testes manuais Q1–Q10 ficam para a rodada final.
+**ATV-29 — Instalador (MSIX) e assinatura** ([atividade](atividades/F2-29-instalador-assinatura.md)) — Etapas 1 e 2 concluídas (16/12/2026). Concluída no commit `2e6b2cd`. Próximo passo: ATV-30 (validação da Fase 2, pela ordem numérica). Testes manuais Q1–Q10 ficam para a rodada final.
 
 - Etapa 2 (16/12/2026): 1346 testes (65 novos) aprovados em 1 execução do subagente (com filtro) e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (915/915); 100% em `PackagedStartupService`, `ToastIconLocation` e `AppConstants`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Startup/PackagedStartupServiceTests` (construtor, os 5 estados em `IsRegistered`/`IsDisabledByWindows`/`GetEffectiveState`, valor fora do enum, `Enable`, os 3 caminhos do `Disable`, `Reconcile` nas 10 combinações), `Notifications/ToastIconLocationTests` (validação, pastas, URI `file:///` e `ms-appdata:///local/` com escape); casos novos em `AppConstantsTests` (`StartupTaskId`, `ToastIconsFolderName` e o manifesto: `TaskId` igual ao `StartupTaskId`, `Executable`, nenhuma capacidade de câmera, microfone ou rede e só `runFullTrust`); dublê `FakeStartupTask`.
@@ -256,7 +256,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 20 | 🔧 Etapas 1 e 2 concluídas — tamanho, opacidade, sempre visível, pulso contínuo, click-through (com saída pela bandeja), ocultar da captura; 1112 testes no total | `321df14` |
 | 21 | 🔧 Etapas 1 e 2 concluídas — lista de apps ignorados (marca no agregador, sem toast, painel "(ignorado)", Configurações); 1200 testes no total | `b7ba48b` |
 | 23 | 🔧 Etapas 1 e 2 concluídas — ícone de cada app no painel (genérico na hora, troca ao carregar, nítido no DPI) e nos toasts (`AppLogoOverride`, PNGs apagados ao sair); 1281 testes no total | `52ec045` |
-| 29 | 🔧 Etapas 1 e 2 concluídas — pacote MSIX (só MSIX), `StartupTask` no pacote, ícones dos toasts em `ms-appdata`, reinício após atualização, script de empacotamento e *release*; 1346 testes no total | — |
+| 29 | 🔧 Etapas 1 e 2 concluídas — pacote MSIX (só MSIX), `StartupTask` no pacote, ícones dos toasts em `ms-appdata`, reinício após atualização, script de empacotamento e *release*; 1346 testes no total | `2e6b2cd` |
 | 30 | ⏳ Pendente (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–36 | ⏳ Pendentes (Fase 3, opcional); a 36 (forçar o encerramento do app em uso) foi criada em 16/12/2026 | — |
