@@ -29,9 +29,22 @@
       <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
       <StronglyTypedNamespace>CamMicIndicator.App.Resources</StronglyTypedNamespace>
       <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <!-- Public: XAML ({x:Static res:Strings...}, ATV-19) resolves only public static members at run time. -->
+      <PublicClass>true</PublicClass>
       <StronglyTypedFileName>$(IntermediateOutputPath)Strings.g.cs</StronglyTypedFileName>
     </EmbeddedResource>
   </ItemGroup>
+
+  <!--
+    The settings window (ATV-19) reads Strings in XAML ({x:Static res:Strings...}). A local type in XAML makes WPF compile
+    a temporary assembly (_wpftmp) before the resx code is generated, so the code is generated first and handed to it
+    with the code generated from the XAML.
+  -->
+  <Target Name="AddStringsToTemporaryAssembly" BeforeTargets="GenerateTemporaryTargetAssembly" DependsOnTargets="PrepareResourceNames;ResGen">
+    <ItemGroup>
+      <_GeneratedCodeFiles Include="$(MSBuildProjectDirectory)\$(IntermediateOutputPath)Strings.g.cs" />
+    </ItemGroup>
+  </Target>
 
   <ItemGroup>
     <!-- Tray icon and menu (ATV-15; analysis, section 6.1). -->

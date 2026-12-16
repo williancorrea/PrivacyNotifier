@@ -29,11 +29,11 @@ Oferecer uma janela única para todas as preferências, com efeito imediato, org
 - A lógica de cada recurso (está nas atividades ligadas).
 
 ## Tarefas
-- [ ] `SettingsWindow` + `SettingsViewModel` (MVVM).
-- [ ] Ligações bidirecionais com `AppSettings`.
-- [ ] Estado real de inicialização via `IStartupService.GetEffectiveState()`.
-- [ ] Navegação por teclado e nomes acessíveis (`AutomationProperties.Name`).
-- [ ] Janela única (reabrir traz a existente).
+- [x] `SettingsWindow` + `SettingsViewModel` (MVVM).
+- [x] Ligações bidirecionais com `AppSettings`.
+- [x] Estado real de inicialização via `IStartupService.GetEffectiveState()` (pela mesma `StartWithWindowsOption` da bandeja, relida a cada ativação da janela).
+- [x] Navegação por teclado e nomes acessíveis (`AutomationProperties.Name`).
+- [x] Janela única (reabrir traz a existente).
 
 ## Fase de teste
 
@@ -68,6 +68,12 @@ Uma janela de Configurações completa e acessível, onde cada ajuste tem efeito
 ## Definição de pronto
 - [ ] G1–G9 aprovados.
 
+## Decisões da implementação (15/12/2026)
+- "Restaurar padrões" volta as preferências aos valores da seção 8.1 e mantém a **posição do ícone** e a **lista de apps ignorados** (escolha do usuário). Volta também o "Iniciar com o Windows" a ligado, sem mexer numa desativação feita pelo Windows.
+- Seções em abas (`TabControl`); tema Fluent do WPF com `ThemeMode="System"` só nesta janela.
+- Os controles do ícone (tamanho, opacidade, modo, click-through, ocultar da captura) já gravam no `settings.json`, mas o **efeito no ícone** é da ATV-20; a lista de apps ignorados só é mostrada (adicionar e remover é da ATV-21).
+- A segunda instância chama `AllowSetForegroundWindow(ASFW_ANY)` antes de pedir a janela, para a instância em execução poder trazê-la para a frente com foco.
+
 ## Testes manuais
 
 > Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
@@ -78,7 +84,7 @@ Uma janela de Configurações completa e acessível, onde cada ajuste tem efeito
 ### Sequência
 1. **G1 — Abrir pela bandeja** ⏳: menu da bandeja → **Configurações**. Esperado: a janela abre com os valores atuais.
 2. **G7 — Segunda instância** ⏳: com a janela aberta atrás de outras, abra o executável de novo. Esperado: a mesma janela vem para a frente (nenhuma segunda janela).
-3. **G2 — Ícone** ⏳: com o ícone visível (abra a Câmera), mude tamanho e opacidade. Esperado: o ícone muda na hora.
+3. **G2 — Ícone** ⏳ (depende da ATV-20, que aplica tamanho e opacidade ao ícone): com o ícone visível (abra a Câmera), mude tamanho e opacidade. Esperado: o ícone muda na hora.
 4. **G3 — Iniciar com o Windows** ⏳: desligue a opção e atualize o `regedit`. Esperado: valor removido e o menu da bandeja sincronizado. Religue.
 5. **G4 — Desativado pelo Windows** ⏳: desative o app em Gerenciador de Tarefas → **Aplicativos de inicialização** e abra a janela. Esperado: aviso + botão que abre `ms-settings:startupapps`. Reative ao final.
 6. **G5 — Valores mantidos** ⏳: feche e reabra o app. Esperado: as mudanças do passo 3 continuam.

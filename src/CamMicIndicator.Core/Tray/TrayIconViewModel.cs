@@ -45,10 +45,14 @@ public sealed class TrayIconViewModel : ObservableObject
         _texts = texts;
         _toolTipText = BuildToolTip();
         ExitCommand = new RelayCommand(() => ExitRequested?.Invoke(this, EventArgs.Empty));
+        SettingsCommand = new RelayCommand(() => SettingsRequested?.Invoke(this, EventArgs.Empty));
     }
 
     /// <summary>Raised by <see cref="ExitCommand"/> ("Sair" (Exit) in the menu): the app shuts down.</summary>
     public event EventHandler? ExitRequested;
+
+    /// <summary>Raised by <see cref="SettingsCommand"/> ("Configurações" (Settings) in the menu): the settings window opens.</summary>
+    public event EventHandler? SettingsRequested;
 
     /// <summary>Devices in use, as the last transition of the aggregator gave them.</summary>
     public UsageState State
@@ -88,6 +92,9 @@ public sealed class TrayIconViewModel : ObservableObject
 
     /// <summary>"Sair" (Exit): raises <see cref="ExitRequested"/>.</summary>
     public ICommand ExitCommand { get; }
+
+    /// <summary>"Configurações" (Settings): raises <see cref="SettingsRequested"/> (ATV-19).</summary>
+    public ICommand SettingsCommand { get; }
 
     /// <summary>Takes a transition of the aggregator: updates the icon and the tooltip.</summary>
     public void Apply(UsageStateChangedEventArgs change)

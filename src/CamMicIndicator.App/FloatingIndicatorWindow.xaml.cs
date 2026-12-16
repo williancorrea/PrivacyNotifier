@@ -355,8 +355,7 @@ public partial class FloatingIndicatorWindow : Window
             Command = viewModel.HideUntilNextUseCommand,
         };
 
-        // The settings window arrives with ATV-19.
-        var settings = new MenuItem { Header = Strings.IndicatorMenuSettings, IsEnabled = false };
+        var settings = new MenuItem { Header = Strings.IndicatorMenuSettings, Command = viewModel.SettingsCommand };
 
         var exit = new MenuItem { Header = Strings.IndicatorMenuExit, Command = viewModel.ExitCommand };
 

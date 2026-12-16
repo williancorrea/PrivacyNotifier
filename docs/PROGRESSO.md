@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 15/12/2026 (ATV-18: Etapas 1 e 2 concluídas; testes manuais de todas as atividades adiados para o fim do projeto).
+Última atualização: 15/12/2026 (ATV-19: Etapas 1 e 2 concluídas; testes manuais de todas as atividades adiados para o fim do projeto).
 
 ## Como retomar
 
@@ -16,7 +16,21 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-18 — Integração e validação do MVP** ([atividade](atividades/F1-18-validacao-mvp.md), [relatório](testes/relatorio-mvp.md)) — Etapas 1 e 2 concluídas (15/12/2026). Os testes manuais (blocos 1–7, inclusive os adiados N1, N4, N6, B3, S2–S4, W5) foram adiados para o fim do projeto, como os de todas as atividades. Concluída no commit `31c899b`. Próximo passo: ATV-19 (Fase 2, pela ordem numérica). O relatório, os critérios da seção 13 e a tag `v0.1.0-mvp` ficam para a rodada final de testes manuais.
+**ATV-19 — Janela de Configurações** ([atividade](atividades/F2-19-janela-configuracoes.md)) — Etapas 1 e 2 concluídas (15/12/2026). Próximo passo: commit (com a confirmação do usuário) e depois a ATV-20. Testes manuais G1–G9 ficam para a rodada final (G2 depende da ATV-20).
+
+- Etapa 2 (15/12/2026): 1052 testes (48 novos) aprovados em 1 execução do subagente e 4 do agente principal (3 sem cobertura e 1 com). Cobertura total de 99,8% das linhas e 100% dos branches (728/728); 100% em `SettingsViewModel`, `StartWithWindowsOption`, `TrayIconViewModel` e `IndicatorViewModel`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2. Numa execução com cobertura do subagente, 1 teste falhou (não identificado; provavelmente o teste instável da `SingleInstanceGuard`, ver pendências); não se repetiu nas execuções seguintes.
+- Testes criados: `Settings/SettingsViewModelTests` (argumentos, leitura de cada preferência, alterações e não alterações com o mesmo valor, *radio buttons*, faixas de tamanho e opacidade, arredondamento e `NaN`, ignorados, "Iniciar com o Windows" ligado/desligado/desativado pelo Windows, eventos de mudança, "Restaurar padrões" nos três estados da inicialização, `Dispose`), testes novos em `StartWithWindowsOptionTests`, `TrayIconViewModelTests` e `IndicatorViewModelTests` (comandos de Configurações) e o dublê `FakeSettingsTexts`.
+
+- Criado/alterado na Etapa 1:
+  - `src/CamMicIndicator.Core/Settings/`: `SettingsViewModel` (todas as preferências da seção 8.1 ligadas ao `ISettingsService`, sem botão "Salvar"; tamanho e opacidade presos às faixas; modo por dois *radio buttons*; "Iniciar com o Windows" pela mesma `StartWithWindowsOption` da bandeja, com o aviso de desativado pelo Windows; lista de ignorados só leitura; "Restaurar padrões" mantém posição e ignorados e religa a inicialização se estiver só desligada; segue o `SettingsChanged`; `Refresh`; `Dispose`) e `ISettingsTexts`.
+  - `StartWithWindowsOption`: `OpenWindowsStartupSettingsCommand` (botão "Abrir configurações" do aviso). `TrayIconViewModel` e `IndicatorViewModel`: `SettingsCommand` → `SettingsRequested`.
+  - App: `SettingsWindow.xaml(.cs)` (abas Geral / Ícone flutuante / Apps ignorados / Sobre, tema Fluent `ThemeMode="System"` só nesta janela, textos por `{x:Static res:Strings...}`, limites dos *sliders* de `AppSettings` no code-behind antes do `DataContext`, relê a inicialização ao ser ativada, `BringToFront`, `Esc` fecha); `SettingsTexts`; textos `Settings*` no `Strings.resx`; itens "Configurações" da bandeja e do menu do ícone habilitados; `App.xaml.cs` com janela única (`ShowSettings`), comando `ShowSettings` da segunda instância e versão sem o *hash* do commit; `Win32Interop.TryAllowAnyProcessToSetForeground` chamado pela segunda instância antes de enviar o comando.
+  - `CamMicIndicator.App.csproj`: classe `Strings` pública (`PublicClass`: o `x:Static` só resolve membros públicos em tempo de execução) e o alvo `AddStringsToTemporaryAssembly`, que gera o código do `.resx` antes do assembly temporário do WPF (`_wpftmp`) e o entrega a ele.
+- `dotnet build` da solução: 0 avisos, 0 erros. Teste rápido do agente: com o app aberto, uma segunda instância trouxe a janela para a frente com foco; as quatro abas conferidas na tela (tema escuro) sem alterar valores. Duas falhas achadas e corrigidas nesse teste (`Strings` interno no `x:Static`; constante `int` no `Minimum` do `Slider`).
+
+### ATV-18 (concluída no commit `31c899b`)
+
+Etapas 1 e 2 concluídas (15/12/2026). Os testes manuais (blocos 1–7, inclusive os adiados N1, N4, N6, B3, S2–S4, W5) foram adiados para o fim do projeto, como os de todas as atividades. Concluída no commit `31c899b`. Próximo passo: ATV-19 (Fase 2, pela ordem numérica). O relatório, os critérios da seção 13 e a tag `v0.1.0-mvp` ficam para a rodada final de testes manuais.
 
 - Criado/alterado na Etapa 1:
   - `src/CamMicIndicator.Core/Diagnostics/UnhandledExceptionPolicy.cs`: registra toda exceção não tratada; na thread da UI devolve "tratada" (app continua), salvo mais de 5 em 1 min (janela deslizante com `TimeProvider`), quando deixa o app fechar; `UnobservedTaskException` só registra; `AppDomain.UnhandledException` só registra (o processo termina de qualquer jeito).
@@ -180,7 +194,8 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 16 | ✅ Concluída — `StartupService`, `--autostart`, item "Iniciar com o Windows"; S1, S4b, S5, S6, S8 e B4 aprovados (S2–S4 com reinício adiados); 920 testes no total | `d21432d` |
 | 17 | ✅ Concluída — toasts com agrupamento, silêncio contra repetição e pausa; N2, N3, N5, N7, N8 aprovados (N1, N4, N6 na ATV-18); 982 testes no total | `73d8548` |
 | 18 | 🔧 Etapas 1 e 2 concluídas — composição final, tratadores globais de exceção, publicação self-contained; 1004 testes no total. Testes manuais, relatório e tag `v0.1.0-mvp` na rodada final | `31c899b` |
-| 19–21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
+| 19 | 🔧 Etapas 1 e 2 concluídas — janela de Configurações (abas, efeito imediato, restaurar padrões, janela única, tema do Windows); 1052 testes no total | — |
+| 20, 21, 23, 29, 30 | ⏳ Pendentes (Fase 2) | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–35 | ⏳ Pendentes (Fase 3, opcional) | — |
 
@@ -246,6 +261,9 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 15/12/2026 | Testes manuais de **todas** as atividades adiados para o fim do projeto: a seção **Testes manuais** fica no arquivo de cada atividade como roteiro (itens ⏳) e não bloqueia a Etapa 2 nem o commit (pedido do usuário) | `AGENTS.md`, [índice](atividades/README.md) |
 | 15/12/2026 | Exceções não tratadas: registradas; na thread da UI o app continua, salvo mais de 5 em 1 min; tarefas não observadas nunca fecham o app | `UnhandledExceptionPolicy` |
 | 15/12/2026 | Ícone flutuante sem tamanho mínimo de arraste: *subclass* nativo na frente do WPF troca o `ptMinTrackSize` por 1×1 (um *hook* do `HwndSource` chega tarde); sem isso a janela não fica menor que 136 px de largura | `Win32Interop.TryRemoveMinimumTrackSize` |
+| 15/12/2026 | "Restaurar padrões" volta as preferências da seção 8.1 e mantém a posição do ícone e a lista de apps ignorados (pedido do usuário); religa a inicialização só quando ela está desligada (nunca reverte a desativação do Windows) | `SettingsViewModel` |
+| 15/12/2026 | Janela de Configurações única, com tema Fluent do WPF seguindo o Windows (`ThemeMode="System"`) só nela; a segunda instância libera o primeiro plano (`AllowSetForegroundWindow`) antes de pedir a janela | `SettingsWindow`, `App.xaml.cs` |
+| 15/12/2026 | Textos no XAML por `{x:Static res:Strings...}`: a classe `Strings` é pública e o código do `.resx` é gerado antes do assembly temporário do WPF | `CamMicIndicator.App.csproj` |
 
 ## Pendências conhecidas
 

@@ -26,6 +26,8 @@ internal static partial class Win32Interop
 
     private static readonly nint HwndTopmost = -1; // HWND_TOPMOST
 
+    private const uint AllowSetForegroundAny = uint.MaxValue; // ASFW_ANY
+
     private const uint SwpNoSize = 0x0001; // SWP_NOSIZE
     private const uint SwpNoMove = 0x0002; // SWP_NOMOVE
     private const uint SwpNoZOrder = 0x0004; // SWP_NOZORDER
@@ -268,6 +270,21 @@ internal static partial class Win32Interop
 
     [LibraryImport(User32)]
     private static partial int GetSystemMetrics(int nIndex);
+
+    /// <summary>
+    /// Lets any process take the foreground (<c>ASFW_ANY</c>). Called by a second instance opened by the user, which is
+    /// the foreground process, so the running instance can bring its settings window to the front (ATV-19).
+    /// </summary>
+    public static bool TryAllowAnyProcessToSetForeground(out int error)
+    {
+        var allowed = AllowSetForegroundWindow(AllowSetForegroundAny);
+        error = allowed ? 0 : Marshal.GetLastPInvokeError();
+        return allowed;
+    }
+
+    [LibraryImport(User32, SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool AllowSetForegroundWindow(uint dwProcessId);
 
     [LibraryImport(User32, EntryPoint = "GetDoubleClickTime")]
     private static partial uint GetDoubleClickTimeNative();

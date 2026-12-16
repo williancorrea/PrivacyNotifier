@@ -1,0 +1,190 @@
+<!--
+  Settings window (ATV-19; analysis, sections 8.1 and 8.2.6): one window for every preference, in four sections. Every
+  control is bound to SettingsViewModel and applies the change at once (no save button). The Fluent theme follows the
+  light or dark mode of Windows (ThemeMode="System"), only in this window: the floating icon keeps its own look. Every
+  text comes from Strings.resx (RNF09); the limits of the sliders come from AppSettings (set in the code-behind).
+-->
+<Window x:Class="CamMicIndicator.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:CamMicIndicator.App.Resources"
+        ThemeMode="System"
+        Width="600"
+        Height="640"
+        MinWidth="480"
+        MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="True"
+        UseLayoutRounding="True"
+        Icon="pack://application:,,,/Assets/tray-idle.ico">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
+
+        <Style x:Key="GroupHeader" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,20,0,8" />
+        </Style>
+
+        <Style x:Key="HelpText" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Opacity" Value="0.8" />
+            <Setter Property="Margin" Value="0,2,0,8" />
+        </Style>
+
+        <Style x:Key="Paragraph" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+
+        <Style x:Key="SectionContent" TargetType="StackPanel">
+            <Setter Property="Margin" Value="16,12,16,16" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="{x:Static res:Strings.SettingsRestoreDefaults}" Command="{Binding RestoreDefaultsCommand}"
+                    Margin="0,0,8,0" MinWidth="120" />
+            <!-- IsCancel: Esc closes the window too. -->
+            <Button Content="{x:Static res:Strings.SettingsClose}" IsCancel="True" MinWidth="96" Click="OnCloseClick" />
+        </StackPanel>
+
+        <TabControl>
+            <!-- 1. Geral (General): startup and notifications. -->
+            <TabItem Header="{x:Static res:Strings.SettingsSectionGeneral}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel Style="{StaticResource SectionContent}">
+                        <CheckBox Content="{x:Static res:Strings.SettingsStartWithWindows}"
+                                  IsChecked="{Binding StartWithWindows, Mode=TwoWay}" />
+                        <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsStartWithWindowsHelp}" />
+
+                        <!-- Analysis, section 8.2.4: shown only when the user disabled the app in Windows. -->
+                        <Border Padding="12" CornerRadius="4" BorderThickness="1" Margin="0,4,0,0"
+                                Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                Visibility="{Binding IsStartupDisabledByWindows, Converter={StaticResource VisibleWhenTrue}}">
+                            <DockPanel LastChildFill="True">
+                                <Button DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center"
+                                        Content="{x:Static res:Strings.SettingsOpenWindowsStartupSettings}"
+                                        Command="{Binding OpenWindowsStartupSettingsCommand}" />
+                                <TextBlock TextWrapping="Wrap" VerticalAlignment="Center"
+                                           Text="{x:Static res:Strings.SettingsStartupDisabledByWindows}"
+                                           AutomationProperties.LiveSetting="Polite" />
+                            </DockPanel>
+                        </Border>
+
+                        <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsNotificationsHeader}" />
+                        <CheckBox Content="{x:Static res:Strings.SettingsNotifyOnStart}" Margin="0,0,0,8"
+                                  IsChecked="{Binding NotifyOnStart, Mode=TwoWay}" />
+                        <CheckBox Content="{x:Static res:Strings.SettingsNotifyOnStop}"
+                                  IsChecked="{Binding NotifyOnStop, Mode=TwoWay}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 2. Ícone flutuante (floating icon): the effect of each option arrives with ATV-20. -->
+            <TabItem Header="{x:Static res:Strings.SettingsSectionFloatingIcon}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel Style="{StaticResource SectionContent}">
+                        <CheckBox Content="{x:Static res:Strings.SettingsShowFloatingIcon}"
+                                  IsChecked="{Binding ShowFloatingIcon, Mode=TwoWay}" />
+
+                        <StackPanel IsEnabled="{Binding ShowFloatingIcon}">
+                            <TextBlock Style="{StaticResource GroupHeader}"
+                                       Text="{x:Static res:Strings.SettingsFloatingIconModeHeader}" />
+                            <RadioButton GroupName="FloatingIconMode" Margin="0,0,0,8"
+                                         Content="{x:Static res:Strings.SettingsModeOnlyWhenActive}"
+                                         IsChecked="{Binding IsShownOnlyWhenActive, Mode=TwoWay}" />
+                            <RadioButton GroupName="FloatingIconMode"
+                                         Content="{x:Static res:Strings.SettingsModeAlways}"
+                                         IsChecked="{Binding IsAlwaysShown, Mode=TwoWay}" />
+
+                            <Grid Margin="0,20,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock FontWeight="SemiBold"
+                                           Text="{x:Static res:Strings.SettingsIconSize}" />
+                                <TextBlock Grid.Column="1" Text="{Binding IconSizeText}" />
+                            </Grid>
+                            <Slider x:Name="IconSizeSlider" Margin="0,4,0,0"
+                                    SmallChange="1" LargeChange="4" TickFrequency="1" IsSnapToTickEnabled="True"
+                                    Value="{Binding IconSize, Mode=TwoWay}"
+                                    AutomationProperties.Name="{x:Static res:Strings.SettingsIconSize}"
+                                    AutomationProperties.ItemStatus="{Binding IconSizeText}" />
+
+                            <Grid Margin="0,16,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock FontWeight="SemiBold" Text="{x:Static res:Strings.SettingsIconOpacity}" />
+                                <TextBlock Grid.Column="1" Text="{Binding IconOpacityText}" />
+                            </Grid>
+                            <Slider x:Name="IconOpacitySlider" Margin="0,4,0,0"
+                                    SmallChange="0.05" LargeChange="0.1" TickFrequency="0.05" IsSnapToTickEnabled="True"
+                                    Value="{Binding IconOpacity, Mode=TwoWay}"
+                                    AutomationProperties.Name="{x:Static res:Strings.SettingsIconOpacity}"
+                                    AutomationProperties.ItemStatus="{Binding IconOpacityText}" />
+
+                            <CheckBox Content="{x:Static res:Strings.SettingsClickThrough}" Margin="0,20,0,0"
+                                      IsChecked="{Binding ClickThrough, Mode=TwoWay}" />
+                            <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsClickThroughHelp}" />
+
+                            <CheckBox Content="{x:Static res:Strings.SettingsHideFromScreenCapture}" Margin="0,8,0,0"
+                                      IsChecked="{Binding HideFromScreenCapture, Mode=TwoWay}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 3. Apps ignorados (ignored apps): adding and removing them arrives with ATV-21. -->
+            <TabItem Header="{x:Static res:Strings.SettingsSectionIgnoredApps}">
+                <DockPanel Margin="16,12,16,16">
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource HelpText}"
+                               Text="{x:Static res:Strings.SettingsIgnoredAppsHelp}" />
+                    <TextBlock DockPanel.Dock="Top" Text="{x:Static res:Strings.SettingsIgnoredAppsEmpty}" Margin="0,8,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasIgnoredApps}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <ListBox Margin="0,8,0,0" ItemsSource="{Binding IgnoredApps}" DisplayMemberPath="DisplayName"
+                             AutomationProperties.Name="{x:Static res:Strings.SettingsIgnoredAppsList}"
+                             Visibility="{Binding HasIgnoredApps, Converter={StaticResource VisibleWhenTrue}}" />
+                </DockPanel>
+            </TabItem>
+
+            <!-- 4. Sobre (About): version, privacy statement and known limitations (analysis, section 4.5). -->
+            <TabItem Header="{x:Static res:Strings.SettingsSectionAbout}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel Style="{StaticResource SectionContent}">
+                        <TextBlock x:Name="ProductNameText" FontSize="20" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding VersionText}" Margin="0,4,0,0" Opacity="0.8" />
+
+                        <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsAboutPrivacyHeader}" />
+                        <TextBlock Style="{StaticResource Paragraph}" Text="{x:Static res:Strings.SettingsAboutPrivacy}" />
+
+                        <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsAboutLimitationsHeader}" />
+                        <DockPanel Margin="0,0,0,8">
+                            <Ellipse DockPanel.Dock="Left" Width="5" Height="5" Margin="2,8,10,0" VerticalAlignment="Top"
+                                     Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}" />
+                            <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.SettingsAboutLimitationMutedMicrophone}" />
+                        </DockPanel>
+                        <DockPanel>
+                            <Ellipse DockPanel.Dock="Left" Width="5" Height="5" Margin="2,8,10,0" VerticalAlignment="Top"
+                                     Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}" />
+                            <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.SettingsAboutLimitationVirtualCameras}" />
+                        </DockPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

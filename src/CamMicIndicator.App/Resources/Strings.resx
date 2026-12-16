@@ -124,4 +124,140 @@
     <value>Configurações de privacidade</value>
     <comment>Button of the "in use" toast that opens the Windows privacy page of the device.</comment>
   </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Configurações — {0}</value>
+    <comment>Title of the settings window; {0} is the product name.</comment>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Geral</value>
+    <comment>Settings section with the startup and the notifications.</comment>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Ícone flutuante</value>
+    <comment>Settings section with the options of the floating icon.</comment>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Apps ignorados</value>
+    <comment>Settings section with the apps that raise no notification.</comment>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>Sobre</value>
+    <comment>Settings section with the version and the known limitations.</comment>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Iniciar junto com o Windows</value>
+    <comment>Check box that starts the app at logon.</comment>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Recomendado: o indicador só avisa se estiver rodando antes de um app abrir a câmera ou o microfone.</value>
+    <comment>Explanation under the start with Windows check box.</comment>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Desativado nas configurações de inicialização do Windows.</value>
+    <comment>Warning shown when the user disabled the app in Task Manager or in Windows Settings.</comment>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Abrir configurações</value>
+    <comment>Button of the warning that opens the Windows startup settings.</comment>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Notificações</value>
+    <comment>Group title of the toast options.</comment>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Notificar quando um app começar a usar a câmera ou o microfone</value>
+    <comment>Check box of the toast at the start of a usage.</comment>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Notificar quando um app parar de usar a câmera ou o microfone</value>
+    <comment>Check box of the toast at the end of a usage.</comment>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Mostrar o ícone flutuante</value>
+    <comment>Check box that shows the floating icon.</comment>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Quando mostrar</value>
+    <comment>Group title of the floating icon mode.</comment>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Só enquanto a câmera ou o microfone estiver em uso</value>
+    <comment>Radio button: icon visible only while in use.</comment>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Sempre (cinza quando nada estiver em uso)</value>
+    <comment>Radio button: icon always visible.</comment>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Tamanho</value>
+    <comment>Label of the floating icon size slider.</comment>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+    <comment>Value of the size slider; {0} is the size in pixels.</comment>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Opacidade</value>
+    <comment>Label of the floating icon opacity slider.</comment>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+    <comment>Value of the opacity slider; {0} is the opacity from 0 to 1, shown as a percentage.</comment>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>Deixar os cliques atravessarem o ícone</value>
+    <comment>Check box of the click-through mode.</comment>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Com esta opção, o painel e o menu ficam disponíveis pela bandeja.</value>
+    <comment>Explanation under the click-through check box.</comment>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Ocultar o ícone de gravações e compartilhamentos de tela</value>
+    <comment>Check box that hides the icon from screen captures.</comment>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Apps desta lista não geram notificações. O ícone flutuante e a bandeja continuam mostrando quando eles usam a câmera ou o microfone.</value>
+    <comment>Explanation of the ignored apps list.</comment>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Apps ignorados</value>
+    <comment>Accessible name of the ignored apps list.</comment>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Nenhum app ignorado.</value>
+    <comment>Text shown when the ignored apps list is empty.</comment>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Versão {0}</value>
+    <comment>Version line of the about section; {0} is the version.</comment>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Privacidade</value>
+    <comment>Group title of the privacy statement.</comment>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Nada sai da máquina: o app não usa a rede, não envia telemetria e nunca abre a câmera, o microfone ou a tela. Ele só observa quais apps estão usando esses dispositivos.</value>
+    <comment>Privacy statement of the about section.</comment>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Limitações conhecidas</value>
+    <comment>Group title of the known limitations.</comment>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Microfone silenciado dentro de um app (ex.: botão de mudo do Teams): o app continua aparecendo como usando o microfone, porque o Windows mantém a sessão de áudio ativa. O indicador do próprio Windows se comporta igual.</value>
+    <comment>Known limitation: microphone muted inside an app.</comment>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Câmeras virtuais (ex.: OBS): o uso de uma câmera virtual pode não aparecer como uso da câmera.</value>
+    <comment>Known limitation: virtual cameras.</comment>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Restaurar padrões</value>
+    <comment>Button that restores the default preferences.</comment>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Fechar</value>
+    <comment>Button that closes the settings window.</comment>
+  </data>
 </root>

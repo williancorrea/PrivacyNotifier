@@ -174,4 +174,36 @@ public sealed class StartWithWindowsOptionTests
         Assert.Contains(nameof(StartWithWindowsOption.IsChecked), changes);
         Assert.Contains(nameof(StartWithWindowsOption.IsDisabledByWindows), changes);
     }
+
+    [Fact]
+    public void Given_Subscriber_When_OpenWindowsStartupSettingsCommandExecuted_Then_RaisesRequestAndLogs()
+    {
+        var (option, startup, settings) = Create(StartupState.Enabled);
+        object? sender = null;
+        var count = 0;
+        option.OpenWindowsStartupSettingsRequested += (s, _) =>
+        {
+            sender = s;
+            count++;
+        };
+
+        option.OpenWindowsStartupSettingsCommand.Execute(null);
+
+        Assert.Equal(1, count);
+        Assert.Same(option, sender);
+        Assert.Equal(0, startup.EnableCalls);
+        Assert.Equal(0, startup.DisableCalls);
+        Assert.Equal(0, settings.UpdateCalls);
+        Assert.Contains("Opening the Windows startup settings.", _log.Messages);
+    }
+
+    [Fact]
+    public void Given_NoSubscriber_When_OpenWindowsStartupSettingsCommandExecuted_Then_DoesNotThrow()
+    {
+        var (option, _, _) = Create(StartupState.DisabledByWindows);
+
+        var exception = Record.Exception(() => option.OpenWindowsStartupSettingsCommand.Execute(null));
+
+        Assert.Null(exception);
+    }
 }

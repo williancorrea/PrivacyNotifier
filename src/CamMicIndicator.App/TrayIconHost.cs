@@ -112,8 +112,7 @@ internal sealed class TrayIconHost : IDisposable
             MenuItem.IsCheckedProperty,
             new Binding(nameof(StartWithWindowsOption.IsChecked)) { Source = startWithWindows, Mode = BindingMode.OneWay });
 
-        // The settings window arrives with ATV-19.
-        var settings = new MenuItem { Header = Strings.TrayMenuSettings, IsEnabled = false };
+        var settings = new MenuItem { Header = Strings.TrayMenuSettings, Command = viewModel.SettingsCommand };
 
         var exit = new MenuItem { Header = Strings.TrayMenuExit, Command = viewModel.ExitCommand };
 

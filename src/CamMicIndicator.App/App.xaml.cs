@@ -1,8 +1,10 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Threading;
+using CamMicIndicator.App.Interop;
 using CamMicIndicator.Core;
 using CamMicIndicator.Core.Aggregation;
 using CamMicIndicator.Core.Apps;
@@ -19,8 +21,8 @@ using CamMicIndicator.Core.Tray;
 namespace CamMicIndicator.App;
 
 /// <summary>
-/// Entry point: single instance, arguments, debug log, camera and microphone detection, the floating icon, the tray and
-/// the toasts.
+/// Entry point: single instance, arguments, debug log, camera and microphone detection, the floating icon, the tray,
+/// the toasts and the settings window.
 /// </summary>
 /// <remarks>
 /// Startup order (analysis, section 7.4; ATV-18): single instance → settings → startup reconcile → providers →
@@ -45,6 +47,7 @@ public partial class App : Application
     private TrayIconHost? _tray;
     private StartWithWindowsOption? _startWithWindows;
     private NotificationService? _notifications;
+    private SettingsWindow? _settingsWindow;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -73,6 +76,7 @@ public partial class App : Application
         ReconcileStartup();
         CreateDetection();
         _indicator.ExitRequested += OnExitRequested;
+        _indicator.SettingsRequested += OnSettingsRequested;
         _floatingIcon = new FloatingIndicatorWindow(_indicator, _settings!, _log, TimeProvider.System);
         CreateTray();
         CreateNotifications(arguments.IsAutostart);
@@ -89,10 +93,13 @@ public partial class App : Application
             _aggregator.Dispose();
         }
 
+        _settingsWindow?.Close();
         _indicator.ExitRequested -= OnExitRequested;
+        _indicator.SettingsRequested -= OnSettingsRequested;
         if (_trayViewModel is not null)
         {
             _trayViewModel.ExitRequested -= OnExitRequested;
+            _trayViewModel.SettingsRequested -= OnSettingsRequested;
             _trayViewModel.PropertyChanged -= OnTrayPropertyChanged;
         }
 
@@ -163,6 +170,12 @@ public partial class App : Application
         }
         else
         {
+            // This process is in the foreground (the user opened it): it lets the running instance take the foreground.
+            if (!Win32Interop.TryAllowAnyProcessToSetForeground(out var error))
+            {
+                _log.Write($"Could not allow the running instance to take the foreground (Win32 error {error}).");
+            }
+
             var sent = _guard!.TrySend(InstanceCommand.ShowSettings, SendTimeout);
             _log.Write($"Another instance is running; ShowSettings sent={sent}. Exiting.");
         }
@@ -259,12 +272,14 @@ public partial class App : Application
     /// <summary>
     /// The tray icon and its menu (ATV-15). "Pausar notificações" (pause notifications) stays only in memory and also
     /// draws the pause mark on the floating icon and stops the toasts (ATV-17). "Iniciar com o
-    /// Windows" (start with Windows) uses the StartupService (ATV-16).
+    /// Windows" (start with Windows) uses the StartupService (ATV-16) and "Configurações" (settings) opens the settings
+    /// window (ATV-19).
     /// </summary>
     private void CreateTray()
     {
         _trayViewModel = new TrayIconViewModel(new TrayTexts());
         _trayViewModel.ExitRequested += OnExitRequested;
+        _trayViewModel.SettingsRequested += OnSettingsRequested;
         _trayViewModel.PropertyChanged += OnTrayPropertyChanged;
         _tray = new TrayIconHost(_trayViewModel, _startWithWindows!, _log);
     }
@@ -319,9 +334,53 @@ public partial class App : Application
     private void OnInstanceCommand(InstanceCommand command) =>
         Dispatcher.BeginInvoke(() => HandleInstanceCommand(command));
 
+    // A second instance opened by the user brings the settings window to the front (analysis, section 8.2.3).
     private void HandleInstanceCommand(InstanceCommand command)
     {
-        // The settings window arrives with ATV-19; until then the request is only logged.
-        _log.Write($"Instance command '{command}' received; settings window not available yet.");
+        _log.Write($"Instance command '{command}' received.");
+        if (command == InstanceCommand.ShowSettings)
+        {
+            ShowSettings();
+        }
+    }
+
+    private void OnSettingsRequested(object? sender, EventArgs e)
+    {
+        _log.Write(sender == _indicator ? "Settings requested from the floating icon." : "Settings requested from the tray.");
+        ShowSettings();
+    }
+
+    /// <summary>
+    /// Opens the settings window (ATV-19), or brings the open one to the front: there is never more than one. Its view
+    /// model shares the settings and the startup option with the tray, so both always show the same values.
+    /// </summary>
+    private void ShowSettings()
+    {
+        if (_settingsWindow is null)
+        {
+            var viewModel = new SettingsViewModel(_settings!, _startWithWindows!, new SettingsTexts(), AppVersion(), _log);
+            var window = new SettingsWindow(viewModel);
+            window.Closed += (_, _) =>
+            {
+                viewModel.Dispose();
+                _settingsWindow = null;
+                _log.Write("Settings window closed.");
+            };
+            _settingsWindow = window;
+            _log.Write("Settings window opened.");
+        }
+
+        _settingsWindow.BringToFront();
+    }
+
+    // The informational version without the commit hash that the SDK appends after '+'.
+    private static string AppVersion()
+    {
+        var assembly = typeof(App).Assembly;
+        var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+            ?? assembly.GetName().Version?.ToString()
+            ?? string.Empty;
+        var metadata = version.IndexOf('+', StringComparison.Ordinal);
+        return metadata < 0 ? version : version[..metadata];
     }
 }

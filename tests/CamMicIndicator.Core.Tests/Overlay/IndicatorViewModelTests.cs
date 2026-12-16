@@ -482,4 +482,32 @@ public sealed class IndicatorViewModelTests
 
         Assert.Null(exception);
     }
+
+    [Fact]
+    public void Given_Subscriber_When_SettingsCommandExecuted_Then_RaisesSettingsRequested()
+    {
+        var viewModel = NewViewModel();
+        object? sender = null;
+        var count = 0;
+        viewModel.SettingsRequested += (s, _) =>
+        {
+            sender = s;
+            count++;
+        };
+
+        viewModel.SettingsCommand.Execute(null);
+
+        Assert.Equal(1, count);
+        Assert.Same(viewModel, sender);
+    }
+
+    [Fact]
+    public void Given_NoSubscriber_When_SettingsCommandExecuted_Then_DoesNotThrow()
+    {
+        var viewModel = NewViewModel();
+
+        var exception = Record.Exception(() => viewModel.SettingsCommand.Execute(null));
+
+        Assert.Null(exception);
+    }
 }

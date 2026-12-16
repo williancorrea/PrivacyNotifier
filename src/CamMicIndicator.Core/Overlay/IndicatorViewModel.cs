@@ -40,6 +40,7 @@ public sealed class IndicatorViewModel : ObservableObject
         _time = time;
         HideUntilNextUseCommand = new RelayCommand(HideUntilNextUse);
         ExitCommand = new RelayCommand(() => ExitRequested?.Invoke(this, EventArgs.Empty));
+        SettingsCommand = new RelayCommand(() => SettingsRequested?.Invoke(this, EventArgs.Empty));
     }
 
     /// <summary>
@@ -50,6 +51,12 @@ public sealed class IndicatorViewModel : ObservableObject
 
     /// <summary>Raised by <see cref="ExitCommand"/> ("Sair" (Exit) in the menu of the icon): the app shuts down.</summary>
     public event EventHandler? ExitRequested;
+
+    /// <summary>
+    /// Raised by <see cref="SettingsCommand"/> ("Configurações" (Settings) in the menu of the icon): the settings window
+    /// opens (ATV-19).
+    /// </summary>
+    public event EventHandler? SettingsRequested;
 
     /// <summary>Devices in use; <see cref="UsageState.Idle"/> hides the icon (<see cref="FloatingIconVisibility"/>).</summary>
     public UsageState State
@@ -172,6 +179,9 @@ public sealed class IndicatorViewModel : ObservableObject
 
     /// <summary>"Sair" (Exit): raises <see cref="ExitRequested"/>.</summary>
     public ICommand ExitCommand { get; }
+
+    /// <summary>"Configurações" (Settings): raises <see cref="SettingsRequested"/>.</summary>
+    public ICommand SettingsCommand { get; }
 
     /// <summary>
     /// Takes a transition of the aggregator. A pulse is requested whenever a usage started and the icon stays visible,
