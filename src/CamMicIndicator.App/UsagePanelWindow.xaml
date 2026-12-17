@@ -5,6 +5,8 @@
   Each app shows its icon (ATV-23): the generic icon at once, swapped for the icon of the app when it loads (AppIconImage,
   outside the UI thread). Each app has a context menu with "Não notificar para este app" (do not notify for
   this app; ATV-21); an ignored app stays in the list, marked "(ignorado)" (ignored).
+  Keyboard and screen reader (ATV-30): Tab cycles through the apps, each one named by its label, and Shift+F10 or the
+  menu key opens its context menu.
 -->
 <Window x:Class="CamMicIndicator.App.UsagePanelWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -48,7 +50,8 @@
     </Window.Resources>
     <Border MinWidth="220" MaxWidth="360" Margin="0" Padding="12,10" CornerRadius="8"
             Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
-            BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}" BorderThickness="1">
+            BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}" BorderThickness="1"
+            KeyboardNavigation.TabNavigation="Cycle">
         <StackPanel>
             <TextBlock x:Name="PanelTitle" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,6"
                        Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
@@ -63,6 +66,8 @@
                                     <DataTemplate>
                                         <!-- The context menu is outside the visual tree: the Tag carries the view model to it. -->
                                         <DockPanel Margin="10,2,0,0" LastChildFill="True" Background="Transparent"
+                                                   Focusable="True" AutomationProperties.Name="{Binding Label}"
+                                                   AutomationProperties.HelpText="{Binding SinceText}"
                                                    Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
                                             <DockPanel.ContextMenu>
                                                 <ContextMenu>

@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 16/12/2026 (ATV-29 concluída no commit `2e6b2cd`: distribuição só por MSIX; próxima: ATV-30).
+Última atualização: 17/12/2026 (ATV-30: Etapas 1 e 2 concluídas, aguardando o commit).
 
 ## Como retomar
 
@@ -16,7 +16,20 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-29 — Instalador (MSIX) e assinatura** ([atividade](atividades/F2-29-instalador-assinatura.md)) — Etapas 1 e 2 concluídas (16/12/2026). Concluída no commit `2e6b2cd`. Próximo passo: ATV-30 (validação da Fase 2, pela ordem numérica). Testes manuais Q1–Q10 ficam para a rodada final.
+**ATV-30 — Integração e validação da Fase 2** ([atividade](atividades/F2-30-validacao-fase2.md)) — Etapas 1 e 2 concluídas (17/12/2026). Próximo passo: commit. A atividade é quase toda de testes manuais; eles, o relatório, as medições e a tag `v0.2.0` ficam para a rodada final. Depois dela, pela ordem numérica: ATV-31 (Fase 3, opcional; confirmar com o usuário se a Fase 3 entra).
+
+- Criado/alterado na Etapa 1 (a parte que o agente consegue fazer):
+  - Revisão de textos: nenhum texto fixo nos `.xaml` nem em literais do App; as 79 chaves do `Strings.resx` são usadas; `SettingsPulseContinuouslyHelp` reescrito ("Com a opção desligada, o ícone pulsa…").
+  - Acessibilidade: `FloatingIndicatorWindow.xaml` com `AutomationProperties.HelpText` = tooltip (o nome já era o título); `UsagePanelWindow.xaml` com Tab em ciclo e cada app focável, com `AutomationProperties.Name` = rótulo e `HelpText` = "desde HH:mm" (o menu "Não notificar para este app" passa a abrir pelo teclado, com Shift+F10 ou a tecla de menu). As Configurações já estavam acessíveis.
+  - *Hooks*: o código não usa `SetWinEventHook`, `SetWindowsHookEx` nem `RegisterHotKey`; nada a liberar.
+  - Documentos: `docs/testes/relatorio-fase2.md` (modelo, com as revisões do agente já registradas); na atividade, as tarefas feitas marcadas e o teste manual 7 (teclado e Narrador).
+- Validação: `dotnet build CamMicIndicator.slnx` com 0 avisos e 0 erros. Não feitos pelo agente: medições de CPU/RAM com todos os recursos ligados (o app aberto regravaria a inicialização e as configurações reais do usuário), instalação do pacote, matriz T01–T23, 8 h e `resmon` (rodada final).
+- Etapa 2 (17/12/2026): 1356 testes (10 novos) aprovados em 1 execução do subagente (com filtro) e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (915/915); as 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Localization/AppUiTextsTests` (estáticos, leem os arquivos do App no repositório): nenhum texto literal nos atributos de texto dos `.xaml` (RNF09); toda `Strings.X` existe no `.resx` e toda chave é usada; valores não vazios, chaves únicas e formatos compostos válidos; acessibilidade da ATV-30 (tooltip no `HelpText` do ícone, Tab em ciclo e linha focável com nome e ajuda no painel, `AutomationProperties.Name` nos *sliders* e na lista suspensa das Configurações).
+
+### ATV-29 (concluída no commit `2e6b2cd`)
+
+Etapas 1 e 2 concluídas (16/12/2026). Testes manuais Q1–Q10 ficam para a rodada final.
 
 - Etapa 2 (16/12/2026): 1346 testes (65 novos) aprovados em 1 execução do subagente (com filtro) e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (915/915); 100% em `PackagedStartupService`, `ToastIconLocation` e `AppConstants`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
 - Testes criados: `Startup/PackagedStartupServiceTests` (construtor, os 5 estados em `IsRegistered`/`IsDisabledByWindows`/`GetEffectiveState`, valor fora do enum, `Enable`, os 3 caminhos do `Disable`, `Reconcile` nas 10 combinações), `Notifications/ToastIconLocationTests` (validação, pastas, URI `file:///` e `ms-appdata:///local/` com escape); casos novos em `AppConstantsTests` (`StartupTaskId`, `ToastIconsFolderName` e o manifesto: `TaskId` igual ao `StartupTaskId`, `Executable`, nenhuma capacidade de câmera, microfone ou rede e só `runFullTrust`); dublê `FakeStartupTask`.
@@ -257,7 +270,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 21 | 🔧 Etapas 1 e 2 concluídas — lista de apps ignorados (marca no agregador, sem toast, painel "(ignorado)", Configurações); 1200 testes no total | `b7ba48b` |
 | 23 | 🔧 Etapas 1 e 2 concluídas — ícone de cada app no painel (genérico na hora, troca ao carregar, nítido no DPI) e nos toasts (`AppLogoOverride`, PNGs apagados ao sair); 1281 testes no total | `52ec045` |
 | 29 | 🔧 Etapas 1 e 2 concluídas — pacote MSIX (só MSIX), `StartupTask` no pacote, ícones dos toasts em `ms-appdata`, reinício após atualização, script de empacotamento e *release*; 1346 testes no total | `2e6b2cd` |
-| 30 | ⏳ Pendente (Fase 2) | — |
+| 30 | 🔧 Etapas 1 e 2 concluídas — revisão de textos e acessibilidade (ícone e painel), modelo do relatório da Fase 2, testes estáticos de textos e acessibilidade; 1356 testes no total; matrizes, medições, relatório e tag `v0.2.0` na rodada final | — |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–36 | ⏳ Pendentes (Fase 3, opcional); a 36 (forçar o encerramento do app em uso) foi criada em 16/12/2026 | — |
 

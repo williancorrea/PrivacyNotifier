@@ -27,8 +27,9 @@ Validar em conjunto todos os recursos da Fase 2, repetir a regressão do MVP e c
 - [ ] Executar as matrizes em Windows 11 e Windows 10 22H2.
 - [ ] Medir CPU/RAM em repouso e com o ícone visível.
 - [ ] Verificar ausência de rede.
-- [ ] Verificar que nenhum *hook* fica ativo sem necessidade (Process Explorer / `SetWinEventHook` liberado).
-- [ ] Revisar e publicar o relatório.
+- [x] Verificar que nenhum *hook* fica ativo sem necessidade (Process Explorer / `SetWinEventHook` liberado). O código não usa nenhum *hook* (a ATV-28 foi cancelada).
+- [x] Revisar textos (`Strings.resx`) e acessibilidade básica (17/12/2026): um texto ajustado; ícone flutuante com a tooltip no `HelpText`; painel de apps navegável por Tab, com nome por app e menu por Shift+F10.
+- [ ] Revisar e publicar o relatório (modelo em [`docs/testes/relatorio-fase2.md`](../testes/relatorio-fase2.md), preenchido na rodada final).
 
 ## Fase de teste
 
@@ -69,3 +70,4 @@ Relatório `docs/testes/relatorio-fase2.md` aprovado e a versão `v0.2.0` pronta
 4. **Desempenho** ⏳: no Process Explorer, meça CPU e RAM em repouso e com o ícone visível, com todos os recursos ligados. Esperado: CPU < 0,5% e RAM < ~50 MB.
 5. **Longa duração (8 h)** ⏳ (deixe por último): use o PC normalmente com alguns usos de câmera e microfone. Esperado: sem crescimento de memória, *handles* ou objetos GDI.
 6. **Sem rede** ⏳: mantenha o `resmon` → **Rede** filtrado no app durante os passos acima. Esperado: nenhuma conexão.
+7. **Teclado e leitor de tela** ⏳: com o Narrador ligado, passe o mouse no ícone flutuante → ele lê os apps em uso; abra o painel, use Tab → cada app recebe foco (contorno) e é lido; Shift+F10 → abre "Não notificar para este app".

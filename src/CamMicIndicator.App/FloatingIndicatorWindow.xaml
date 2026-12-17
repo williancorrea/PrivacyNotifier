@@ -11,6 +11,8 @@
   size and the shapes are drawn again, sharp) and the window takes the opacity. In the "always visible" mode, nothing in
   use is a translucent gray circle with both symbols. Click-through, the capture exclusion and the continuous pulse are
   applied in the code-behind.
+  Accessibility (ATV-30): the window name is its title and the help text is the tooltip, so a screen reader announces
+  the apps in use.
 -->
 <Window x:Class="CamMicIndicator.App.FloatingIndicatorWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -28,7 +30,8 @@
         SizeToContent="WidthAndHeight"
         UseLayoutRounding="True"
         Opacity="{Binding IconOpacity}"
-        ToolTip="{Binding ToolTipText}">
+        ToolTip="{Binding ToolTipText}"
+        AutomationProperties.HelpText="{Binding ToolTipText}">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
         <SolidColorBrush x:Key="CameraBrush" Color="#FFE53935" />

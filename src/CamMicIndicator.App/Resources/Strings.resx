@@ -237,7 +237,7 @@
     <comment>Check box of the continuous pulse of the floating icon (ATV-20).</comment>
   </data>
   <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
-    <value>Desligada, o ícone pulsa por alguns segundos quando um uso começa. Sem pulso se os efeitos de animação do Windows estiverem desligados.</value>
+    <value>Com a opção desligada, o ícone pulsa por alguns segundos quando um uso começa. Sem pulso se os efeitos de animação do Windows estiverem desligados.</value>
     <comment>Explanation under the continuous pulse check box.</comment>
   </data>
   <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
