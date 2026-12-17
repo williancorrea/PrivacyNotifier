@@ -48,4 +48,9 @@ public static class AppConstants
 
     /// <summary>%APPDATA%\CamMicIndicator\settings.json, the only place where the settings are written (ATV-10).</summary>
     public static string SettingsFilePath => Path.Combine(RoamingDataFolder, SettingsFileName);
+
+    public const string HistoryFileName = "history.jsonl";
+
+    /// <summary>%APPDATA%\CamMicIndicator\history.jsonl: the optional local history, written only when turned on (ATV-31).</summary>
+    public static string HistoryFilePath => Path.Combine(RoamingDataFolder, HistoryFileName);
 }

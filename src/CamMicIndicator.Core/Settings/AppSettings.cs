@@ -3,7 +3,7 @@ namespace CamMicIndicator.Core.Settings;
 /// <summary>
 /// User preferences stored in <c>%APPDATA%\CamMicIndicator\settings.json</c> (analysis, section 8.1). Immutable: a change
 /// is a copy made with <c>with</c> and passed to <see cref="ISettingsService.Update"/>. The defaults are the values of
-/// section 8.1. Only preferences and the ignore list live here, never usage history or app data.
+/// section 8.1. Only preferences and the ignore list live here, never the usage history (its own file, ATV-31) or app data.
 /// </summary>
 public sealed record AppSettings
 {
@@ -65,6 +65,15 @@ public sealed record AppSettings
     /// (ATV-16), because the user can change it outside the app (analysis, section 8.2).
     /// </summary>
     public bool StartWithWindows { get; init; } = true;
+
+    /// <summary>
+    /// "Guardar histórico local" (keep a local history; ATV-31): off by default, so the app keeps nothing unless the user
+    /// turns it on (analysis, section 9).
+    /// </summary>
+    public bool HistoryEnabled { get; init; }
+
+    /// <summary>Days the history keeps a usage: one of <see cref="History.HistoryRetention.AllowedDays"/> (ATV-31).</summary>
+    public int HistoryRetentionDays { get; init; } = History.HistoryRetention.DefaultDays;
 
     /// <summary>RF12: apps that do not raise notifications (ATV-21).</summary>
     public IReadOnlyList<IgnoredApp> IgnoredApps { get; init; } = [];

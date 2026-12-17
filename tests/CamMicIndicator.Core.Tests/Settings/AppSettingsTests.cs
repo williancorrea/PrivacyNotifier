@@ -24,6 +24,13 @@ public class AppSettingsTests
     }
 
     [Fact]
+    public void Given_Defaults_When_ReadHistory_Then_IsOffWith30Days()
+    {
+        Assert.False(AppSettings.Default.HistoryEnabled);
+        Assert.Equal(30, AppSettings.Default.HistoryRetentionDays);
+    }
+
+    [Fact]
     public void Given_Constants_When_Read_Then_HaveExpectedRanges()
     {
         Assert.Equal(1, AppSettings.CurrentVersion);

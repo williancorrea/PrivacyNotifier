@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 17/12/2026 (ATV-30 concluída no commit `6bc1e5e`; próxima: ATV-31, Fase 3 opcional).
+Última atualização: 17/12/2026 (ATV-31: Etapas 1 e 2 concluídas, aguardando o commit).
 
 ## Como retomar
 
@@ -16,7 +16,22 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-30 — Integração e validação da Fase 2** ([atividade](atividades/F2-30-validacao-fase2.md)) — Etapas 1 e 2 concluídas (17/12/2026). Concluída no commit `6bc1e5e`. A atividade é quase toda de testes manuais; eles, o relatório, as medições e a tag `v0.2.0` ficam para a rodada final. Depois dela, pela ordem numérica: ATV-31 (Fase 3, opcional; confirmar com o usuário se a Fase 3 entra).
+**ATV-31 — Histórico local opcional** ([atividade](atividades/F3-31-historico-local.md)) — Etapas 1 e 2 concluídas (17/12/2026). Próximo passo: commit; depois, pela ordem numérica, ATV-33 (a 32 foi cancelada). Testes manuais 1–5 ficam para a rodada final.
+
+- Criado/alterado na Etapa 1:
+  - Core, `History/`: `UsageRecord` (`kind`, `appId`, `displayName`, `startUtc`, `endUtc`); `HistoryRetention` (7/30/90 dias, padrão 30); `IUsageHistoryStore` + `JsonLinesUsageHistoryStore` (`%APPDATA%\CamMicIndicator\history.jsonl`, uma linha por uso, UTF-8 sem BOM; *append* só das linhas novas; retenção reescreve por `.tmp` + `File.Move`; sem nada guardado o arquivo é apagado; linhas ilegíveis puladas e contadas no log; falhas de E/S registradas, nunca lançadas; evento `Changed`); `UsageHistoryRecorder` (com a opção ligada, cada uso que termina vira um registro com o fim na hora da transição; os usos em andamento são gravados ao sair, com o fim na hora de saída; apps ignorados também entram; retenção no início sempre que houver arquivo, ao ligar, ao trocar a retenção e no máximo 1×/hora enquanto usos terminam); `HistoryViewModel` (linhas do mais novo ao mais antigo, filtros por dia local — "Hoje" —, dispositivo e app, esconde o que passou da retenção, "Apagar histórico" com confirmação); `HistorySettingsViewModel` (opção, retenção, "Abrir histórico", "Apagar histórico"; desligar com histórico guardado pergunta se apaga); `IHistoryTexts`, `IHistoryDeleteConfirmation`, `HistoryRow` e as opções dos filtros.
+  - Core: `AppSettings.HistoryEnabled` (`historyEnabled`, padrão `false`) e `HistoryRetentionDays` (`historyRetentionDays`, padrão 30; fora de 7/30/90 volta a 30 no `AppSettingsNormalizer`); "Restaurar padrões" mantém as duas (desligar perguntaria sobre apagar); `AppConstants.HistoryFileName`/`HistoryFilePath`; `TrayIconViewModel.IsHistoryEnabled`, `HistoryCommand` → `HistoryRequested`.
+  - App: aba "Histórico" nas Configurações; `HistoryWindow` (janela única, tema do Windows, filtros, lista em `GridView`, aviso com a opção desligada, relê ao ativar e a cada `Changed` do arquivo); item "Histórico" na bandeja (só com a opção ligada); `HistoryTexts`, `HistoryDeleteConfirmation` (padrão "Não"); `App.xaml.cs` cria o arquivo e o gravador depois do `Reconcile`, repassa as transições e grava os usos em andamento ao sair (depois de parar o agregador); 33 textos novos no `Strings.resx` e o parágrafo de privacidade do "Sobre" atualizado.
+  - Documentos: análise 1.3, 8.1 e 9; na atividade, a definição de pronto do "Sobre"/seção 9 marcada e os testes manuais 4 (pergunta ao desligar) e 5 (janela).
+- Validação: `dotnet build CamMicIndicator.slnx` com 0 avisos e 0 erros; as 112 chaves do `Strings.resx` são usadas e toda `Strings.X` existe. App não aberto pelo agente.
+- Etapa 2 (17/12/2026): 1467 testes (111 novos) aprovados em 1 execução do subagente e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (1031/1031); 100% em todas as classes de `History/`, `AppSettings`, `AppSettingsNormalizer`, `SettingsViewModel`, `TrayIconViewModel` e `AppConstants`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03).
+- Testes criados: `History/JsonLinesUsageHistoryStoreTests` (arquivos reais em pasta temporária, falhas de E/S por arquivo preso e pasta no lugar do `.tmp`), `UsageHistoryRecorderTests` (retenção com datas simuladas e o limite de 1×/hora), `HistoryViewModelTests` (fuso UTC−3 fixo), `HistorySettingsViewModelTests`, `HistoryRowTests`; casos novos em `AppConstantsTests`, `AppSettingsTests`, `AppSettingsNormalizerTests`, `SettingsServiceTests`, `SettingsViewModelTests` e `TrayIconViewModelTests`; dublês `FakeHistoryTexts`, `FakeHistoryDeleteConfirmation`, `InMemoryUsageHistoryStore` e `ZonedTimeProvider`.
+- Bugs achados pelos testes e corrigidos na Etapa 2: `HistoryViewModel` anunciava `"SetFilter"` em vez de `SelectedDay`/`SelectedDevice`/`SelectedApp` (o `CallerMemberName` agora vem do *setter*); `JsonLinesUsageHistoryStore.DeleteAll` devolvia `false` quando a pasta não existia (agora é sucesso). Um teste novo para cada um.
+- Decisões tomadas sem perguntar (rever se quiser): JSON Lines em vez de SQLite; um registro por uso, gravado no fim (um uso em andamento numa queda do app se perde); filtro de dia com "Todos os dias" como padrão; o arquivo fica no `%APPDATA%` (no MSIX, redirecionado para a pasta do pacote e apagado na desinstalação).
+
+### ATV-30 (concluída no commit `6bc1e5e`)
+
+Etapas 1 e 2 concluídas (17/12/2026). Concluída no commit `6bc1e5e`. A atividade é quase toda de testes manuais; eles, o relatório, as medições e a tag `v0.2.0` ficam para a rodada final. O usuário decidiu seguir com a Fase 3 (17/12/2026).
 
 - Criado/alterado na Etapa 1 (a parte que o agente consegue fazer):
   - Revisão de textos: nenhum texto fixo nos `.xaml` nem em literais do App; as 79 chaves do `Strings.resx` são usadas; `SettingsPulseContinuouslyHelp` reescrito ("Com a opção desligada, o ícone pulsa…").
@@ -272,7 +287,8 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 29 | 🔧 Etapas 1 e 2 concluídas — pacote MSIX (só MSIX), `StartupTask` no pacote, ícones dos toasts em `ms-appdata`, reinício após atualização, script de empacotamento e *release*; 1346 testes no total | `2e6b2cd` |
 | 30 | 🔧 Etapas 1 e 2 concluídas — revisão de textos e acessibilidade (ícone e painel), modelo do relatório da Fase 2, testes estáticos de textos e acessibilidade; 1356 testes no total; matrizes, medições, relatório e tag `v0.2.0` na rodada final | `6bc1e5e` |
 | 22, 24–28, 32 | ❌ Canceladas | — |
-| 31, 33–36 | ⏳ Pendentes (Fase 3, opcional); a 36 (forçar o encerramento do app em uso) foi criada em 16/12/2026 | — |
+| 31 | 🔧 Etapas 1 e 2 concluídas — histórico local opcional (desligado por padrão, `history.jsonl`, retenção 7/30/90, janela com filtros, apagar); 1467 testes no total | — |
+| 33–36 | ⏳ Pendentes (Fase 3, opcional); a 36 (forçar o encerramento do app em uso) foi criada em 16/12/2026 | — |
 
 Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 16 (serviços); 11 → 13 (UI). Ver o [índice](atividades/README.md#trilhas-que-podem-andar-em-paralelo-fase-1).
 

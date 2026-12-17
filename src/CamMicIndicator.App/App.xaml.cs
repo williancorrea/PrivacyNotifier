@@ -12,6 +12,7 @@ using CamMicIndicator.Core.Apps;
 using CamMicIndicator.Core.Detection.Camera;
 using CamMicIndicator.Core.Detection.Microphone;
 using CamMicIndicator.Core.Diagnostics;
+using CamMicIndicator.Core.History;
 using CamMicIndicator.Core.IgnoredApps;
 using CamMicIndicator.Core.Notifications;
 using CamMicIndicator.Core.Overlay;
@@ -24,7 +25,7 @@ namespace CamMicIndicator.App;
 
 /// <summary>
 /// Entry point: single instance, arguments, debug log, camera and microphone detection, the floating icon, the tray,
-/// the toasts, the settings window and the ignore list.
+/// the toasts, the settings window, the ignore list and the optional local history.
 /// </summary>
 /// <remarks>
 /// Startup order (analysis, section 7.4; ATV-18): single instance → settings → startup reconcile → providers →
@@ -54,6 +55,9 @@ public partial class App : Application
     private AppIconResolver<BitmapSource>? _appIcons;
     private ToastIconFiles? _toastIcons;
     private IgnoredAppsEditor? _ignoredAppsEditor;
+    private JsonLinesUsageHistoryStore? _historyStore;
+    private UsageHistoryRecorder? _historyRecorder;
+    private HistoryWindow? _historyWindow;
 
     // Apps seen using a device in this session, offered by the ignore list of the settings window (ATV-21); memory only.
     private readonly SessionApps _sessionApps = new();
@@ -85,6 +89,7 @@ public partial class App : Application
         RegisterRestartAfterUpdate();
         LoadSettings();
         ReconcileStartup();
+        CreateHistory();
         CreateDetection();
         _ignoredAppsEditor = new IgnoredAppsEditor(_settings!, new IgnoreAppConfirmation(), _log);
         _indicator.ExitRequested += OnExitRequested;
@@ -115,12 +120,16 @@ public partial class App : Application
             _aggregator.Dispose();
         }
 
+        // After the aggregator: the usages still in progress get the closing time as their end (ATV-31).
+        _historyRecorder?.Dispose();
+
         if (_settings is not null)
         {
             _settings.SettingsChanged -= OnSettingsChanged;
         }
 
         _settingsWindow?.Close();
+        _historyWindow?.Close();
         _indicator.ExitRequested -= OnExitRequested;
         _indicator.SettingsRequested -= OnSettingsRequested;
         _indicator.IgnoreAppRequested -= OnIgnoreAppRequested;
@@ -128,6 +137,7 @@ public partial class App : Application
         {
             _trayViewModel.ExitRequested -= OnExitRequested;
             _trayViewModel.SettingsRequested -= OnSettingsRequested;
+            _trayViewModel.HistoryRequested -= OnHistoryRequested;
             _trayViewModel.DisableClickThroughRequested -= OnDisableClickThroughRequested;
             _trayViewModel.PropertyChanged -= OnTrayPropertyChanged;
         }
@@ -300,6 +310,16 @@ public partial class App : Application
     }
 
     /// <summary>
+    /// The optional local history (ATV-31): off by default, it writes nothing until the user turns it on. The recorder
+    /// applies the retention at once, so records older than the chosen period are removed at every start.
+    /// </summary>
+    private void CreateHistory()
+    {
+        _historyStore = new JsonLinesUsageHistoryStore(AppConstants.HistoryFilePath, _log);
+        _historyRecorder = new UsageHistoryRecorder(_settings!, _historyStore, _log, TimeProvider.System);
+    }
+
+    /// <summary>
     /// Creates the camera and microphone providers and the aggregator, without starting them: the floating icon, the tray
     /// and the toasts follow its transitions, and <c>Start</c> runs only after they exist.
     /// </summary>
@@ -352,6 +372,7 @@ public partial class App : Application
         _trayViewModel = new TrayIconViewModel(new TrayTexts());
         _trayViewModel.ExitRequested += OnExitRequested;
         _trayViewModel.SettingsRequested += OnSettingsRequested;
+        _trayViewModel.HistoryRequested += OnHistoryRequested;
         _trayViewModel.DisableClickThroughRequested += OnDisableClickThroughRequested;
         _trayViewModel.PropertyChanged += OnTrayPropertyChanged;
         _tray = new TrayIconHost(_trayViewModel, _startWithWindows!, _log);
@@ -444,6 +465,7 @@ public partial class App : Application
     private void OnUsageStateChanged(object? sender, UsageStateChangedEventArgs e)
     {
         _notifications?.OnStateChanged(e);
+        _historyRecorder?.OnStateChanged(e);
         _sessionApps.Record(e.Started);
         Dispatcher.BeginInvoke(() =>
         {
@@ -497,11 +519,20 @@ public partial class App : Application
                 new ExecutablePicker(),
                 _appInfo!,
                 _log);
-            var window = new SettingsWindow(viewModel, ignoredApps);
+            var history = new HistorySettingsViewModel(
+                _settings!,
+                _historyStore!,
+                new HistoryTexts(),
+                new HistoryDeleteConfirmation(),
+                _log);
+            history.OpenHistoryRequested += OnOpenHistoryRequested;
+            var window = new SettingsWindow(viewModel, ignoredApps, history);
             window.Closed += (_, _) =>
             {
                 viewModel.Dispose();
                 ignoredApps.Dispose();
+                history.OpenHistoryRequested -= OnOpenHistoryRequested;
+                history.Dispose();
                 _settingsWindow = null;
                 _log.Write("Settings window closed.");
             };
@@ -510,6 +541,44 @@ public partial class App : Application
         }
 
         _settingsWindow.BringToFront();
+    }
+
+    private void OnHistoryRequested(object? sender, EventArgs e)
+    {
+        _log.Write("History requested from the tray.");
+        ShowHistory();
+    }
+
+    private void OnOpenHistoryRequested(object? sender, EventArgs e)
+    {
+        _log.Write("History requested from the settings window.");
+        ShowHistory();
+    }
+
+    /// <summary>Opens the history window (ATV-31), or brings the open one to the front: there is never more than one.</summary>
+    private void ShowHistory()
+    {
+        if (_historyWindow is null)
+        {
+            var viewModel = new HistoryViewModel(
+                _historyStore!,
+                _settings!,
+                new HistoryTexts(),
+                new HistoryDeleteConfirmation(),
+                TimeProvider.System,
+                _log);
+            var window = new HistoryWindow(viewModel, _historyStore!);
+            window.Closed += (_, _) =>
+            {
+                viewModel.Dispose();
+                _historyWindow = null;
+                _log.Write("History window closed.");
+            };
+            _historyWindow = window;
+            _log.Write("History window opened.");
+        }
+
+        _historyWindow.BringToFront();
     }
 
     // The informational version without the commit hash that the SDK appends after '+'.

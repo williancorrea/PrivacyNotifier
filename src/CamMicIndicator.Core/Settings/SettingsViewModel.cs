@@ -180,7 +180,8 @@ public sealed class SettingsViewModel : ObservableObject, IDisposable
 
     /// <summary>
     /// "Restaurar padrões" (restore defaults): the preferences go back to the values of section 8.1. The position of the
-    /// icon and the ignore list stay (user's choice, 15/12/2026), and a disable made in Windows is left as it is.
+    /// icon and the ignore list stay (user's choice, 15/12/2026), and a disable made in Windows is left as it is. The local
+    /// history and its retention stay too (ATV-31): turning it off would ask about deleting it.
     /// </summary>
     public ICommand RestoreDefaultsCommand { get; }
 
@@ -219,7 +220,13 @@ public sealed class SettingsViewModel : ObservableObject, IDisposable
 
     private void RestoreDefaults()
     {
-        _settings.Update(s => AppSettings.Default with { Position = s.Position, IgnoredApps = s.IgnoredApps });
+        _settings.Update(s => AppSettings.Default with
+        {
+            Position = s.Position,
+            IgnoredApps = s.IgnoredApps,
+            HistoryEnabled = s.HistoryEnabled,
+            HistoryRetentionDays = s.HistoryRetentionDays,
+        });
 
         // The Run value follows the default preference (on); only the user may enable it again in Windows.
         _startWithWindows.Refresh();

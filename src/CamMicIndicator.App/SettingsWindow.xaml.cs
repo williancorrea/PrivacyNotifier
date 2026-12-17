@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Windows;
 using CamMicIndicator.App.Resources;
 using CamMicIndicator.Core;
+using CamMicIndicator.Core.History;
 using CamMicIndicator.Core.IgnoredApps;
 using CamMicIndicator.Core.Settings;
 
@@ -10,23 +11,27 @@ namespace CamMicIndicator.App;
 
 /// <summary>
 /// Settings window (ATV-19): only binds to <see cref="SettingsViewModel"/>, and its "Apps ignorados" (ignored apps) tab
-/// to <see cref="IgnoredAppsViewModel"/> (ATV-21). The app keeps a single instance of it and
+/// to <see cref="IgnoredAppsViewModel"/> (ATV-21), and its "Histórico" (history) tab to <see cref="HistorySettingsViewModel"/>
+/// (ATV-31). The app keeps a single instance of it and
 /// brings it to the front when it is asked again (tray, floating icon or a second instance of the app).
 /// </summary>
 /// <remarks>Every member must be called on the UI thread.</remarks>
-[ExcludeFromCodeCoverage(Justification = "WPF window; the settings logic is in SettingsViewModel, StartWithWindowsOption and IgnoredAppsViewModel.")]
+[ExcludeFromCodeCoverage(Justification = "WPF window; the settings logic is in SettingsViewModel, StartWithWindowsOption, IgnoredAppsViewModel and HistorySettingsViewModel.")]
 public partial class SettingsWindow : Window
 {
     private readonly SettingsViewModel _viewModel;
     private readonly IgnoredAppsViewModel _ignoredApps;
+    private readonly HistorySettingsViewModel _history;
 
-    public SettingsWindow(SettingsViewModel viewModel, IgnoredAppsViewModel ignoredApps)
+    public SettingsWindow(SettingsViewModel viewModel, IgnoredAppsViewModel ignoredApps, HistorySettingsViewModel history)
     {
         ArgumentNullException.ThrowIfNull(viewModel);
         ArgumentNullException.ThrowIfNull(ignoredApps);
+        ArgumentNullException.ThrowIfNull(history);
 
         _viewModel = viewModel;
         _ignoredApps = ignoredApps;
+        _history = history;
         InitializeComponent();
         Title = string.Format(CultureInfo.CurrentCulture, Strings.SettingsWindowTitle, AppConstants.ProductName);
         ProductNameText.Text = AppConstants.ProductName;
@@ -37,6 +42,7 @@ public partial class SettingsWindow : Window
         IconOpacitySlider.Maximum = AppSettings.MaxIconOpacity;
         DataContext = viewModel;
         IgnoredAppsTab.DataContext = ignoredApps;
+        HistoryTab.DataContext = history;
         // The user may change the startup in Task Manager while the window is open: it reads the registry again on return.
         Activated += OnActivated;
         Closed += OnClosed;
@@ -62,11 +68,12 @@ public partial class SettingsWindow : Window
         Focus();
     }
 
-    // The apps seen in this session may have grown while the window was in the background.
+    // The apps seen in this session and the stored history may have changed while the window was in the background.
     private void OnActivated(object? sender, EventArgs e)
     {
         _viewModel.Refresh();
         _ignoredApps.Refresh();
+        _history.Refresh();
     }
 
     private void OnCloseClick(object sender, RoutedEventArgs e) => Close();

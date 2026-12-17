@@ -1,10 +1,11 @@
 using System.Globalization;
+using CamMicIndicator.Core.History;
 
 namespace CamMicIndicator.Core.Settings;
 
 /// <summary>
 /// Brings settings read from the file or changed by the UI back to valid values: sizes and opacity clamped to their
-/// ranges, unknown icon mode replaced by the default and the ignore list without empty or repeated apps. Each
+/// ranges, unknown icon mode and history retention replaced by the default and the ignore list without empty or repeated apps. Each
 /// correction is reported as a line for the debug log.
 /// </summary>
 internal static class AppSettingsNormalizer
@@ -22,7 +23,20 @@ internal static class AppSettingsNormalizer
             IconOpacity = NormalizeOpacity(settings.IconOpacity, corrections),
             Position = NormalizePosition(settings.Position),
             IgnoredApps = NormalizeIgnoredApps(settings.IgnoredApps, corrections),
+            HistoryRetentionDays = NormalizeRetention(settings.HistoryRetentionDays, corrections),
         };
+    }
+
+    /// <summary>A retention that is not one of the choices of the window goes back to the default.</summary>
+    private static int NormalizeRetention(int days, ICollection<string> corrections)
+    {
+        if (HistoryRetention.IsAllowed(days))
+        {
+            return days;
+        }
+
+        corrections.Add(Format($"historyRetentionDays {days} -> {HistoryRetention.DefaultDays}"));
+        return HistoryRetention.DefaultDays;
     }
 
     private static FloatingIconMode NormalizeMode(FloatingIconMode mode, ICollection<string> corrections)

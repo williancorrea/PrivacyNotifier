@@ -39,6 +39,7 @@ public sealed class TrayIconViewModel : ObservableObject
     private bool _isPaused;
     private string _toolTipText;
     private bool _isClickThrough;
+    private bool _isHistoryEnabled;
 
     public TrayIconViewModel(ITrayTexts texts)
     {
@@ -48,6 +49,7 @@ public sealed class TrayIconViewModel : ObservableObject
         _toolTipText = BuildToolTip();
         ExitCommand = new RelayCommand(() => ExitRequested?.Invoke(this, EventArgs.Empty));
         SettingsCommand = new RelayCommand(() => SettingsRequested?.Invoke(this, EventArgs.Empty));
+        HistoryCommand = new RelayCommand(() => HistoryRequested?.Invoke(this, EventArgs.Empty));
         DisableClickThroughCommand = new RelayCommand(
             () => DisableClickThroughRequested?.Invoke(this, EventArgs.Empty),
             () => _isClickThrough);
@@ -58,6 +60,9 @@ public sealed class TrayIconViewModel : ObservableObject
 
     /// <summary>Raised by <see cref="SettingsCommand"/> ("Configurações" (Settings) in the menu): the settings window opens.</summary>
     public event EventHandler? SettingsRequested;
+
+    /// <summary>Raised by <see cref="HistoryCommand"/> ("Histórico" (history) in the menu): the history window opens (ATV-31).</summary>
+    public event EventHandler? HistoryRequested;
 
     /// <summary>
     /// Raised by <see cref="DisableClickThroughCommand"/> ("Desligar click-through" (turn click-through off) in the menu):
@@ -117,6 +122,16 @@ public sealed class TrayIconViewModel : ObservableObject
         }
     }
 
+    /// <summary>The local history is on: the menu shows "Histórico" (history; ATV-31).</summary>
+    public bool IsHistoryEnabled
+    {
+        get => _isHistoryEnabled;
+        private set => SetProperty(ref _isHistoryEnabled, value);
+    }
+
+    /// <summary>"Histórico" (history): raises <see cref="HistoryRequested"/>.</summary>
+    public ICommand HistoryCommand { get; }
+
     /// <summary>"Desligar click-through" (turn click-through off): raises <see cref="DisableClickThroughRequested"/>.</summary>
     public IRelayCommand DisableClickThroughCommand { get; }
 
@@ -142,6 +157,7 @@ public sealed class TrayIconViewModel : ObservableObject
         ArgumentNullException.ThrowIfNull(settings);
 
         IsClickThrough = settings.ClickThrough;
+        IsHistoryEnabled = settings.HistoryEnabled;
     }
 
     private string BuildToolTip() => TrayToolTip.Build(_active, _isPaused, _texts);

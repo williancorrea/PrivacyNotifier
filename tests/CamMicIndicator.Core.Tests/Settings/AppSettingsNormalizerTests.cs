@@ -52,6 +52,31 @@ public class AppSettingsNormalizerTests
         Assert.Equal(AppSettings.CurrentVersion, result.Version);
     }
 
+    [Theory]
+    [InlineData(7)]
+    [InlineData(30)]
+    [InlineData(90)]
+    public void Given_AllowedRetention_When_Normalize_Then_UnchangedWithoutCorrection(int days)
+    {
+        var (result, corrections) = Run(AppSettings.Default with { HistoryRetentionDays = days });
+
+        Assert.Equal(days, result.HistoryRetentionDays);
+        Assert.Empty(corrections);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-7)]
+    [InlineData(45)]
+    [InlineData(365)]
+    public void Given_RetentionNotAllowed_When_Normalize_Then_DefaultAndCorrection(int days)
+    {
+        var (result, corrections) = Run(AppSettings.Default with { HistoryRetentionDays = days });
+
+        Assert.Equal(30, result.HistoryRetentionDays);
+        Assert.Contains(corrections, c => c.StartsWith("historyRetentionDays", StringComparison.Ordinal));
+    }
+
     [Fact]
     public void Given_UndefinedMode_When_Normalize_Then_DefaultAndCorrection()
     {

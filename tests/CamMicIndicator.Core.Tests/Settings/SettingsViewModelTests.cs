@@ -386,6 +386,23 @@ public sealed class SettingsViewModelTests
     }
 
     [Fact]
+    public void Given_HistoryOnWith90Days_When_RestoreDefaults_Then_KeepsHistorySettings()
+    {
+        var (viewModel, settings, _, _) = Create(new AppSettings
+        {
+            HistoryEnabled = true,
+            HistoryRetentionDays = 90,
+            IconSize = 60,
+        }, StartupState.Enabled);
+
+        viewModel.RestoreDefaultsCommand.Execute(null);
+
+        Assert.True(settings.Current.HistoryEnabled);
+        Assert.Equal(90, settings.Current.HistoryRetentionDays);
+        Assert.Equal(AppSettings.DefaultIconSize, settings.Current.IconSize);
+    }
+
+    [Fact]
     public void Given_StartupDisabled_When_RestoreDefaults_Then_EnablesIt()
     {
         var (viewModel, settings, startup, _) = Create(new AppSettings { StartWithWindows = false }, StartupState.Disabled);

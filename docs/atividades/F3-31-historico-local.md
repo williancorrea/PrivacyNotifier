@@ -44,7 +44,7 @@ Usuários que querem auditoria têm um histórico simples e local; os demais con
 
 ## Definição de pronto
 - [ ] Cenários acima verificados, incluindo retenção com datas simuladas.
-- [ ] Seção 9 da análise e o "Sobre" atualizados para refletir a opção.
+- [x] Seção 9 da análise e o "Sobre" atualizados para refletir a opção (17/12/2026; também a 1.3 e o exemplo da 8.1).
 
 ## Testes manuais
 
@@ -57,4 +57,5 @@ Usuários que querem auditoria têm um histórico simples e local; os demais con
 1. **Desligado por padrão** ⏳: numa instalação nova, use a câmera. Esperado: nenhum arquivo de histórico criado.
 2. **Registro dos usos** ⏳: ligue o histórico, abra e feche o app Câmera e grave no Gravador de Som. Esperado: os dois usos no histórico, com início e fim.
 3. **Apagar** ⏳: use **Apagar histórico**. Esperado: a lista fica vazia e o arquivo é apagado.
-4. **Desligar** ⏳: desligue a opção e use a câmera de novo. Esperado: nada é gravado.
+4. **Desligar** ⏳: desligue a opção e use a câmera de novo. Esperado: o app pergunta se apaga o histórico já guardado e nada novo é gravado.
+5. **Janela** ⏳: com alguns usos registrados, abra o histórico pela bandeja ("Histórico", só visível com a opção ligada) e pelas Configurações ("Abrir histórico"). Esperado: filtros por dia ("Hoje" no dia atual), dispositivo e app funcionando; fim e duração corretos; o tema segue o claro/escuro do Windows.

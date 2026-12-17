@@ -1,5 +1,5 @@
 <!--
-  Settings window (ATV-19; analysis, sections 8.1 and 8.2.6): one window for every preference, in four sections. Every
+  Settings window (ATV-19; analysis, sections 8.1 and 8.2.6): one window for every preference, in five sections. Every
   control is bound to SettingsViewModel and applies the change at once (no save button). The Fluent theme follows the
   light or dark mode of Windows (ThemeMode="System"), only in this window: the floating icon keeps its own look. Every
   text comes from Strings.resx (RNF09); the limits of the sliders come from AppSettings (set in the code-behind).
@@ -225,7 +225,33 @@
                 </ScrollViewer>
             </TabItem>
 
-            <!-- 4. Sobre (About): version, privacy statement and known limitations (analysis, section 4.5). -->
+            <!--
+              4. Histórico (history; ATV-31): the optional local history, off by default, its retention and the buttons that
+              open and delete it. Bound to HistorySettingsViewModel (set in the code-behind as the DataContext of this tab).
+            -->
+            <TabItem x:Name="HistoryTab" Header="{x:Static res:Strings.SettingsSectionHistory}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel Style="{StaticResource SectionContent}">
+                        <CheckBox Content="{x:Static res:Strings.SettingsHistoryEnabled}"
+                                  IsChecked="{Binding IsHistoryEnabled, Mode=TwoWay}" />
+                        <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsHistoryEnabledHelp}" />
+
+                        <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsHistoryRetention}" />
+                        <ComboBox HorizontalAlignment="Left" MinWidth="160" ItemsSource="{Binding RetentionOptions}"
+                                  DisplayMemberPath="Text" SelectedItem="{Binding SelectedRetention, Mode=TwoWay}"
+                                  AutomationProperties.Name="{x:Static res:Strings.SettingsHistoryRetention}" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                            <Button MinWidth="120" Margin="0,0,8,0" Content="{x:Static res:Strings.SettingsHistoryOpen}"
+                                    Command="{Binding OpenHistoryCommand}" />
+                            <Button MinWidth="120" Content="{x:Static res:Strings.SettingsHistoryDelete}"
+                                    Command="{Binding DeleteAllCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- 5. Sobre (About): version, privacy statement and known limitations (analysis, section 4.5). -->
             <TabItem Header="{x:Static res:Strings.SettingsSectionAbout}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                     <StackPanel Style="{StaticResource SectionContent}">

@@ -303,7 +303,7 @@ Ignorar mesmo assim?</value>
     <comment>Group title of the privacy statement.</comment>
   </data>
   <data name="SettingsAboutPrivacy" xml:space="preserve">
-    <value>Nada sai da máquina: o app não usa a rede, não envia telemetria e nunca abre a câmera, o microfone ou a tela. Ele só observa quais apps estão usando esses dispositivos.</value>
+    <value>Nada sai da máquina: o app não usa a rede, não envia telemetria e nunca abre a câmera, o microfone ou a tela. Ele só observa quais apps estão usando esses dispositivos e só guarda um histórico de uso se você ligar "Guardar histórico local" (aba Histórico), e mesmo assim só neste computador.</value>
     <comment>Privacy statement of the about section.</comment>
   </data>
   <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
@@ -333,5 +333,139 @@ Ignorar mesmo assim?</value>
   <data name="SettingsClose" xml:space="preserve">
     <value>Fechar</value>
     <comment>Button that closes the settings window.</comment>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Histórico</value>
+    <comment>Tray menu item shown only while the local history is on; opens the history window (ATV-31).</comment>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Histórico</value>
+    <comment>Tab of the settings window with the local history (ATV-31).</comment>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Guardar histórico local</value>
+    <comment>Check box of the local history; off by default (ATV-31).</comment>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Guarda neste computador quais apps usaram a câmera ou o microfone, com o início e o fim de cada uso. Só esses dados: nunca áudio, vídeo ou imagens, e nada é enviado para fora da máquina.</value>
+    <comment>Explanation under the local history check box.</comment>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Manter os usos por</value>
+    <comment>Label of the retention choice of the history.</comment>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} dias</value>
+    <comment>A retention choice; {0} is the number of days.</comment>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Abrir histórico</value>
+    <comment>Button that opens the history window.</comment>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Apagar histórico</value>
+    <comment>Button that deletes the whole history (settings and history windows).</comment>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Apagar histórico</value>
+    <comment>Title of the history deletion questions.</comment>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Apagar todo o histórico de uso? Não é possível desfazer.</value>
+    <comment>Question before the history is deleted.</comment>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>O histórico foi desligado e nenhum uso novo será registrado. Apagar também o histórico já guardado?
+
+Se escolher "Não", ele continua guardado e os usos mais antigos que o prazo escolhido são apagados aos poucos.</value>
+    <comment>Question shown when the history is turned off and there is a stored history.</comment>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Histórico de uso — {0}</value>
+    <comment>Title of the history window; {0} is the product name.</comment>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Dia</value>
+    <comment>Label of the day filter.</comment>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Dispositivo</value>
+    <comment>Label of the device filter.</comment>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>App</value>
+    <comment>Label of the app filter.</comment>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Todos os dias</value>
+    <comment>Day filter: every day.</comment>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Hoje</value>
+    <comment>Day filter: today.</comment>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Câmera e microfone</value>
+    <comment>Device filter: both devices.</comment>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Todos os apps</value>
+    <comment>App filter: every app.</comment>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Dispositivo</value>
+    <comment>Column of the device.</comment>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>App</value>
+    <comment>Column of the app.</comment>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Início</value>
+    <comment>Column of the start of a usage.</comment>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Fim</value>
+    <comment>Column of the end of a usage.</comment>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Duração</value>
+    <comment>Column of the length of a usage.</comment>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Usos registrados</value>
+    <comment>Accessible name of the list of the history.</comment>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Nenhum uso registrado.</value>
+    <comment>Shown when no usage passes the filters.</comment>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>O histórico está desligado: nenhum uso novo é registrado. Para ligá-lo, use a aba "Histórico" das Configurações.</value>
+    <comment>Note of the history window while the option is off.</comment>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:dd/MM/yyyy}</value>
+    <comment>A day of the day filter.</comment>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:dd/MM/yyyy HH:mm}</value>
+    <comment>Local date and time of a start, or of an end on another day.</comment>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:HH:mm}</value>
+    <comment>Local time of an end on the day of its start.</comment>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>menos de 1 min</value>
+    <comment>Length of a usage shorter than a minute.</comment>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+    <comment>Length of a usage under an hour; {0} is the minutes.</comment>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} h {1:00} min</value>
+    <comment>Length of a usage of an hour or more; {0} is the hours, {1} the minutes.</comment>
   </data>
 </root>

@@ -31,7 +31,7 @@ Aplicativo leve para Windows cuja **única** função é avisar o usuário quand
 - Bloquear câmera ou microfone (isso é feito nas configurações de privacidade do Windows ou no próprio app de reunião).
 - Detectar o compartilhamento de tela e desenhar uma borda em volta do que é compartilhado: removido em 14/12/2026 (ver 4.7).
 - Gravar ou transmitir áudio e vídeo.
-- Histórico detalhado ou telemetria. Nada sai da máquina.
+- Histórico detalhado ou telemetria. Nada sai da máquina. (Um histórico local **opcional**, desligado por padrão, entrou na Fase 3 com a ATV-31; ver seção 9.)
 - Monitorar outros sensores (localização, etc.). Pode entrar no futuro, se houver uma fonte que funcione sem administrador.
 
 ---
@@ -361,6 +361,8 @@ Cada transição dispara: a atualização do ícone (mostrar, ocultar ou trocar 
   "notifyOnStart": true,                  // toasts ligados por padrão (ATV-21: apps confiáveis vão para a lista de ignorados)
   "notifyOnStop": false,
   "startWithWindows": true,
+  "historyEnabled": false,                // ATV-31: histórico local opcional, desligado por padrão
+  "historyRetentionDays": 30,             // 7, 30 ou 90
   "ignoredApps": []
 }
 ```
@@ -478,7 +480,8 @@ public sealed class StartupService
 - O app **só consulta** o estado mantido pelo Windows (relatórios da câmera e sessões de áudio); nunca escreve em `ConsentStore`.
 - Não abre câmera nem microfone, nunca.
 - Nenhuma conexão de rede e nenhuma telemetria.
-- Não guarda histórico (no máximo um log de depuração local, desligado por padrão).
+- Por padrão, não guarda histórico (no máximo um log de depuração local, desligado por padrão).
+- Histórico local **opcional** (ATV-31): só se o usuário ligar "Guardar histórico local" nas Configurações. Guarda apenas metadados (dispositivo, app, início e fim de cada uso) em `%APPDATA%\CamMicIndicator\history.jsonl`, nunca áudio, vídeo ou imagens, e nada sai da máquina. A retenção (7, 30 ou 90 dias) apaga os usos antigos a cada início do app e ao longo do uso; "Apagar histórico" apaga tudo, e desligar a opção pergunta se o histórico já guardado também deve ser apagado.
 - O executável deve ser **assinado digitalmente** (Authenticode) para evitar alertas do SmartScreen e do antivírus. Um app que "monitora a câmera" pode parecer suspeito para heurísticas.
 - O código pode ser aberto, para aumentar a confiança dos usuários.
 

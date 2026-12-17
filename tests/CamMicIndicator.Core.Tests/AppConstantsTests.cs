@@ -59,6 +59,15 @@ public class AppConstantsTests
     }
 
     [Fact]
+    public void Given_HistoryFilePath_When_Read_Then_IsHistoryJsonlInsideRoamingData()
+    {
+        var expected = Path.Combine(AppConstants.RoamingDataFolder, "history.jsonl");
+
+        Assert.Equal("history.jsonl", AppConstants.HistoryFileName);
+        Assert.Equal(expected, AppConstants.HistoryFilePath);
+    }
+
+    [Fact]
     public void Given_ToastIconsFolder_When_Read_Then_IsInsideLocalData()
     {
         var expected = Path.Combine(AppConstants.LocalDataFolder, "toast-icons");

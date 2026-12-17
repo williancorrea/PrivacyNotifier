@@ -208,6 +208,43 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     [Fact]
+    public void Given_HistorySettingsInJson_When_Load_Then_ReadsThem()
+    {
+        File.WriteAllText(FilePath, """{ "historyEnabled": true, "historyRetentionDays": 90 }""");
+        using var service = Create();
+
+        service.Load();
+
+        Assert.True(service.Current.HistoryEnabled);
+        Assert.Equal(90, service.Current.HistoryRetentionDays);
+    }
+
+    [Fact]
+    public void Given_InvalidRetentionInJson_When_Load_Then_DefaultAndLogged()
+    {
+        File.WriteAllText(FilePath, """{ "historyRetentionDays": 45 }""");
+        using var service = Create();
+
+        service.Load();
+
+        Assert.Equal(30, service.Current.HistoryRetentionDays);
+        Assert.Contains(_log.Messages, m => m.Contains("historyRetentionDays 45 -> 30", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Given_HistorySettings_When_Saved_Then_JsonHasCamelCaseNames()
+    {
+        using var service = Create();
+        service.Update(s => s with { HistoryEnabled = true, HistoryRetentionDays = 7 });
+
+        Assert.True(service.Flush());
+
+        using var document = JsonDocument.Parse(File.ReadAllText(FilePath));
+        Assert.True(document.RootElement.GetProperty("historyEnabled").GetBoolean());
+        Assert.Equal(7, document.RootElement.GetProperty("historyRetentionDays").GetInt32());
+    }
+
+    [Fact]
     public void Given_BelowRangeValues_When_Load_Then_ClampedToMinimum()
     {
         File.WriteAllText(FilePath, """{ "iconSize": 3, "iconOpacity": 0.01 }""");

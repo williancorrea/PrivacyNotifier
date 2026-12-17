@@ -227,6 +227,56 @@ public sealed class TrayIconViewModelTests
     }
 
     [Fact]
+    public void Given_HistorySetting_When_ApplySettings_Then_IsHistoryEnabledFollowsAndRaisesOnlyOnChange()
+    {
+        var viewModel = new TrayIconViewModel(new FakeTrayTexts());
+        var names = TrackChanges(viewModel);
+        Assert.False(viewModel.IsHistoryEnabled);
+
+        viewModel.ApplySettings(new AppSettings { HistoryEnabled = false });
+        Assert.Empty(names);
+
+        viewModel.ApplySettings(new AppSettings { HistoryEnabled = true });
+        Assert.True(viewModel.IsHistoryEnabled);
+        Assert.Equal([nameof(TrayIconViewModel.IsHistoryEnabled)], names);
+
+        viewModel.ApplySettings(new AppSettings { HistoryEnabled = true });
+        Assert.Single(names);
+
+        viewModel.ApplySettings(new AppSettings { HistoryEnabled = false });
+        Assert.False(viewModel.IsHistoryEnabled);
+        Assert.Equal(2, names.Count);
+    }
+
+    [Fact]
+    public void Given_Subscriber_When_HistoryCommandExecuted_Then_RaisesHistoryRequested()
+    {
+        var viewModel = new TrayIconViewModel(new FakeTrayTexts());
+        object? sender = null;
+        var count = 0;
+        viewModel.HistoryRequested += (s, _) =>
+        {
+            sender = s;
+            count++;
+        };
+
+        viewModel.HistoryCommand.Execute(null);
+
+        Assert.Equal(1, count);
+        Assert.Same(viewModel, sender);
+    }
+
+    [Fact]
+    public void Given_NoSubscriber_When_HistoryCommandExecuted_Then_DoesNotThrow()
+    {
+        var viewModel = new TrayIconViewModel(new FakeTrayTexts());
+
+        var exception = Record.Exception(() => viewModel.HistoryCommand.Execute(null));
+
+        Assert.Null(exception);
+    }
+
+    [Fact]
     public void Given_ClickThroughToggles_When_ApplySettings_Then_DisableCommandCanExecuteFollowsAndNotifies()
     {
         var viewModel = new TrayIconViewModel(new FakeTrayTexts());
