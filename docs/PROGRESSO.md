@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 17/12/2026 (ATV-31: Etapas 1 e 2 concluídas, aguardando o commit).
+Última atualização: 17/12/2026 (ATV-31 concluída no commit `fe3db49`; próxima: ATV-33).
 
 ## Como retomar
 
@@ -16,7 +16,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-31 — Histórico local opcional** ([atividade](atividades/F3-31-historico-local.md)) — Etapas 1 e 2 concluídas (17/12/2026). Próximo passo: commit; depois, pela ordem numérica, ATV-33 (a 32 foi cancelada). Testes manuais 1–5 ficam para a rodada final.
+**ATV-31 — Histórico local opcional** ([atividade](atividades/F3-31-historico-local.md)) — Etapas 1 e 2 concluídas (17/12/2026). Concluída no commit `fe3db49`. Próximo passo: pela ordem numérica, ATV-33 (a 32 foi cancelada). Testes manuais 1–5 ficam para a rodada final.
 
 - Criado/alterado na Etapa 1:
   - Core, `History/`: `UsageRecord` (`kind`, `appId`, `displayName`, `startUtc`, `endUtc`); `HistoryRetention` (7/30/90 dias, padrão 30); `IUsageHistoryStore` + `JsonLinesUsageHistoryStore` (`%APPDATA%\CamMicIndicator\history.jsonl`, uma linha por uso, UTF-8 sem BOM; *append* só das linhas novas; retenção reescreve por `.tmp` + `File.Move`; sem nada guardado o arquivo é apagado; linhas ilegíveis puladas e contadas no log; falhas de E/S registradas, nunca lançadas; evento `Changed`); `UsageHistoryRecorder` (com a opção ligada, cada uso que termina vira um registro com o fim na hora da transição; os usos em andamento são gravados ao sair, com o fim na hora de saída; apps ignorados também entram; retenção no início sempre que houver arquivo, ao ligar, ao trocar a retenção e no máximo 1×/hora enquanto usos terminam); `HistoryViewModel` (linhas do mais novo ao mais antigo, filtros por dia local — "Hoje" —, dispositivo e app, esconde o que passou da retenção, "Apagar histórico" com confirmação); `HistorySettingsViewModel` (opção, retenção, "Abrir histórico", "Apagar histórico"; desligar com histórico guardado pergunta se apaga); `IHistoryTexts`, `IHistoryDeleteConfirmation`, `HistoryRow` e as opções dos filtros.
@@ -287,7 +287,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 29 | 🔧 Etapas 1 e 2 concluídas — pacote MSIX (só MSIX), `StartupTask` no pacote, ícones dos toasts em `ms-appdata`, reinício após atualização, script de empacotamento e *release*; 1346 testes no total | `2e6b2cd` |
 | 30 | 🔧 Etapas 1 e 2 concluídas — revisão de textos e acessibilidade (ícone e painel), modelo do relatório da Fase 2, testes estáticos de textos e acessibilidade; 1356 testes no total; matrizes, medições, relatório e tag `v0.2.0` na rodada final | `6bc1e5e` |
 | 22, 24–28, 32 | ❌ Canceladas | — |
-| 31 | 🔧 Etapas 1 e 2 concluídas — histórico local opcional (desligado por padrão, `history.jsonl`, retenção 7/30/90, janela com filtros, apagar); 1467 testes no total | — |
+| 31 | 🔧 Etapas 1 e 2 concluídas — histórico local opcional (desligado por padrão, `history.jsonl`, retenção 7/30/90, janela com filtros, apagar); 1467 testes no total | `fe3db49` |
 | 33–36 | ⏳ Pendentes (Fase 3, opcional); a 36 (forçar o encerramento do app em uso) foi criada em 16/12/2026 | — |
 
 Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 16 (serviços); 11 → 13 (UI). Ver o [índice](atividades/README.md#trilhas-que-podem-andar-em-paralelo-fase-1).
