@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 17/12/2026 (ATV-30: Etapas 1 e 2 concluídas, aguardando o commit).
+Última atualização: 17/12/2026 (ATV-30 concluída no commit `6bc1e5e`; próxima: ATV-31, Fase 3 opcional).
 
 ## Como retomar
 
@@ -16,7 +16,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-30 — Integração e validação da Fase 2** ([atividade](atividades/F2-30-validacao-fase2.md)) — Etapas 1 e 2 concluídas (17/12/2026). Próximo passo: commit. A atividade é quase toda de testes manuais; eles, o relatório, as medições e a tag `v0.2.0` ficam para a rodada final. Depois dela, pela ordem numérica: ATV-31 (Fase 3, opcional; confirmar com o usuário se a Fase 3 entra).
+**ATV-30 — Integração e validação da Fase 2** ([atividade](atividades/F2-30-validacao-fase2.md)) — Etapas 1 e 2 concluídas (17/12/2026). Concluída no commit `6bc1e5e`. A atividade é quase toda de testes manuais; eles, o relatório, as medições e a tag `v0.2.0` ficam para a rodada final. Depois dela, pela ordem numérica: ATV-31 (Fase 3, opcional; confirmar com o usuário se a Fase 3 entra).
 
 - Criado/alterado na Etapa 1 (a parte que o agente consegue fazer):
   - Revisão de textos: nenhum texto fixo nos `.xaml` nem em literais do App; as 79 chaves do `Strings.resx` são usadas; `SettingsPulseContinuouslyHelp` reescrito ("Com a opção desligada, o ícone pulsa…").
@@ -270,7 +270,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 21 | 🔧 Etapas 1 e 2 concluídas — lista de apps ignorados (marca no agregador, sem toast, painel "(ignorado)", Configurações); 1200 testes no total | `b7ba48b` |
 | 23 | 🔧 Etapas 1 e 2 concluídas — ícone de cada app no painel (genérico na hora, troca ao carregar, nítido no DPI) e nos toasts (`AppLogoOverride`, PNGs apagados ao sair); 1281 testes no total | `52ec045` |
 | 29 | 🔧 Etapas 1 e 2 concluídas — pacote MSIX (só MSIX), `StartupTask` no pacote, ícones dos toasts em `ms-appdata`, reinício após atualização, script de empacotamento e *release*; 1346 testes no total | `2e6b2cd` |
-| 30 | 🔧 Etapas 1 e 2 concluídas — revisão de textos e acessibilidade (ícone e painel), modelo do relatório da Fase 2, testes estáticos de textos e acessibilidade; 1356 testes no total; matrizes, medições, relatório e tag `v0.2.0` na rodada final | — |
+| 30 | 🔧 Etapas 1 e 2 concluídas — revisão de textos e acessibilidade (ícone e painel), modelo do relatório da Fase 2, testes estáticos de textos e acessibilidade; 1356 testes no total; matrizes, medições, relatório e tag `v0.2.0` na rodada final | `6bc1e5e` |
 | 22, 24–28, 32 | ❌ Canceladas | — |
 | 31, 33–36 | ⏳ Pendentes (Fase 3, opcional); a 36 (forçar o encerramento do app em uso) foi criada em 16/12/2026 | — |
 
