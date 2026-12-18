@@ -32,7 +32,7 @@ Aplicativo leve para Windows cuja **única** função é avisar o usuário quand
 - Detectar o compartilhamento de tela e desenhar uma borda em volta do que é compartilhado: removido em 14/12/2026 (ver 4.7).
 - Gravar ou transmitir áudio e vídeo.
 - Histórico detalhado ou telemetria. Nada sai da máquina. (Um histórico local **opcional**, desligado por padrão, entrou na Fase 3 com a ATV-31; ver seção 9.)
-- Monitorar outros sensores (localização, etc.). Pode entrar no futuro, se houver uma fonte que funcione sem administrador.
+- Monitorar outros sensores (localização, etc.). A localização foi descartada pelo usuário em 18/12/2026 (ATV-33 cancelada).
 
 ---
 
@@ -561,8 +561,8 @@ public sealed class StartupService
 
 ### Fase 3: Extras (opcional)
 - Histórico local opcional ("quem usou a câmera hoje").
-- Outros recursos de privacidade (localização).
-- Atalho global para mostrar ou ocultar o ícone.
+- ~~Outros recursos de privacidade (localização).~~ Descartado em 18/12/2026 (ATV-33 cancelada).
+- ~~Atalho global para mostrar ou ocultar o ícone.~~ Descartado em 18/12/2026 (ATV-34 cancelada).
 - Mais idiomas.
 
 ---

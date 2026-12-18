@@ -57,7 +57,7 @@ Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-
 | 25 | ~~[ShareBorderOverlay (4 faixas)](F2-25-share-border-overlay.md)~~ — cancelada, borda fora do escopo | — |
 | 26 | ~~[ShareTargetTracker e seleção de área/janela](F2-26-share-target-tracker.md)~~ — cancelada, borda fora do escopo | — |
 | 27 | ~~[Borda — modos automático e manual](F2-27-borda-modos-automatico-manual.md)~~ — cancelada, borda fora do escopo | — |
-| 28 | ~~[HotkeyService](F2-28-hotkey-service.md)~~ — cancelada; o serviço passou para a ATV-34 | — |
+| 28 | ~~[HotkeyService](F2-28-hotkey-service.md)~~ — cancelada; o serviço passou para a ATV-34, também cancelada | — |
 | 29 | [Instalador (MSIX) e assinatura](F2-29-instalador-assinatura.md) | 16, 18 |
 | 30 | [Integração e validação da Fase 2](F2-30-validacao-fase2.md) | 19, 20, 21, 23, 29 |
 
@@ -67,8 +67,8 @@ Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-
 |---|---|---|
 | 31 | [Histórico local opcional](F3-31-historico-local.md) | 09, 19 |
 | 32 | ~~[Perfis de app para a borda](F3-32-perfis-app-borda.md)~~ — cancelada, borda fora do escopo | — |
-| 33 | [Monitorar localização](F3-33-sensor-localizacao.md) | 04, 09, 12 |
-| 34 | [HotkeyService e atalho para mostrar/ocultar o ícone](F3-34-atalho-mostrar-ocultar-icone.md) | 14 |
+| 33 | ~~[Monitorar localização](F3-33-sensor-localizacao.md)~~ — cancelada, decisão do usuário (18/12/2026) | — |
+| 34 | ~~[HotkeyService e atalho para mostrar/ocultar o ícone](F3-34-atalho-mostrar-ocultar-icone.md)~~ — cancelada, decisão do usuário (18/12/2026) | — |
 | 35 | [Internacionalização](F3-35-internacionalizacao.md) | 03, 30 |
 | 36 | [Forçar o encerramento do app em uso](F3-36-encerrar-app-em-uso.md) | 07, 09, 14, 21 |
 
@@ -99,5 +99,5 @@ Itens que a análise deixa implícitos ou em conflito. Já estão tratados nas a
 9. **Apps ignorados** (RF12): a recomendação é suprimir **só o toast** e manter o ícone aceso. Esconder o uso contraria o propósito do app (ATV-21).
 10. **Toast no logon**: decidir se usos já em andamento na leitura inicial do `--autostart` geram toast (ATV-17).
 11. **Nome do produto**: "CamMic Indicator" é provisório (o repositório se chama *PrivacyNotifier*). Ele está centralizado em `AppConstants` porque aparece na chave `Run`, no mutex, na pasta `%APPDATA%` e no instalador (ATV-03).
-12. **Atalho global**: usar `RegisterHotKey`, nunca *hook* de teclado de baixo nível, que antivírus tratam como *keylogger* (ATV-34).
+12. **Atalho global**: usar `RegisterHotKey`, nunca *hook* de teclado de baixo nível, que antivírus tratam como *keylogger* (regra mantida, embora a ATV-34, única que usaria atalho, tenha sido cancelada).
 13. **Encerrar o app em uso**: só com confirmação, sem administrador (processos elevados dão acesso negado) e conferindo a hora de início do PID; nunca o próprio app nem processos críticos do sistema (ATV-36).
