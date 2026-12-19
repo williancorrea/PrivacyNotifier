@@ -32,5 +32,9 @@ GetProcessTimes
 WIN32_ERROR
 GetPackageFamilyName
 
+// Force close of an app in use (ATV-36): opened with PROCESS_TERMINATE | PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE.
+TerminateProcess
+WaitForSingleObject
+
 // Package identity of the app itself (ATV-29): packaged (MSIX) or not.
 GetCurrentPackageFullName

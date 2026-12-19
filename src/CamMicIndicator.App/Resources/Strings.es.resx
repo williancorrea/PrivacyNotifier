@@ -374,4 +374,42 @@ Si eliges "No", se conserva y los usos más antiguos que el plazo elegido se bor
   <data name="SettingsLanguageHelp" xml:space="preserve">
     <value>El cambio de idioma se aplica la próxima vez que se abra la app.</value>
   </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Forzar cierre...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Forzar cierre</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>¿Forzar el cierre de {0} (PID {1})?
+
+La app se cierra en el acto, sin guardar: se perderá lo que no se haya guardado.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} es un navegador: todas sus pestañas y ventanas pueden cerrarse. Si el uso viene de un proceso auxiliar (como el servicio de audio), el navegador puede volver a crearlo y el uso regresar.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} se cerró.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>Se envió la solicitud de cierre de {0}, pero la app todavía no terminó.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} ya había terminado.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows no permitió cerrar {0}: puede estar ejecutándose como administrador, ser de otro usuario o estar protegido. Usa el Administrador de tareas.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Por seguridad, el indicador no cierra {0} (proceso del sistema o que no se pudo identificar).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>No se pudo cerrar {0} (error {1} de Windows).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Forzar cierre</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>En el panel del icono, "Forzar cierre..." cierra en el acto, tras una confirmación, la app que está usando la cámara o el micrófono, sin guardar nada. Sin permisos de administrador solo funciona con apps de tu usuario que no se ejecutan como administrador; los procesos de Windows y el propio indicador nunca se cierran. En un navegador, el uso puede venir de un proceso auxiliar que el navegador vuelve a crear.</value>
+  </data>
 </root>

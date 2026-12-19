@@ -34,12 +34,12 @@ Permitir que o usuário, ao ver no painel um app usando a câmera ou o microfone
 - Item no menu da bandeja.
 
 ## Tarefas
-- [ ] Core: `IProcessTerminator.Terminate(pid, startTimeUtc)` → `TerminateResult` (`Terminated`, `NotRunning`, `AccessDenied`, `Refused`, `Failed` + código Win32).
-- [ ] Core: `AppTerminationGuard` — recusa o próprio processo do CamMic Indicator, o PID 0/4, os `pid:<n>` sem processo resolvido e executáveis críticos do sistema (`csrss`, `wininit`, `winlogon`, `lsass`, `services`, `smss`, `svchost`, `dwm`, `explorer`, `audiodg`, `fontdrvhost`), comparando pelo caminho em `%SystemRoot%\System32` e não só pelo nome.
-- [ ] Core: `AppTerminator` — junta os PIDs distintos dos usos do app, aplica a guarda, pede a confirmação (`IAppTerminationConfirmation`), chama o terminador, registra no log e pede o `Refresh` do agregador.
-- [ ] Core: `DeviceAppEntry.CanTerminate` e `IndicatorViewModel.TerminateAppCommand` → evento `TerminateAppRequested` (mesmo padrão do `IgnoreAppCommand`).
-- [ ] App: `Win32ProcessTerminator` (P/Invoke fino, `SafeProcessHandle`, marcado com `[ExcludeFromCodeCoverage]`), `AppTerminationConfirmation` (caixa de mensagem), item no menu do painel, textos no `Strings.resx`.
-- [ ] Registrar a decisão e os limites (sem admin, sem `WM_CLOSE`) no "Sobre" ou no README.
+- [x] Core: `IProcessTerminator.Terminate(pid, startTimeUtc)` → `TerminateResult` (`Terminated`, `NotRunning`, `AccessDenied`, `Refused`, `Failed` + código Win32).
+- [x] Core: `AppTerminationGuard` — recusa o próprio processo do CamMic Indicator, o PID 0/4, os `pid:<n>` sem processo resolvido e executáveis críticos do sistema (`csrss`, `wininit`, `winlogon`, `lsass`, `services`, `smss`, `svchost`, `dwm`, `explorer`, `audiodg`, `fontdrvhost`), comparando pelo caminho em `%SystemRoot%\System32` e não só pelo nome.
+- [x] Core: `AppTerminator` — junta os PIDs distintos dos usos do app, aplica a guarda, pede a confirmação (`IAppTerminationConfirmation`), chama o terminador, registra no log e pede o `Refresh` do agregador.
+- [x] Core: `DeviceAppEntry.CanTerminate` e `IndicatorViewModel.TerminateAppCommand` → evento `TerminateAppRequested` (mesmo padrão do `IgnoreAppCommand`).
+- [x] App: `Win32ProcessTerminator` (P/Invoke fino, `SafeProcessHandle`, marcado com `[ExcludeFromCodeCoverage]`), `AppTerminationConfirmation` (caixa de mensagem), item no menu do painel, textos no `Strings.resx`.
+- [x] Registrar a decisão e os limites (sem admin, sem `WM_CLOSE`) no "Sobre" ou no README.
 
 ## Notas técnicas
 - `TerminateProcess` é assíncrono: esperar o *handle* sinalizar (`WaitForSingleObject`, até ~2 s) antes de declarar `Terminated`; se não sinalizar, informar que o pedido foi enviado.
@@ -49,6 +49,15 @@ Permitir que o usuário, ao ver no painel um app usando a câmera ou o microfone
 - **Apps empacotados** (ex.: Gravador de Som, Câmera): `TerminateProcess` funciona no processo do usuário; o Windows pode reabrir o app se ele estiver suspenso pelo PLM. Validar no teste manual.
 - A caixa de confirmação é uma janela comum e pode receber o foco (como a da ATV-21); o ícone flutuante continua sem roubar o foco (RNF04).
 - Nenhuma conexão de rede, nenhuma injeção de código, nada de `DebugActiveProcess`/`SeDebugPrivilege`.
+
+## Decisões de implementação (19/12/2026)
+- Resultado por caixa de mensagem (não toast), logo depois da confirmação; "Não" não mostra nada.
+- Resultados: encerrado · pedido enviado (o processo não terminou em 2 s) · já tinha terminado · acesso negado · recusado · falha (com o código do Windows). Com vários PIDs, mostra o mais importante (falha, acesso negado, recusado, pedido enviado, encerrado, já terminado).
+- Antes de encerrar, o `AppTerminator` confere pelo `IProcessInspector` que o PID ainda é o mesmo executável do app e que começou antes do uso; o `Win32ProcessTerminator` confere de novo a hora de início no mesmo *handle* que encerra.
+- O P/Invoke ficou em `Core/Platform` (junto do `Win32ProcessQueryApi`, com o CsWin32 do Core), marcado com `[ExcludeFromCodeCoverage]`.
+- O `Refresh` do agregador só reaplica o que os provedores já informaram: o ícone apaga quando o provedor vê o fim (evento da sessão de áudio ou da câmera; senão, a leitura de segurança de 3 s). O E1 pode levar até ~3 s em vez de ≤ 1 s.
+- O item fica desabilitado (não some) para os usos `pid:<n>`.
+- Limites no "Sobre" das Configurações (sem administrador, processos do Windows e o próprio indicador nunca são encerrados, processo auxiliar de navegador).
 
 ## Fase de teste
 
@@ -86,9 +95,9 @@ Permitir que o usuário, ao ver no painel um app usando a câmera ou o microfone
 O usuário derruba, do próprio painel e com uma confirmação, um app que está usando a câmera ou o microfone, sabendo na hora se deu certo ou por que não deu.
 
 ## Definição de pronto
-- [ ] E1–E10 aprovados (E7, E9 e E10 automatizados).
-- [ ] Testes do Core com 100% de cobertura do código novo; P/Invoke isolado e marcado com `[ExcludeFromCodeCoverage]`.
-- [ ] `dotnet build` sem avisos.
+- [ ] E1–E10 aprovados (E7, E9 e E10 automatizados e aprovados em 19/12/2026; os demais na rodada final).
+- [x] Testes do Core com 100% de cobertura do código novo; P/Invoke isolado e marcado com `[ExcludeFromCodeCoverage]`.
+- [x] `dotnet build` sem avisos.
 
 ## Testes manuais
 

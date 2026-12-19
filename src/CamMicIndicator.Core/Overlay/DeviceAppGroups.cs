@@ -1,5 +1,6 @@
 using CamMicIndicator.Core.Domain;
 using CamMicIndicator.Core.IgnoredApps;
+using CamMicIndicator.Core.Termination;
 
 namespace CamMicIndicator.Core.Overlay;
 
@@ -29,6 +30,9 @@ public sealed record DeviceAppEntry(
 {
     /// <summary>"Não notificar para este app" (do not notify for this app) is offered: not ignored yet and allowed.</summary>
     public bool CanIgnore => !IsIgnored && IgnoredAppList.CanIgnore(AppId);
+
+    /// <summary>"Forçar encerramento..." (force close; ATV-36) is offered: the process could be inspected.</summary>
+    public bool CanTerminate => AppTerminator.CanTerminate(AppId);
 }
 
 /// <summary>The apps using one device, oldest first.</summary>

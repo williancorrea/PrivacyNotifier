@@ -494,4 +494,54 @@ Se escolher "Não", ele continua guardado e os usos mais antigos que o prazo esc
     <value>A troca de idioma vale na próxima vez que o app for aberto.</value>
     <comment>Explanation under the language choice.</comment>
   </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Forçar encerramento...</value>
+    <comment>Panel context menu item that force closes the app (ATV-36).</comment>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Forçar encerramento</value>
+    <comment>Title of the force close question and result.</comment>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Forçar o encerramento de {0} (PID {1})?
+
+O app fecha na hora, sem salvar: o que não foi salvo será perdido.</value>
+    <comment>Question before a force close; {0} is the app, {1} its process ids.</comment>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} é um navegador: todas as abas e janelas dele podem fechar. Se o uso vier de um processo auxiliar (como o serviço de áudio), o navegador pode recriá-lo e o uso voltar.</value>
+    <comment>Extra paragraph of the question when the app is a browser; {0} is the app.</comment>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} foi encerrado.</value>
+    <comment>Result: the app was closed; {0} is the app.</comment>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>O pedido de encerramento de {0} foi enviado, mas o app ainda não terminou.</value>
+    <comment>Result: the request was sent but the app had not ended yet.</comment>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} já tinha terminado.</value>
+    <comment>Result: the app had already ended.</comment>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>O Windows não permitiu encerrar {0}: ele pode estar rodando como administrador, ser de outro usuário ou ser protegido. Use o Gerenciador de Tarefas.</value>
+    <comment>Result: Windows refused (elevated, another user or protected).</comment>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Por segurança, o indicador não encerra {0} (processo do sistema ou que não pôde ser identificado).</value>
+    <comment>Result: the indicator refused (system process or not identified).</comment>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Não foi possível encerrar {0} (erro {1} do Windows).</value>
+    <comment>Result: another Windows error; {0} is the app, {1} the error code.</comment>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Forçar encerramento</value>
+    <comment>About tab: header of the force close paragraph.</comment>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>No painel do ícone, "Forçar encerramento..." fecha na hora, depois de uma confirmação, o app que está usando a câmera ou o microfone, sem salvar nada. Sem administrador, só funciona em apps do seu usuário que não rodam como administrador; processos do Windows e o próprio indicador nunca são encerrados. Num navegador, o uso pode vir de um processo auxiliar que o navegador recria.</value>
+    <comment>About tab: what force close does and its limits (ATV-36).</comment>
+  </data>
 </root>

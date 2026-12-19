@@ -578,6 +578,69 @@ public sealed class IndicatorViewModelTests
         Assert.False(viewModel.IgnoreAppCommand.CanExecute(null));
     }
 
+    // ---- ATV-36: force close an app from the panel ----
+
+    [Fact]
+    public void Given_NormalApp_When_TerminateAppCommandExecuted_Then_RaisesTerminateAppRequested()
+    {
+        var viewModel = NewViewModel();
+        object? sender = null;
+        TerminateAppRequestedEventArgs? args = null;
+        viewModel.TerminateAppRequested += (s, e) =>
+        {
+            sender = s;
+            args = e;
+        };
+
+        viewModel.TerminateAppCommand.Execute(Entry());
+
+        Assert.Same(viewModel, sender);
+        Assert.Equal("c:\\apps\\teams.exe", args!.AppId);
+        Assert.Equal("Teams", args.DisplayName);
+    }
+
+    [Fact]
+    public void Given_NoSubscriber_When_TerminateAppCommandExecuted_Then_DoesNotThrow()
+    {
+        var viewModel = NewViewModel();
+
+        var exception = Record.Exception(() => viewModel.TerminateAppCommand.Execute(Entry()));
+
+        Assert.Null(exception);
+    }
+
+    [Fact]
+    public void Given_NormalApp_When_TerminateAppCommandCanExecute_Then_ReturnsTrue()
+    {
+        var viewModel = NewViewModel();
+
+        Assert.True(viewModel.TerminateAppCommand.CanExecute(Entry()));
+    }
+
+    [Fact]
+    public void Given_IgnoredApp_When_TerminateAppCommandCanExecute_Then_ReturnsTrue()
+    {
+        var viewModel = NewViewModel();
+
+        Assert.True(viewModel.TerminateAppCommand.CanExecute(Entry(isIgnored: true)));
+    }
+
+    [Fact]
+    public void Given_ProtectedProcess_When_TerminateAppCommandCanExecute_Then_ReturnsFalse()
+    {
+        var viewModel = NewViewModel();
+
+        Assert.False(viewModel.TerminateAppCommand.CanExecute(Entry("pid:42")));
+    }
+
+    [Fact]
+    public void Given_NullEntry_When_TerminateAppCommandCanExecute_Then_ReturnsFalse()
+    {
+        var viewModel = NewViewModel();
+
+        Assert.False(viewModel.TerminateAppCommand.CanExecute(null));
+    }
+
     // ---- ATV-20: settings ----
 
     private static IndicatorViewModel NewSettingsViewModel(AppSettings? settings = null)

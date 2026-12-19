@@ -374,4 +374,42 @@ If you choose "No", it stays and the uses older than the chosen period are delet
   <data name="SettingsLanguageHelp" xml:space="preserve">
     <value>A new language applies the next time the app is opened.</value>
   </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Force close...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Force close</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Force {0} (PID {1}) to close?
+
+The app closes at once, without saving: anything not saved will be lost.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} is a browser: all its tabs and windows may close. If the use comes from a helper process (such as the audio service), the browser may start it again and the use come back.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} was closed.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>The request to close {0} was sent, but the app has not ended yet.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} had already ended.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows did not allow closing {0}: it may be running as administrator, belong to another user or be protected. Use Task Manager.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>For safety, the indicator does not close {0} (a system process or one that could not be identified).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Could not close {0} (Windows error {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Force close</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>In the panel of the icon, "Force close..." closes at once, after a confirmation, the app that is using the camera or the microphone, without saving anything. Without administrator rights it only works on apps of your user that do not run as administrator; Windows processes and the indicator itself are never closed. In a browser, the use may come from a helper process that the browser starts again.</value>
+  </data>
 </root>

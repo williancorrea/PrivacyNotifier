@@ -46,6 +46,7 @@ public sealed class IndicatorViewModel : ObservableObject
         ExitCommand = new RelayCommand(() => ExitRequested?.Invoke(this, EventArgs.Empty));
         SettingsCommand = new RelayCommand(() => SettingsRequested?.Invoke(this, EventArgs.Empty));
         IgnoreAppCommand = new RelayCommand<DeviceAppEntry>(RequestIgnoreApp, entry => entry?.CanIgnore == true);
+        TerminateAppCommand = new RelayCommand<DeviceAppEntry>(RequestTerminateApp, entry => entry?.CanTerminate == true);
     }
 
     /// <summary>
@@ -69,6 +70,12 @@ public sealed class IndicatorViewModel : ObservableObject
     /// ATV-21): the app goes into the ignore list.
     /// </summary>
     public event EventHandler<IgnoreAppRequestedEventArgs>? IgnoreAppRequested;
+
+    /// <summary>
+    /// Raised by <see cref="TerminateAppCommand"/> ("Forçar encerramento..." (force close) in the panel; ATV-36): the app
+    /// asks for a confirmation and tries to end the processes of the app.
+    /// </summary>
+    public event EventHandler<TerminateAppRequestedEventArgs>? TerminateAppRequested;
 
     /// <summary>Devices in use; <see cref="UsageState.Idle"/> hides the icon (<see cref="FloatingIconVisibility"/>).</summary>
     public UsageState State
@@ -231,6 +238,12 @@ public sealed class IndicatorViewModel : ObservableObject
     public ICommand IgnoreAppCommand { get; }
 
     /// <summary>
+    /// "Forçar encerramento..." (force close): raises <see cref="TerminateAppRequested"/> for the
+    /// <see cref="DeviceAppEntry"/> given as the parameter; disabled for a process that could not be inspected.
+    /// </summary>
+    public ICommand TerminateAppCommand { get; }
+
+    /// <summary>
     /// Takes a transition of the aggregator. A pulse is requested whenever a usage started and the icon stays visible,
     /// including the initial event with usages already in progress, so a new app is noticed even if the icon was shown.
     /// </summary>
@@ -311,6 +324,12 @@ public sealed class IndicatorViewModel : ObservableObject
     {
         // CanExecute leaves out null, ignored and protected apps.
         IgnoreAppRequested?.Invoke(this, new IgnoreAppRequestedEventArgs(entry!.AppId, entry.DisplayName));
+    }
+
+    private void RequestTerminateApp(DeviceAppEntry? entry)
+    {
+        // CanExecute leaves out null and protected processes.
+        TerminateAppRequested?.Invoke(this, new TerminateAppRequestedEventArgs(entry!.AppId, entry.DisplayName));
     }
 
     private void UpdateVisibility()

@@ -74,6 +74,10 @@
                                                     <MenuItem Header="{x:Static res:Strings.IndicatorMenuIgnoreApp}"
                                                               Command="{Binding PlacementTarget.Tag.IgnoreAppCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                                               CommandParameter="{Binding}" />
+                                                    <!-- ATV-36: disabled for a process that could not be inspected. -->
+                                                    <MenuItem Header="{x:Static res:Strings.IndicatorMenuTerminateApp}"
+                                                              Command="{Binding PlacementTarget.Tag.TerminateAppCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                              CommandParameter="{Binding}" />
                                                 </ContextMenu>
                                             </DockPanel.ContextMenu>
                                             <local:AppIconImage DockPanel.Dock="Left" Margin="0,0,8,0" VerticalAlignment="Center"

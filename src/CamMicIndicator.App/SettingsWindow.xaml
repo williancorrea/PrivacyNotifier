@@ -270,6 +270,9 @@
                         <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsAboutIgnoredAppsHeader}" />
                         <TextBlock Style="{StaticResource Paragraph}" Text="{x:Static res:Strings.SettingsAboutIgnoredApps}" />
 
+                        <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsAboutTerminateHeader}" />
+                        <TextBlock Style="{StaticResource Paragraph}" Text="{x:Static res:Strings.SettingsAboutTerminate}" />
+
                         <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsAboutLimitationsHeader}" />
                         <DockPanel Margin="0,0,0,8">
                             <Ellipse DockPanel.Dock="Left" Width="5" Height="5" Margin="2,8,10,0" VerticalAlignment="Top"

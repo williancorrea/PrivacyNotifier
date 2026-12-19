@@ -21,6 +21,7 @@ using CamMicIndicator.Core.Overlay;
 using CamMicIndicator.Core.Platform;
 using CamMicIndicator.Core.Settings;
 using CamMicIndicator.Core.Startup;
+using CamMicIndicator.Core.Termination;
 using CamMicIndicator.Core.Tray;
 
 namespace CamMicIndicator.App;
@@ -57,6 +58,7 @@ public partial class App : Application
     private AppIconResolver<BitmapSource>? _appIcons;
     private ToastIconFiles? _toastIcons;
     private IgnoredAppsEditor? _ignoredAppsEditor;
+    private AppTerminator? _appTerminator;
     private JsonLinesUsageHistoryStore? _historyStore;
     private UsageHistoryRecorder? _historyRecorder;
     private HistoryWindow? _historyWindow;
@@ -98,6 +100,7 @@ public partial class App : Application
         _indicator.ExitRequested += OnExitRequested;
         _indicator.SettingsRequested += OnSettingsRequested;
         _indicator.IgnoreAppRequested += OnIgnoreAppRequested;
+        _indicator.TerminateAppRequested += OnTerminateAppRequested;
         _floatingIcon = new FloatingIndicatorWindow(
             _indicator,
             _settings!,
@@ -136,6 +139,7 @@ public partial class App : Application
         _indicator.ExitRequested -= OnExitRequested;
         _indicator.SettingsRequested -= OnSettingsRequested;
         _indicator.IgnoreAppRequested -= OnIgnoreAppRequested;
+        _indicator.TerminateAppRequested -= OnTerminateAppRequested;
         if (_trayViewModel is not null)
         {
             _trayViewModel.ExitRequested -= OnExitRequested;
@@ -344,6 +348,13 @@ public partial class App : Application
     private void CreateDetection()
     {
         var processes = new ProcessInspector();
+        _appTerminator = new AppTerminator(
+            processes,
+            new Win32ProcessTerminator(),
+            new AppTerminationGuard(Environment.ProcessId, Environment.SystemDirectory),
+            new AppTerminationDialogs(),
+            _log,
+            AppTerminator.DefaultWait);
         var packages = new PackageInfoReader();
         var appInfo = new AppInfoResolver(new FileVersionReader(), packages, new AppNameTexts(), _log);
         _appInfo = appInfo;
@@ -510,6 +521,29 @@ public partial class App : Application
     {
         var result = _ignoredAppsEditor!.Add(e.AppId, e.DisplayName);
         _log.Write($"Ignore requested from the panel: {result}.");
+    }
+
+    // "Forçar encerramento..." (force close) in the panel of the floating icon (ATV-36). The question runs on the UI
+    // thread; the wait for the processes does not block it.
+    private async void OnTerminateAppRequested(object? sender, TerminateAppRequestedEventArgs e)
+    {
+        try
+        {
+            var report = await _appTerminator!.TerminateAsync(e.AppId, e.DisplayName, _aggregator!.GetActive());
+            if (report.Outcome == TerminateOutcome.Cancelled)
+            {
+                return;
+            }
+
+            // Applies the latest reports of the providers at once. The usage itself ends when a provider sees the process end
+            // (audio session or camera event, otherwise its safety read): it is never hidden before.
+            _aggregator.Refresh();
+            AppTerminationDialogs.ShowResult(report);
+        }
+        catch (Exception exception)
+        {
+            _log.Write($"Force close of '{e.AppId}' failed.", exception);
+        }
     }
 
     private void OnSettingsRequested(object? sender, EventArgs e)

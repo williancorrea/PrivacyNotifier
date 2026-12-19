@@ -182,6 +182,16 @@ public sealed class DeviceAppGroupsTests
         Assert.Equal(expected, entry.CanIgnore);
     }
 
+    [Theory]
+    [InlineData("c:\\apps\\teams.exe", true)]
+    [InlineData("pid:1234", false)]
+    public void Given_Entry_When_ReadCanTerminate_Then_ExcludesProcessesThatCouldNotBeInspected(string appId, bool expected)
+    {
+        var entry = new DeviceAppEntry(appId, "Name", "Name", DateTime.MinValue, "since", false);
+
+        Assert.Equal(expected, entry.CanTerminate);
+    }
+
     [Fact]
     public void Given_UsageWithPackageFamilyName_When_Build_Then_EntryCarriesIt()
     {
