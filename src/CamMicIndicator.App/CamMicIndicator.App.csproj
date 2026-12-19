@@ -14,9 +14,12 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- The P/Invoke of Win32Interop uses LibraryImport, whose generated code needs unsafe blocks. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <!-- UI texts are written in pt-BR in Strings.resx (RNF09). -->
+    <!--
+      UI texts are written in pt-BR in Strings.resx (RNF09), the fallback of every key; English and Spanish come in
+      satellite assemblies (Strings.en.resx, Strings.es.resx; ATV-35). The packages keep only these languages.
+    -->
     <NeutralLanguage>pt-BR</NeutralLanguage>
-    <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>pt-BR;en;es</SatelliteResourceLanguages>
   </PropertyGroup>
 
   <ItemGroup>

@@ -80,7 +80,7 @@ Aplicativo leve para Windows cuja **única** função é avisar o usuário quand
 | RNF06 | **Compatibilidade**: Windows 10 versão 1903 ou mais nova, e Windows 11. |
 | RNF07 | Suporte a vários monitores e DPI alto (Per-Monitor V2). |
 | RNF08 | **Instância única**: só uma cópia do app roda por vez. |
-| RNF09 | Interface em português, com textos isolados para permitir tradução no futuro. |
+| RNF09 | Interface em português, com textos isolados para permitir tradução. Desde a ATV-35 também em inglês e espanhol; o idioma segue o do Windows (inglês para outros idiomas) ou a escolha nas Configurações. |
 
 ---
 

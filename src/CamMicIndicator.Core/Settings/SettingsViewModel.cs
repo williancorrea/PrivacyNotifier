@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Windows.Input;
 using CamMicIndicator.Core.Diagnostics;
+using CamMicIndicator.Core.Localization;
 using CamMicIndicator.Core.Startup;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -54,6 +55,7 @@ public sealed class SettingsViewModel : ObservableObject, IDisposable
         _texts = texts;
         _log = log;
         VersionText = texts.Version(version);
+        LanguageOptions = AppLanguages.Choices.Select(l => new LanguageOption(l, texts.Language(l))).ToList();
         RestoreDefaultsCommand = new RelayCommand(RestoreDefaults);
         _settings.SettingsChanged += OnSettingsChanged;
         _startWithWindows.PropertyChanged += OnStartWithWindowsPropertyChanged;
@@ -173,6 +175,22 @@ public sealed class SettingsViewModel : ObservableObject, IDisposable
     {
         get => _settings.Current.HideFromScreenCapture;
         set => Change(value != _settings.Current.HideFromScreenCapture, s => s with { HideFromScreenCapture = value });
+    }
+
+    /// <summary>The languages of the interface (ATV-35), "same as Windows" first.</summary>
+    public IReadOnlyList<LanguageOption> LanguageOptions { get; }
+
+    /// <summary>The chosen language; it applies the next time the app starts (the window says so).</summary>
+    public LanguageOption SelectedLanguage
+    {
+        get => LanguageOptions.FirstOrDefault(o => o.Language == _settings.Current.Language) ?? LanguageOptions[0];
+        set
+        {
+            if (value is not null)
+            {
+                Change(value.Language != _settings.Current.Language, s => s with { Language = value.Language });
+            }
+        }
     }
 
     /// <summary>Version line of the "Sobre" (About) section.</summary>

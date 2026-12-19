@@ -245,6 +245,41 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     [Fact]
+    public void Given_LanguageInJson_When_Load_Then_ReadsIt()
+    {
+        File.WriteAllText(FilePath, """{ "language": "es" }""");
+        using var service = Create();
+
+        service.Load();
+
+        Assert.Equal("es", service.Current.Language);
+    }
+
+    [Fact]
+    public void Given_InvalidLanguageInJson_When_Load_Then_SystemAndLogged()
+    {
+        File.WriteAllText(FilePath, """{ "language": "fr" }""");
+        using var service = Create();
+
+        service.Load();
+
+        Assert.Empty(service.Current.Language);
+        Assert.Contains(_log.Messages, m => m.Contains("language 'fr' -> ''", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Given_Language_When_Saved_Then_JsonHasCamelCaseName()
+    {
+        using var service = Create();
+        service.Update(s => s with { Language = "en" });
+
+        Assert.True(service.Flush());
+
+        using var document = JsonDocument.Parse(File.ReadAllText(FilePath));
+        Assert.Equal("en", document.RootElement.GetProperty("language").GetString());
+    }
+
+    [Fact]
     public void Given_BelowRangeValues_When_Load_Then_ClampedToMinimum()
     {
         File.WriteAllText(FilePath, """{ "iconSize": 3, "iconOpacity": 0.01 }""");

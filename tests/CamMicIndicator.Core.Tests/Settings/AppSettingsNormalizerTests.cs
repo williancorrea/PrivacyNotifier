@@ -44,6 +44,32 @@ public class AppSettingsNormalizerTests
         Assert.Equal([new IgnoredApp("a.exe", "A")], result.IgnoredApps);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("pt-BR")]
+    [InlineData("en")]
+    [InlineData("es")]
+    public void Given_ValidLanguage_When_Normalize_Then_KeptWithoutCorrection(string language)
+    {
+        var (result, corrections) = Run(AppSettings.Default with { Language = language });
+
+        Assert.Equal(language, result.Language);
+        Assert.Empty(corrections);
+    }
+
+    [Theory]
+    [InlineData("fr")]
+    [InlineData("EN")]
+    [InlineData(null)]
+    public void Given_UnknownOrNullLanguage_When_Normalize_Then_SystemWithCorrection(string? language)
+    {
+        var (result, corrections) = Run(AppSettings.Default with { Language = language! });
+
+        Assert.Empty(result.Language);
+        var correction = Assert.Single(corrections);
+        Assert.Contains($"language '{language}' -> ''", correction, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void Given_AnyVersion_When_Normalize_Then_VersionIsCurrent()
     {

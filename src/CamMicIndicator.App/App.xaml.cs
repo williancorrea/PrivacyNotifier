@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Media.Imaging;
@@ -14,6 +15,7 @@ using CamMicIndicator.Core.Detection.Microphone;
 using CamMicIndicator.Core.Diagnostics;
 using CamMicIndicator.Core.History;
 using CamMicIndicator.Core.IgnoredApps;
+using CamMicIndicator.Core.Localization;
 using CamMicIndicator.Core.Notifications;
 using CamMicIndicator.Core.Overlay;
 using CamMicIndicator.Core.Platform;
@@ -88,6 +90,7 @@ public partial class App : Application
         _log.Write("Running as the first instance.");
         RegisterRestartAfterUpdate();
         LoadSettings();
+        ApplyLanguage();
         ReconcileStartup();
         CreateHistory();
         CreateDetection();
@@ -270,6 +273,21 @@ public partial class App : Application
             TimeProvider.System,
             SettingsService.DefaultSaveDelay);
         _settings.Load();
+    }
+
+    /// <summary>
+    /// The language of the interface (ATV-35), before any window, tray menu or toast reads a text: the chosen one, or the
+    /// display language of Windows (English when it is none of the three). Only the UI culture changes: dates, times and
+    /// numbers keep the regional format of Windows. The default thread culture also reaches the timer threads of the toasts.
+    /// </summary>
+    private void ApplyLanguage()
+    {
+        var windowsLanguage = CultureInfo.CurrentUICulture.Name;
+        var language = AppLanguages.Resolve(_settings!.Current.Language, windowsLanguage);
+        var culture = CultureInfo.GetCultureInfo(language);
+        CultureInfo.DefaultThreadCurrentUICulture = culture;
+        CultureInfo.CurrentUICulture = culture;
+        _log.Write($"UI language: {language} (setting '{_settings.Current.Language}', Windows '{windowsLanguage}').");
     }
 
     /// <summary>

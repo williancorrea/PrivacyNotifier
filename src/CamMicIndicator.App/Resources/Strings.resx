@@ -2,6 +2,8 @@
 <!--
   All UI texts of the app, in pt-BR (RNF09). Never write UI texts directly in code or XAML: add an entry here and use
   CamMicIndicator.App.Resources.Strings (generated on build). The texts arrive with the UI activities (ATV-11 onward).
+  Translations (ATV-35): Strings.en.resx and Strings.es.resx, with the same keys. Dates and times use standard formats
+  ({0:t}, {0:d}, {0:g}), so they follow the regional format of Windows.
 -->
 <root>
   <resheader name="resmimetype">
@@ -77,11 +79,11 @@
     <comment>Floating icon tooltip line; {0} is the device ("Câmera"), {1} the comma-separated apps with their start time.</comment>
   </data>
   <data name="IndicatorAppSince" xml:space="preserve">
-    <value>{0} (desde {1:HH:mm})</value>
+    <value>{0} (desde {1:t})</value>
     <comment>One app of the floating icon tooltip; {0} is the app name, {1} the local time the usage started.</comment>
   </data>
   <data name="IndicatorSince" xml:space="preserve">
-    <value>desde {0:HH:mm}</value>
+    <value>desde {0:t}</value>
     <comment>Start time of an app in the panel of the floating icon; {0} is the local time the usage started.</comment>
   </data>
   <data name="IndicatorPanelTitle" xml:space="preserve">
@@ -445,15 +447,15 @@ Se escolher "Não", ele continua guardado e os usos mais antigos que o prazo esc
     <comment>Note of the history window while the option is off.</comment>
   </data>
   <data name="HistoryDayValue" xml:space="preserve">
-    <value>{0:dd/MM/yyyy}</value>
+    <value>{0:d}</value>
     <comment>A day of the day filter.</comment>
   </data>
   <data name="HistoryDateTimeValue" xml:space="preserve">
-    <value>{0:dd/MM/yyyy HH:mm}</value>
+    <value>{0:g}</value>
     <comment>Local date and time of a start, or of an end on another day.</comment>
   </data>
   <data name="HistoryTimeValue" xml:space="preserve">
-    <value>{0:HH:mm}</value>
+    <value>{0:t}</value>
     <comment>Local time of an end on the day of its start.</comment>
   </data>
   <data name="HistoryDurationLessThanMinute" xml:space="preserve">
@@ -467,5 +469,29 @@ Se escolher "Não", ele continua guardado e os usos mais antigos que o prazo esc
   <data name="HistoryDurationHours" xml:space="preserve">
     <value>{0} h {1:00} min</value>
     <comment>Length of a usage of an hour or more; {0} is the hours, {1} the minutes.</comment>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Idioma</value>
+    <comment>Header of the language choice of the settings window (ATV-35).</comment>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Igual ao Windows</value>
+    <comment>Language choice: follow the display language of Windows.</comment>
+  </data>
+  <data name="SettingsLanguagePortuguese" xml:space="preserve">
+    <value>Português (Brasil)</value>
+    <comment>Language choice, written in the language itself.</comment>
+  </data>
+  <data name="SettingsLanguageEnglish" xml:space="preserve">
+    <value>English</value>
+    <comment>Language choice, written in the language itself.</comment>
+  </data>
+  <data name="SettingsLanguageSpanish" xml:space="preserve">
+    <value>Español</value>
+    <comment>Language choice, written in the language itself.</comment>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>A troca de idioma vale na próxima vez que o app for aberto.</value>
+    <comment>Explanation under the language choice.</comment>
   </data>
 </root>

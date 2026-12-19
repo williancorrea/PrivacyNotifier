@@ -403,6 +403,80 @@ public sealed class SettingsViewModelTests
     }
 
     [Fact]
+    public void Given_ViewModel_When_LanguageOptionsRead_Then_BuiltFromChoicesWithTexts()
+    {
+        var (viewModel, _, _, _) = Create();
+
+        Assert.Equal(
+            [new LanguageOption("", "System"), new LanguageOption("pt-BR", "Language pt-BR"), new LanguageOption("en", "Language en"), new LanguageOption("es", "Language es")],
+            viewModel.LanguageOptions);
+    }
+
+    [Theory]
+    [InlineData("", 0)]
+    [InlineData("pt-BR", 1)]
+    [InlineData("en", 2)]
+    [InlineData("es", 3)]
+    public void Given_SavedLanguage_When_SelectedLanguageRead_Then_MatchingOption(string language, int index)
+    {
+        var (viewModel, _, _, _) = Create(new AppSettings { Language = language });
+
+        Assert.Equal(viewModel.LanguageOptions[index], viewModel.SelectedLanguage);
+    }
+
+    [Fact]
+    public void Given_UnknownSavedLanguage_When_SelectedLanguageRead_Then_FirstOption()
+    {
+        var (viewModel, _, _, _) = Create(new AppSettings { Language = "fr" });
+
+        Assert.Equal(viewModel.LanguageOptions[0], viewModel.SelectedLanguage);
+    }
+
+    [Fact]
+    public void Given_AnotherOption_When_SelectedLanguageSet_Then_UpdatesSettingsAndRaisesChange()
+    {
+        var (viewModel, settings, _, _) = Create();
+        var changes = TrackChanges(viewModel);
+
+        viewModel.SelectedLanguage = viewModel.LanguageOptions[2];
+
+        Assert.Equal("en", settings.Current.Language);
+        Assert.Equal(1, settings.UpdateCalls);
+        Assert.Contains(string.Empty, changes);
+    }
+
+    [Fact]
+    public void Given_SameOption_When_SelectedLanguageSet_Then_DoesNothing()
+    {
+        var (viewModel, settings, _, _) = Create(new AppSettings { Language = "es" });
+
+        viewModel.SelectedLanguage = viewModel.LanguageOptions[3];
+
+        Assert.Equal(0, settings.UpdateCalls);
+    }
+
+    [Fact]
+    public void Given_Null_When_SelectedLanguageSet_Then_DoesNothing()
+    {
+        var (viewModel, settings, _, _) = Create(new AppSettings { Language = "es" });
+
+        viewModel.SelectedLanguage = null!;
+
+        Assert.Equal(0, settings.UpdateCalls);
+        Assert.Equal("es", settings.Current.Language);
+    }
+
+    [Fact]
+    public void Given_ChosenLanguage_When_RestoreDefaults_Then_FollowsWindowsAgain()
+    {
+        var (viewModel, settings, _, _) = Create(new AppSettings { Language = "en" }, StartupState.Enabled);
+
+        viewModel.RestoreDefaultsCommand.Execute(null);
+
+        Assert.Empty(settings.Current.Language);
+    }
+
+    [Fact]
     public void Given_StartupDisabled_When_RestoreDefaults_Then_EnablesIt()
     {
         var (viewModel, settings, startup, _) = Create(new AppSettings { StartWithWindows = false }, StartupState.Disabled);

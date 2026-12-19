@@ -1,11 +1,12 @@
 using System.Globalization;
 using CamMicIndicator.Core.History;
+using CamMicIndicator.Core.Localization;
 
 namespace CamMicIndicator.Core.Settings;
 
 /// <summary>
 /// Brings settings read from the file or changed by the UI back to valid values: sizes and opacity clamped to their
-/// ranges, unknown icon mode and history retention replaced by the default and the ignore list without empty or repeated apps. Each
+/// ranges, unknown icon mode, history retention and language replaced by the default and the ignore list without empty or repeated apps. Each
 /// correction is reported as a line for the debug log.
 /// </summary>
 internal static class AppSettingsNormalizer
@@ -24,7 +25,20 @@ internal static class AppSettingsNormalizer
             Position = NormalizePosition(settings.Position),
             IgnoredApps = NormalizeIgnoredApps(settings.IgnoredApps, corrections),
             HistoryRetentionDays = NormalizeRetention(settings.HistoryRetentionDays, corrections),
+            Language = NormalizeLanguage(settings.Language, corrections),
         };
+    }
+
+    /// <summary>A language that is not one of the choices (or missing in the file) follows Windows.</summary>
+    private static string NormalizeLanguage(string? language, ICollection<string> corrections)
+    {
+        if (AppLanguages.IsChoice(language))
+        {
+            return language!;
+        }
+
+        corrections.Add(Format($"language '{language}' -> '{AppLanguages.System}'"));
+        return AppLanguages.System;
     }
 
     /// <summary>A retention that is not one of the choices of the window goes back to the default.</summary>

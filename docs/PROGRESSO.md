@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 18/12/2026 (ATV-33 e ATV-34 canceladas pelo usuário; próxima: ATV-35).
+Última atualização: 18/12/2026 (ATV-35: Etapas 1 e 2 concluídas, aguardando o commit).
 
 ## Como retomar
 
@@ -16,7 +16,21 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-31 — Histórico local opcional** ([atividade](atividades/F3-31-historico-local.md)) — Etapas 1 e 2 concluídas (17/12/2026). Concluída no commit `fe3db49`. Próximo passo: pela ordem numérica, ATV-35 (a 32, a 33 e a 34 foram canceladas; a 33, localização, e a 34, atalho global, por decisão do usuário em 18/12/2026). Testes manuais 1–5 ficam para a rodada final.
+**ATV-35 — Internacionalização** ([atividade](atividades/F3-35-internacionalizacao.md)) — Etapas 1 e 2 concluídas (18/12/2026). Próximo passo: commit; depois, pela ordem numérica, ATV-36 (última pendente). Testes manuais 1–6 ficam para a rodada final.
+
+- Criado/alterado na Etapa 1:
+  - Core: `Localization/AppLanguages` (`""` = igual ao Windows, `pt-BR`, `en`, `es`; `Resolve`: escolha válida → ela; senão o idioma do Windows se for pt/en/es, com qualquer região, e inglês para os demais); `AppSettings.Language` (`language`, padrão `""`; valor desconhecido ou ausente volta a `""` no `AppSettingsNormalizer`); `SettingsViewModel.LanguageOptions`/`SelectedLanguage` ("Restaurar padrões" volta a "Igual ao Windows"); `ISettingsTexts.Language` e `LanguageOption`. O dublê `FakeSettingsTexts` ganhou o método novo (para a solução compilar).
+  - App: `Strings.en.resx` e `Strings.es.resx` com as 118 chaves; 6 chaves novas (idioma) no `Strings.resx`; datas e horas com formatos padrão (`{0:t}`, `{0:d}`, `{0:g}`) em vez de `HH:mm`/`dd/MM/yyyy`; `SatelliteResourceLanguages` = `pt-BR;en;es`; `App.xaml.cs` aplica o idioma logo depois de ler as configurações (`DefaultThreadCurrentUICulture` e `CurrentUICulture`, só a cultura da interface); escolha "Idioma" na aba Geral das Configurações, com o aviso de que vale na próxima abertura.
+  - MSIX: `installer/msix/Strings/{pt-BR,en-US,es-ES}/Resources.resw` (`AppDisplayName`, `AppDescription`); manifesto com `ms-resource:` e os três idiomas em `<Resources>`; `build-msix.ps1` copia os `.resw` para o *layout*, indexa no `resources.pri` e os tira antes do `makeappx`.
+  - Documentos: análise (RNF09); na atividade, decisões de implementação e os testes manuais 5 (igual ao Windows) e 6 (pacote).
+- Validação: `dotnet build CamMicIndicator.slnx` com 0 avisos e 0 erros (satélites `en` e `es` gerados). `./installer/build-msix.ps1 -Version 0.3.0.0` gerou o pacote; o `makepri dump` mostra `AppDisplayName` e `AppDescription` com candidatos pt-BR, en-US e es-ES, e o *layout* tem `en\` e `es\CamMicIndicator.resources.dll`. App não aberto pelo agente.
+- Etapa 2 (18/12/2026): 1533 testes (66 novos) aprovados em 1 execução do subagente e 1 do agente principal (com cobertura). Cobertura total de 99,8% das linhas e 100% dos branches (1051/1051); 100% em `AppLanguages`, `AppSettings`, `AppSettingsNormalizer` e `SettingsViewModel`. As 4 linhas descobertas continuam sendo da `SingleInstanceGuard` (ATV-03). Nenhuma mudança de produção na Etapa 2.
+- Testes criados: `Localization/AppLanguagesTests` (escolhas, `IsChoice`, cada ramo do `Resolve`), `Localization/TranslatedResourcesTests` (mesmas chaves nos três `.resx`, sem valores vazios, mesmos marcadores `{n}` e formatos válidos, datas e horas só com `t`/`d`/`g`; manifesto MSIX com pt-BR, en-US e es-ES e cada `ms-resource:` presente nos três `.resw`); casos novos em `AppSettingsTests`, `AppSettingsNormalizerTests`, `SettingsServiceTests` e `SettingsViewModelTests`.
+- Decisões tomadas sem perguntar (rever se quiser): inglês para idiomas do Windows sem tradução; espanhol entrou junto com o inglês (o escopo previa os dois); a troca de idioma exige reabrir o app.
+
+### ATV-31 (concluída no commit `fe3db49`)
+
+Etapas 1 e 2 concluídas (17/12/2026). Concluída no commit `fe3db49`. Próximo passo: pela ordem numérica, ATV-35 (a 32, a 33 e a 34 foram canceladas; a 33, localização, e a 34, atalho global, por decisão do usuário em 18/12/2026). Testes manuais 1–5 ficam para a rodada final.
 
 - Criado/alterado na Etapa 1:
   - Core, `History/`: `UsageRecord` (`kind`, `appId`, `displayName`, `startUtc`, `endUtc`); `HistoryRetention` (7/30/90 dias, padrão 30); `IUsageHistoryStore` + `JsonLinesUsageHistoryStore` (`%APPDATA%\CamMicIndicator\history.jsonl`, uma linha por uso, UTF-8 sem BOM; *append* só das linhas novas; retenção reescreve por `.tmp` + `File.Move`; sem nada guardado o arquivo é apagado; linhas ilegíveis puladas e contadas no log; falhas de E/S registradas, nunca lançadas; evento `Changed`); `UsageHistoryRecorder` (com a opção ligada, cada uso que termina vira um registro com o fim na hora da transição; os usos em andamento são gravados ao sair, com o fim na hora de saída; apps ignorados também entram; retenção no início sempre que houver arquivo, ao ligar, ao trocar a retenção e no máximo 1×/hora enquanto usos terminam); `HistoryViewModel` (linhas do mais novo ao mais antigo, filtros por dia local — "Hoje" —, dispositivo e app, esconde o que passou da retenção, "Apagar histórico" com confirmação); `HistorySettingsViewModel` (opção, retenção, "Abrir histórico", "Apagar histórico"; desligar com histórico guardado pergunta se apaga); `IHistoryTexts`, `IHistoryDeleteConfirmation`, `HistoryRow` e as opções dos filtros.
@@ -288,7 +302,8 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 30 | 🔧 Etapas 1 e 2 concluídas — revisão de textos e acessibilidade (ícone e painel), modelo do relatório da Fase 2, testes estáticos de textos e acessibilidade; 1356 testes no total; matrizes, medições, relatório e tag `v0.2.0` na rodada final | `6bc1e5e` |
 | 22, 24–28, 32–34 | ❌ Canceladas (a 33, localização, e a 34, atalho global, por decisão do usuário em 18/12/2026) | — |
 | 31 | 🔧 Etapas 1 e 2 concluídas — histórico local opcional (desligado por padrão, `history.jsonl`, retenção 7/30/90, janela com filtros, apagar); 1467 testes no total | `fe3db49` |
-| 35, 36 | ⏳ Pendentes (Fase 3, opcional); a 36 (forçar o encerramento do app em uso) foi criada em 16/12/2026 | — |
+| 35 | 🔧 Etapas 1 e 2 concluídas — inglês e espanhol, idioma do Windows ou escolhido, pacote MSIX multilíngue; 1533 testes no total | — |
+| 36 | ⏳ Pendente (Fase 3, opcional); a 36 (forçar o encerramento do app em uso) foi criada em 16/12/2026 | — |
 
 Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 16 (serviços); 11 → 13 (UI). Ver o [índice](atividades/README.md#trilhas-que-podem-andar-em-paralelo-fase-1).
 
@@ -384,6 +399,6 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 - Primeira gravação do Gravador de Som depois de abri-lo: o ícone aparece ~4 s depois do clique em gravar (as seguintes são instantâneas). O log mostra que a sessão WASAPI só fica ativa nesse momento e o app reage em ~400 ms; provável demora do Gravador/headset sem fio (G435) ao abrir o microfone. Revisar no fim do MVP (ATV-18), por exemplo comparando com um microfone com fio e com o indicador do próprio Windows (pedido do usuário, 15/12/2026).
 - ATV-16: testes manuais com reinício (passos 4 e o reinício do 5: S3, S4) adiados pelo usuário (15/12/2026) para a rodada final; o S2 foi aprovado em 16/12/2026 (com o T15 da ATV-18).
 - ATV-06, W5 (conectar e desconectar o microfone USB durante o uso) adiado pelo usuário; dá para fazer com o receptor USB do G435.
-- Nome do produto "CamMic Indicator" é provisório (centralizado em `AppConstants`; no MSIX também no `DisplayName` do `installer/msix/AppxManifest.xml`).
+- Nome do produto "CamMic Indicator" é provisório (centralizado em `AppConstants`; no MSIX, no `AppDisplayName` dos `installer/msix/Strings/*/Resources.resw`).
 - ATV-29: antes de publicar na Store, reservar o nome no Partner Center e preencher as variáveis `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` e `MSIX_PUBLISHER_DISPLAY_NAME` do repositório (ou os parâmetros do `build-msix.ps1`). No pacote, o log de depuração fica em `%LOCALAPPDATA%\Packages\<pacote>\LocalCache\Local\CamMicIndicator\logs`.
 - ATV-18: memória privada de ~73 MB logo depois de abrir (meta da seção 13: ~50 MB). Confirmar no T13; se continuar acima, criar uma atividade de otimização antes da Fase 2.

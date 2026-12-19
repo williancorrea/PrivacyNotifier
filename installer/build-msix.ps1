@@ -72,6 +72,7 @@ $appProject = Join-Path $repository 'src\CamMicIndicator.App\CamMicIndicator.App
 $toolsProject = Join-Path $PSScriptRoot 'msix\tools\MsixTools.csproj'
 $manifestTemplate = Join-Path $PSScriptRoot 'msix\AppxManifest.xml'
 $assets = Join-Path $PSScriptRoot 'msix\Assets'
+$manifestStrings = Join-Path $PSScriptRoot 'msix\Strings'
 if (-not $OutputDirectory) {
     $OutputDirectory = Join-Path $repository 'publish\msix'
 }
@@ -179,6 +180,9 @@ $appVersion = ($Version.Split('.')[0..2]) -join '.'
 Invoke-Native 'dotnet' @('publish', $appProject, '-p:PublishProfile=win-x64-msix', "-p:Version=$appVersion", '-o', $layout)
 
 Copy-Item -Recurse -Path $assets -Destination (Join-Path $layout 'Assets')
+# Texts of the manifest by language (ATV-35): indexed into resources.pri below, then taken out of the layout.
+$layoutStrings = Join-Path $layout 'Strings'
+Copy-Item -Recurse -Path $manifestStrings -Destination $layoutStrings
 $manifest = Join-Path $layout 'AppxManifest.xml'
 Write-Manifest $manifest
 
@@ -194,6 +198,7 @@ if ($packaging) {
 }
 
 Invoke-Native (Join-Path $tools 'makepri.exe') @('new', '/pr', $layout, '/cf', $priConfig, '/mn', $manifest, '/of', (Join-Path $layout 'resources.pri'), '/o')
+Remove-Item -Recurse -Force $layoutStrings
 
 Invoke-Native (Join-Path $tools 'makeappx.exe') @('pack', '/d', $layout, '/p', $package, '/o')
 

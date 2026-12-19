@@ -31,6 +31,13 @@ public class AppSettingsTests
     }
 
     [Fact]
+    public void Given_Defaults_When_ReadLanguage_Then_FollowsWindows()
+    {
+        Assert.Empty(AppSettings.Default.Language);
+        Assert.Empty(new AppSettings().Language);
+    }
+
+    [Fact]
     public void Given_Constants_When_Read_Then_HaveExpectedRanges()
     {
         Assert.Equal(1, AppSettings.CurrentVersion);

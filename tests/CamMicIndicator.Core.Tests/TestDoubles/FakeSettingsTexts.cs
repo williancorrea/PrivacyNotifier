@@ -11,4 +11,6 @@ internal sealed class FakeSettingsTexts : ISettingsTexts
     public string IconOpacity(double opacity) => $"{Math.Round(opacity * 100).ToString(CultureInfo.InvariantCulture)}%";
 
     public string Version(string version) => $"Version {version}";
+
+    public string Language(string language) => language.Length == 0 ? "System" : $"Language {language}";
 }

@@ -75,6 +75,12 @@ public sealed record AppSettings
     /// <summary>Days the history keeps a usage: one of <see cref="History.HistoryRetention.AllowedDays"/> (ATV-31).</summary>
     public int HistoryRetentionDays { get; init; } = History.HistoryRetention.DefaultDays;
 
+    /// <summary>
+    /// Language of the interface (ATV-35): one of <see cref="Localization.AppLanguages.Choices"/>; empty (the default)
+    /// follows Windows. Applied when the app starts.
+    /// </summary>
+    public string Language { get; init; } = Localization.AppLanguages.System;
+
     /// <summary>RF12: apps that do not raise notifications (ATV-21).</summary>
     public IReadOnlyList<IgnoredApp> IgnoredApps { get; init; } = [];
 }

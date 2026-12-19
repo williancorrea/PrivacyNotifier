@@ -50,7 +50,7 @@
         </StackPanel>
 
         <TabControl>
-            <!-- 1. Geral (General): startup and notifications. -->
+            <!-- 1. Geral (General): startup, notifications and the language of the interface (ATV-35). -->
             <TabItem Header="{x:Static res:Strings.SettingsSectionGeneral}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                     <StackPanel Style="{StaticResource SectionContent}">
@@ -78,6 +78,12 @@
                                   IsChecked="{Binding NotifyOnStart, Mode=TwoWay}" />
                         <CheckBox Content="{x:Static res:Strings.SettingsNotifyOnStop}"
                                   IsChecked="{Binding NotifyOnStop, Mode=TwoWay}" />
+
+                        <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsLanguageHeader}" />
+                        <ComboBox HorizontalAlignment="Left" MinWidth="200" ItemsSource="{Binding LanguageOptions}"
+                                  DisplayMemberPath="Text" SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                  AutomationProperties.Name="{x:Static res:Strings.SettingsLanguageHeader}" />
+                        <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsLanguageHelp}" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
