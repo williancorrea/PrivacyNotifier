@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 18/12/2026 (ATV-35: Etapas 1 e 2 concluídas, aguardando o commit).
+Última atualização: 18/12/2026 (ATV-35 concluída no commit `0969cde`; próxima: ATV-36).
 
 ## Como retomar
 
@@ -16,7 +16,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-35 — Internacionalização** ([atividade](atividades/F3-35-internacionalizacao.md)) — Etapas 1 e 2 concluídas (18/12/2026). Próximo passo: commit; depois, pela ordem numérica, ATV-36 (última pendente). Testes manuais 1–6 ficam para a rodada final.
+**ATV-35 — Internacionalização** ([atividade](atividades/F3-35-internacionalizacao.md)) — Etapas 1 e 2 concluídas (18/12/2026). Concluída no commit `0969cde`. Próximo passo: pela ordem numérica, ATV-36 (última pendente). Testes manuais 1–6 ficam para a rodada final.
 
 - Criado/alterado na Etapa 1:
   - Core: `Localization/AppLanguages` (`""` = igual ao Windows, `pt-BR`, `en`, `es`; `Resolve`: escolha válida → ela; senão o idioma do Windows se for pt/en/es, com qualquer região, e inglês para os demais); `AppSettings.Language` (`language`, padrão `""`; valor desconhecido ou ausente volta a `""` no `AppSettingsNormalizer`); `SettingsViewModel.LanguageOptions`/`SelectedLanguage` ("Restaurar padrões" volta a "Igual ao Windows"); `ISettingsTexts.Language` e `LanguageOption`. O dublê `FakeSettingsTexts` ganhou o método novo (para a solução compilar).
@@ -302,7 +302,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 30 | 🔧 Etapas 1 e 2 concluídas — revisão de textos e acessibilidade (ícone e painel), modelo do relatório da Fase 2, testes estáticos de textos e acessibilidade; 1356 testes no total; matrizes, medições, relatório e tag `v0.2.0` na rodada final | `6bc1e5e` |
 | 22, 24–28, 32–34 | ❌ Canceladas (a 33, localização, e a 34, atalho global, por decisão do usuário em 18/12/2026) | — |
 | 31 | 🔧 Etapas 1 e 2 concluídas — histórico local opcional (desligado por padrão, `history.jsonl`, retenção 7/30/90, janela com filtros, apagar); 1467 testes no total | `fe3db49` |
-| 35 | 🔧 Etapas 1 e 2 concluídas — inglês e espanhol, idioma do Windows ou escolhido, pacote MSIX multilíngue; 1533 testes no total | — |
+| 35 | 🔧 Etapas 1 e 2 concluídas — inglês e espanhol, idioma do Windows ou escolhido, pacote MSIX multilíngue; 1533 testes no total | `0969cde` |
 | 36 | ⏳ Pendente (Fase 3, opcional); a 36 (forçar o encerramento do app em uso) foi criada em 16/12/2026 | — |
 
 Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 16 (serviços); 11 → 13 (UI). Ver o [índice](atividades/README.md#trilhas-que-podem-andar-em-paralelo-fase-1).
