@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 19/12/2026 (ATV-36: Etapas 1 e 2 concluídas, aguardando o commit).
+Última atualização: 19/12/2026 (ATV-36 concluída no commit `1026cb6`; todas as atividades concluídas ou canceladas; falta a rodada final de testes manuais).
 
 ## Como retomar
 
@@ -16,7 +16,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 
 ## Em andamento
 
-**ATV-36 — Forçar o encerramento do app em uso** ([atividade](atividades/F3-36-encerrar-app-em-uso.md)) — Etapas 1 e 2 concluídas (19/12/2026). Próximo passo: commit; com ele, todas as atividades estão concluídas ou canceladas e falta só a rodada final de testes manuais. Testes manuais 1–7 ficam para a rodada final.
+**ATV-36 — Forçar o encerramento do app em uso** ([atividade](atividades/F3-36-encerrar-app-em-uso.md)) — Etapas 1 e 2 concluídas (19/12/2026). Concluída no commit `1026cb6`. Próximo passo: com ela, todas as atividades estão concluídas ou canceladas e falta só a rodada final de testes manuais. Testes manuais 1–7 ficam para a rodada final.
 
 - Criado/alterado na Etapa 1:
   - Core `Termination/`: `TerminateOutcome`/`TerminateResult`, `IProcessTerminator`, `IAppTerminationConfirmation`, `AppTerminationGuard` (recusa o próprio PID, PID ≤ 4, processo sem caminho ou hora de início e os executáveis críticos em `System32`, pelo caminho completo), `TerminationReport` e `AppTerminator` (PIDs distintos do app entre os usos ativos, confirmação, confere executável e hora de início, encerra fora da UI, resultado de maior prioridade, log).
@@ -318,7 +318,7 @@ Testes manuais sem reinício aprovados (15/12/2026); os com reinício (passos 3�
 | 22, 24–28, 32–34 | ❌ Canceladas (a 33, localização, e a 34, atalho global, por decisão do usuário em 18/12/2026) | — |
 | 31 | 🔧 Etapas 1 e 2 concluídas — histórico local opcional (desligado por padrão, `history.jsonl`, retenção 7/30/90, janela com filtros, apagar); 1467 testes no total | `fe3db49` |
 | 35 | 🔧 Etapas 1 e 2 concluídas — inglês e espanhol, idioma do Windows ou escolhido, pacote MSIX multilíngue; 1533 testes no total | `0969cde` |
-| 36 | 🔧 Etapas 1 e 2 concluídas — "Forçar encerramento..." no painel, com confirmação, sem administrador; 1646 testes no total | — |
+| 36 | 🔧 Etapas 1 e 2 concluídas — "Forçar encerramento..." no painel, com confirmação, sem administrador; 1646 testes no total | `1026cb6` |
 
 Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 16 (serviços); 11 → 13 (UI). Ver o [índice](atividades/README.md#trilhas-que-podem-andar-em-paralelo-fase-1).
 
