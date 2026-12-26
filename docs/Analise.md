@@ -1,6 +1,6 @@
 # Análise — Indicador de Uso de Câmera e Microfone para Windows
 
-> Nome provisório: **CamMic Indicator**
+> Nome: **CamMic Indicator**
 > Data: 14/12/2026
 > Status: análise / pré-desenvolvimento
 > Revisão: 14/12/2026 — fontes de detecção trocadas após as PoCs da Fase 0 (seção 4); compartilhamento de tela e borda removidos do escopo (4.7)

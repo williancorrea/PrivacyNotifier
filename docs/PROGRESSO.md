@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 22/12/2026 (preparação para a Microsoft Store: versão 1.0.0, política de privacidade, ficha e avisos de terceiros; faltam a rodada final de testes manuais e o envio).
+Última atualização: 26/12/2026 (nome "CamMic Indicator" confirmado como definitivo; faltam a rodada final de testes manuais e o envio à Microsoft Store).
 
 ## Como retomar
 
@@ -22,7 +22,7 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 - Pasta `docs/loja/`: política de privacidade (exigida para todo app Win32, regra 10.5.1), ficha em pt-BR, en-US e es-ES, justificativa do `runFullTrust` e notas de certificação.
 - Pasta `Licenses` no pacote: `installer/msix/THIRD-PARTY-NOTICES.txt` e os textos do .NET e do Community Toolkit, copiados dos pacotes NuGet publicados.
 - Decisões tomadas sem perguntar (rever se quiser): contato da política e do suporte pela página de *issues* do GitHub; início automático mantido ligado por padrão e informado na descrição.
-- Em aberto, com o usuário: nome definitivo do produto e licença do repositório (não há `LICENSE`).
+- Nome definitivo do produto: **CamMic Indicator** (decisão do usuário, 26/12/2026). Em aberto, com o usuário: licença do repositório (não há `LICENSE`).
 
 **ATV-36 — Forçar o encerramento do app em uso** ([atividade](atividades/F3-36-encerrar-app-em-uso.md)) — Etapas 1 e 2 concluídas (19/12/2026). Concluída no commit `1026cb6`. Próximo passo: com ela, todas as atividades estão concluídas ou canceladas e falta só a rodada final de testes manuais. Testes manuais 1–7 ficam para a rodada final.
 
@@ -405,6 +405,7 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 | 16/12/2026 | Distribuição só por MSIX (Store), sem Inno Setup: `StartupTask` no pacote e chave `Run` só fora dele; desinstalação limpa feita pelo Windows (configurações vão junto, sem pergunta) | ATV-29, análise 6.1 e 8.2.1 |
 | 16/12/2026 | MSIX self-contained em pasta (perfil `win-x64-msix`), não em arquivo único; ferramentas do SDK pelo NuGet `Microsoft.Windows.SDK.BuildTools`; pacote da Store sem assinatura (a Store assina) e certificado autoassinado só para testes locais | `build-msix.ps1`, ATV-29 |
 | 15/12/2026 | Textos no XAML por `{x:Static res:Strings...}`: a classe `Strings` é pública e o código do `.resx` é gerado antes do assembly temporário do WPF | `CamMicIndicator.App.csproj` |
+| 26/12/2026 | Nome definitivo do produto: "CamMic Indicator" (pedido do usuário) | `AppConstants`, `Resources.resw` |
 
 ## Pendências conhecidas
 
@@ -422,7 +423,6 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 - Primeira gravação do Gravador de Som depois de abri-lo: o ícone aparece ~4 s depois do clique em gravar (as seguintes são instantâneas). O log mostra que a sessão WASAPI só fica ativa nesse momento e o app reage em ~400 ms; provável demora do Gravador/headset sem fio (G435) ao abrir o microfone. Revisar no fim do MVP (ATV-18), por exemplo comparando com um microfone com fio e com o indicador do próprio Windows (pedido do usuário, 15/12/2026).
 - ATV-16: testes manuais com reinício (passos 4 e o reinício do 5: S3, S4) adiados pelo usuário (15/12/2026) para a rodada final; o S2 foi aprovado em 16/12/2026 (com o T15 da ATV-18).
 - ATV-06, W5 (conectar e desconectar o microfone USB durante o uso) adiado pelo usuário; dá para fazer com o receptor USB do G435.
-- Nome do produto "CamMic Indicator" é provisório (centralizado em `AppConstants`; no MSIX, no `AppDisplayName` dos `installer/msix/Strings/*/Resources.resw`).
 - `tools/PocDetection.Tests`: além do `ConsentStoreLocationTests`, 4 testes do `PocRunnerTests` também falham (visto em 22/12/2026); mesma situação, fora do CI.
 - ATV-29: antes de publicar na Store, reservar o nome no Partner Center e preencher as variáveis `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` e `MSIX_PUBLISHER_DISPLAY_NAME` do repositório (ou os parâmetros do `build-msix.ps1`). No pacote, o log de depuração fica em `%LOCALAPPDATA%\Packages\<pacote>\LocalCache\Local\CamMicIndicator\logs`.
 - ATV-18: memória privada de ~73 MB logo depois de abrir (meta da seção 13: ~50 MB). Confirmar no T13; se continuar acima, criar uma atividade de otimização antes da Fase 2.

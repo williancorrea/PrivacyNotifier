@@ -1,6 +1,6 @@
 # Projeto
 
-- Indicador de uso de câmera e microfone para Windows (nome provisório **CamMic Indicator**). Compartilhamento de tela e borda saíram do escopo (análise, seção 4.7).
+- Indicador de uso de câmera e microfone para Windows (**CamMic Indicator**). Compartilhamento de tela e borda saíram do escopo (análise, seção 4.7).
 - Análise: `docs/Analise.md`. Atividades de implementação: `docs/atividades/` (índice em `docs/atividades/README.md`).
 - Progresso: `docs/PROGRESSO.md` — ler no início de cada sessão para saber a atividade em andamento, a etapa e o próximo passo; atualizar ao concluir cada etapa e antes de cada commit (situação das atividades, decisões tomadas e pendências).
 - Ao implementar uma atividade (`ATV-xx`), seguir o escopo do arquivo dela e validar contra a sua **Fase de teste** (DEVE / NÃO DEVE / Resultado esperado). Ao concluir, marcar os itens da "Definição de pronto".

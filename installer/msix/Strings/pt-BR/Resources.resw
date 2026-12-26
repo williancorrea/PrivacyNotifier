@@ -2,7 +2,7 @@
 <!--
   Texts of the package manifest in pt-BR (ATV-35), indexed into resources.pri by build-msix.ps1 and read through
   ms-resource: in AppxManifest.xml. The app texts are in src/CamMicIndicator.App/Resources/Strings*.resx.
-  AppDisplayName is the provisional product name (AppConstants.ProductName), the same in every language.
+  AppDisplayName is the product name (AppConstants.ProductName), the same in every language.
 -->
 <root>
   <resheader name="resmimetype">

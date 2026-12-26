@@ -1,6 +1,6 @@
 # PrivacyNotifier
 
-Indicador de uso de câmera e microfone para Windows (nome provisório **CamMic Indicator**). Mostra um ícone flutuante, sempre visível, enquanto algum app estiver usando a câmera ou o microfone, e diz **qual** app é.
+Indicador de uso de câmera e microfone para Windows (**CamMic Indicator**). Mostra um ícone flutuante, sempre visível, enquanto algum app estiver usando a câmera ou o microfone, e diz **qual** app é.
 
 - O app **nunca** abre a câmera ou o microfone: só consulta o estado mantido pelo Windows.
 - Não faz nenhuma conexão de rede e não tem telemetria.
