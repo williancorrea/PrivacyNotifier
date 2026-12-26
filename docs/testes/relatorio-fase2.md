@@ -9,7 +9,7 @@ Status: ⏳ aguardando a rodada final de testes manuais. Preencha cada linha com
 | Windows 11 | Windows 11 Pro 10.0.26300 (máquina de desenvolvimento) |
 | Windows 10 22H2 | ⏳ (VM, se houver) |
 | Pacote | `publish\msix\CamMicIndicator_<versão>_x64.msix` (ATV-29) |
-| Como gerar | `./installer/build-msix.ps1 -Version 0.2.0.0` (assinado com `-CertificateThumbprint` ou `-PfxPath`; certificado de teste por `installer/New-DevCertificate.ps1`) |
+| Como gerar | `./installer/build-msix.ps1` (versão `1.0.0.0`; a Store recusa versões iniciadas em 0) (assinado com `-CertificateThumbprint` ou `-PfxPath`; certificado de teste por `installer/New-DevCertificate.ps1`) |
 | Log | aberto com `--debug-log`; no pacote fica em `%LOCALAPPDATA%\Packages\<pacote>\LocalCache\Local\CamMicIndicator\logs\debug.log` |
 
 ## Revisões do agente (17/12/2026)
@@ -93,4 +93,4 @@ Meta: CPU < 0,5% e RAM < ~50 MB. A medição rápida do MVP já deu ~73 MB priva
 ## Encerramento
 
 - [ ] Relatório aprovado.
-- [ ] Tag `v0.2.0` criada.
+- [ ] Tag `v1.0.0` criada.

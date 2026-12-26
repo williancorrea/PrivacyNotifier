@@ -1,6 +1,6 @@
 name: Release
 
-# Builds the MSIX package (ATV-29) when a version tag is pushed (e.g. v0.2.0) and attaches it to a draft GitHub release.
+# Builds the MSIX package (ATV-29) when a version tag is pushed (e.g. v1.0.0) and attaches it to a draft GitHub release.
 # The package for the Microsoft Store goes unsigned: the Store signs it. When the MSIX_PFX_BASE64 secret exists, the
 # package is also signed (with MSIX_PFX_PASSWORD), for installs outside the Store; the publisher of the package
 # (MSIX_PUBLISHER variable) must then be equal to the subject of the certificate.

@@ -77,7 +77,7 @@ Pacote MSIX por usuário, assinado, que deixa o app pronto para iniciar com o Wi
 
 ## Definição de pronto
 - [ ] Q1–Q10 aprovados (Q6 ➖).
-- [ ] *Release* `v0.2.0` publicada com o pacote.
+- [ ] *Release* `v1.0.0` publicada com o pacote.
 
 ## Testes manuais
 
@@ -86,7 +86,7 @@ Pacote MSIX por usuário, assinado, que deixa o app pronto para iniciar com o Wi
 ### Preparação
 1. Feche o app que estiver rodando de `bin/` ou `publish/`. Fora do pacote, ele usa a chave `Run`: apague o valor `CamMicIndicator` em `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` pelo próprio app (desmarque "Iniciar com o Windows" antes de fechar), para não abrir duas cópias no logon.
 2. Gere o certificado: `./installer/New-DevCertificate.ps1`. Em um PowerShell **como administrador**, rode uma vez o `Import-Certificate` que o script mostra (confiança em `LocalMachine\TrustedPeople`).
-3. Gere o pacote assinado: `./installer/build-msix.ps1 -CertificateThumbprint <impressão digital>`. Para o Q4, gere também um segundo pacote com `-Version 0.2.1.0`.
+3. Gere o pacote assinado: `./installer/build-msix.ps1 -CertificateThumbprint <impressão digital>`. Para o Q4, gere também um segundo pacote com `-Version 1.0.1.0`.
 4. Use uma conta de usuário **comum** para instalar. Para o Q8, use um Windows limpo (VM) e a Store.
 
 ### Sequência
@@ -94,7 +94,7 @@ Pacote MSIX por usuário, assinado, que deixa o app pronto para iniciar com o Wi
 2. **Q10 — Toast com ícone** ⏳: abra o app pelo Menu Iniciar e abra a Câmera. Esperado: o toast mostra o ícone da Câmera.
 3. **Q2 — Reiniciar** ⏳: reinicie o Windows. Esperado: o app abre em silêncio, só na bandeja, e aparece em *Configurações → Apps → Inicialização*, ligado.
 4. **Q3 — Desligar** ⏳: desmarque "Iniciar com o Windows" na bandeja e reinicie (o app não abre). Abra-o, marque de novo, desative-o em *Configurações → Apps → Inicialização* e abra as Configurações do app. Esperado: o aviso "desativado nas configurações de inicialização do Windows"; o app não reativa sozinho.
-5. **Q4 — Atualizar com o app rodando** ⏳: com o app aberto, `Add-AppxPackage -Path <pacote 0.2.1.0> -ForceApplicationShutdown`. Esperado: o app fecha, a atualização conclui e o app reabre sozinho, em silêncio; o "Sobre" mostra a versão nova.
+5. **Q4 — Atualizar com o app rodando** ⏳: com o app aberto, `Add-AppxPackage -Path <pacote 1.0.1.0> -ForceApplicationShutdown`. Esperado: o app fecha, a atualização conclui e o app reabre sozinho, em silêncio; o "Sobre" mostra a versão nova.
 6. **Q5 — Desinstalar** ⏳: desinstale em *Configurações → Apps*. Esperado: nada em *Inicialização*; nenhum toast do app na central; nenhum processo `CamMicIndicator.exe`; a pasta `%LOCALAPPDATA%\Packages\<pacote>` removida.
 7. **Q6 — Manter configurações** ➖: não se aplica ao MSIX.
 8. **Q7 — Assinatura** ⏳: `signtool verify /pa <pacote>` (o `signtool.exe` está na pasta do pacote NuGet `microsoft.windows.sdk.buildtools`) e **Propriedades → Assinaturas Digitais** do `.msix`. Esperado: assinatura válida, com *timestamp*.

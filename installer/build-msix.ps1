@@ -11,7 +11,8 @@
     install it locally, sign it with a certificate whose subject is equal to -Publisher (see New-DevCertificate.ps1).
 
 .PARAMETER Version
-    Four-part package version. Default: the <Version> of Directory.Build.props plus ".0" (the Store needs the last part 0).
+    Four-part package version. Default: the <Version> of Directory.Build.props plus ".0". The Store needs the first
+    part to be at least 1 and the last part to be 0.
 
 .PARAMETER IdentityName
     Identity name of the package. For the Store: the one reserved in Partner Center.
@@ -73,6 +74,7 @@ $toolsProject = Join-Path $PSScriptRoot 'msix\tools\MsixTools.csproj'
 $manifestTemplate = Join-Path $PSScriptRoot 'msix\AppxManifest.xml'
 $assets = Join-Path $PSScriptRoot 'msix\Assets'
 $manifestStrings = Join-Path $PSScriptRoot 'msix\Strings'
+$thirdPartyNotices = Join-Path $PSScriptRoot 'msix\THIRD-PARTY-NOTICES.txt'
 if (-not $OutputDirectory) {
     $OutputDirectory = Join-Path $repository 'publish\msix'
 }
@@ -97,7 +99,11 @@ function Test-PackageVersion {
 
     $parts = $Value.Split('.')
     if ($parts.Count -ne 4 -or ($parts | Where-Object { $_ -notmatch '^\d+$' -or [int] $_ -gt 65535 })) {
-        throw "Invalid package version '$Value': four numbers from 0 to 65535 are required (e.g. 0.2.0.0)."
+        throw "Invalid package version '$Value': four numbers from 0 to 65535 are required (e.g. 1.0.0.0)."
+    }
+
+    if ([int] $parts[0] -eq 0) {
+        throw "Invalid package version '$Value': the Microsoft Store does not accept versions starting with 0 (e.g. use 1.0.0.0)."
     }
 
     if ($parts[3] -ne '0') {
@@ -122,6 +128,37 @@ function Get-ToolsDirectory {
     }
 
     return $directory
+}
+
+# Licenses of what the package distributes: a file of the repository, plus the texts that come inside the NuGet packages
+# (.NET runtime and .NET Community Toolkit), so they always match the published versions.
+function Copy-Licenses {
+    param([string] $Layout)
+
+    $destination = Join-Path $Layout 'Licenses'
+    New-Item -ItemType Directory -Force -Path $destination | Out-Null
+    Copy-Item -Path $thirdPartyNotices -Destination $destination
+
+    $packages = (& dotnet msbuild $toolsProject -getProperty:NuGetPackageRoot).Trim()
+    if ($LASTEXITCODE -ne 0 -or -not $packages) {
+        throw 'Could not find the NuGet packages folder.'
+    }
+
+    $dependencies = Get-Content -Raw -Path (Join-Path $Layout 'CamMicIndicator.deps.json')
+    $sources = @(
+        @{ Dependency = 'runtimepack.Microsoft.NETCore.App.Runtime.win-x64'; File = 'LICENSE.TXT'; Target = 'dotnet-runtime-LICENSE.txt' },
+        @{ Dependency = 'runtimepack.Microsoft.NETCore.App.Runtime.win-x64'; File = 'THIRD-PARTY-NOTICES.TXT'; Target = 'dotnet-runtime-THIRD-PARTY-NOTICES.txt' },
+        @{ Dependency = 'runtimepack.Microsoft.WindowsDesktop.App.Runtime.win-x64'; File = 'LICENSE'; Target = 'dotnet-windowsdesktop-LICENSE.txt' },
+        @{ Dependency = 'CommunityToolkit.Mvvm'; File = 'ThirdPartyNotices.txt'; Target = 'dotnet-community-toolkit-THIRD-PARTY-NOTICES.txt' }
+    )
+    foreach ($source in $sources) {
+        if ($dependencies -notmatch ('"' + [regex]::Escape($source.Dependency) + '/([^"]+)"')) {
+            throw "'$($source.Dependency)' was not found in the dependencies of the app."
+        }
+
+        $file = Join-Path $packages (Join-Path ($source.Dependency -replace '^runtimepack\.', '').ToLowerInvariant() (Join-Path $Matches[1] $source.File))
+        Copy-Item -Path $file -Destination (Join-Path $destination $source.Target)
+    }
 }
 
 function Write-Manifest {
@@ -199,6 +236,8 @@ if ($packaging) {
 
 Invoke-Native (Join-Path $tools 'makepri.exe') @('new', '/pr', $layout, '/cf', $priConfig, '/mn', $manifest, '/of', (Join-Path $layout 'resources.pri'), '/o')
 Remove-Item -Recurse -Force $layoutStrings
+# After makepri, so the texts are not indexed as resources.
+Copy-Licenses $layout
 
 Invoke-Native (Join-Path $tools 'makeappx.exe') @('pack', '/d', $layout, '/p', $package, '/o')
 

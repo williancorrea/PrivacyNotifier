@@ -2,7 +2,7 @@
 
 Arquivo para retomar o trabalho numa sessão nova, sem o histórico do chat. **Atualize-o ao concluir cada etapa de uma atividade e antes de cada commit.**
 
-Última atualização: 19/12/2026 (ATV-36 concluída no commit `1026cb6`; todas as atividades concluídas ou canceladas; falta a rodada final de testes manuais).
+Última atualização: 22/12/2026 (preparação para a Microsoft Store: versão 1.0.0, política de privacidade, ficha e avisos de terceiros; faltam a rodada final de testes manuais e o envio).
 
 ## Como retomar
 
@@ -15,6 +15,14 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 **Etapa 1** implementação (só `dotnet build`) → pergunta "Posso gerar os testes?" → **Etapa 2** testes automatizados (Sonnet) e cobertura → pergunta "Posso realizar o commit?" → commit (sem push, sem co-author).
 
 ## Em andamento
+
+**Preparação para a Microsoft Store** (22/12/2026) — parte do repositório pronta. Próximo passo: seguir o [passo a passo do envio](loja/certificacao.md) (push, nome no Partner Center, testes manuais, Windows App Certification Kit, capturas).
+
+- Versão `1.0.0`: a Store recusa versões iniciadas em 0, e o `build-msix.ps1` agora também. A tag prevista passou de `v0.2.0` para `v1.0.0`.
+- Pasta `docs/loja/`: política de privacidade (exigida para todo app Win32, regra 10.5.1), ficha em pt-BR, en-US e es-ES, justificativa do `runFullTrust` e notas de certificação.
+- Pasta `Licenses` no pacote: `installer/msix/THIRD-PARTY-NOTICES.txt` e os textos do .NET e do Community Toolkit, copiados dos pacotes NuGet publicados.
+- Decisões tomadas sem perguntar (rever se quiser): contato da política e do suporte pela página de *issues* do GitHub; início automático mantido ligado por padrão e informado na descrição.
+- Em aberto, com o usuário: nome definitivo do produto e licença do repositório (não há `LICENSE`).
 
 **ATV-36 — Forçar o encerramento do app em uso** ([atividade](atividades/F3-36-encerrar-app-em-uso.md)) — Etapas 1 e 2 concluídas (19/12/2026). Concluída no commit `1026cb6`. Próximo passo: com ela, todas as atividades estão concluídas ou canceladas e falta só a rodada final de testes manuais. Testes manuais 1–7 ficam para a rodada final.
 
@@ -415,5 +423,6 @@ Depois da ATV-04, podem andar em paralelo: 05, 06, 07 e 08 (detecção); 10 → 
 - ATV-16: testes manuais com reinício (passos 4 e o reinício do 5: S3, S4) adiados pelo usuário (15/12/2026) para a rodada final; o S2 foi aprovado em 16/12/2026 (com o T15 da ATV-18).
 - ATV-06, W5 (conectar e desconectar o microfone USB durante o uso) adiado pelo usuário; dá para fazer com o receptor USB do G435.
 - Nome do produto "CamMic Indicator" é provisório (centralizado em `AppConstants`; no MSIX, no `AppDisplayName` dos `installer/msix/Strings/*/Resources.resw`).
+- `tools/PocDetection.Tests`: além do `ConsentStoreLocationTests`, 4 testes do `PocRunnerTests` também falham (visto em 22/12/2026); mesma situação, fora do CI.
 - ATV-29: antes de publicar na Store, reservar o nome no Partner Center e preencher as variáveis `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` e `MSIX_PUBLISHER_DISPLAY_NAME` do repositório (ou os parâmetros do `build-msix.ps1`). No pacote, o log de depuração fica em `%LOCALAPPDATA%\Packages\<pacote>\LocalCache\Local\CamMicIndicator\logs`.
 - ATV-18: memória privada de ~73 MB logo depois de abrir (meta da seção 13: ~50 MB). Confirmar no T13; se continuar acima, criar uma atividade de otimização antes da Fase 2.

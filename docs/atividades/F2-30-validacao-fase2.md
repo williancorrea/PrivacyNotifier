@@ -46,11 +46,11 @@ Validar em conjunto todos os recursos da Fase 2, repetir a regressão do MVP e c
 - Abrir câmera, microfone ou iniciar captura de tela.
 
 ### Resultado esperado
-Relatório `docs/testes/relatorio-fase2.md` aprovado e a versão `v0.2.0` pronta para distribuição.
+Relatório `docs/testes/relatorio-fase2.md` aprovado e a versão `v1.0.0` pronta para distribuição.
 
 ## Definição de pronto
 - [ ] Relatório publicado e pendências registradas.
-- [ ] Tag `v0.2.0` criada.
+- [ ] Tag `v1.0.0` criada.
 
 ## Testes manuais
 
