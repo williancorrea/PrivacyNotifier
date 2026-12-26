@@ -90,13 +90,28 @@ Pacote MSIX por usuário, assinado, que deixa o app pronto para iniciar com o Wi
 4. Use uma conta de usuário **comum** para instalar. Para o Q8, use um Windows limpo (VM) e a Store.
 
 ### Sequência
-1. **Q1 — Instalar** ⏳: `Add-AppxPackage -Path publish\msix\CamMicIndicator_<versão>_x64.msix` (ou clique duas vezes no arquivo). Esperado: nenhum UAC; "CamMic Indicator" no Menu Iniciar, com o logo vermelho.
-2. **Q10 — Toast com ícone** ⏳: abra o app pelo Menu Iniciar e abra a Câmera. Esperado: o toast mostra o ícone da Câmera.
-3. **Q2 — Reiniciar** ⏳: reinicie o Windows. Esperado: o app abre em silêncio, só na bandeja, e aparece em *Configurações → Apps → Inicialização*, ligado.
-4. **Q3 — Desligar** ⏳: desmarque "Iniciar com o Windows" na bandeja e reinicie (o app não abre). Abra-o, marque de novo, desative-o em *Configurações → Apps → Inicialização* e abra as Configurações do app. Esperado: o aviso "desativado nas configurações de inicialização do Windows"; o app não reativa sozinho.
-5. **Q4 — Atualizar com o app rodando** ⏳: com o app aberto, `Add-AppxPackage -Path <pacote 1.0.1.0> -ForceApplicationShutdown`. Esperado: o app fecha, a atualização conclui e o app reabre sozinho, em silêncio; o "Sobre" mostra a versão nova.
-6. **Q5 — Desinstalar** ⏳: desinstale em *Configurações → Apps*. Esperado: nada em *Inicialização*; nenhum toast do app na central; nenhum processo `CamMicIndicator.exe`; a pasta `%LOCALAPPDATA%\Packages\<pacote>` removida.
+1. **Q1 — Instalar** ✅: `Add-AppxPackage -Path publish\msix\CamMicIndicator_<versão>_x64.msix` (ou clique duas vezes no arquivo). Esperado: nenhum UAC; "CamMic Indicator" no Menu Iniciar, com o logo vermelho.
+2. **Q10 — Toast com ícone** ✅: abra o app pelo Menu Iniciar e abra a Câmera. Esperado: o toast mostra o ícone da Câmera.
+3. **Q2 — Reiniciar** ✅: reinicie o Windows. Esperado: o app abre em silêncio, só na bandeja, e aparece em *Configurações → Apps → Inicialização*, ligado.
+4. **Q3 — Desligar** ✅: desmarque "Iniciar com o Windows" na bandeja e reinicie (o app não abre). Abra-o, marque de novo, desative-o em *Configurações → Apps → Inicialização* e abra as Configurações do app. Esperado: o aviso "desativado nas configurações de inicialização do Windows"; o app não reativa sozinho.
+5. **Q4 — Atualizar com o app rodando** ✅: com o app aberto, `Add-AppxPackage -Path <pacote 1.0.1.0> -ForceApplicationShutdown`. Esperado: o app fecha, a atualização conclui e o app reabre sozinho, em silêncio; o "Sobre" mostra a versão nova.
+6. **Q5 — Desinstalar** ✅: desinstale em *Configurações → Apps*. Esperado: nada em *Inicialização*; nenhum toast do app na central; nenhum processo `CamMicIndicator.exe`; a pasta `%LOCALAPPDATA%\Packages\<pacote>` removida.
 7. **Q6 — Manter configurações** ➖: não se aplica ao MSIX.
-8. **Q7 — Assinatura** ⏳: `signtool verify /pa <pacote>` (o `signtool.exe` está na pasta do pacote NuGet `microsoft.windows.sdk.buildtools`) e **Propriedades → Assinaturas Digitais** do `.msix`. Esperado: assinatura válida, com *timestamp*.
+8. **Q7 — Assinatura** ✅: `signtool verify /pa <pacote>` (o `signtool.exe` está na pasta do pacote NuGet `microsoft.windows.sdk.buildtools`) e **Propriedades → Assinaturas Digitais** do `.msix`. Esperado: assinatura válida, com *timestamp*.
 9. **Q8 — Store** ⏳: depois da publicação, instale pela Store numa VM limpa. Esperado: sem SmartScreen nem aviso de editor desconhecido.
 10. **Q9 — Antivírus** ⏳: analise o `.msix` e o `CamMicIndicator.exe` com o Windows Defender e envie ao VirusTotal. Esperado: nenhuma detecção.
+
+### Resultados de 26/12/2026
+Executados pelo agente, a pedido do usuário, no Windows 11 Pro 10.0.26300 (PowerShell sem elevação), com os pacotes 1.0.0.0 e 1.0.1.0 assinados com o certificado de teste.
+
+- **Q1** ✅: a 1.0.0.0 instalou sem UAC, foi registrada no Menu Iniciar e aparece com o logo vermelho na barra de tarefas e em *Inicialização*.
+- **Q10** ✅: com a Câmera aberta, o ícone flutuante e o painel apareceram ("Câmera do Windows", com ícone e horário). O toast estava na central do Windows com o PNG do ícone da Câmera (`ms-appdata`) e saiu dela ao encerrar a Câmera. O banner na tela foi conferido por captura do usuário: ícone da Câmera, "Câmera em uso: Câmera do Windows" e o botão "Configurações de privacidade".
+- **Q2** ✅: depois de um reinício real, o app abriu sozinho (confirmado pelo usuário). Conferido pelo agente: uma única instância, da 1.0.1.0, iniciada pelo `sihost` ~1 min depois do Explorer; sem janela aberta nem toast na central no momento da conferência; tarefa ligada em *Inicialização*.
+- **Q3** ✅: desativado em *Inicialização*, o app mostrou o aviso e não reativou sozinho, nem depois de reaberto. Desligado pelo app e reiniciado o Windows, ele não abriu (confirmado pelo usuário; tarefa desligada).
+- **Q4** ✅: atualizado para a 1.0.1.0 com o app aberto havia mais de 75 s; o app fechou, reabriu sozinho em ~14 s com `--autostart`, sem janela, e o "Sobre" mostra 1.0.1.
+- **Q7** ✅: `signtool verify /pa` aprovou os dois pacotes, com *timestamp* RFC 3161.
+- **Q9** ⏳ parcial: o Windows Defender não achou ameaças no `.msix` 1.0.0.0 nem no `CamMicIndicator.exe` da 1.0.1.0. Falta o VirusTotal.
+- **Q5** ✅ com ressalva: desinstalado com o app aberto, por `Remove-AppxPackage` (e não pela tela *Configurações → Apps*). Não ficou processo, item no Menu Iniciar, tarefa de inicialização, valor em `Run`, toast nem a pasta do pacote. Ressalva: o Windows manteve em HKCU a chave do app em `CurrentVersion\Notifications\Settings`, só com contadores internos (`LastNotificationAddedTime`, `PeriodicNotificationCount`); havia 7 chaves iguais de outros pacotes já desinstalados, e o MSIX não executa código do app na desinstalação para apagá-la.
+- **Q8** ⏳: depois da publicação na Store.
+- Observado: nesta máquina, o `settings.json` em `%APPDATA%\CamMicIndicator` já existia (versão Debug); o app empacotado gravou nele, e o arquivo continuou lá depois da desinstalação. A remoção das preferências precisa ser conferida numa máquina sem essa pasta (junto com o Q8).
+- Não verificado: "Iniciar junto com o Windows" ligado por padrão numa instalação limpa (o app instalado leu a preferência da versão Debug, que estava desligada).

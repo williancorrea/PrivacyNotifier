@@ -19,6 +19,8 @@ Fluxo de cada atividade (detalhes no `AGENTS.md`):
 **Preparação para a Microsoft Store** (22/12/2026) — parte do repositório pronta. Próximo passo: seguir o [passo a passo do envio](loja/certificacao.md) (push, nome no Partner Center, testes manuais, Windows App Certification Kit, capturas).
 
 - Versão `1.0.0`: a Store recusa versões iniciadas em 0, e o `build-msix.ps1` agora também. A tag prevista passou de `v0.2.0` para `v1.0.0`.
+- Rodada final de testes manuais iniciada em 26/12/2026 pela ATV-29, com o pacote assinado por um certificado de teste: Q1–Q5, Q7 e Q10 aprovados (Q5 com ressalva); Q9 parcial (falta o VirusTotal) e Q8 depois da publicação. O pacote de teste foi desinstalado. Próximo passo: ATV-18 (relatório do MVP), reinstalando o pacote 1.0.0.0.
+- Ao fim dos testes, remover o certificado `CN=CamMicIndicator Dev` de `LocalMachine\TrustedPeople` e de `CurrentUser\My`.
 - Pasta `docs/loja/`: política de privacidade (exigida para todo app Win32, regra 10.5.1), ficha em pt-BR, en-US e es-ES, justificativa do `runFullTrust` e notas de certificação.
 - Pasta `Licenses` no pacote: `installer/msix/THIRD-PARTY-NOTICES.txt` e os textos do .NET e do Community Toolkit, copiados dos pacotes NuGet publicados.
 - Decisões tomadas sem perguntar (rever se quiser): contato da política e do suporte pela página de *issues* do GitHub; início automático mantido ligado por padrão e informado na descrição.

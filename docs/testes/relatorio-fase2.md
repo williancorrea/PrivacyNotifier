@@ -55,7 +55,7 @@ Mesmos cenários do [relatório do MVP](relatorio-mvp.md#matriz-seção-111); re
 | ATV-20 (P1–P12) | ⏳ |
 | ATV-21 (L1–L4) | ⏳ |
 | ATV-23 | ⏳ |
-| ATV-29 (Q1–Q10) | ⏳ |
+| ATV-29 (Q1–Q10) | ⏳ em 26/12/2026: Q1–Q5, Q7 e Q10 OK (Q5 com ressalva); Q6 N.A.; Q9 parcial (falta o VirusTotal); falta Q8 ([detalhes](../atividades/F2-29-instalador-assinatura.md#resultados-de-26122026)) |
 | ATV-30: teclado e leitor de tela no painel (Tab, Shift+F10, Narrador lendo o ícone e os apps) | ⏳ |
 
 ## Desempenho (todos os recursos ligados)
@@ -87,7 +87,7 @@ Meta: CPU < 0,5% e RAM < ~50 MB. A medição rápida do MVP já deu ~73 MB priva
 
 | Item | Encaminhamento |
 |---|---|
-| Memória privada ~73 MB ao abrir (meta ~50 MB), herdada do MVP | Confirmar na medição de desempenho; se mantiver, atividade de otimização |
+| Memória privada ~73 MB ao abrir (meta ~50 MB), herdada do MVP | Confirmar na medição de desempenho; se mantiver, atividade de otimização. Leitura avulsa em 26/12/2026, no pacote 1.0.1.0 com as Configurações já abertas uma vez: 102 MB privados, 847 *handles*, 23 *threads*; depois do reinício, ~12 min em repouso e sem abrir janelas: 73 MB, 762 *handles*, 17 *threads* |
 | Item da bandeja "Desligar click-through" usa o termo em inglês, enquanto a opção nas Configurações é "Deixar os cliques atravessarem o ícone" | Mantido (curto e reconhecível); rever com o usuário na rodada final |
 
 ## Encerramento
