@@ -18,7 +18,7 @@ Avisar com uma notificação do Windows quando um app começa (e, opcionalmente,
 - Toast opcional no fim de uso (`notifyOnStop`, desligado por padrão).
 - Agrupamento: câmera + microfone do mesmo app ao mesmo tempo → um único toast ("Câmera e microfone em uso: Teams").
 - Respeitar "Pausar notificações" (bandeja) e, na Fase 2, a lista de ignorados.
-- Não notificar na leitura inicial do `--autostart`? **Decisão** (15/12/2026): com `--autostart`, os usos achados na leitura inicial começaram junto com o logon e não geram toast (o ícone flutuante os mostra); aberto pelo usuário, o app anuncia os usos já em andamento, porque começaram depois do logon. Inícios posteriores sempre geram toast.
+- Não notificar na leitura inicial do `--autostart`? **Decisão** (15/12/2026): com `--autostart`, os usos achados na leitura inicial começaram junto com o logon e não geram toast (o ícone flutuante os mostra); aberto pelo usuário, o app anuncia os usos já em andamento, porque começaram depois do logon. Inícios posteriores sempre geram toast. **Correção** (26/12/2026, achada no T16 da ATV-18): o primeiro relatório da câmera chega vazio e o real vem logo depois da leitura inicial, então os usos publicados até 2 s depois dela (`DefaultLogonSettleTime`) também contam como em andamento no logon. Efeito colateral aceito: um uso que comece de fato nesses 2 s também não gera toast (o ícone o mostra).
 - Limpar os toasts do app do Centro de Notificações quando o uso termina (opcional, `ToastNotificationManagerCompat.History`).
 - Remover registro de notificações (`ToastNotificationManagerCompat.Uninstall()`) no desinstalador (ATV-29).
 

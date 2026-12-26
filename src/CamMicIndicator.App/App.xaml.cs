@@ -409,7 +409,8 @@ public partial class App : Application
 
     /// <summary>
     /// The toasts (ATV-17), with the icon of each app (ATV-23). Started with <c>--autostart</c>, the usages of the first
-    /// read began with the logon and raise no toast; opened by the user, the usages already in progress are announced.
+    /// read (and of the settle time after it) began with the logon and raise no toast; opened by the user, the usages
+    /// already in progress are announced.
     /// </summary>
     private void CreateNotifications(bool isAutostart)
     {
@@ -427,7 +428,8 @@ public partial class App : Application
             TimeProvider.System,
             notifyInitialUsages: !isAutostart,
             NotificationService.DefaultGroupWindow,
-            NotificationService.DefaultQuietPeriod);
+            NotificationService.DefaultQuietPeriod,
+            NotificationService.DefaultLogonSettleTime);
     }
 
     private void OnTrayPropertyChanged(object? sender, PropertyChangedEventArgs e)

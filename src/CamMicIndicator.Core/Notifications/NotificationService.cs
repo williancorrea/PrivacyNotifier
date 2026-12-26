@@ -26,7 +26,9 @@ namespace CamMicIndicator.Core.Notifications;
 /// the microphone over and over gets one toast.</item>
 /// <item>Logon: with <c>--autostart</c> the usages found by the first read began with the logon, so they raise no toast
 /// (the floating icon shows them); opened by the user, the app announces the usages already in progress, because they
-/// started after the logon. Only later starts raise toasts.</item>
+/// started after the logon. The first camera report can come right after the first read (Media Foundation answers with an
+/// empty report before the real one), so the usages published within the settle time (~2 s) count as found by it. Only
+/// later starts raise toasts.</item>
 /// <item>"Pausar notificações" (pause notifications), <see cref="AppSettings.NotifyOnStart"/> and
 /// <see cref="AppSettings.NotifyOnStop"/> are read when a toast is due; a toast not shown is dropped, never queued.</item>
 /// <item>When an app stops using every device, its toast leaves the notification center (a "released" toast replaces
@@ -43,6 +45,12 @@ public sealed class NotificationService : IDisposable
     /// <summary>How long a device released by an app starts again without a new toast.</summary>
     public static readonly TimeSpan DefaultQuietPeriod = TimeSpan.FromSeconds(15);
 
+    /// <summary>
+    /// How long after the first read, with <c>--autostart</c>, a usage still counts as in progress at logon. Includes the
+    /// start delay of the aggregator (~300 ms) and leaves room for a slow logon.
+    /// </summary>
+    public static readonly TimeSpan DefaultLogonSettleTime = TimeSpan.FromSeconds(2);
+
     private readonly ISettingsService _settings;
     private readonly IToastPresenter _presenter;
     private readonly INotificationTexts _texts;
@@ -51,6 +59,7 @@ public sealed class NotificationService : IDisposable
     private readonly bool _notifyInitialUsages;
     private readonly TimeSpan _groupWindow;
     private readonly TimeSpan _quietPeriod;
+    private readonly TimeSpan _logonSettleTime;
     private readonly Lock _sync = new();
 
     // Releases and "released" toasts of the quiet period, by app and device; older ones are pruned on every transition.
@@ -59,6 +68,8 @@ public sealed class NotificationService : IDisposable
     private readonly Dictionary<string, PendingToast> _pendingStarts = new(StringComparer.Ordinal);
     private readonly Dictionary<string, PendingToast> _pendingStops = new(StringComparer.Ordinal);
 
+    // Until when a start counts as in progress at logon; stays in the past when the initial usages are announced.
+    private DateTimeOffset _logonSettledAt = DateTimeOffset.MinValue;
     private ITimer? _timer;
     private volatile bool _isPaused;
     private bool _disposed;
@@ -73,6 +84,9 @@ public sealed class NotificationService : IDisposable
     /// </param>
     /// <param name="groupWindow">See <see cref="DefaultGroupWindow"/>.</param>
     /// <param name="quietPeriod">See <see cref="DefaultQuietPeriod"/>.</param>
+    /// <param name="logonSettleTime">
+    /// See <see cref="DefaultLogonSettleTime"/>; not used when <paramref name="notifyInitialUsages"/> is true.
+    /// </param>
     public NotificationService(
         ISettingsService settings,
         IToastPresenter presenter,
@@ -81,7 +95,8 @@ public sealed class NotificationService : IDisposable
         TimeProvider time,
         bool notifyInitialUsages,
         TimeSpan groupWindow,
-        TimeSpan quietPeriod)
+        TimeSpan quietPeriod,
+        TimeSpan logonSettleTime)
     {
         ArgumentNullException.ThrowIfNull(settings);
         ArgumentNullException.ThrowIfNull(presenter);
@@ -90,6 +105,7 @@ public sealed class NotificationService : IDisposable
         ArgumentNullException.ThrowIfNull(time);
         ArgumentOutOfRangeException.ThrowIfLessThan(groupWindow, TimeSpan.Zero);
         ArgumentOutOfRangeException.ThrowIfLessThan(quietPeriod, TimeSpan.Zero);
+        ArgumentOutOfRangeException.ThrowIfLessThan(logonSettleTime, TimeSpan.Zero);
 
         _settings = settings;
         _presenter = presenter;
@@ -99,6 +115,7 @@ public sealed class NotificationService : IDisposable
         _notifyInitialUsages = notifyInitialUsages;
         _groupWindow = groupWindow;
         _quietPeriod = quietPeriod;
+        _logonSettleTime = logonSettleTime;
     }
 
     /// <summary>"Pausar notificações" (pause notifications) from the tray: no toast while true.</summary>
@@ -124,6 +141,11 @@ public sealed class NotificationService : IDisposable
             var now = _time.GetUtcNow();
             Prune(now);
             if (change.IsInitial && !_notifyInitialUsages)
+            {
+                _logonSettledAt = now + _logonSettleTime;
+            }
+
+            if ((change.IsInitial && !_notifyInitialUsages) || now < _logonSettledAt)
             {
                 if (change.Started.Count > 0)
                 {

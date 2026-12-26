@@ -15,6 +15,8 @@ public sealed class NotificationServiceTests : IDisposable
     private static readonly DateTimeOffset Start = new(2026, 12, 15, 12, 0, 0, TimeSpan.Zero);
     private static readonly TimeSpan Window = TimeSpan.FromMilliseconds(500);
     private static readonly TimeSpan Quiet = TimeSpan.FromSeconds(15);
+    private static readonly TimeSpan Settle = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan CameraReportDelay = TimeSpan.FromMilliseconds(300);
 
     private readonly FakeSettingsService _settings = new(new AppSettings { NotifyOnStart = true, NotifyOnStop = false });
     private readonly FakeToastPresenter _presenter = new();
@@ -49,7 +51,8 @@ public sealed class NotificationServiceTests : IDisposable
             parameter == "time" ? null! : _time,
             true,
             Window,
-            Quiet));
+            Quiet,
+            TimeSpan.Zero));
 
         Assert.Equal(parameter, exception.ParamName);
     }
@@ -67,6 +70,12 @@ public sealed class NotificationServiceTests : IDisposable
     }
 
     [Fact]
+    public void Given_NegativeLogonSettleTime_When_Constructing_Then_ThrowsArgumentOutOfRangeException()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => Create(settle: TimeSpan.FromMilliseconds(-1)));
+    }
+
+    [Fact]
     public void Given_ZeroWindowAndQuietPeriod_When_Constructing_Then_DoesNotThrow()
     {
         var service = Create(group: TimeSpan.Zero, quiet: TimeSpan.Zero);
@@ -79,6 +88,7 @@ public sealed class NotificationServiceTests : IDisposable
     {
         Assert.Equal(TimeSpan.FromMilliseconds(500), NotificationService.DefaultGroupWindow);
         Assert.Equal(TimeSpan.FromSeconds(15), NotificationService.DefaultQuietPeriod);
+        Assert.Equal(TimeSpan.FromSeconds(2), NotificationService.DefaultLogonSettleTime);
     }
 
     [Fact]
@@ -389,6 +399,117 @@ public sealed class NotificationServiceTests : IDisposable
         _time.Advance(Window);
 
         Assert.Single(_presenter.Shown);
+    }
+
+    [Fact]
+    public void Given_EmptyInitialEventAtLogon_When_CameraStartsRightAfter_Then_NoToastAndLogged()
+    {
+        var service = Create(notifyInitialUsages: false, settle: Settle);
+
+        service.OnStateChanged(Change(isInitial: true));
+        _time.Advance(CameraReportDelay);
+        service.OnStateChanged(Started(Cam()));
+        _time.Advance(Window);
+
+        Assert.Empty(_presenter.Shown);
+        Assert.Empty(_time.Timers);
+        Assert.Contains(_log.Messages, m => m.Contains("in progress at logon, no toast", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Given_MicrophoneInInitialEventAtLogon_When_CameraStartsWithinSettleTime_Then_NoToast()
+    {
+        var service = Create(notifyInitialUsages: false, settle: Settle);
+
+        service.OnStateChanged(Started(isInitial: true, Mic()));
+        _time.Advance(CameraReportDelay);
+        service.OnStateChanged(Change(started: [Cam()], active: [Cam(), Mic()]));
+        _time.Advance(Window);
+
+        Assert.Empty(_presenter.Shown);
+    }
+
+    [Theory]
+    [InlineData(-1, 0)]
+    [InlineData(0, 1)]
+    public void Given_LogonSettleTime_When_StartArrivesAtItsBoundary_Then_ToastsOnlyFromTheEnd(int offsetMilliseconds, int expectedToasts)
+    {
+        var service = Create(notifyInitialUsages: false, settle: Settle);
+        service.OnStateChanged(Change(isInitial: true));
+        _time.Advance(Settle + TimeSpan.FromMilliseconds(offsetMilliseconds));
+
+        service.OnStateChanged(Started(Cam()));
+        _time.Advance(Window);
+
+        Assert.Equal(expectedToasts, _presenter.Shown.Count);
+    }
+
+    [Fact]
+    public void Given_InitialEventAtLogon_When_CameraStartsAfterSettleTime_Then_ShowsToast()
+    {
+        var service = Create(notifyInitialUsages: false, settle: Settle);
+        service.OnStateChanged(Change(isInitial: true));
+        _time.Advance(TimeSpan.FromSeconds(10));
+
+        service.OnStateChanged(Started(Cam()));
+        _time.Advance(Window);
+
+        Assert.Equal("started:Camera:Teams", Assert.Single(_presenter.Shown).Text);
+    }
+
+    [Fact]
+    public void Given_EmptyInitialEventOpenedByUser_When_CameraStartsRightAfter_Then_ShowsToast()
+    {
+        var service = Create(notifyInitialUsages: true, settle: Settle);
+
+        service.OnStateChanged(Change(isInitial: true));
+        _time.Advance(CameraReportDelay);
+        service.OnStateChanged(Started(Cam()));
+        _time.Advance(Window);
+
+        Assert.Single(_presenter.Shown);
+    }
+
+    [Fact]
+    public void Given_InitialEventAtLogon_When_EventWithoutStartsWithinSettleTime_Then_NothingLogged()
+    {
+        var service = Create(notifyInitialUsages: false, settle: Settle);
+        service.OnStateChanged(Change(isInitial: true));
+        _time.Advance(CameraReportDelay);
+
+        service.OnStateChanged(Change());
+
+        Assert.Empty(_log.Messages);
+    }
+
+    [Fact]
+    public void Given_NotifyOnStopOn_When_DeviceStopsWithinSettleTime_Then_ShowsStopToast()
+    {
+        _settings.Update(s => s with { NotifyOnStop = true });
+        var service = Create(notifyInitialUsages: false, settle: Settle);
+        service.OnStateChanged(Started(isInitial: true, Cam()));
+        _time.Advance(CameraReportDelay);
+
+        service.OnStateChanged(Stopped(Cam()));
+        _time.Advance(Window);
+
+        Assert.Equal("stopped:Camera:Teams", Assert.Single(_presenter.Shown).Text);
+    }
+
+    [Fact]
+    public void Given_UsageSuppressedAtLogon_When_StartsAgainAfterQuietPeriod_Then_ShowsToast()
+    {
+        var service = Create(notifyInitialUsages: false, settle: Settle);
+        service.OnStateChanged(Change(isInitial: true));
+        _time.Advance(CameraReportDelay);
+        service.OnStateChanged(Started(Cam()));
+        service.OnStateChanged(Stopped(Cam()));
+        _time.Advance(Quiet);
+
+        service.OnStateChanged(Started(Cam()));
+        _time.Advance(Window);
+
+        Assert.Equal("started:Camera:Teams", Assert.Single(_presenter.Shown).Text);
     }
 
     // ---- Stop: toast removal ----
@@ -931,7 +1052,8 @@ public sealed class NotificationServiceTests : IDisposable
     private NotificationService Create(
         bool notifyInitialUsages = true,
         TimeSpan? group = null,
-        TimeSpan? quiet = null)
+        TimeSpan? quiet = null,
+        TimeSpan? settle = null)
     {
         var service = new NotificationService(
             _settings,
@@ -941,7 +1063,8 @@ public sealed class NotificationServiceTests : IDisposable
             _time,
             notifyInitialUsages,
             group ?? Window,
-            quiet ?? Quiet);
+            quiet ?? Quiet,
+            settle ?? TimeSpan.Zero);
         _services.Add(service);
         return service;
     }
