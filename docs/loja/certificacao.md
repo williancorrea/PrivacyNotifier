@@ -4,10 +4,10 @@ Regras conferidas em 22/12/2026: [requisitos do pacote](https://learn.microsoft.
 
 ## Passo a passo
 
-- [ ] Fazer o push, para a política de privacidade ficar acessível, e abrir a URL dela sem estar conectado ao GitHub.
-- [ ] Conferir se a página de *issues* do repositório está ativa (é o contato da política e do suporte).
+- [x] Fazer o push, para a política de privacidade ficar acessível, e abrir a URL dela sem estar conectado ao GitHub (27/12/2026).
+- [x] Conferir se a página de *issues* do repositório está ativa (é o contato da política e do suporte) (27/12/2026).
 - [x] Reservar o nome no Partner Center e copiar os três valores de *Identidade do produto* (26/12/2026). A reserva vale três meses: **enviar até 26/03/2027**. ID da Store: `9NPGXMZ73XXM`; PFN: `WillianCorra.CamMicIndicator_h1wbkb9ktfvjp`.
-- [ ] Gerar o pacote com esses valores (não assinar: a Store assina):
+- [x] Gerar o pacote com esses valores (não assinar: a Store assina). Gerado em 27/12/2026, versão 1.0.0.0; gerar de novo se o código mudar depois dos testes:
 
   ```powershell
   ./installer/build-msix.ps1 -IdentityName 'WillianCorra.CamMicIndicator' -Publisher 'CN=35062B45-BB15-4F09-B3B5-1E67D0E6425D' -PublisherDisplayName 'Willian Corrêa'
