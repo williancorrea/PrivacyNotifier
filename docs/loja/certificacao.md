@@ -16,10 +16,10 @@ Regras conferidas em 22/12/2026: [requisitos do pacote](https://learn.microsoft.
   Para o *workflow* de *release*, os mesmos valores vão nas variáveis `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` e `MSIX_PUBLISHER_DISPLAY_NAME` do repositório.
 - [x] Concluir a rodada final de testes manuais (encerrada pelo usuário em 27/12/2026).
 - [ ] Rodar o Windows App Certification Kit (vem no Windows SDK) no pacote.
-- [ ] Fazer as capturas de tela e preencher a ficha com o [`ficha.md`](ficha.md).
-- [ ] Responder ao questionário de classificação etária.
-- [ ] Colar a justificativa e as notas abaixo em *Opções de envio*.
-- [ ] Enviar.
+- [x] Fazer as capturas de tela e preencher a ficha com o [`ficha.md`](ficha.md), nos 27 idiomas (27/12/2026). "Novidades desta versão" ficou em branco, como a Store pede no primeiro envio.
+- [x] Responder ao questionário de classificação etária (27/12/2026): livre no Brasil, 3+ na Europa e na Microsoft Store.
+- [x] Colar a justificativa em *Opções de envio* e as notas em *Informações Adicionais de Teste* (27/12/2026).
+- [x] Enviar. Enviado para certificação em 27/12/2026 (versão 1.0.0.0), com publicação automática se for aprovado.
 
 A primeira parte da versão não pode ser 0 e a última precisa ser 0. Cada envio novo precisa de uma versão maior (`<Version>` no `Directory.Build.props`).
 
@@ -33,6 +33,10 @@ A primeira parte da versão não pode ser 0 e a última precisa ser 0. Cada envi
 > 4. Closing the app that is using the device, only when the user chooses "Force close..." and confirms.
 >
 > The app runs as the current user, never asks for elevation, installs no driver or service, and does not use the network.
+
+O campo do Partner Center aceita só 500 caracteres. Versão resumida, usada no envio:
+
+> Packaged Win32 desktop app (WPF, .NET) that runs as a full-trust process and uses APIs not available in an AppContainer: (1) Media Foundation sensor activity reports and WASAPI session enumeration, to know which process uses the camera or microphone (it never opens them); (2) path, name, icon and start time of those processes; (3) always-on-top icon and tray icon; (4) closing that app, only if the user confirms. Runs as the current user: no elevation, driver, service or network use.
 
 ## Notas para a certificação
 
