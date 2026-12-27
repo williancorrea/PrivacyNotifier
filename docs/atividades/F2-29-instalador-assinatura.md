@@ -77,7 +77,7 @@ Pacote MSIX por usuário, assinado, que deixa o app pronto para iniciar com o Wi
 
 ## Definição de pronto
 - [ ] Q1–Q10 aprovados (Q6 ➖).
-- [ ] *Release* `v1.0.0` publicada com o pacote.
+- [x] *Release* `v1.0.0` publicada com o pacote (27/12/2026).
 
 ## Testes manuais
 
