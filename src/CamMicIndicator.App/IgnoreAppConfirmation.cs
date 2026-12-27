@@ -16,10 +16,6 @@ internal sealed class IgnoreAppConfirmation : IIgnoreAppConfirmation
     public bool ConfirmIgnoreBrowser(string displayName)
     {
         var text = string.Format(CultureInfo.CurrentCulture, Strings.IgnoredAppsBrowserConfirm, displayName);
-        var owner = ActiveWindow.Find();
-        var result = owner is null
-            ? MessageBox.Show(text, Strings.IgnoredAppsBrowserConfirmTitle, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No)
-            : MessageBox.Show(owner, text, Strings.IgnoredAppsBrowserConfirmTitle, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No);
-        return result == MessageBoxResult.Yes;
+        return MessageDialog.Confirm(text, Strings.IgnoredAppsBrowserConfirmTitle, MessageBoxImage.Warning);
     }
 }

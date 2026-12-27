@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Indonesian (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (tab browser)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Proses terlindungi (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Indikator kamera dan mikrofon</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — tidak ada yang digunakan</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Kamera: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Mikrofon: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Notifikasi dijeda</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Jeda notifikasi</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Mulai bersama Windows</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Nonaktifkan klik tembus</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (sejak {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>sejak {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>Sedang digunakan</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Sembunyikan hingga penggunaan berikutnya</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (diabaikan)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Jangan beri notifikasi untuk aplikasi ini</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Kamera digunakan: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Mikrofon digunakan: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Kamera dan mikrofon digunakan: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Kamera dilepaskan: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Mikrofon dilepaskan: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Kamera dan mikrofon dilepaskan: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Pengaturan privasi</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Pengaturan — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Umum</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Ikon mengambang</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Aplikasi yang diabaikan</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>Tentang</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Mulai bersama Windows</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Disarankan: indikator hanya dapat memperingatkan Anda jika sudah berjalan sebelum aplikasi membuka kamera atau mikrofon.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Dinonaktifkan di pengaturan startup Windows.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Buka pengaturan</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Notifikasi</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Beri notifikasi saat aplikasi mulai menggunakan kamera atau mikrofon</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Beri notifikasi saat aplikasi berhenti menggunakan kamera atau mikrofon</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Tampilkan ikon mengambang</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Kapan ditampilkan</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Hanya saat kamera atau mikrofon digunakan</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Selalu (abu-abu saat tidak ada yang digunakan)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Ukuran</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Opasitas</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>Biarkan klik menembus ikon</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Dengan opsi ini, ikon tidak menerima klik. Untuk menonaktifkannya, gunakan menu ikon di area notifikasi.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Sembunyikan ikon dari rekaman dan berbagi layar</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Tersedia mulai Windows 10 versi 2004.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Buat ikon terus berdenyut selama ada yang digunakan</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Jika opsi ini nonaktif, ikon berdenyut selama beberapa detik saat penggunaan dimulai. Ikon tidak berdenyut jika efek animasi Windows dinonaktifkan.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Aplikasi dalam daftar ini tidak memunculkan notifikasi. Ikon mengambang dan ikon di area notifikasi tetap menunjukkan saat aplikasi tersebut menggunakan kamera atau mikrofon.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Aplikasi yang diabaikan</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Tidak ada aplikasi yang diabaikan.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Tambahkan aplikasi</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Aplikasi yang menggunakan kamera atau mikrofon sejak indikator dibuka</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>Tidak ada aplikasi lain yang menggunakan kamera atau mikrofon sejak indikator dibuka.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Tambahkan</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Cari program...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Pilih program yang tidak boleh memunculkan notifikasi</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Program (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Abaikan browser</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} adalah browser. Mengabaikannya berlaku untuk semua tab dan situs yang terbuka di dalamnya: tidak ada yang akan memunculkan notifikasi (ikon mengambang tetap menunjukkan penggunaan).
+
+Tetap abaikan?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Versi {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Privasi</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Tidak ada data yang keluar dari komputer ini: aplikasi tidak menggunakan jaringan, tidak mengirim telemetri, dan tidak pernah membuka kamera, mikrofon, atau layar. Aplikasi hanya mengamati aplikasi mana yang menggunakan perangkat tersebut dan hanya menyimpan riwayat penggunaan jika Anda mengaktifkan "Simpan riwayat lokal" (tab Riwayat), itu pun hanya di komputer ini.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Aplikasi yang diabaikan</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>Aplikasi yang diabaikan tidak memunculkan notifikasi, tetapi tetap menyalakan ikon mengambang serta muncul di panel dan di area notifikasi, dengan tanda "diabaikan" di panel. Menyembunyikan penggunaan perangkat akan bertentangan dengan tujuan indikator ini.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Keterbatasan yang diketahui</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Mikrofon dibisukan di dalam aplikasi (mis. dengan tombol bisu Teams): aplikasi tetap terlihat menggunakan mikrofon karena Windows menjaga sesi audio tetap aktif. Indikator Windows sendiri berperilaku sama.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Kamera virtual (mis. OBS): penggunaan kamera virtual mungkin tidak terlihat sebagai penggunaan kamera.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Pulihkan default</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Riwayat</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Riwayat</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Simpan riwayat lokal</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Menyimpan di komputer ini aplikasi mana yang menggunakan kamera atau mikrofon, beserta awal dan akhir setiap penggunaan. Hanya itu: tidak pernah audio, video, atau gambar, dan tidak ada yang dikirim ke luar komputer.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Simpan penggunaan selama</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} hari</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Buka riwayat</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Hapus riwayat</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Hapus riwayat</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Hapus seluruh riwayat penggunaan? Tindakan ini tidak dapat dibatalkan.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>Riwayat telah dinonaktifkan dan penggunaan baru tidak akan dicatat. Hapus juga riwayat yang sudah tersimpan?
+
+Jika Anda memilih "Tidak", riwayat tetap tersimpan dan penggunaan yang lebih lama dari periode yang dipilih akan dihapus secara bertahap.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Riwayat penggunaan — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Hari</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Perangkat</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>Aplikasi</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Semua hari</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Kamera dan mikrofon</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Semua aplikasi</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Perangkat</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>Aplikasi</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Mulai</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Durasi</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Penggunaan yang tercatat</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Tidak ada penggunaan yang tercatat.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>Riwayat dinonaktifkan: penggunaan baru tidak dicatat. Untuk mengaktifkannya, gunakan tab "Riwayat" di Pengaturan.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>kurang dari 1 mnt</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} mnt</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} j {1:00} mnt</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Sama dengan Windows</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>Bahasa baru berlaku saat aplikasi dibuka berikutnya.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Paksa tutup...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Paksa tutup</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Paksa tutup {0} (PID {1})?
+
+Aplikasi langsung ditutup tanpa menyimpan: semua yang belum disimpan akan hilang.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} adalah browser: semua tab dan jendelanya mungkin tertutup. Jika penggunaan berasal dari proses pembantu (seperti layanan audio), browser mungkin memulainya lagi dan penggunaan kembali muncul.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} telah ditutup.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>Permintaan untuk menutup {0} telah dikirim, tetapi aplikasi belum berakhir.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} sudah berakhir.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows tidak mengizinkan penutupan {0}: aplikasi mungkin berjalan sebagai administrator, milik pengguna lain, atau terlindungi. Gunakan Task Manager.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Demi keamanan, indikator tidak menutup {0} (proses sistem atau proses yang tidak dapat diidentifikasi).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Tidak dapat menutup {0} (kesalahan Windows {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Paksa tutup</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>Di panel ikon, "Paksa tutup..." langsung menutup, setelah konfirmasi, aplikasi yang sedang menggunakan kamera atau mikrofon, tanpa menyimpan apa pun. Tanpa hak administrator, ini hanya berfungsi untuk aplikasi milik pengguna Anda yang tidak berjalan sebagai administrator; proses Windows dan indikator itu sendiri tidak pernah ditutup. Di browser, penggunaan mungkin berasal dari proses pembantu yang dimulai lagi oleh browser.</value>
+  </data>
+</root>

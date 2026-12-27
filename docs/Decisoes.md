@@ -71,9 +71,14 @@ Decisões técnicas e de produto do CamMic Indicator, em ordem de data. A coluna
 | 16/12/2026 | Distribuição só por MSIX (Store), sem Inno Setup: `StartupTask` no pacote e chave `Run` só fora dele; desinstalação limpa feita pelo Windows (configurações vão junto, sem pergunta) | ATV-29, análise 6.1 e 8.2.1 |
 | 16/12/2026 | MSIX self-contained em pasta (perfil `win-x64-msix`), não em arquivo único; ferramentas do SDK pelo NuGet `Microsoft.Windows.SDK.BuildTools`; pacote da Store sem assinatura (a Store assina) e certificado autoassinado só para testes locais | `build-msix.ps1`, ATV-29 |
 | 26/12/2026 | Nome definitivo do produto: "CamMic Indicator" | `AppConstants`, `Resources.resw` |
+| 26/12/2026 | Interface, pacote e ficha da Store em 27 idiomas, com árabe e hebraico da direita para a esquerda; a política de privacidade continua só em português, inglês e espanhol, por ser um compromisso que não deve depender de tradução sem revisão | `AppLanguages`, `Strings.*.resx`, ATV-35 |
+| 26/12/2026 | "Igual ao Windows" com português fora do Brasil usa os textos de Portugal (antes, os brasileiros) | `AppLanguages.Resolve` |
+| 26/12/2026 | Nomes dos idiomas num recurso único e não traduzido, em vez de uma chave por idioma em cada `Strings.*.resx` | `LanguageNames.resx`, `SettingsTexts` |
 
 ## Pendências conhecidas
 
+- **Traduções feitas por IA:** os 24 idiomas acrescentados em 26/12/2026 (app, pacote e ficha da Store) precisam de revisão por falantes nativos.
+- **Histórico sem colunas:** as linhas da janela do histórico mostram o registro inteiro (`HistoryRow { ... }`) em vez dos valores em cada coluna. O `ItemContainerStyle` do `HistoryWindow.xaml` parte do estilo de lista simples do tema Fluent, que não desenha as colunas do `GridView`.
 - **Rodada final de testes manuais:** itens ⏳ das seções **Testes manuais** das [atividades](atividades/README.md), do [relatório do MVP](testes/relatorio-mvp.md) e do [relatório da Fase 2](testes/relatorio-fase2.md).
 - **Envio à Microsoft Store:** o que falta está no [passo a passo](loja/certificacao.md). O pacote definitivo precisa ser gerado de novo depois dos testes. Ao fim deles, remover o certificado `CN=CamMicIndicator Dev` de `LocalMachine\TrustedPeople` e de `CurrentUser\My`.
 - Memória privada de ~73 MB logo depois de abrir, acima da meta de ~50 MB (análise, seção 13). Confirmar na medição de longa duração (T13).

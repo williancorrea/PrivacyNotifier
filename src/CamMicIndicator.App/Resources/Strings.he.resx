@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Hebrew (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (כרטיסיית דפדפן)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>תהליך מוגן (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>מחוון מצלמה ומיקרופון</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — שום דבר לא בשימוש</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>מצלמה: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>מיקרופון: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>ההתראות מושהות</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>השהיית התראות</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>הפעלה עם Windows</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>יציאה</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>כיבוי מעבר לחיצות</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>מצלמה</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>מיקרופון</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (מאז {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>מאז {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>בשימוש כעת</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>הסתרה עד השימוש הבא</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>יציאה</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (בהתעלמות)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>ללא התראות עבור אפליקציה זו</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>המצלמה בשימוש: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>המיקרופון בשימוש: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>המצלמה והמיקרופון בשימוש: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>המצלמה שוחררה: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>המיקרופון שוחרר: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>המצלמה והמיקרופון שוחררו: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>הגדרות פרטיות</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>הגדרות — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>כללי</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>סמל צף</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>אפליקציות בהתעלמות</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>אודות</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>הפעלה עם Windows</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>מומלץ: המחוון יכול להתריע רק אם הוא פועל לפני שאפליקציה פותחת את המצלמה או את המיקרופון.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>מושבת בהגדרות ההפעלה של Windows.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>פתיחת ההגדרות</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>התראות</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>התראה כאשר אפליקציה מתחילה להשתמש במצלמה או במיקרופון</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>התראה כאשר אפליקציה מפסיקה להשתמש במצלמה או במיקרופון</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>הצגת הסמל הצף</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>מתי להציג</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>רק כשהמצלמה או המיקרופון בשימוש</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>תמיד (אפור כששום דבר לא בשימוש)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>גודל</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>אטימות</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>מעבר לחיצות דרך הסמל</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>כשאפשרות זו פועלת, הסמל אינו מגיב ללחיצות. כדי לכבות אותה, יש להשתמש בתפריט של הסמל באזור ההודעות.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>הסתרת הסמל בהקלטות מסך ובשיתוף מסך</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>זמין החל מ-Windows 10 גרסה 2004.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>הסמל ממשיך לפעום כל עוד יש שימוש</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>כשהאפשרות כבויה, הסמל פועם במשך כמה שניות בתחילת שימוש. אין פעימה אם אפקטי ההנפשה של Windows כבויים.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>אפליקציות ברשימה זו אינן יוצרות התראות. הסמל הצף והסמל באזור ההודעות ממשיכים להראות מתי הן משתמשות במצלמה או במיקרופון.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>אפליקציות בהתעלמות</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>אין אפליקציות בהתעלמות.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>הסרה</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>הוספת אפליקציה</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>אפליקציות שהשתמשו במצלמה או במיקרופון מאז פתיחת המחוון</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>אף אפליקציה אחרת לא השתמשה במצלמה או במיקרופון מאז פתיחת המחוון.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>הוספה</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>חיפוש תוכנית...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>בחירת התוכנית שלא תיצור התראות</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>תוכניות (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>התעלמות מדפדפן</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} הוא דפדפן. ההתעלמות חלה על כל הכרטיסיות והאתרים הפתוחים בו: אף אחד מהם לא ייצור התראות (הסמל הצף ימשיך להראות את השימוש).
+
+להתעלם בכל זאת?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>גרסה {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>פרטיות</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>שום דבר לא יוצא מהמחשב הזה: האפליקציה אינה משתמשת ברשת, אינה שולחת נתוני טלמטריה ולעולם אינה פותחת את המצלמה, המיקרופון או המסך. היא רק בודקת אילו אפליקציות משתמשות במכשירים אלה, ושומרת היסטוריית שימוש רק אם מפעילים את "שמירת היסטוריה מקומית" (הכרטיסייה היסטוריה), וגם אז רק במחשב הזה.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>אפליקציות בהתעלמות</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>אפליקציה בהתעלמות אינה יוצרת התראות, אך היא עדיין מדליקה את הסמל הצף ומופיעה בחלונית ובאזור ההודעות, ומסומנת כ"בהתעלמות" בחלונית. הסתרת השימוש במכשיר תסתור את מטרת המחוון.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>מגבלות ידועות</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>מיקרופון מושתק בתוך אפליקציה (לדוגמה, לחצן ההשתקה של Teams): האפליקציה ממשיכה להופיע כמשתמשת במיקרופון, כי Windows משאיר את הפעלת השמע פעילה. המחוון של Windows עצמו מתנהג באותו אופן.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>מצלמות וירטואליות (לדוגמה, OBS): ייתכן ששימוש במצלמה וירטואלית לא יופיע כשימוש במצלמה.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>שחזור ברירות המחדל</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>סגירה</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>היסטוריה</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>היסטוריה</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>שמירת היסטוריה מקומית</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>שומר במחשב הזה אילו אפליקציות השתמשו במצלמה או במיקרופון, עם ההתחלה והסיום של כל שימוש. רק זה: לעולם לא שמע, וידאו או תמונות, ושום דבר לא נשלח אל מחוץ למחשב.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>משך שמירת השימושים</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} ימים</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>פתיחת ההיסטוריה</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>מחיקת ההיסטוריה</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>מחיקת ההיסטוריה</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>למחוק את כל היסטוריית השימוש? לא ניתן לבטל פעולה זו.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>ההיסטוריה כובתה ושימושים חדשים לא יירשמו. למחוק גם את ההיסטוריה שכבר נשמרה?
+
+אם תבחרו "לא", היא תישאר, ושימושים ישנים מהתקופה שנבחרה יימחקו בהדרגה.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>היסטוריית שימוש — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>יום</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>מכשיר</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>אפליקציה</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>כל הימים</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>היום</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>מצלמה ומיקרופון</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>כל האפליקציות</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>מכשיר</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>אפליקציה</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>התחלה</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>סיום</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>משך</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>שימושים שנרשמו</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>לא נרשם שימוש.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>ההיסטוריה כבויה: שימושים חדשים אינם נרשמים. כדי להפעיל אותה, יש להשתמש בכרטיסייה "היסטוריה" בהגדרות.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>פחות מדקה</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} דק׳</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} שע׳ {1:00} דק׳</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>כמו ב-Windows</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>השפה החדשה תחול בפעם הבאה שהאפליקציה תיפתח.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>אילוץ סגירה...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>אילוץ סגירה</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>לאלץ את הסגירה של {0} (PID {1})?
+
+האפליקציה תיסגר מיד, ללא שמירה: כל מה שלא נשמר יאבד.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} הוא דפדפן: כל הכרטיסיות והחלונות שלו עלולים להיסגר. אם השימוש מגיע מתהליך עזר (כמו שירות השמע), הדפדפן עשוי להפעיל אותו מחדש והשימוש יחזור.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} נסגר.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>הבקשה לסגור את {0} נשלחה, אך האפליקציה עדיין לא הסתיימה.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} כבר הסתיים.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows לא אפשר לסגור את {0}: ייתכן שהוא פועל כמנהל מערכת, שייך למשתמש אחר או מוגן. יש להשתמש במנהל המשימות.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>מטעמי בטיחות, המחוון אינו סוגר את {0} (תהליך מערכת או תהליך שלא ניתן היה לזהות).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>לא ניתן היה לסגור את {0} (שגיאת Windows {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>אילוץ סגירה</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>בחלונית של הסמל, "אילוץ סגירה..." סוגר מיד, לאחר אישור, את האפליקציה שמשתמשת במצלמה או במיקרופון, בלי לשמור דבר. ללא הרשאות מנהל מערכת, הפעולה פועלת רק באפליקציות של המשתמש שלך שאינן פועלות כמנהל מערכת; תהליכים של Windows והמחוון עצמו לעולם אינם נסגרים. בדפדפן, השימוש עשוי להגיע מתהליך עזר שהדפדפן מפעיל מחדש.</value>
+  </data>
+</root>

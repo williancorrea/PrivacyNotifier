@@ -8,7 +8,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:res="clr-namespace:CamMicIndicator.App.Resources"
         ThemeMode="System"
-        Width="720"
+        Width="820"
         Height="560"
         MinWidth="520"
         MinHeight="360"
@@ -86,16 +86,17 @@
                     </Style>
                 </ListView.ItemContainerStyle>
                 <ListView.View>
+                    <!-- The widths fit the longest date and duration of every language (ATV-35). -->
                     <GridView>
-                        <GridViewColumn Header="{x:Static res:Strings.HistoryColumnStart}" Width="140"
+                        <GridViewColumn Header="{x:Static res:Strings.HistoryColumnStart}" Width="160"
                                         DisplayMemberBinding="{Binding Start}" />
-                        <GridViewColumn Header="{x:Static res:Strings.HistoryColumnEnd}" Width="120"
+                        <GridViewColumn Header="{x:Static res:Strings.HistoryColumnEnd}" Width="160"
                                         DisplayMemberBinding="{Binding End}" />
-                        <GridViewColumn Header="{x:Static res:Strings.HistoryColumnDevice}" Width="100"
+                        <GridViewColumn Header="{x:Static res:Strings.HistoryColumnDevice}" Width="110"
                                         DisplayMemberBinding="{Binding Device}" />
-                        <GridViewColumn Header="{x:Static res:Strings.HistoryColumnApp}" Width="200"
+                        <GridViewColumn Header="{x:Static res:Strings.HistoryColumnApp}" Width="190"
                                         DisplayMemberBinding="{Binding AppName}" />
-                        <GridViewColumn Header="{x:Static res:Strings.HistoryColumnDuration}" Width="100"
+                        <GridViewColumn Header="{x:Static res:Strings.HistoryColumnDuration}" Width="130"
                                         DisplayMemberBinding="{Binding Duration}" />
                     </GridView>
                 </ListView.View>

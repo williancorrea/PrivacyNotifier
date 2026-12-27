@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Italian (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (scheda del browser)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Processo protetto (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Indicatore di fotocamera e microfono</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — niente in uso</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Fotocamera: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Microfono: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Notifiche in pausa</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Metti in pausa le notifiche</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Avvia con Windows</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Esci</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Disattiva il click-through</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Fotocamera</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Microfono</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (dalle {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>dalle {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>In uso ora</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Nascondi fino al prossimo utilizzo</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Esci</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (ignorata)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Non inviare notifiche per questa app</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Fotocamera in uso: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Microfono in uso: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Fotocamera e microfono in uso: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Fotocamera rilasciata: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Microfono rilasciato: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Fotocamera e microfono rilasciati: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Impostazioni di privacy</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Impostazioni — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Generale</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Icona mobile</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>App ignorate</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>Informazioni</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Avvia con Windows</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Consigliato: l’indicatore può avvisarti solo se è in esecuzione prima che un’app apra la fotocamera o il microfono.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Disattivato nelle impostazioni di avvio di Windows.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Apri impostazioni</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Notifiche</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Invia una notifica quando un’app inizia a usare la fotocamera o il microfono</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Invia una notifica quando un’app smette di usare la fotocamera o il microfono</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Mostra l’icona mobile</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Quando mostrarla</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Solo mentre la fotocamera o il microfono è in uso</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Sempre (grigia quando niente è in uso)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Dimensione</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Opacità</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>Lascia passare i clic attraverso l’icona</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Con questa opzione l’icona non riceve clic. Per disattivarla, usa il menu dell’icona nell’area di notifica.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Nascondi l’icona da registrazioni e condivisioni dello schermo</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Disponibile a partire da Windows 10 versione 2004.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Fai pulsare l’icona finché qualcosa è in uso</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Con l’opzione disattivata, l’icona pulsa per alcuni secondi quando inizia un utilizzo. Nessuna pulsazione se gli effetti di animazione di Windows sono disattivati.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Le app in questo elenco non generano notifiche. L’icona mobile e quella nell’area di notifica continuano a mostrare quando usano la fotocamera o il microfono.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>App ignorate</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Nessuna app ignorata.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Rimuovi</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Aggiungi un’app</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>App che hanno usato la fotocamera o il microfono da quando l’indicatore è stato aperto</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>Nessun’altra app ha usato la fotocamera o il microfono da quando l’indicatore è stato aperto.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Aggiungi</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Cerca un programma...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Scegli il programma che non deve generare notifiche</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Programmi (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Ignora un browser</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} è un browser. Ignorarlo vale per tutte le schede e i siti aperti al suo interno: nessuno genererà notifiche (l’icona mobile continua a mostrare l’utilizzo).
+
+Ignorarlo comunque?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Versione {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Niente esce da questo computer: l’app non usa la rete, non invia dati di telemetria e non apre mai la fotocamera, il microfono o lo schermo. Osserva soltanto quali app usano questi dispositivi e conserva una cronologia di utilizzo solo se attivi "Conserva una cronologia locale" (scheda Cronologia), e comunque solo su questo computer.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>App ignorate</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>Un’app ignorata non genera notifiche, ma accende comunque l’icona mobile e compare nel pannello e nell’area di notifica, contrassegnata come "ignorata" nel pannello. Nascondere l’uso di un dispositivo sarebbe contrario allo scopo dell’indicatore.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Limitazioni note</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Microfono disattivato all’interno di un’app (ad es. con il pulsante di Teams): l’app risulta ancora in uso del microfono, perché Windows mantiene attiva la sessione audio. L’indicatore di Windows si comporta allo stesso modo.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Fotocamere virtuali (ad es. OBS): l’uso di una fotocamera virtuale potrebbe non risultare come uso della fotocamera.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Ripristina impostazioni predefinite</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Cronologia</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Cronologia</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Conserva una cronologia locale</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Conserva su questo computer quali app hanno usato la fotocamera o il microfono, con l’inizio e la fine di ogni utilizzo. Solo questi dati: mai audio, video o immagini, e niente viene inviato fuori dal computer.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Conserva gli utilizzi per</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} giorni</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Apri cronologia</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Elimina cronologia</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Elimina cronologia</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Eliminare tutta la cronologia di utilizzo? L’operazione non può essere annullata.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>La cronologia è stata disattivata e nessun nuovo utilizzo verrà registrato. Eliminare anche la cronologia già conservata?
+
+Se scegli "No", rimane conservata e gli utilizzi più vecchi del periodo scelto vengono eliminati gradualmente.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Cronologia di utilizzo — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Giorno</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Dispositivo</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Tutti i giorni</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Oggi</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Fotocamera e microfono</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Tutte le app</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Dispositivo</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Inizio</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Fine</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Durata</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Utilizzi registrati</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Nessun utilizzo registrato.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>La cronologia è disattivata: nessun nuovo utilizzo viene registrato. Per attivarla, usa la scheda "Cronologia" delle Impostazioni.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>meno di 1 min</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} h {1:00} min</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Come Windows</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>La nuova lingua sarà applicata alla prossima apertura dell’app.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Forza chiusura...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Forza chiusura</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Forzare la chiusura di {0} (PID {1})?
+
+L’app si chiude subito, senza salvare: tutto ciò che non è stato salvato andrà perso.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} è un browser: tutte le sue schede e finestre potrebbero chiudersi. Se l’utilizzo proviene da un processo ausiliario (come il servizio audio), il browser potrebbe riavviarlo e l’utilizzo riprendere.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} è stato chiuso.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>La richiesta di chiusura di {0} è stata inviata, ma l’app non è ancora terminata.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} era già terminato.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows non ha consentito di chiudere {0}: potrebbe essere in esecuzione come amministratore, appartenere a un altro utente o essere protetto. Usa Gestione attività.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Per sicurezza, l’indicatore non chiude {0} (processo di sistema o che non è stato possibile identificare).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Impossibile chiudere {0} (errore di Windows {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Forza chiusura</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>Nel pannello dell’icona, "Forza chiusura..." chiude subito, dopo una conferma, l’app che sta usando la fotocamera o il microfono, senza salvare nulla. Senza diritti di amministratore funziona solo con le app del tuo utente che non sono eseguite come amministratore; i processi di Windows e l’indicatore stesso non vengono mai chiusi. In un browser, l’utilizzo può provenire da un processo ausiliario che il browser riavvia.</value>
+  </data>
+</root>

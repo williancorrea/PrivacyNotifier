@@ -27,6 +27,7 @@ public partial class HistoryWindow : Window
         _viewModel = viewModel;
         _store = store;
         InitializeComponent();
+        InterfaceCulture.Apply(this);
         Title = string.Format(CultureInfo.CurrentCulture, Strings.HistoryWindowTitle, AppConstants.ProductName);
         DataContext = viewModel;
         Activated += OnActivated;

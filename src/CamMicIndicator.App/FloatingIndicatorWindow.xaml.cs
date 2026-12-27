@@ -601,6 +601,7 @@ public partial class FloatingIndicatorWindow : Window
         var exit = new MenuItem { Header = Strings.IndicatorMenuExit, Command = viewModel.ExitCommand };
 
         var menu = new ContextMenu();
+        InterfaceCulture.Apply(menu);
         menu.Items.Add(hide);
         menu.Items.Add(settings);
         menu.Items.Add(new Separator());

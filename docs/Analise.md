@@ -81,7 +81,7 @@ Aplicativo leve para Windows cuja **única** função é avisar o usuário quand
 | RNF06 | **Compatibilidade**: Windows 10 versão 1903 ou mais nova, e Windows 11. |
 | RNF07 | Suporte a vários monitores e DPI alto (Per-Monitor V2). |
 | RNF08 | **Instância única**: só uma cópia do app roda por vez. |
-| RNF09 | Interface em português, com textos isolados para permitir tradução. Desde a ATV-35 também em inglês e espanhol; o idioma segue o do Windows (inglês para outros idiomas) ou a escolha nas Configurações. |
+| RNF09 | Interface em português, com textos isolados para permitir tradução. Desde a ATV-35 também em outros idiomas (27 no total desde 26/12/2026, com árabe e hebraico da direita para a esquerda); o idioma segue o do Windows (inglês, se não houver tradução) ou a escolha nas Configurações. |
 
 ---
 
@@ -566,7 +566,7 @@ public sealed class StartupService
 - Histórico local opcional ("quem usou a câmera hoje").
 - ~~Outros recursos de privacidade (localização).~~ Descartado em 18/12/2026 (ATV-33 cancelada).
 - ~~Atalho global para mostrar ou ocultar o ícone.~~ Descartado em 18/12/2026 (ATV-34 cancelada).
-- Mais idiomas.
+- Mais idiomas: 27 no total (ATV-35).
 
 ---
 

@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Chinese (Simplified) (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0}（浏览器标签页）</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>受保护的进程（PID {0}）</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>摄像头和麦克风指示器</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — 当前无设备使用</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>摄像头：{0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>麦克风：{0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>通知已暂停</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>暂停通知</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>随 Windows 启动</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>关闭点击穿透</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>摄像头</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>麦克风</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0}（从 {1:t} 开始）</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>从 {0:t} 开始</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>正在使用</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>隐藏，直到下次使用</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0}（已忽略）</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>不为此应用显示通知</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>摄像头正在使用：{0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>麦克风正在使用：{0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>摄像头和麦克风正在使用：{0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>摄像头已释放：{0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>麦克风已释放：{0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>摄像头和麦克风已释放：{0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>隐私设置</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>设置 — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>悬浮图标</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>忽略的应用</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>随 Windows 启动</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>推荐：只有在应用打开摄像头或麦克风之前指示器已经运行，它才能提醒你。</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>已在 Windows 启动设置中禁用。</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>打开设置</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>当应用开始使用摄像头或麦克风时通知</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>当应用停止使用摄像头或麦克风时通知</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>显示悬浮图标</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>何时显示</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>仅在摄像头或麦克风使用期间</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>始终（无设备使用时为灰色）</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>不透明度</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>让点击穿透图标</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>启用此选项后，图标不会响应点击。若要关闭，请使用通知区域图标的菜单。</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>在屏幕录制和屏幕共享中隐藏图标</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>适用于 Windows 10 版本 2004 及更高版本。</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>使用期间图标持续闪动</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>关闭此选项后，图标仅在开始使用时闪动几秒钟。如果 Windows 动画效果已关闭，则不会闪动。</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>此列表中的应用不会触发通知。当它们使用摄像头或麦克风时，悬浮图标和通知区域图标仍会显示。</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>忽略的应用</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>没有忽略的应用。</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>添加应用</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>自指示器打开以来使用过摄像头或麦克风的应用</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>自指示器打开以来，没有其他应用使用过摄像头或麦克风。</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>浏览程序...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>选择不应触发通知的程序</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>程序 (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>忽略浏览器</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} 是浏览器。忽略它将应用于其中打开的所有标签页和网站：它们都不会触发通知（悬浮图标仍会显示使用情况）。
+
+仍要忽略吗？</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>隐私</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>任何数据都不会离开这台计算机：本应用不使用网络，不发送遥测数据，也绝不会打开摄像头、麦克风或屏幕。它只查看哪些应用正在使用这些设备，并且仅当你打开“保存本地历史记录”（“历史记录”选项卡）时才会保存使用历史记录，而且只保存在这台计算机上。</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>忽略的应用</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>被忽略的应用不会触发通知，但仍会点亮悬浮图标，并显示在面板和通知区域中，在面板中标记为“已忽略”。隐藏设备的使用情况有违指示器的初衷。</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>已知限制</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>在应用内静音的麦克风（例如使用 Teams 的静音按钮）：该应用仍会显示为正在使用麦克风，因为 Windows 会保持音频会话处于活动状态。Windows 自带的指示器也是如此。</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>虚拟摄像头（例如 OBS）：使用虚拟摄像头时，可能不会显示为正在使用摄像头。</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>恢复默认设置</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>保存本地历史记录</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>在这台计算机上保存哪些应用使用过摄像头或麦克风，以及每次使用的开始和结束时间。仅此而已：绝不保存音频、视频或图像，也不会向计算机外发送任何内容。</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>使用记录保留时间</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>打开历史记录</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>删除历史记录</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>删除历史记录</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>删除全部使用历史记录？此操作无法撤消。</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>历史记录已关闭，不会再记录新的使用情况。是否同时删除已保存的历史记录？
+
+如果选择“否”，历史记录将保留，早于所选期限的使用记录会逐步删除。</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>使用历史记录 — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>设备</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>所有日期</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>摄像头和麦克风</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>所有应用</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>设备</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>结束</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>时长</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>已记录的使用情况</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>没有使用记录。</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>历史记录已关闭：不会记录新的使用情况。若要打开，请使用设置中的“历史记录”选项卡。</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>不到 1 分钟</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} 小时 {1:00} 分钟</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>与 Windows 相同</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>新语言将在下次打开应用时生效。</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>强制关闭...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>强制关闭</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>强制关闭 {0}（PID {1}）？
+
+应用会立即关闭且不保存：所有未保存的内容都将丢失。</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} 是浏览器：它的所有标签页和窗口都可能关闭。如果设备由辅助进程（例如音频服务）使用，浏览器可能会重新启动该进程，使用将会恢复。</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} 已关闭。</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>已发送关闭 {0} 的请求，但应用尚未结束。</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} 之前已经结束。</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows 不允许关闭 {0}：它可能正以管理员身份运行、属于其他用户或受到保护。请使用任务管理器。</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>为安全起见，指示器不会关闭 {0}（系统进程或无法识别的进程）。</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>无法关闭 {0}（Windows 错误 {1}）。</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>强制关闭</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>在图标面板中，“强制关闭...”会在确认后立即关闭正在使用摄像头或麦克风的应用，且不保存任何内容。没有管理员权限时，它仅适用于当前用户的、未以管理员身份运行的应用；Windows 进程和指示器本身绝不会被关闭。在浏览器中，设备可能由浏览器会重新启动的辅助进程使用。</value>
+  </data>
+</root>

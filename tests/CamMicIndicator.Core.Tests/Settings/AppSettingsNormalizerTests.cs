@@ -1,3 +1,4 @@
+using CamMicIndicator.Core.Localization;
 using CamMicIndicator.Core.Settings;
 
 namespace CamMicIndicator.Core.Tests.Settings;
@@ -44,11 +45,22 @@ public class AppSettingsNormalizerTests
         Assert.Equal([new IgnoredApp("a.exe", "A")], result.IgnoredApps);
     }
 
+    public static TheoryData<string> ValidLanguages
+    {
+        get
+        {
+            var data = new TheoryData<string>();
+            foreach (var choice in AppLanguages.Choices)
+            {
+                data.Add(choice);
+            }
+
+            return data;
+        }
+    }
+
     [Theory]
-    [InlineData("")]
-    [InlineData("pt-BR")]
-    [InlineData("en")]
-    [InlineData("es")]
+    [MemberData(nameof(ValidLanguages))]
     public void Given_ValidLanguage_When_Normalize_Then_KeptWithoutCorrection(string language)
     {
         var (result, corrections) = Run(AppSettings.Default with { Language = language });
@@ -58,7 +70,7 @@ public class AppSettingsNormalizerTests
     }
 
     [Theory]
-    [InlineData("fr")]
+    [InlineData("el")]
     [InlineData("EN")]
     [InlineData(null)]
     public void Given_UnknownOrNullLanguage_When_Normalize_Then_SystemWithCorrection(string? language)

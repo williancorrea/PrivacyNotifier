@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Dutch (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (browsertabblad)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Beveiligd proces (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Camera- en microfoonindicator</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — niets in gebruik</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Camera: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Microfoon: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Meldingen gepauzeerd</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Meldingen pauzeren</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Starten met Windows</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Doorklikken uitschakelen</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Microfoon</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (sinds {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>sinds {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>Nu in gebruik</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Verbergen tot het volgende gebruik</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (genegeerd)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Geen meldingen voor deze app</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Camera in gebruik: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Microfoon in gebruik: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Camera en microfoon in gebruik: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Camera vrijgegeven: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Microfoon vrijgegeven: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Camera en microfoon vrijgegeven: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Privacyinstellingen</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Instellingen — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Algemeen</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Zwevend pictogram</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Genegeerde apps</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>Over</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Starten met Windows</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Aanbevolen: de indicator kan je alleen waarschuwen als deze actief is voordat een app de camera of de microfoon opent.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Uitgeschakeld in de opstartinstellingen van Windows.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Instellingen openen</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Meldingen</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Melden wanneer een app de camera of de microfoon begint te gebruiken</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Melden wanneer een app stopt met het gebruik van de camera of de microfoon</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Het zwevende pictogram weergeven</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Wanneer weergeven</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Alleen als de camera of de microfoon in gebruik is</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Altijd (grijs als er niets in gebruik is)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Grootte</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Dekking</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>Klikken door het pictogram heen laten gaan</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Met deze optie ontvangt het pictogram geen klikken. Gebruik het menu van het systeemvakpictogram om de optie uit te schakelen.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Het pictogram verbergen in schermopnamen en bij schermdeling</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Beschikbaar vanaf Windows 10 versie 2004.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Het pictogram laten pulseren zolang er iets in gebruik is</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Als deze optie uit staat, pulseert het pictogram enkele seconden wanneer een gebruik begint. Er is geen puls als de animatie-effecten van Windows uit staan.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Apps in deze lijst geven geen meldingen. Het zwevende pictogram en het systeemvakpictogram tonen nog steeds wanneer ze de camera of de microfoon gebruiken.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Genegeerde apps</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Geen genegeerde apps.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Een app toevoegen</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Apps die de camera of de microfoon hebben gebruikt sinds de indicator is geopend</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>Geen enkele andere app heeft de camera of de microfoon gebruikt sinds de indicator is geopend.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Toevoegen</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Programma zoeken...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Kies het programma dat geen meldingen mag geven</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Programma’s (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Een browser negeren</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} is een browser. Negeren geldt voor alle tabbladen en sites die erin zijn geopend: geen enkele geeft nog meldingen (het zwevende pictogram toont het gebruik nog steeds).
+
+Toch negeren?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Versie {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Niets verlaat deze computer: de app gebruikt het netwerk niet, verzendt geen telemetrie en opent nooit de camera, de microfoon of het scherm. De app kijkt alleen welke apps deze apparaten gebruiken en bewaart alleen een gebruiksgeschiedenis als je "Een lokale geschiedenis bewaren" inschakelt (tabblad Geschiedenis), en ook dan alleen op deze computer.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Genegeerde apps</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>Een genegeerde app geeft geen meldingen, maar laat het zwevende pictogram nog steeds oplichten en verschijnt in het venster van het pictogram en in het systeemvak, in het venster gemarkeerd als "genegeerd". Het gebruik van een apparaat verbergen zou het doel van de indicator tenietdoen.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Bekende beperkingen</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Microfoon gedempt in een app (bijv. met de dempknop van Teams): de app wordt nog steeds weergegeven als gebruiker van de microfoon, omdat Windows de audiosessie actief houdt. De indicator van Windows zelf doet hetzelfde.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Virtuele camera’s (bijv. OBS): het gebruik van een virtuele camera wordt mogelijk niet als cameragebruik weergegeven.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Standaardwaarden herstellen</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Geschiedenis</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Geschiedenis</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Een lokale geschiedenis bewaren</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Bewaart op deze computer welke apps de camera of de microfoon hebben gebruikt, met het begin en einde van elk gebruik. Alleen dat: nooit audio, video of afbeeldingen, en er wordt niets buiten deze computer verzonden.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Gebruik bewaren gedurende</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} dagen</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Geschiedenis openen</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Geschiedenis wissen</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Geschiedenis wissen</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>De volledige gebruiksgeschiedenis wissen? Dit kan niet ongedaan worden gemaakt.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>De geschiedenis is uitgeschakeld en nieuw gebruik wordt niet meer vastgelegd. Ook de al bewaarde geschiedenis wissen?
+
+Als je "Nee" kiest, blijft deze bewaard en wordt gebruik dat ouder is dan de gekozen periode geleidelijk gewist.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Gebruiksgeschiedenis — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Dag</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Apparaat</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Alle dagen</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Vandaag</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Camera en microfoon</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Alle apps</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Apparaat</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Begin</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Einde</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Duur</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Vastgelegd gebruik</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Geen gebruik vastgelegd.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>De geschiedenis is uitgeschakeld: nieuw gebruik wordt niet vastgelegd. Schakel deze in op het tabblad "Geschiedenis" van de Instellingen.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>minder dan 1 min</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} u {1:00} min</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Zelfde als Windows</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>Een nieuwe taal geldt de volgende keer dat de app wordt geopend.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Sluiten forceren...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Sluiten forceren</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Sluiten van {0} (PID {1}) forceren?
+
+De app wordt direct gesloten, zonder op te slaan: alles wat niet is opgeslagen, gaat verloren.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} is een browser: alle tabbladen en vensters ervan kunnen worden gesloten. Als het gebruik van een hulpproces komt (zoals de audioservice), kan de browser dat opnieuw starten en kan het gebruik terugkeren.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} is gesloten.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>Het verzoek om {0} te sluiten is verzonden, maar de app is nog niet beëindigd.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} was al beëindigd.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows heeft het sluiten van {0} niet toegestaan: de app wordt mogelijk als administrator uitgevoerd, is van een andere gebruiker of is beveiligd. Gebruik Taakbeheer.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Voor de veiligheid sluit de indicator {0} niet (een systeemproces of een proces dat niet kon worden geïdentificeerd).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Kan {0} niet sluiten (Windows-fout {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Sluiten forceren</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>In het venster van het pictogram sluit "Sluiten forceren..." na een bevestiging direct de app die de camera of de microfoon gebruikt, zonder iets op te slaan. Zonder administratorrechten werkt dit alleen voor apps van jouw gebruiker die niet als administrator worden uitgevoerd; Windows-processen en de indicator zelf worden nooit gesloten. In een browser kan het gebruik van een hulpproces komen dat de browser opnieuw start.</value>
+  </data>
+</root>

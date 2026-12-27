@@ -258,13 +258,13 @@ public sealed class SettingsServiceTests : IDisposable
     [Fact]
     public void Given_InvalidLanguageInJson_When_Load_Then_SystemAndLogged()
     {
-        File.WriteAllText(FilePath, """{ "language": "fr" }""");
+        File.WriteAllText(FilePath, """{ "language": "el" }""");
         using var service = Create();
 
         service.Load();
 
         Assert.Empty(service.Current.Language);
-        Assert.Contains(_log.Messages, m => m.Contains("language 'fr' -> ''", StringComparison.Ordinal));
+        Assert.Contains(_log.Messages, m => m.Contains("language 'el' -> ''", StringComparison.Ordinal));
     }
 
     [Fact]

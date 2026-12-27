@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Vietnamese (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (thẻ trình duyệt)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Tiến trình được bảo vệ (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Chỉ báo camera và micrô</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — không có gì đang được dùng</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Camera: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Micrô: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Đã tạm dừng thông báo</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Tạm dừng thông báo</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Khởi động cùng Windows</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Thoát</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Tắt chế độ nhấp xuyên qua</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Micrô</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (từ {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>từ {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>Đang được dùng</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Ẩn cho đến lần dùng tiếp theo</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Thoát</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (đã bỏ qua)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Không thông báo cho ứng dụng này</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Camera đang được dùng: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Micrô đang được dùng: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Camera và micrô đang được dùng: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Camera đã được giải phóng: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Micrô đã được giải phóng: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Camera và micrô đã được giải phóng: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Cài đặt quyền riêng tư</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Cài đặt — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Chung</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Biểu tượng nổi</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Ứng dụng bị bỏ qua</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>Giới thiệu</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Khởi động cùng Windows</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Khuyên dùng: chỉ báo chỉ có thể cảnh báo nếu đang chạy trước khi một ứng dụng mở camera hoặc micrô.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Đã bị tắt trong cài đặt khởi động của Windows.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Mở cài đặt</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Thông báo khi một ứng dụng bắt đầu dùng camera hoặc micrô</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Thông báo khi một ứng dụng ngừng dùng camera hoặc micrô</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Hiển thị biểu tượng nổi</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Khi nào hiển thị</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Chỉ khi camera hoặc micrô đang được dùng</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Luôn luôn (màu xám khi không có gì được dùng)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Kích thước</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Độ mờ đục</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>Cho phép nhấp xuyên qua biểu tượng</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Khi bật tùy chọn này, biểu tượng không nhận thao tác nhấp. Để tắt, hãy dùng menu của biểu tượng ở khay hệ thống.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Ẩn biểu tượng khỏi bản ghi và chia sẻ màn hình</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Có từ Windows 10 phiên bản 2004.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Để biểu tượng nhấp nháy trong khi thiết bị đang được dùng</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Khi tắt tùy chọn này, biểu tượng nhấp nháy trong vài giây khi một lần dùng bắt đầu. Không nhấp nháy nếu hiệu ứng hoạt hình của Windows đang tắt.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Các ứng dụng trong danh sách này không tạo thông báo. Biểu tượng nổi và biểu tượng ở khay hệ thống vẫn cho biết khi chúng dùng camera hoặc micrô.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Ứng dụng bị bỏ qua</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Không có ứng dụng nào bị bỏ qua.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Thêm ứng dụng</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Các ứng dụng đã dùng camera hoặc micrô kể từ khi mở chỉ báo</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>Không có ứng dụng nào khác dùng camera hoặc micrô kể từ khi mở chỉ báo.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Tìm chương trình...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Chọn chương trình không được tạo thông báo</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Chương trình (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Bỏ qua trình duyệt</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} là một trình duyệt. Việc bỏ qua áp dụng cho mọi thẻ và trang web đang mở trong đó: không thẻ hay trang nào tạo thông báo (biểu tượng nổi vẫn cho biết việc sử dụng).
+
+Bạn vẫn muốn bỏ qua?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Phiên bản {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Quyền riêng tư</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Không có gì rời khỏi máy tính này: ứng dụng không dùng mạng, không gửi dữ liệu đo từ xa và không bao giờ mở camera, micrô hay màn hình. Ứng dụng chỉ theo dõi xem ứng dụng nào đang dùng các thiết bị đó và chỉ lưu lịch sử sử dụng nếu bạn bật "Lưu lịch sử cục bộ" (thẻ Lịch sử), và cũng chỉ trên máy tính này.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Ứng dụng bị bỏ qua</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>Ứng dụng bị bỏ qua không tạo thông báo, nhưng vẫn làm sáng biểu tượng nổi và xuất hiện trong bảng cũng như ở khay hệ thống, được đánh dấu "đã bỏ qua" trong bảng. Che giấu việc sử dụng thiết bị sẽ trái với mục đích của chỉ báo.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Các hạn chế đã biết</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Micrô bị tắt tiếng trong ứng dụng (ví dụ: bằng nút tắt tiếng của Teams): ứng dụng vẫn hiển thị là đang dùng micrô, vì Windows giữ phiên âm thanh hoạt động. Chỉ báo của chính Windows cũng hoạt động như vậy.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Camera ảo (ví dụ: OBS): việc dùng camera ảo có thể không hiển thị là đang dùng camera.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Khôi phục mặc định</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Lịch sử</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Lịch sử</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Lưu lịch sử cục bộ</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Lưu trên máy tính này những ứng dụng đã dùng camera hoặc micrô, cùng thời điểm bắt đầu và kết thúc của mỗi lần dùng. Chỉ có vậy: không bao giờ lưu âm thanh, video hay hình ảnh, và không gửi gì ra khỏi máy tính.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Giữ các lần dùng trong</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} ngày</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Mở lịch sử</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Xóa lịch sử</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Xóa lịch sử</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Xóa toàn bộ lịch sử sử dụng? Không thể hoàn tác thao tác này.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>Lịch sử đã được tắt và các lần dùng mới sẽ không được ghi lại. Xóa luôn lịch sử đã lưu?
+
+Nếu bạn chọn "Không", lịch sử vẫn được giữ và các lần dùng cũ hơn khoảng thời gian đã chọn sẽ được xóa dần.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Lịch sử sử dụng — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Ngày</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Thiết bị</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>Ứng dụng</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Tất cả các ngày</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Hôm nay</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Camera và micrô</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Tất cả ứng dụng</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Thiết bị</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>Ứng dụng</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Bắt đầu</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Kết thúc</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Thời lượng</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Các lần dùng đã ghi</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Chưa ghi lần dùng nào.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>Lịch sử đang tắt: các lần dùng mới không được ghi lại. Để bật, hãy dùng thẻ "Lịch sử" trong Cài đặt.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>dưới 1 phút</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} phút</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} giờ {1:00} phút</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Giống Windows</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>Ngôn ngữ mới sẽ áp dụng vào lần mở ứng dụng tiếp theo.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Buộc đóng...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Buộc đóng</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Buộc đóng {0} (PID {1})?
+
+Ứng dụng sẽ đóng ngay mà không lưu: mọi thứ chưa lưu sẽ bị mất.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} là một trình duyệt: mọi thẻ và cửa sổ của nó có thể bị đóng. Nếu việc sử dụng đến từ một tiến trình phụ trợ (như dịch vụ âm thanh), trình duyệt có thể khởi động lại tiến trình đó và việc sử dụng sẽ quay lại.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} đã được đóng.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>Đã gửi yêu cầu đóng {0}, nhưng ứng dụng vẫn chưa kết thúc.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} đã kết thúc từ trước.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows không cho phép đóng {0}: ứng dụng có thể đang chạy với quyền quản trị viên, thuộc về người dùng khác hoặc được bảo vệ. Hãy dùng Trình quản lý Tác vụ.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Để đảm bảo an toàn, chỉ báo không đóng {0} (tiến trình hệ thống hoặc tiến trình không xác định được).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Không thể đóng {0} (lỗi Windows {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Buộc đóng</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>Trong bảng của biểu tượng, sau khi xác nhận, "Buộc đóng..." đóng ngay ứng dụng đang dùng camera hoặc micrô mà không lưu gì. Khi không có quyền quản trị viên, tính năng này chỉ hoạt động với các ứng dụng của người dùng hiện tại không chạy với quyền quản trị viên; các tiến trình của Windows và chính chỉ báo không bao giờ bị đóng. Với trình duyệt, việc sử dụng có thể đến từ một tiến trình phụ trợ mà trình duyệt khởi động lại.</value>
+  </data>
+</root>

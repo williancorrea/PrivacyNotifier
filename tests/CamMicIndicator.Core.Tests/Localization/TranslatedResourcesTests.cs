@@ -1,27 +1,35 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using CamMicIndicator.Core.Localization;
 
 namespace CamMicIndicator.Core.Tests.Localization;
 
 /// <summary>
-/// Static checks of the translations (ATV-35): the English and Spanish resources mirror the neutral one, and the MSIX
-/// manifest texts exist in every declared language.
+/// Static checks of the translations (ATV-35): every translated resource mirrors the neutral one, the language lists of
+/// the app and of the package agree with <see cref="AppLanguages.Choices"/>, and the MSIX manifest texts exist in every
+/// declared language.
 /// </summary>
 public partial class TranslatedResourcesTests
 {
-    private static readonly string[] Translations = ["Strings.en.resx", "Strings.es.resx"];
+    private const string NeutralResource = "Strings.resx";
 
-    private static readonly string[] AllResources = ["Strings.resx", "Strings.en.resx", "Strings.es.resx"];
+    private const string NeutralLanguage = "pt-BR";
 
     private static readonly string[] DateKeys =
         ["IndicatorAppSince", "IndicatorSince", "HistoryDayValue", "HistoryDateTimeValue", "HistoryTimeValue"];
 
-    private static readonly string[] ManifestLanguages = ["pt-BR", "en-US", "es-ES"];
+    /// <summary>Resource file of every translation, i.e. of every language but the neutral one.</summary>
+    public static TheoryData<string> Translations => ToTheoryData(TranslationFiles());
+
+    /// <summary>Resource file of every language, the neutral one included.</summary>
+    public static TheoryData<string> AllResources => ToTheoryData(TranslationFiles().Prepend(NeutralResource));
+
+    /// <summary>Languages declared by the package manifest.</summary>
+    public static TheoryData<string> PackageLanguages => ToTheoryData(ReadManifestLanguages());
 
     [Theory]
-    [InlineData("Strings.en.resx")]
-    [InlineData("Strings.es.resx")]
+    [MemberData(nameof(Translations))]
     public void Given_Translation_When_KeysCompared_Then_SameSetAsNeutral(string file)
     {
         var neutral = ReadResx("Strings.resx").Keys.ToHashSet(StringComparer.Ordinal);
@@ -35,8 +43,7 @@ public partial class TranslatedResourcesTests
     }
 
     [Theory]
-    [InlineData("Strings.en.resx")]
-    [InlineData("Strings.es.resx")]
+    [MemberData(nameof(Translations))]
     public void Given_Translation_When_ValuesRead_Then_NoneIsBlank(string file)
     {
         var entries = ReadResx(file);
@@ -48,8 +55,7 @@ public partial class TranslatedResourcesTests
     }
 
     [Theory]
-    [InlineData("Strings.en.resx")]
-    [InlineData("Strings.es.resx")]
+    [MemberData(nameof(Translations))]
     public void Given_Translation_When_PlaceholdersCompared_Then_SameIndexesAsNeutral(string file)
     {
         var neutral = ReadResx("Strings.resx");
@@ -70,8 +76,7 @@ public partial class TranslatedResourcesTests
     }
 
     [Theory]
-    [InlineData("Strings.en.resx")]
-    [InlineData("Strings.es.resx")]
+    [MemberData(nameof(Translations))]
     public void Given_Translation_When_Formatted_Then_AllAreValidCompositeFormats(string file)
     {
         object[] args = [new AnyFormattable(), new AnyFormattable(), new AnyFormattable()];
@@ -92,69 +97,129 @@ public partial class TranslatedResourcesTests
         Assert.True(invalid.Count == 0, $"{file} has invalid format strings: " + string.Join("; ", invalid));
     }
 
-    [Fact]
-    public void Given_AllResources_When_DateFormatsRead_Then_OnlyStandardSpecifiers()
+    [Theory]
+    [MemberData(nameof(AllResources))]
+    public void Given_Resource_When_DateFormatsRead_Then_OnlyStandardSpecifiers(string file)
     {
+        var entries = ReadResx(file);
         var offenders = new List<string>();
 
-        foreach (var file in AllResources)
+        foreach (var key in DateKeys)
         {
-            var entries = ReadResx(file);
-            foreach (var key in DateKeys)
-            {
-                Assert.True(entries.TryGetValue(key, out var value), $"{file} lacks the key {key}.");
-                foreach (Match match in FormatSpecifier().Matches(value!))
-                {
-                    if (match.Groups[1].Value is not ("t" or "d" or "g"))
-                    {
-                        offenders.Add($"{file} {key}: {match.Value}");
-                    }
-                }
-
-                Assert.True(
-                    FormatSpecifier().IsMatch(value!),
-                    $"{file} {key} has no date/time format specifier.");
-            }
+            Assert.True(entries.TryGetValue(key, out var value), $"{file} lacks the key {key}.");
+            Assert.True(FormatSpecifier().IsMatch(value!), $"{file} {key} has no date/time format specifier.");
+            offenders.AddRange(FormatSpecifier().Matches(value!)
+                .Where(m => m.Groups[1].Value is not ("t" or "d" or "g"))
+                .Select(m => $"{file} {key}: {m.Value}"));
         }
 
         Assert.True(offenders.Count == 0, "Hard-coded date/time patterns: " + string.Join("; ", offenders));
     }
 
-    [Fact]
-    public void Given_Translations_When_FilesChecked_Then_BothExist()
+    [Theory]
+    [MemberData(nameof(AllResources))]
+    public void Given_Resource_When_BrowseFilterRead_Then_HasOneSeparatorAndExePattern(string file)
     {
-        foreach (var file in Translations)
-        {
-            Assert.True(File.Exists(Path.Combine(AppResourcesFolder(), file)), $"{file} does not exist.");
-        }
-    }
+        var filter = ReadResx(file)["IgnoredAppsBrowseFilter"];
 
-    [Fact]
-    public void Given_PackageManifest_When_ResourcesRead_Then_DeclaresThePortugueseEnglishAndSpanishLanguages()
-    {
-        var manifest = XDocument.Load(Path.Combine(MsixFolder(), "AppxManifest.xml"));
-
-        var languages = manifest.Descendants().Where(e => e.Name.LocalName == "Resource")
-            .Select(e => (string?)e.Attribute("Language")).ToList();
-
-        Assert.Equal(ManifestLanguages.Order(StringComparer.Ordinal), languages.Order(StringComparer.Ordinal));
+        Assert.EndsWith("|*.exe", filter, StringComparison.Ordinal);
+        Assert.Equal(1, filter.Count(c => c == '|'));
     }
 
     [Theory]
-    [InlineData("pt-BR")]
-    [InlineData("en-US")]
-    [InlineData("es-ES")]
+    [MemberData(nameof(AllResources))]
+    public void Given_Resource_When_HistoryTabMentioned_Then_UsesTheTabName(string file)
+    {
+        var entries = ReadResx(file);
+        var tab = entries["SettingsSectionHistory"];
+
+        Assert.Contains(tab, entries["HistoryDisabled"], StringComparison.Ordinal);
+        Assert.Contains(tab, entries["SettingsAboutPrivacy"], StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [MemberData(nameof(AllResources))]
+    public void Given_Resource_When_AboutTextsRead_Then_QuoteTheCurrentControlNames(string file)
+    {
+        var entries = ReadResx(file);
+
+        Assert.Contains(entries["SettingsHistoryEnabled"], entries["SettingsAboutPrivacy"], StringComparison.Ordinal);
+        Assert.Contains(entries["IndicatorMenuTerminateApp"], entries["SettingsAboutTerminate"], StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Given_ResourceFolder_When_TranslationsListed_Then_OnePerChoiceButTheNeutral()
+    {
+        var files = Directory.EnumerateFiles(AppResourcesFolder(), "Strings.*.resx").Select(f => Path.GetFileName(f));
+
+        AssertSameSet(TranslationFiles(), files);
+    }
+
+    [Fact]
+    public void Given_LanguageNames_When_Read_Then_OneDistinctNamePerLanguage()
+    {
+        var names = ReadResx("LanguageNames.resx");
+
+        AssertSameSet(Languages(), names.Keys);
+        Assert.DoesNotContain(names.Values, string.IsNullOrWhiteSpace);
+        Assert.Equal(names.Count, names.Values.Distinct(StringComparer.Ordinal).Count());
+    }
+
+    [Fact]
+    public void Given_AppProject_When_SatelliteLanguagesRead_Then_SameAsChoices()
+    {
+        var project = XDocument.Load(
+            Path.Combine(RepositoryRoot(), "src", "CamMicIndicator.App", "CamMicIndicator.App.csproj"));
+
+        var element = Assert.Single(project.Descendants("SatelliteResourceLanguages"));
+
+        AssertSameSet(Languages(), element.Value.Split(';'));
+    }
+
+    [Fact]
+    public void Given_PackageManifest_When_LanguagesResolved_Then_EachChoiceExactlyOnce()
+    {
+        var resolved = ReadManifestLanguages()
+            .Select(language => AppLanguages.Resolve(AppLanguages.System, language));
+
+        AssertSameSet(Languages(), resolved);
+    }
+
+    [Fact]
+    public void Given_PackageManifest_When_ResourcesRead_Then_PortugueseBrazilIsTheDefault()
+    {
+        Assert.Equal(NeutralLanguage, ReadManifestLanguages()[0]);
+    }
+
+    [Fact]
+    public void Given_PackageStrings_When_FoldersListed_Then_SameAsManifestLanguages()
+    {
+        var folders = Directory.EnumerateDirectories(Path.Combine(MsixFolder(), "Strings"))
+            .Select(f => Path.GetFileName(f));
+
+        AssertSameSet(ReadManifestLanguages(), folders);
+    }
+
+    [Theory]
+    [MemberData(nameof(PackageLanguages))]
     public void Given_PackageManifest_When_ResourceReferencesRead_Then_EachExistsInResw(string language)
     {
         var manifestText = File.ReadAllText(Path.Combine(MsixFolder(), "AppxManifest.xml"));
         var referenced = MsResourceReference().Matches(manifestText).Select(m => m.Groups[1].Value)
             .Distinct(StringComparer.Ordinal).ToList();
-        var resw = ReadResx(Path.Combine("Strings", language, "Resources.resw"), MsixFolder());
+        var resw = ReadPackageStrings(language);
 
         var missing = referenced.Where(k => !resw.TryGetValue(k, out var value) || string.IsNullOrWhiteSpace(value)).ToList();
 
         Assert.NotEmpty(referenced);
         Assert.True(missing.Count == 0, $"Resources.resw ({language}) lacks or blanks: " + string.Join(", ", missing));
+    }
+
+    [Theory]
+    [MemberData(nameof(PackageLanguages))]
+    public void Given_PackageStrings_When_DisplayNameRead_Then_IsTheProductName(string language)
+    {
+        Assert.Equal(AppConstants.ProductName, ReadPackageStrings(language)["AppDisplayName"]);
     }
 
     [GeneratedRegex(@"ms-resource:([A-Za-z0-9_.]+)")]
@@ -169,6 +234,34 @@ public partial class TranslatedResourcesTests
     private static List<int> PlaceholderIndexes(string value) =>
         Placeholder().Matches(value).Select(m => int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture))
             .Distinct().Order().ToList();
+
+    private static IEnumerable<string> Languages() => AppLanguages.Choices.Where(c => c != AppLanguages.System);
+
+    private static IEnumerable<string> TranslationFiles() =>
+        Languages().Where(c => c != NeutralLanguage).Select(c => $"Strings.{c}.resx");
+
+    private static TheoryData<string> ToTheoryData(IEnumerable<string> values)
+    {
+        var data = new TheoryData<string>();
+        foreach (var value in values)
+        {
+            data.Add(value);
+        }
+
+        return data;
+    }
+
+    // Ordered comparison, so that a duplicate on either side fails too.
+    private static void AssertSameSet(IEnumerable<string> expected, IEnumerable<string> actual) =>
+        Assert.Equal(expected.Order(StringComparer.Ordinal), actual.Order(StringComparer.Ordinal));
+
+    private static List<string> ReadManifestLanguages() =>
+        XDocument.Load(Path.Combine(MsixFolder(), "AppxManifest.xml"))
+            .Descendants().Where(e => e.Name.LocalName == "Resource")
+            .Select(e => (string)e.Attribute("Language")!).ToList();
+
+    private static Dictionary<string, string> ReadPackageStrings(string language) =>
+        ReadResx(Path.Combine("Strings", language, "Resources.resw"), MsixFolder());
 
     private static Dictionary<string, string> ReadResx(string file, string? folder = null)
     {

@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Arabic (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (علامة تبويب المتصفح)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>عملية محمية (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>مؤشر الكاميرا والميكروفون</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — لا شيء قيد الاستخدام</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>الكاميرا: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>الميكروفون: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>الإشعارات متوقفة مؤقتًا</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>إيقاف الإشعارات مؤقتًا</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>البدء مع Windows</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>إنهاء</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>إيقاف تمرير النقرات</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>الكاميرا</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>الميكروفون</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (منذ {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>منذ {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>قيد الاستخدام الآن</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>إخفاء حتى الاستخدام التالي</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>إنهاء</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (متجاهَل)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>عدم الإشعار بشأن هذا التطبيق</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>الكاميرا قيد الاستخدام: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>الميكروفون قيد الاستخدام: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>الكاميرا والميكروفون قيد الاستخدام: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>تم تحرير الكاميرا: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>تم تحرير الميكروفون: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>تم تحرير الكاميرا والميكروفون: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>إعدادات الخصوصية</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>الإعدادات — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>عام</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>الأيقونة العائمة</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>التطبيقات المتجاهَلة</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>حول</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>البدء مع Windows</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>موصى به: لا يمكن للمؤشر تنبيهك إلا إذا كان قيد التشغيل قبل أن يفتح أحد التطبيقات الكاميرا أو الميكروفون.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>معطَّل في إعدادات بدء التشغيل في Windows.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>فتح الإعدادات</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>الإشعارات</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>الإشعار عندما يبدأ أحد التطبيقات في استخدام الكاميرا أو الميكروفون</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>الإشعار عندما يتوقف أحد التطبيقات عن استخدام الكاميرا أو الميكروفون</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>إظهار الأيقونة العائمة</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>وقت الإظهار</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>فقط أثناء استخدام الكاميرا أو الميكروفون</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>دائمًا (رمادية عند عدم استخدام أي شيء)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>الحجم</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>درجة العتامة</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>السماح بمرور النقرات عبر الأيقونة</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>عند تشغيل هذا الخيار، لا تستجيب الأيقونة للنقرات. لإيقافه، استخدم قائمة الأيقونة في منطقة الإعلام.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>إخفاء الأيقونة من تسجيلات الشاشة ومشاركتها</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>متوفر بدءًا من Windows 10 الإصدار 2004.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>إبقاء الأيقونة نابضة ما دام هناك استخدام</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>عند إيقاف هذا الخيار، تنبض الأيقونة لبضع ثوانٍ عند بدء الاستخدام. لا يوجد نبض إذا كانت تأثيرات الحركة في Windows متوقفة.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>لا تُصدر التطبيقات الموجودة في هذه القائمة إشعارات. تستمر الأيقونة العائمة وأيقونة منطقة الإعلام في إظهار وقت استخدامها للكاميرا أو الميكروفون.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>التطبيقات المتجاهَلة</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>لا توجد تطبيقات متجاهَلة.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>إضافة تطبيق</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>التطبيقات التي استخدمت الكاميرا أو الميكروفون منذ فتح المؤشر</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>لم يستخدم أي تطبيق آخر الكاميرا أو الميكروفون منذ فتح المؤشر.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>استعراض بحثًا عن برنامج...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>اختر البرنامج الذي يجب ألا يُصدر إشعارات</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>البرامج (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>تجاهل متصفح</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} هو متصفح. ينطبق تجاهله على كل علامات التبويب والمواقع المفتوحة فيه: لن يُصدر أي منها إشعارات (تستمر الأيقونة العائمة في إظهار الاستخدام).
+
+هل تريد تجاهله على أي حال؟</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>الإصدار {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>الخصوصية</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>لا يغادر أي شيء هذا الكمبيوتر: لا يستخدم التطبيق الشبكة ولا يرسل بيانات تتبع الاستخدام ولا يفتح الكاميرا أو الميكروفون أو الشاشة أبدًا. إنه يراقب فقط التطبيقات التي تستخدم هذه الأجهزة، ولا يحتفظ بسجل استخدام إلا إذا شغّلت "الاحتفاظ بسجل محلي" (علامة التبويب السجل)، وحتى في هذه الحالة على هذا الكمبيوتر فقط.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>التطبيقات المتجاهَلة</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>لا يُصدر التطبيق المتجاهَل إشعارات، لكنه يظل يضيء الأيقونة العائمة ويظهر في اللوحة وفي منطقة الإعلام، مع وضع علامة "متجاهَل" عليه في اللوحة. إخفاء استخدام أحد الأجهزة يتعارض مع الغرض من المؤشر.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>القيود المعروفة</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>الميكروفون المكتوم داخل أحد التطبيقات (مثل زر كتم الصوت في Teams): يستمر ظهور التطبيق كمستخدم للميكروفون، لأن Windows يُبقي جلسة الصوت نشطة. ويتصرف مؤشر Windows نفسه بالطريقة ذاتها.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>الكاميرات الافتراضية (مثل OBS): قد لا يظهر استخدام كاميرا افتراضية كاستخدام للكاميرا.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>استعادة الإعدادات الافتراضية</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>الاحتفاظ بسجل محلي</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>يحتفظ على هذا الكمبيوتر بالتطبيقات التي استخدمت الكاميرا أو الميكروفون، مع بداية كل استخدام ونهايته. هذا فقط: لا صوت ولا فيديو ولا صور أبدًا، ولا يُرسَل أي شيء خارج الكمبيوتر.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>مدة الاحتفاظ بالسجل</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} يومًا</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>فتح السجل</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>حذف السجل</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>حذف السجل</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>هل تريد حذف سجل الاستخدام بالكامل؟ لا يمكن التراجع عن هذا الإجراء.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>تم إيقاف السجل ولن يُسجَّل أي استخدام جديد. هل تريد أيضًا حذف السجل المحفوظ؟
+
+إذا اخترت "لا"، فسيبقى السجل محفوظًا وتُحذف تدريجيًا الاستخدامات الأقدم من المدة المختارة.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>سجل الاستخدام — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>الجهاز</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>التطبيق</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>كل الأيام</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>الكاميرا والميكروفون</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>كل التطبيقات</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>الجهاز</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>التطبيق</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>البداية</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>النهاية</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>المدة</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>الاستخدامات المسجَّلة</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>لم يُسجَّل أي استخدام.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>السجل متوقف: لا يُسجَّل أي استخدام جديد. لتشغيله، استخدم علامة التبويب "السجل" في الإعدادات.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>أقل من دقيقة</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} د</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} س {1:00} د</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>مثل Windows</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>تُطبَّق اللغة الجديدة في المرة التالية التي يُفتح فيها التطبيق.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>فرض الإغلاق...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>فرض الإغلاق</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>هل تريد فرض إغلاق {0} (PID {1})؟
+
+سيُغلق التطبيق فورًا دون حفظ: سيُفقد كل ما لم يُحفظ.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} هو متصفح: قد تُغلق كل علامات التبويب والنوافذ الخاصة به. إذا كان الاستخدام صادرًا من عملية مساعدة (مثل خدمة الصوت)، فقد يعيد المتصفح تشغيلها ويعود الاستخدام.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>تم إغلاق {0}.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>تم إرسال طلب إغلاق {0}، لكن التطبيق لم ينتهِ بعد.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>كان {0} قد انتهى بالفعل.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>لم يسمح Windows بإغلاق {0}: قد يكون قيد التشغيل كمسؤول أو تابعًا لمستخدم آخر أو محميًا. استخدم إدارة المهام.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>لأسباب تتعلق بالسلامة، لا يغلق المؤشر {0} (عملية نظام أو عملية تعذَّر التعرف عليها).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>تعذَّر إغلاق {0} (خطأ Windows {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>فرض الإغلاق</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>في لوحة الأيقونة، يؤدي "فرض الإغلاق..." بعد التأكيد إلى الإغلاق الفوري للتطبيق الذي يستخدم الكاميرا أو الميكروفون دون حفظ أي شيء. من دون حقوق المسؤول، يعمل ذلك فقط مع تطبيقات المستخدم الحالي التي لا تعمل كمسؤول؛ ولا تُغلق عمليات Windows ولا المؤشر نفسه أبدًا. في المتصفح، قد يصدر الاستخدام من عملية مساعدة يعيد المتصفح تشغيلها.</value>
+  </data>
+</root>

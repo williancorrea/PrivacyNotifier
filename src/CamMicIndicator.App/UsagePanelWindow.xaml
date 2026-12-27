@@ -104,7 +104,8 @@
                                                    AutomationProperties.HelpText="{Binding SinceText}"
                                                    Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
                                             <DockPanel.ContextMenu>
-                                                <ContextMenu>
+                                                <ContextMenu FlowDirection="{Binding PlacementTarget.FlowDirection, RelativeSource={RelativeSource Self}}"
+                                                             Language="{Binding PlacementTarget.Language, RelativeSource={RelativeSource Self}}">
                                                     <MenuItem Header="{x:Static res:Strings.IndicatorMenuIgnoreApp}"
                                                               Command="{Binding PlacementTarget.Tag.IgnoreAppCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                                               CommandParameter="{Binding}" />

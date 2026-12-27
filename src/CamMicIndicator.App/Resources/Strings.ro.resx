@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Romanian (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (filă de browser)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Proces protejat (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Indicator pentru cameră și microfon</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — nimic în uz</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Cameră: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Microfon: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Notificări întrerupte</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Întrerupe notificările</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Pornește cu Windows</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Setări</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Ieșire</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Dezactivează trecerea clicurilor</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Cameră</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Microfon</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (de la {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>de la {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>În uz acum</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Ascunde până la următoarea utilizare</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Setări</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Ieșire</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (ignorată)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Nu notifica pentru această aplicație</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Cameră în uz: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Microfon în uz: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Cameră și microfon în uz: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Cameră eliberată: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Microfon eliberat: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Cameră și microfon eliberate: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Setări de confidențialitate</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Setări — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Pictogramă flotantă</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Aplicații ignorate</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>Despre</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Pornește cu Windows</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Recomandat: indicatorul te poate avertiza numai dacă rulează înainte ca o aplicație să deschidă camera sau microfonul.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Dezactivat în setările de pornire din Windows.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Deschide setările</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Notificări</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Notifică atunci când o aplicație începe să folosească camera sau microfonul</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Notifică atunci când o aplicație nu mai folosește camera sau microfonul</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Afișează pictograma flotantă</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Când se afișează</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Numai cât timp camera sau microfonul este în uz</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Întotdeauna (gri când nimic nu este în uz)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Dimensiune</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Opacitate</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>Lasă clicurile să treacă prin pictogramă</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Cu această opțiune, pictograma nu primește clicuri. Pentru a o dezactiva, folosește meniul pictogramei din zona de notificare.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Ascunde pictograma din înregistrările și partajările de ecran</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Disponibil începând cu Windows 10 versiunea 2004.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Pictograma pulsează cât timp ceva este în uz</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Cu opțiunea dezactivată, pictograma pulsează câteva secunde când începe o utilizare. Nu pulsează dacă efectele de animație din Windows sunt dezactivate.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Aplicațiile din această listă nu generează notificări. Pictograma flotantă și cea din zona de notificare arată în continuare când folosesc camera sau microfonul.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Aplicații ignorate</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Nicio aplicație ignorată.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Elimină</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Adaugă o aplicație</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Aplicații care au folosit camera sau microfonul de la deschiderea indicatorului</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>Nicio altă aplicație nu a folosit camera sau microfonul de la deschiderea indicatorului.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Adaugă</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Caută un program...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Alege programul care nu trebuie să genereze notificări</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Programe (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Ignoră un browser</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} este un browser. Ignorarea se aplică tuturor filelor și site-urilor deschise în el: niciunul nu va genera notificări (pictograma flotantă arată în continuare utilizarea).
+
+Îl ignori totuși?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Versiunea {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Confidențialitate</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Nimic nu părăsește acest computer: aplicația nu folosește rețeaua, nu trimite date de telemetrie și nu deschide niciodată camera, microfonul sau ecranul. Doar observă ce aplicații folosesc aceste dispozitive și păstrează un istoric de utilizare numai dacă activezi „Păstrează un istoric local” (fila Istoric), și chiar și atunci numai pe acest computer.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Aplicații ignorate</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>O aplicație ignorată nu generează notificări, dar aprinde în continuare pictograma flotantă și apare în panou și în zona de notificare, marcată ca „ignorată” în panou. Ascunderea utilizării unui dispozitiv ar contrazice scopul indicatorului.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Limitări cunoscute</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Microfon dezactivat într-o aplicație (de ex. cu butonul din Teams): aplicația apare în continuare ca folosind microfonul, deoarece Windows menține activă sesiunea audio. Indicatorul din Windows se comportă la fel.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Camere virtuale (de ex. OBS): utilizarea unei camere virtuale poate să nu apară ca utilizare a camerei.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Restabilește valorile implicite</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Închide</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Istoric</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Istoric</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Păstrează un istoric local</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Păstrează pe acest computer ce aplicații au folosit camera sau microfonul, cu începutul și sfârșitul fiecărei utilizări. Numai atât: niciodată sunet, video sau imagini, și nimic nu este trimis în afara computerului.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Păstrează utilizările timp de</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} zile</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Deschide istoricul</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Șterge istoricul</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Șterge istoricul</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Ștergi tot istoricul de utilizare? Acțiunea nu poate fi anulată.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>Istoricul a fost dezactivat și nicio utilizare nouă nu va fi înregistrată. Ștergi și istoricul deja păstrat?
+
+Dacă alegi „Nu”, acesta rămâne, iar utilizările mai vechi decât perioada aleasă sunt șterse treptat.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Istoric de utilizare — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Zi</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Dispozitiv</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>Aplicație</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Toate zilele</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Astăzi</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Cameră și microfon</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Toate aplicațiile</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Dispozitiv</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>Aplicație</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Început</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Sfârșit</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Durată</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Utilizări înregistrate</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Nicio utilizare înregistrată.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>Istoricul este dezactivat: nicio utilizare nouă nu este înregistrată. Pentru a-l activa, folosește fila „Istoric” din Setări.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>sub 1 min</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} h {1:00} min</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Limbă</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>La fel ca Windows</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>Noua limbă se aplică la următoarea deschidere a aplicației.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Forțează închiderea...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Forțează închiderea</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Forțezi închiderea aplicației {0} (PID {1})?
+
+Aplicația se închide imediat, fără salvare: tot ce nu a fost salvat se va pierde.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} este un browser: toate filele și ferestrele lui se pot închide. Dacă utilizarea provine de la un proces auxiliar (cum ar fi serviciul audio), browserul îl poate reporni, iar utilizarea poate reveni.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} a fost închis.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>Cererea de închidere a aplicației {0} a fost trimisă, dar aplicația nu s-a încheiat încă.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} se încheiase deja.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows nu a permis închiderea aplicației {0}: este posibil să ruleze ca administrator, să aparțină altui utilizator sau să fie protejată. Folosește Manager de activități.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Din motive de siguranță, indicatorul nu închide {0} (proces de sistem sau care nu a putut fi identificat).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>{0} nu a putut fi închis (eroare Windows {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Forțează închiderea</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>În panoul pictogramei, „Forțează închiderea...” închide imediat, după confirmare, aplicația care folosește camera sau microfonul, fără a salva nimic. Fără drepturi de administrator, funcționează numai pentru aplicațiile utilizatorului tău care nu rulează ca administrator; procesele Windows și indicatorul însuși nu sunt închise niciodată. Într-un browser, utilizarea poate proveni de la un proces auxiliar pe care browserul îl repornește.</value>
+  </data>
+</root>

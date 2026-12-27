@@ -1,6 +1,6 @@
 # Ficha da Microsoft Store — CamMic Indicator
 
-Textos para colar no Partner Center, um conjunto por idioma do pacote. O nome "CamMic Indicator" está reservado no Partner Center; se mudar, atualize também esta pasta, o `AppConstants`, o `<Product>` do `Directory.Build.props` e os `installer/msix/Strings/*/Resources.resw`.
+Textos para colar no Partner Center, um conjunto por idioma do pacote: português, inglês e espanhol neste arquivo e os outros 24 em arquivos próprios ([Outros idiomas](#outros-idiomas)). O nome "CamMic Indicator" está reservado no Partner Center; se mudar, atualize também esta pasta, o `AppConstants`, o `<Product>` do `Directory.Build.props` e os `installer/msix/Strings/*/Resources.resw`.
 
 O início automático é informado na descrição porque vem ligado por padrão. Os textos não citam marcas de outros apps.
 
@@ -49,7 +49,7 @@ O início automático é informado na descrição porque vem ligado por padrão.
 - Histórico local opcional, com prazo de 7, 30 ou 90 dias
 - Opção de forçar o encerramento do app que está usando o dispositivo, com confirmação
 - Não precisa de administrador
-- Em português, inglês e espanhol
+- Em 27 idiomas
 
 **Termos de pesquisa:** câmera · microfone · privacidade · webcam · indicador · câmera em uso · microfone em uso
 
@@ -89,7 +89,7 @@ O início automático é informado na descrição porque vem ligado por padrão.
 - Optional local history, kept for 7, 30 or 90 days
 - Option to force the app using the device to close, with confirmation
 - No administrator rights needed
-- Available in English, Portuguese and Spanish
+- Available in 27 languages
 
 **Search terms:** camera · microphone · privacy · webcam · indicator · camera in use · microphone in use
 
@@ -129,15 +129,21 @@ O início automático é informado na descrição porque vem ligado por padrão.
 - Historial local opcional, con un plazo de 7, 30 o 90 días
 - Opción de forzar el cierre de la app que está usando el dispositivo, con confirmación
 - No necesita permisos de administrador
-- En español, portugués e inglés
+- Disponible en 27 idiomas
 
 **Términos de búsqueda:** cámara · micrófono · privacidad · webcam · indicador · cámara en uso · micrófono en uso
 
 **Novedades de esta versión:** Primera versión.
 
+## Outros idiomas
+
+Traduções feitas por IA; convém a revisão por falantes nativos antes do envio. A política de privacidade está só em português, inglês e espanhol: nos outros idiomas, use a mesma URL.
+
+[Alemão](fichas/de-DE.md) · [Árabe](fichas/ar-SA.md) · [Chinês simplificado](fichas/zh-Hans.md) · [Chinês tradicional](fichas/zh-Hant.md) · [Coreano](fichas/ko-KR.md) · [Dinamarquês](fichas/da-DK.md) · [Finlandês](fichas/fi-FI.md) · [Francês](fichas/fr-FR.md) · [Hebraico](fichas/he-IL.md) · [Holandês](fichas/nl-NL.md) · [Húngaro](fichas/hu-HU.md) · [Indonésio](fichas/id-ID.md) · [Italiano](fichas/it-IT.md) · [Japonês](fichas/ja-JP.md) · [Norueguês (bokmål)](fichas/nb-NO.md) · [Polonês](fichas/pl-PL.md) · [Português (Portugal)](fichas/pt-PT.md) · [Romeno](fichas/ro-RO.md) · [Russo](fichas/ru-RU.md) · [Sueco](fichas/sv-SE.md) · [Tcheco](fichas/cs-CZ.md) · [Turco](fichas/tr-TR.md) · [Ucraniano](fichas/uk-UA.md) · [Vietnamita](fichas/vi-VN.md)
+
 ## Capturas de tela
 
-A Store exige ao menos uma captura e recomenda quatro ou mais. Faça-as com o app em cada idioma, sem mostrar dados pessoais, nomes de contas nem marcas de outros apps em destaque:
+A Store exige ao menos uma captura e recomenda quatro ou mais. Faça-as com o app no idioma da ficha (nos idiomas sem capturas próprias, use as do inglês), sem mostrar dados pessoais, nomes de contas nem marcas de outros apps em destaque:
 
 1. Ícone flutuante sobre a área de trabalho, com a câmera e o microfone em uso.
 2. Painel "Em uso agora", com os apps e os horários.

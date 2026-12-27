@@ -16,12 +16,6 @@ internal sealed class HistoryDeleteConfirmation : IHistoryDeleteConfirmation
 
     public bool ConfirmDeleteOnDisable() => Ask(Strings.HistoryDeleteOnDisableConfirm, MessageBoxImage.Question);
 
-    private static bool Ask(string text, MessageBoxImage image)
-    {
-        var owner = ActiveWindow.Find();
-        var result = owner is null
-            ? MessageBox.Show(text, Strings.HistoryDeleteConfirmTitle, MessageBoxButton.YesNo, image, MessageBoxResult.No)
-            : MessageBox.Show(owner, text, Strings.HistoryDeleteConfirmTitle, MessageBoxButton.YesNo, image, MessageBoxResult.No);
-        return result == MessageBoxResult.Yes;
-    }
+    private static bool Ask(string text, MessageBoxImage image) =>
+        MessageDialog.Confirm(text, Strings.HistoryDeleteConfirmTitle, image);
 }

@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Turkish (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (tarayıcı sekmesi)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Korumalı işlem (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Kamera ve mikrofon göstergesi</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — kullanımda bir şey yok</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Kamera: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Mikrofon: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Bildirimler duraklatıldı</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Bildirimleri duraklat</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Windows ile başlat</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Tıklamaları geçirmeyi kapat</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (başlangıç: {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>başlangıç: {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>Şu anda kullanımda</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Sonraki kullanıma kadar gizle</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (yok sayıldı)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Bu uygulama için bildirim gönderme</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Kamera kullanımda: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Mikrofon kullanımda: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Kamera ve mikrofon kullanımda: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Kamera serbest: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Mikrofon serbest: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Kamera ve mikrofon serbest: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Gizlilik ayarları</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Ayarlar — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Kayan simge</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Yok sayılan uygulamalar</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>Hakkında</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Windows ile başlat</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Önerilir: gösterge, ancak bir uygulama kamerayı veya mikrofonu açmadan önce çalışıyorsa sizi uyarabilir.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Windows başlangıç ayarlarında devre dışı bırakıldı.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Bildirimler</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Bir uygulama kamerayı veya mikrofonu kullanmaya başladığında bildir</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Bir uygulama kamerayı veya mikrofonu kullanmayı bıraktığında bildir</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Kayan simgeyi göster</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Ne zaman gösterilsin</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Yalnızca kamera veya mikrofon kullanımdayken</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Her zaman (kullanımda bir şey yokken gri)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Boyut</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Opaklık</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>Tıklamalar simgenin içinden geçsin</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Bu seçenek açıkken simge tıklamaları almaz. Kapatmak için bildirim alanındaki simgenin menüsünü kullanın.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Simgeyi ekran kayıtlarında ve ekran paylaşımlarında gizle</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Windows 10 sürüm 2004 ve sonrasında kullanılabilir.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Kullanım sürdüğü sürece simge yanıp sönsün</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Seçenek kapalıyken simge, bir kullanım başladığında birkaç saniye yanıp söner. Windows animasyon efektleri kapalıysa yanıp sönmez.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Bu listedeki uygulamalar bildirim oluşturmaz. Kayan simge ve bildirim alanındaki simge, bu uygulamalar kamerayı veya mikrofonu kullandığında bunu göstermeye devam eder.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Yok sayılan uygulamalar</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Yok sayılan uygulama yok.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Uygulama ekle</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Gösterge açıldığından beri kamerayı veya mikrofonu kullanan uygulamalar</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>Gösterge açıldığından beri başka hiçbir uygulama kamerayı veya mikrofonu kullanmadı.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Program bul...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Bildirim oluşturmaması gereken programı seçin</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Programlar (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Tarayıcıyı yok say</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} bir tarayıcıdır. Yok saymak, içinde açık olan tüm sekmeler ve siteler için geçerlidir: hiçbiri bildirim oluşturmaz (kayan simge kullanımı göstermeye devam eder).
+
+Yine de yok sayılsın mı?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Sürüm {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Gizlilik</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Bu bilgisayardan hiçbir şey çıkmaz: uygulama ağı kullanmaz, telemetri göndermez ve kamerayı, mikrofonu veya ekranı asla açmaz. Yalnızca bu cihazları hangi uygulamaların kullandığını izler ve kullanım geçmişini ancak "Yerel geçmişi sakla" seçeneğini (Geçmiş sekmesi) açarsanız, o zaman da yalnızca bu bilgisayarda saklar.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Yok sayılan uygulamalar</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>Yok sayılan bir uygulama bildirim oluşturmaz, ancak kayan simgeyi yine de yakar; panelde ve bildirim alanında görünür, panelde "yok sayıldı" olarak işaretlenir. Bir cihazın kullanımını gizlemek göstergenin amacına aykırı olurdu.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Bilinen sınırlamalar</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Uygulama içinde sessize alınan mikrofon (ör. Teams sessize alma düğmesi): Windows ses oturumunu etkin tuttuğu için uygulama mikrofonu kullanıyor görünmeye devam eder. Windows'un kendi göstergesi de aynı şekilde davranır.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Sanal kameralar (ör. OBS): sanal kamera kullanımı, kamera kullanımı olarak görünmeyebilir.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Varsayılanları geri yükle</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Yerel geçmişi sakla</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Kamerayı veya mikrofonu hangi uygulamaların kullandığını, her kullanımın başlangıcı ve bitişiyle birlikte bu bilgisayarda saklar. Yalnızca bunları: asla ses, video veya görüntü saklanmaz ve bilgisayarın dışına hiçbir şey gönderilmez.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Kullanımları saklama süresi</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} gün</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Geçmişi aç</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Geçmişi sil</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Geçmişi sil</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Tüm kullanım geçmişi silinsin mi? Bu işlem geri alınamaz.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>Geçmiş kapatıldı ve yeni kullanımlar kaydedilmeyecek. Saklanan geçmiş de silinsin mi?
+
+"Hayır" seçeneğini belirlerseniz geçmiş saklanır ve seçilen süreden eski kullanımlar zamanla silinir.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Kullanım geçmişi — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Gün</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Cihaz</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>Uygulama</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Tüm günler</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Kamera ve mikrofon</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Tüm uygulamalar</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Cihaz</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>Uygulama</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Bitiş</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Süre</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Kaydedilen kullanımlar</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Kaydedilmiş kullanım yok.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>Geçmiş kapalı: yeni kullanımlar kaydedilmiyor. Açmak için Ayarlar'daki "Geçmiş" sekmesini kullanın.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>1 dk'dan az</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} dk</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} sa {1:00} dk</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Windows ile aynı</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>Yeni dil, uygulama bir sonraki açılışında geçerli olur.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Kapanmaya zorla...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Kapanmaya zorla</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>{0} (PID {1}) kapanmaya zorlansın mı?
+
+Uygulama kaydetmeden hemen kapanır: kaydedilmemiş her şey kaybolur.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} bir tarayıcıdır: tüm sekmeleri ve pencereleri kapanabilir. Kullanım bir yardımcı işlemden (ses hizmeti gibi) geliyorsa tarayıcı bu işlemi yeniden başlatabilir ve kullanım geri gelebilir.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} kapatıldı.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>{0} için kapatma isteği gönderildi, ancak uygulama henüz sonlanmadı.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} zaten sonlanmıştı.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows, {0} uygulamasının kapatılmasına izin vermedi: yönetici olarak çalışıyor, başka bir kullanıcıya ait veya korumalı olabilir. Görev Yöneticisi'ni kullanın.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Güvenlik nedeniyle gösterge {0} işlemini kapatmaz (sistem işlemi veya tanımlanamayan bir işlem).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>{0} kapatılamadı (Windows hatası {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Kapanmaya zorla</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>Simgenin panelinde "Kapanmaya zorla...", onaydan sonra kamerayı veya mikrofonu kullanan uygulamayı hiçbir şey kaydetmeden hemen kapatır. Yönetici hakları olmadan yalnızca kullanıcınızın yönetici olarak çalışmayan uygulamalarında işe yarar; Windows işlemleri ve göstergenin kendisi asla kapatılmaz. Bir tarayıcıda kullanım, tarayıcının yeniden başlattığı bir yardımcı işlemden gelebilir.</value>
+  </data>
+</root>

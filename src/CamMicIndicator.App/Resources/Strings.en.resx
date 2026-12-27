@@ -362,15 +362,6 @@ If you choose "No", it stays and the uses older than the chosen period are delet
   <data name="SettingsLanguageSystem" xml:space="preserve">
     <value>Same as Windows</value>
   </data>
-  <data name="SettingsLanguagePortuguese" xml:space="preserve">
-    <value>Português (Brasil)</value>
-  </data>
-  <data name="SettingsLanguageEnglish" xml:space="preserve">
-    <value>English</value>
-  </data>
-  <data name="SettingsLanguageSpanish" xml:space="preserve">
-    <value>Español</value>
-  </data>
   <data name="SettingsLanguageHelp" xml:space="preserve">
     <value>A new language applies the next time the app is opened.</value>
   </data>

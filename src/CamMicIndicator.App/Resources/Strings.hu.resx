@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Hungarian (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (böngészőlap)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Védett folyamat (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Kamera- és mikrofonjelző</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — semmi sincs használatban</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Kamera: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Mikrofon: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Értesítések szüneteltetve</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Értesítések szüneteltetése</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Indítás a Windowszal</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Kilépés</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Átkattinthatóság kikapcsolása</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} ({1:t} óta)</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>{0:t} óta</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>Jelenleg használatban</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Elrejtés a következő használatig</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Kilépés</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (mellőzött)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Ne értesítsen erről az alkalmazásról</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Kamera használatban: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Mikrofon használatban: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Kamera és mikrofon használatban: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Kamera felszabadult: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Mikrofon felszabadult: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Kamera és mikrofon felszabadult: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Adatvédelmi beállítások</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Beállítások — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Általános</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Lebegő ikon</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Mellőzött alkalmazások</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>Névjegy</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Indítás a Windowszal</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Ajánlott: a jelző csak akkor tud figyelmeztetni, ha már fut, mielőtt egy alkalmazás megnyitja a kamerát vagy a mikrofont.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Letiltva a Windows indítási beállításaiban.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Beállítások megnyitása</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Értesítések</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Értesítés, amikor egy alkalmazás használni kezdi a kamerát vagy a mikrofont</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Értesítés, amikor egy alkalmazás befejezi a kamera vagy a mikrofon használatát</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Lebegő ikon megjelenítése</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Mikor jelenjen meg</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Csak amíg a kamera vagy a mikrofon használatban van</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Mindig (szürke, ha semmi sincs használatban)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Méret</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Átlátszatlanság</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>A kattintások áteresztése az ikonon</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Ha ez be van kapcsolva, az ikon nem fogad kattintásokat. Kikapcsolásához használja az értesítési terület ikonjának menüjét.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Az ikon elrejtése a képernyőfelvételeken és képernyőmegosztáskor</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>A Windows 10 2004-es verziójától érhető el.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Az ikon folyamatosan lüktessen, amíg valami használatban van</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Ha ki van kapcsolva, az ikon a használat kezdetén néhány másodpercig lüktet. Nincs lüktetés, ha a Windows animációs effektusai ki vannak kapcsolva.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>A listában szereplő alkalmazások nem küldenek értesítést. A lebegő ikon és az értesítési terület ikonja továbbra is jelzi, ha a kamerát vagy a mikrofont használják.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Mellőzött alkalmazások</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Nincs mellőzött alkalmazás.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Alkalmazás hozzáadása</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Alkalmazások, amelyek a jelző megnyitása óta használták a kamerát vagy a mikrofont</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>A jelző megnyitása óta más alkalmazás nem használta a kamerát vagy a mikrofont.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Hozzáadás</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Program tallózása...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Válassza ki a programot, amely ne küldjön értesítést</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Programok (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Böngésző mellőzése</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>A(z) {0} egy böngésző. A mellőzés a benne megnyitott összes lapra és webhelyre vonatkozik: egyik sem küld majd értesítést (a lebegő ikon továbbra is jelzi a használatot).
+
+Így is mellőzi?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Verzió: {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Adatvédelem</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Semmi sem hagyja el ezt a számítógépet: az alkalmazás nem használ hálózatot, nem küld telemetriát, és soha nem nyitja meg a kamerát, a mikrofont vagy a képernyőt. Csak azt figyeli, mely alkalmazások használják ezeket az eszközöket, és csak akkor őriz meg használati előzményeket, ha bekapcsolja a „Helyi előzmények megőrzése” beállítást (Előzmények lap), de akkor is csak ezen a számítógépen.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Mellőzött alkalmazások</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>A mellőzött alkalmazás nem küld értesítést, de a lebegő ikon továbbra is világít miatta, és megjelenik a panelen és az értesítési területen; a panelen „mellőzött” jelzéssel. Egy eszköz használatának elrejtése ellentétes lenne a jelző céljával.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Ismert korlátozások</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Alkalmazáson belül elnémított mikrofon (pl. a Teams némítógombjával): az alkalmazás továbbra is a mikrofon használójaként jelenik meg, mert a Windows aktívan tartja a hangmunkamenetet. A Windows saját jelzője is így működik.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Virtuális kamerák (pl. OBS): előfordulhat, hogy a virtuális kamera használata nem jelenik meg kamerahasználatként.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Alapértékek visszaállítása</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Előzmények</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Előzmények</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Helyi előzmények megőrzése</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Ezen a számítógépen megőrzi, mely alkalmazások használták a kamerát vagy a mikrofont, az egyes használatok kezdetével és végével. Csak ennyit: soha nem hangot, videót vagy képet, és semmit sem küld a számítógépen kívülre.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Használatok megőrzése eddig</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} nap</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Előzmények megnyitása</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Előzmények törlése</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Előzmények törlése</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Törli az összes használati előzményt? Ez nem vonható vissza.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>Az előzmények ki vannak kapcsolva, új használat nem kerül rögzítésre. Törli a már tárolt előzményeket is?
+
+Ha a „Nem” lehetőséget választja, azok megmaradnak, és a választott időszaknál régebbi használatok fokozatosan törlődnek.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Használati előzmények — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Nap</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Eszköz</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>Alkalmazás</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Minden nap</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Ma</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Kamera és mikrofon</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Minden alkalmazás</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Eszköz</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>Alkalmazás</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Kezdet</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Vége</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Időtartam</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Rögzített használatok</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Nincs rögzített használat.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>Az előzmények ki vannak kapcsolva: új használat nem kerül rögzítésre. Bekapcsolásukhoz használja a Beállítások „Előzmények” lapját.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>kevesebb mint 1 perc</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} perc</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} óra {1:00} perc</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Nyelv</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Megegyezik a Windowséval</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>Az új nyelv az alkalmazás következő megnyitásakor lép életbe.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Kényszerített bezárás...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Kényszerített bezárás</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Kényszeríti a(z) {0} (PID {1}) bezárását?
+
+Az alkalmazás azonnal, mentés nélkül bezárul: minden nem mentett adat elvész.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>A(z) {0} egy böngésző: az összes lapja és ablaka bezárulhat. Ha a használat egy segédfolyamattól származik (például a hangszolgáltatástól), a böngésző újraindíthatja azt, és a használat visszatérhet.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>A(z) {0} bezárult.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>A(z) {0} bezárására vonatkozó kérés elküldve, de az alkalmazás még nem fejeződött be.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>A(z) {0} már korábban befejeződött.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>A Windows nem engedélyezte a(z) {0} bezárását: lehet, hogy rendszergazdaként fut, másik felhasználóé, vagy védett. Használja a Feladatkezelőt.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Biztonsági okból a jelző nem zárja be a következőt: {0} (rendszerfolyamat vagy nem azonosítható folyamat).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Nem sikerült bezárni a következőt: {0} (Windows-hiba: {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Kényszerített bezárás</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>Az ikon paneljén a „Kényszerített bezárás...” megerősítés után azonnal bezárja a kamerát vagy a mikrofont használó alkalmazást, mentés nélkül. Rendszergazdai jogok nélkül csak a saját felhasználójának nem rendszergazdaként futó alkalmazásaival működik; a Windows folyamatait és magát a jelzőt soha nem zárja be. Böngésző esetén a használat olyan segédfolyamattól is származhat, amelyet a böngésző újraindít.</value>
+  </data>
+</root>

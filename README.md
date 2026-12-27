@@ -1,6 +1,6 @@
 # CamMic Indicator
 
-> **English:** CamMic Indicator is a lightweight Windows app that shows a floating icon while any app is using your camera or microphone, and tells you **which** app it is. It never opens the devices, has no network access or telemetry, and runs without administrator rights. The interface is available in English, Portuguese and Spanish; the documentation is in Brazilian Portuguese.
+> **English:** CamMic Indicator is a lightweight Windows app that shows a floating icon while any app is using your camera or microphone, and tells you **which** app it is. It never opens the devices, has no network access or telemetry, and runs without administrator rights. The interface is available in 27 languages, including English, Spanish, Portuguese, French, German, Russian, Arabic, Chinese, Japanese and Korean (machine translated, except the original Portuguese; corrections are welcome); the documentation is in Brazilian Portuguese.
 
 Indicador de uso de câmera e microfone para Windows. Mostra um ícone flutuante, sempre visível, enquanto algum app estiver usando a câmera ou o microfone, e diz **qual** app é.
 
@@ -88,10 +88,16 @@ Para instalá-lo localmente, assine-o com um certificado de teste:
 Add-AppxPackage -Path publish\msix\CamMicIndicator_<versão>_x64.msix
 ```
 
+## Idiomas
+
+A interface está em 27 idiomas: português (Brasil e Portugal), inglês, espanhol, alemão, árabe, chinês (simplificado e tradicional), coreano, dinamarquês, finlandês, francês, hebraico, holandês, húngaro, indonésio, italiano, japonês, norueguês, polonês, romeno, russo, sueco, tcheco, turco, ucraniano e vietnamita. Por padrão, o app usa o idioma do Windows (inglês, se não houver tradução); a escolha fica em **Configurações → Geral → Idioma**.
+
+As traduções dos 24 idiomas acrescentados em 26/12/2026 foram feitas por IA e ainda não passaram por falantes nativos. Correções são bem-vindas: edite o `Strings.<idioma>.resx` em [`src/CamMicIndicator.App/Resources`](src/CamMicIndicator.App/Resources), mantendo as chaves e os marcadores `{0}`. Para acrescentar um idioma, veja a [ATV-35](docs/atividades/F3-35-internacionalizacao.md#como-acrescentar-um-idioma).
+
 ## Publicar na Microsoft Store
 
 - [Passo a passo do envio e notas de certificação](docs/loja/certificacao.md)
-- [Ficha da loja em português, inglês e espanhol](docs/loja/ficha.md)
+- [Ficha da loja nos 27 idiomas do pacote](docs/loja/ficha.md)
 - [Política de privacidade](docs/loja/politica-de-privacidade.md)
 
 ## Licença

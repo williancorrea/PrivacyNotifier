@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Czech (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (karta prohlížeče)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Chráněný proces (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Indikátor kamery a mikrofonu</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — nic se nepoužívá</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Kamera: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Mikrofon: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Oznámení pozastavena</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Pozastavit oznámení</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Spouštět s Windows</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Ukončit</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Vypnout propouštění kliknutí</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (od {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>od {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>Právě se používá</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Skrýt do příštího použití</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Ukončit</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (ignorováno)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Neupozorňovat na tuto aplikaci</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Kamera se používá: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Mikrofon se používá: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Kamera a mikrofon se používají: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Kamera uvolněna: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Mikrofon uvolněn: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Kamera a mikrofon uvolněny: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Nastavení soukromí</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Nastavení — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Obecné</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Plovoucí ikona</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Ignorované aplikace</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>O aplikaci</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Spouštět s Windows</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Doporučeno: indikátor vás může upozornit, jen pokud běží dříve, než aplikace otevře kameru nebo mikrofon.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Zakázáno v nastavení spouštění systému Windows.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Otevřít nastavení</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Oznámení</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Upozornit, když aplikace začne používat kameru nebo mikrofon</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Upozornit, když aplikace přestane používat kameru nebo mikrofon</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Zobrazovat plovoucí ikonu</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Kdy ji zobrazovat</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Jen když se používá kamera nebo mikrofon</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Vždy (šedá, když se nic nepoužívá)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Velikost</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Krytí</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>Propouštět kliknutí skrz ikonu</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Se zapnutou volbou ikona nereaguje na kliknutí. Vypnete ji v nabídce ikony v oznamovací oblasti.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Skrýt ikonu v nahrávkách a při sdílení obrazovky</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Dostupné od Windows 10 verze 2004.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Nechat ikonu pulzovat, dokud se něco používá</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Když je volba vypnutá, ikona po začátku použití několik sekund pulzuje. Nepulzuje, pokud jsou vypnuté animační efekty Windows.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Aplikace v tomto seznamu nevyvolávají oznámení. Plovoucí ikona i ikona v oznamovací oblasti dál ukazují, kdy používají kameru nebo mikrofon.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Ignorované aplikace</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Žádné ignorované aplikace.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Odebrat</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Přidat aplikaci</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Aplikace, které od otevření indikátoru použily kameru nebo mikrofon</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>Od otevření indikátoru nepoužila kameru ani mikrofon žádná další aplikace.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Přidat</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Vybrat program...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Vyberte program, který nemá vyvolávat oznámení</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Programy (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Ignorovat prohlížeč</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} je prohlížeč. Ignorování platí pro všechny karty a weby v něm otevřené: žádný z nich nevyvolá oznámení (plovoucí ikona bude použití dál ukazovat).
+
+Přesto ignorovat?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Verze {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Soukromí</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Nic neopouští tento počítač: aplikace nepoužívá síť, neodesílá telemetrii a nikdy neotevírá kameru, mikrofon ani obrazovku. Jen sleduje, které aplikace tato zařízení používají, a historii použití ukládá pouze tehdy, když zapnete volbu „Ukládat místní historii“ (karta Historie), a i tehdy jen v tomto počítači.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Ignorované aplikace</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>Ignorovaná aplikace nevyvolává oznámení, ale dál rozsvěcuje plovoucí ikonu a zobrazuje se v panelu i v oznamovací oblasti; v panelu je označena „ignorováno“. Skrývat použití zařízení by odporovalo účelu indikátoru.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Známá omezení</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Mikrofon ztlumený v aplikaci (např. tlačítkem v Teams): aplikace se dál zobrazuje jako používající mikrofon, protože Windows udržuje zvukovou relaci aktivní. Indikátor samotných Windows se chová stejně.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Virtuální kamery (např. OBS): použití virtuální kamery se nemusí zobrazit jako použití kamery.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Obnovit výchozí</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Historie</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Historie</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Ukládat místní historii</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Ukládá v tomto počítači, které aplikace použily kameru nebo mikrofon, se začátkem a koncem každého použití. Jen tyto údaje: nikdy zvuk, video ani obrázky, a nic se neodesílá mimo počítač.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Uchovávat použití po dobu</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} dní</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Otevřít historii</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Smazat historii</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Smazat historii</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Smazat celou historii použití? Tuto akci nelze vrátit zpět.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>Historie byla vypnuta a nová použití se nebudou zaznamenávat. Smazat i již uloženou historii?
+
+Pokud zvolíte „Ne“, historie zůstane uložena a použití starší než zvolená doba se budou postupně mazat.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Historie použití — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Den</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Zařízení</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>Aplikace</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Všechny dny</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Dnes</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Kamera a mikrofon</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Všechny aplikace</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Zařízení</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>Aplikace</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Začátek</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Konec</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Trvání</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Zaznamenaná použití</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Žádné zaznamenané použití.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>Historie je vypnutá: nová použití se nezaznamenávají. Zapnete ji na kartě „Historie“ v Nastavení.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>méně než 1 min</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} h {1:00} min</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Stejný jako Windows</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>Nový jazyk se použije při příštím otevření aplikace.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Vynutit zavření...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Vynutit zavření</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Vynutit zavření aplikace {0} (PID {1})?
+
+Aplikace se zavře okamžitě a bez uložení: vše neuložené bude ztraceno.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} je prohlížeč: mohou se zavřít všechny jeho karty a okna. Pokud použití pochází z pomocného procesu (například zvukové služby), prohlížeč ho může znovu spustit a použití se vrátí.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>Aplikace {0} byla zavřena.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>Požadavek na zavření aplikace {0} byl odeslán, ale aplikace se ještě neukončila.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>Aplikace {0} už byla ukončena.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows nepovolil zavřít aplikaci {0}: může být spuštěna jako správce, patřit jinému uživateli nebo být chráněná. Použijte Správce úloh.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Z bezpečnostních důvodů indikátor {0} nezavře (systémový proces nebo proces, který se nepodařilo identifikovat).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Aplikaci {0} se nepodařilo zavřít (chyba Windows {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Vynutit zavření</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>V panelu ikony příkaz „Vynutit zavření...“ po potvrzení okamžitě zavře aplikaci, která používá kameru nebo mikrofon, aniž by cokoli uložil. Bez práv správce funguje jen u aplikací vašeho uživatele, které neběží jako správce; procesy Windows a samotný indikátor se nikdy nezavírají. V prohlížeči může použití pocházet z pomocného procesu, který prohlížeč znovu spustí.</value>
+  </data>
+</root>

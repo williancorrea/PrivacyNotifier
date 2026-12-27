@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Polish (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (karta przeglądarki)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Proces chroniony (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Wskaźnik kamery i mikrofonu</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — nic nie jest używane</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Kamera: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Mikrofon: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Powiadomienia wstrzymane</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Wstrzymaj powiadomienia</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Uruchamiaj z systemem Windows</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Ustawienia</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Zakończ</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Wyłącz przepuszczanie kliknięć</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (od {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>od {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>Obecnie używane</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Ukryj do następnego użycia</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Ustawienia</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Zakończ</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (ignorowana)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Nie powiadamiaj o tej aplikacji</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Kamera w użyciu: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Mikrofon w użyciu: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Kamera i mikrofon w użyciu: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Kamera zwolniona: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Mikrofon zwolniony: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Kamera i mikrofon zwolnione: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Ustawienia prywatności</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Ustawienia — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Ogólne</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Pływająca ikona</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Ignorowane aplikacje</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>Informacje</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Uruchamiaj z systemem Windows</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Zalecane: wskaźnik może ostrzec tylko wtedy, gdy działa, zanim aplikacja włączy kamerę lub mikrofon.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Wyłączone w ustawieniach autostartu systemu Windows.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Otwórz ustawienia</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Powiadomienia</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Powiadamiaj, gdy aplikacja zaczyna używać kamery lub mikrofonu</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Powiadamiaj, gdy aplikacja przestaje używać kamery lub mikrofonu</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Pokazuj pływającą ikonę</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Kiedy pokazywać</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Tylko gdy kamera lub mikrofon jest w użyciu</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Zawsze (szara, gdy nic nie jest używane)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Rozmiar</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Krycie</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>Przepuszczaj kliknięcia przez ikonę</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Po włączeniu tej opcji ikona nie reaguje na kliknięcia. Aby ją wyłączyć, użyj menu ikony w zasobniku systemowym.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Ukrywaj ikonę w nagraniach i podczas udostępniania ekranu</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Dostępne od systemu Windows 10 w wersji 2004.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Niech ikona pulsuje, dopóki coś jest używane</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Gdy opcja jest wyłączona, ikona pulsuje przez kilka sekund po rozpoczęciu użycia. Ikona nie pulsuje, jeśli efekty animacji systemu Windows są wyłączone.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Aplikacje z tej listy nie wywołują powiadomień. Pływająca ikona i ikona w zasobniku nadal pokazują, kiedy używają one kamery lub mikrofonu.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Ignorowane aplikacje</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Brak ignorowanych aplikacji.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Dodaj aplikację</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Aplikacje, które używały kamery lub mikrofonu od otwarcia wskaźnika</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>Od otwarcia wskaźnika żadna inna aplikacja nie używała kamery ani mikrofonu.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Wybierz program...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Wybierz program, który nie ma wywoływać powiadomień</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Programy (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Ignorowanie przeglądarki</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} to przeglądarka. Ignorowanie obejmie wszystkie otwarte w niej karty i witryny: żadna z nich nie wywoła powiadomień (pływająca ikona nadal będzie pokazywać użycie).
+
+Ignorować mimo to?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Wersja {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Prywatność</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Nic nie opuszcza tego komputera: aplikacja nie korzysta z sieci, nie wysyła telemetrii i nigdy nie włącza kamery, mikrofonu ani przechwytywania ekranu. Sprawdza tylko, które aplikacje używają tych urządzeń, a historię użycia zapisuje wyłącznie po włączeniu opcji „Zapisuj historię lokalną” (karta Historia), i to tylko na tym komputerze.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Ignorowane aplikacje</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>Ignorowana aplikacja nie wywołuje powiadomień, ale nadal zapala pływającą ikonę i jest widoczna w panelu oraz w zasobniku; w panelu ma oznaczenie „ignorowana”. Ukrywanie użycia urządzenia byłoby sprzeczne z celem wskaźnika.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Znane ograniczenia</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Mikrofon wyciszony w aplikacji (np. przyciskiem w Teams): aplikacja nadal jest pokazywana jako używająca mikrofonu, ponieważ Windows utrzymuje aktywną sesję audio. Wskaźnik samego systemu Windows działa tak samo.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Kamery wirtualne (np. OBS): użycie kamery wirtualnej może nie być pokazywane jako użycie kamery.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Przywróć domyślne</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Historia</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Historia</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Zapisuj historię lokalną</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Zapisuje na tym komputerze, które aplikacje używały kamery lub mikrofonu, wraz z początkiem i końcem każdego użycia. Tylko te dane: nigdy dźwięk, wideo ani obrazy, i nic nie jest wysyłane poza komputer.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Przechowuj użycia przez</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} dni</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Otwórz historię</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Usuń historię</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Usuń historię</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Usunąć całą historię użycia? Tej operacji nie można cofnąć.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>Historia została wyłączona i nowe użycia nie będą zapisywane. Czy usunąć także zapisaną już historię?
+
+Jeśli wybierzesz „Nie”, historia pozostanie, a użycia starsze niż wybrany okres będą stopniowo usuwane.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Historia użycia — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Dzień</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Urządzenie</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>Aplikacja</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Wszystkie dni</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Dzisiaj</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Kamera i mikrofon</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Wszystkie aplikacje</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Urządzenie</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>Aplikacja</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Początek</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Koniec</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Czas trwania</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Zapisane użycia</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Brak zapisanych użyć.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>Historia jest wyłączona: nowe użycia nie są zapisywane. Aby ją włączyć, użyj karty „Historia” w Ustawieniach.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>mniej niż 1 min</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} godz. {1:00} min</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Język</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Taki jak w systemie Windows</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>Nowy język zacznie obowiązywać przy następnym otwarciu aplikacji.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Wymuś zamknięcie...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Wymuś zamknięcie</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Wymusić zamknięcie: {0} (PID {1})?
+
+Aplikacja zamknie się natychmiast, bez zapisywania: wszystkie niezapisane dane zostaną utracone.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} to przeglądarka: mogą się zamknąć wszystkie jej karty i okna. Jeśli użycie pochodzi z procesu pomocniczego (np. usługi audio), przeglądarka może uruchomić go ponownie i użycie powróci.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>Zamknięto: {0}.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>Wysłano żądanie zamknięcia ({0}), ale aplikacja jeszcze się nie zakończyła.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>Aplikacja {0} była już zakończona.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>System Windows nie pozwolił zamknąć aplikacji {0}: może ona działać jako administrator, należeć do innego użytkownika lub być chroniona. Użyj Menedżera zadań.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Ze względów bezpieczeństwa wskaźnik nie zamyka {0} (proces systemowy lub taki, którego nie udało się zidentyfikować).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Nie udało się zamknąć aplikacji {0} (błąd systemu Windows {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Wymuś zamknięcie</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>W panelu ikony polecenie „Wymuś zamknięcie...” po potwierdzeniu natychmiast zamyka aplikację używającą kamery lub mikrofonu, niczego nie zapisując. Bez uprawnień administratora działa tylko w przypadku aplikacji Twojego użytkownika, które nie działają jako administrator; procesy systemu Windows i sam wskaźnik nigdy nie są zamykane. W przeglądarce użycie może pochodzić z procesu pomocniczego, który przeglądarka uruchamia ponownie.</value>
+  </data>
+</root>

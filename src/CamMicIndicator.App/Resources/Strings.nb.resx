@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Norwegian (Bokmål) (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (nettleserfane)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Beskyttet prosess (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Kamera- og mikrofonindikator</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — ingenting i bruk</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Kamera: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Mikrofon: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Varsler er satt på pause</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Sett varsler på pause</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Start med Windows</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Innstillinger</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Avslutt</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Slå av gjennomklikking</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (siden {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>siden {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>I bruk nå</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Skjul til neste bruk</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Innstillinger</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Avslutt</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (ignorert)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Ikke varsle for denne appen</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Kamera i bruk: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Mikrofon i bruk: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Kamera og mikrofon i bruk: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Kamera frigjort: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Mikrofon frigjort: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Kamera og mikrofon frigjort: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Personverninnstillinger</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Innstillinger — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Generelt</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Flytende ikon</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Ignorerte apper</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>Om</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Start med Windows</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Anbefales: Indikatoren kan bare advare deg hvis den kjører før en app åpner kameraet eller mikrofonen.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Deaktivert i oppstartsinnstillingene i Windows.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Åpne innstillinger</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Varsler</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Varsle når en app begynner å bruke kameraet eller mikrofonen</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Varsle når en app slutter å bruke kameraet eller mikrofonen</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Vis det flytende ikonet</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Når det skal vises</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Bare mens kameraet eller mikrofonen er i bruk</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Alltid (grått når ingenting er i bruk)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Størrelse</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Opasitet</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>La klikk gå gjennom ikonet</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Med dette alternativet mottar ikonet ikke klikk. Slå det av i menyen for ikonet i systemstatusfeltet.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Skjul ikonet i skjermopptak og ved skjermdeling</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Tilgjengelig fra Windows 10 versjon 2004.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>La ikonet pulsere så lenge noe er i bruk</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Når alternativet er av, pulserer ikonet i noen sekunder når en bruk starter. Ingen pulsering hvis animasjonseffektene i Windows er slått av.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Apper i denne listen gir ingen varsler. Det flytende ikonet og ikonet i systemstatusfeltet viser fortsatt når de bruker kameraet eller mikrofonen.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Ignorerte apper</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Ingen ignorerte apper.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Fjern</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Legg til en app</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Apper som har brukt kameraet eller mikrofonen siden indikatoren ble åpnet</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>Ingen annen app har brukt kameraet eller mikrofonen siden indikatoren ble åpnet.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Legg til</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Finn et program...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Velg programmet som ikke skal gi varsler</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Programmer (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Ignorer en nettleser</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} er en nettleser. Å ignorere den gjelder alle faner og nettsteder som er åpne i den: Ingen av dem vil gi varsler (det flytende ikonet viser fortsatt bruken).
+
+Vil du ignorere den likevel?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Versjon {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Personvern</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Ingenting forlater denne datamaskinen: Appen bruker ikke nettverket, sender ingen telemetri og åpner aldri kameraet, mikrofonen eller skjermen. Den ser bare hvilke apper som bruker enhetene, og lagrer bare en brukslogg hvis du slår på "Lagre en lokal logg" (fanen Logg), og selv da bare på denne datamaskinen.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Ignorerte apper</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>En ignorert app gir ingen varsler, men tenner fortsatt det flytende ikonet og vises i panelet og i systemstatusfeltet, merket som "ignorert" i panelet. Å skjule bruken av en enhet ville være i strid med formålet til indikatoren.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Kjente begrensninger</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Mikrofon dempet i en app (f.eks. med knappen i Teams): Appen vises fortsatt som bruker av mikrofonen, fordi Windows holder lydøkten aktiv. Indikatoren i selve Windows oppfører seg likt.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Virtuelle kameraer (f.eks. OBS): Bruk av et virtuelt kamera vises kanskje ikke som bruk av kameraet.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Gjenopprett standarder</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Lukk</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Logg</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Logg</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Lagre en lokal logg</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Lagrer på denne datamaskinen hvilke apper som har brukt kameraet eller mikrofonen, med start og slutt for hver bruk. Bare det: aldri lyd, video eller bilder, og ingenting sendes ut av datamaskinen.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Behold bruk i</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} dager</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Åpne logg</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Slett logg</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Slett logg</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Vil du slette hele bruksloggen? Dette kan ikke angres.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>Loggen er slått av, og ny bruk registreres ikke. Vil du også slette loggen som allerede er lagret?
+
+Hvis du velger "Nei", beholdes den, og bruk som er eldre enn den valgte perioden, slettes etter hvert.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Brukslogg — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Dag</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Enhet</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Alle dager</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>I dag</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Kamera og mikrofon</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Alle apper</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Enhet</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Slutt</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Varighet</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Registrert bruk</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Ingen bruk registrert.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>Loggen er slått av: Ny bruk registreres ikke. Slå den på i fanen "Logg" i Innstillinger.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>under 1 min</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} t {1:00} min</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Samme som Windows</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>Et nytt språk gjelder neste gang appen åpnes.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Tving lukking...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Tving lukking</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Vil du tvinge {0} (PID {1}) til å lukkes?
+
+Appen lukkes umiddelbart uten å lagre: Alt som ikke er lagret, går tapt.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} er en nettleser: Alle faner og vinduer i den kan bli lukket. Hvis bruken kommer fra en hjelpeprosess (for eksempel lydtjenesten), kan nettleseren starte den på nytt slik at bruken kommer tilbake.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} ble lukket.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>Forespørselen om å lukke {0} er sendt, men appen er ikke avsluttet ennå.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} var allerede avsluttet.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows tillot ikke at {0} ble lukket: Appen kjører kanskje som administrator, tilhører en annen bruker eller er beskyttet. Bruk Oppgavebehandling.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Av sikkerhetshensyn lukker ikke indikatoren {0} (en systemprosess eller en prosess som ikke kunne identifiseres).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Kunne ikke lukke {0} (Windows-feil {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Tving lukking</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>I panelet til ikonet lukker "Tving lukking..." umiddelbart, etter en bekreftelse, appen som bruker kameraet eller mikrofonen, uten å lagre noe. Uten administratorrettigheter virker det bare for appene til brukeren din som ikke kjører som administrator; Windows-prosesser og selve indikatoren lukkes aldri. I en nettleser kan bruken komme fra en hjelpeprosess som nettleseren starter på nytt.</value>
+  </data>
+</root>

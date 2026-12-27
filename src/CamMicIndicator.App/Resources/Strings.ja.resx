@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Japanese (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (ブラウザーのタブ)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>保護されたプロセス (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>カメラとマイクのインジケーター</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — 使用中のものはありません</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>カメラ: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>マイク: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>通知は一時停止中</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>通知を一時停止</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Windows と同時に起動</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>クリックの透過をオフにする</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>カメラ</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>マイク</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} ({1:t} から)</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>{0:t} から</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>現在使用中</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>次に使用されるまで非表示</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (除外)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>このアプリでは通知しない</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>カメラを使用中: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>マイクを使用中: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>カメラとマイクを使用中: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>カメラの使用を終了: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>マイクの使用を終了: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>カメラとマイクの使用を終了: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>プライバシー設定</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>設定 — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>フローティング アイコン</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>除外するアプリ</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>バージョン情報</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Windows と同時に起動</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>推奨: アプリがカメラやマイクを開く前にインジケーターが起動していないと、お知らせできません。</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Windows のスタートアップ設定で無効になっています。</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>アプリがカメラまたはマイクの使用を開始したときに通知する</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>アプリがカメラまたはマイクの使用を終了したときに通知する</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>フローティング アイコンを表示する</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>表示するタイミング</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>カメラまたはマイクの使用中のみ</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>常に表示 (使用されていないときは灰色)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>不透明度</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>クリックをアイコンの背面に通す</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>このオプションをオンにすると、アイコンはクリックを受け付けません。オフにするには、通知領域のアイコンのメニューを使用してください。</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>画面の録画や共有でアイコンを非表示にする</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Windows 10 バージョン 2004 以降で利用できます。</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>使用中はアイコンを点滅させ続ける</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>オフの場合、使用開始時に数秒間だけアイコンが点滅します。Windows のアニメーション効果がオフの場合は点滅しません。</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>この一覧のアプリは通知を出しません。カメラやマイクを使用しているときは、引き続きフローティング アイコンと通知領域に表示されます。</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>除外するアプリ</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>除外するアプリはありません。</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>アプリを追加</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>インジケーターの起動後にカメラまたはマイクを使用したアプリ</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>インジケーターの起動後にカメラまたはマイクを使用した他のアプリはありません。</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>プログラムを参照...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>通知を出さないプログラムを選択</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>プログラム (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>ブラウザーの除外</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} はブラウザーです。除外すると、開いているすべてのタブとサイトが対象になり、いずれも通知を出しません (フローティング アイコンには引き続き使用状況が表示されます)。
+
+除外しますか?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>プライバシー</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>このコンピューターの外には何も送信されません。このアプリはネットワークを使用せず、テレメトリを送信せず、カメラ、マイク、画面を開くこともありません。どのアプリがこれらのデバイスを使用しているかを確認するだけです。使用履歴は「ローカルの履歴を保存する」(履歴タブ) をオンにした場合にのみ、このコンピューター内に保存されます。</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>除外するアプリ</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>除外したアプリは通知を出しませんが、フローティング アイコンは点灯し、パネルと通知領域にも表示されます (パネルでは「除外」と表示)。デバイスの使用を隠すことは、このインジケーターの目的に反するためです。</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>既知の制限事項</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>アプリ内でマイクをミュートした場合 (Teams のミュート ボタンなど): Windows がオーディオ セッションを維持するため、アプリはマイクを使用中と表示され続けます。Windows 自体のインジケーターも同じ動作です。</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>仮想カメラ (OBS など): 仮想カメラの使用は、カメラの使用として表示されない場合があります。</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>既定値に戻す</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>ローカルの履歴を保存する</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>カメラまたはマイクを使用したアプリと、各使用の開始時刻と終了時刻をこのコンピューターに保存します。保存するのはこれだけです。音声、映像、画像は保存されず、コンピューターの外に送信されるものもありません。</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>使用履歴の保存期間</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} 日</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>履歴を開く</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>履歴を削除</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>履歴を削除</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>使用履歴をすべて削除しますか? この操作は元に戻せません。</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>履歴がオフになり、今後の使用は記録されません。保存済みの履歴も削除しますか?
+
+「いいえ」を選ぶと履歴は残り、選択した期間より古いものは順次削除されます。</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>使用履歴 — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>日付</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>デバイス</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>アプリ</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>すべての日</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>カメラとマイク</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>すべてのアプリ</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>デバイス</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>アプリ</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>記録された使用</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>記録された使用はありません。</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>履歴はオフです。新しい使用は記録されません。オンにするには、設定の「履歴」タブを使用してください。</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>1 分未満</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} 分</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} 時間 {1:00} 分</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Windows と同じ</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>新しい言語は、次回アプリを開いたときに適用されます。</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>強制終了...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>強制終了</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>{0} (PID {1}) を強制終了しますか?
+
+アプリは保存せずにすぐ終了します。保存されていない内容は失われます。</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} はブラウザーです。すべてのタブとウィンドウが閉じる可能性があります。補助プロセス (オーディオ サービスなど) が使用している場合、ブラウザーがそのプロセスを再起動し、使用が再開されることがあります。</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} を終了しました。</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>{0} に終了要求を送信しましたが、アプリはまだ終了していません。</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} は既に終了していました。</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows により {0} の終了が許可されませんでした。管理者として実行されているか、別のユーザーのものか、保護されている可能性があります。タスク マネージャーを使用してください。</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>安全のため、インジケーターは {0} を終了しません (システム プロセス、または識別できないプロセス)。</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>{0} を終了できませんでした (Windows エラー {1})。</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>強制終了</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>アイコンのパネルの「強制終了...」は、確認の後、カメラまたはマイクを使用しているアプリを何も保存せずにすぐ終了します。管理者権限がない場合は、管理者として実行されていない自分のユーザーのアプリでのみ機能します。Windows のプロセスとインジケーター自体が終了されることはありません。ブラウザーでは、ブラウザーが再起動する補助プロセスがデバイスを使用している場合があります。</value>
+  </data>
+</root>

@@ -143,6 +143,7 @@ internal sealed class TrayIconHost : IDisposable
         var exit = new MenuItem { Header = Strings.TrayMenuExit, Command = viewModel.ExitCommand };
 
         var menu = new ContextMenu();
+        InterfaceCulture.Apply(menu);
         menu.Items.Add(pause);
         menu.Items.Add(startWithWindowsItem);
         menu.Items.Add(settings);

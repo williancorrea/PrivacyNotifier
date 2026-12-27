@@ -281,7 +281,7 @@ public partial class App : Application
 
     /// <summary>
     /// The language of the interface (ATV-35), before any window, tray menu or toast reads a text: the chosen one, or the
-    /// display language of Windows (English when it is none of the three). Only the UI culture changes: dates, times and
+    /// display language of Windows (English when the app does not have it). Only the UI culture changes: dates, times and
     /// numbers keep the regional format of Windows. The default thread culture also reaches the timer threads of the toasts.
     /// </summary>
     private void ApplyLanguage()

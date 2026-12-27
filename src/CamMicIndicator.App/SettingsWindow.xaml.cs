@@ -33,6 +33,7 @@ public partial class SettingsWindow : Window
         _ignoredApps = ignoredApps;
         _history = history;
         InitializeComponent();
+        InterfaceCulture.Apply(this);
         Title = string.Format(CultureInfo.CurrentCulture, Strings.SettingsWindowTitle, AppConstants.ProductName);
         ProductNameText.Text = AppConstants.ProductName;
         // The limits come before the DataContext, so the bound value is never cut by the default range of a slider (0 to 10).

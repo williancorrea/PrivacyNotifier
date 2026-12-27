@@ -36,6 +36,11 @@
             <Setter Property="Margin" Value="0,0,0,8" />
         </Style>
 
+        <!-- The text of an option goes to a second line instead of being cut: some languages need more room (ATV-35). -->
+        <DataTemplate x:Key="WrappedText">
+            <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+        </DataTemplate>
+
         <Style x:Key="SectionContent" TargetType="StackPanel">
             <Setter Property="Margin" Value="16,12,16,16" />
         </Style>
@@ -54,7 +59,8 @@
             <TabItem Header="{x:Static res:Strings.SettingsSectionGeneral}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                     <StackPanel Style="{StaticResource SectionContent}">
-                        <CheckBox Content="{x:Static res:Strings.SettingsStartWithWindows}"
+                        <CheckBox ContentTemplate="{StaticResource WrappedText}"
+                                  Content="{x:Static res:Strings.SettingsStartWithWindows}"
                                   IsChecked="{Binding StartWithWindows, Mode=TwoWay}" />
                         <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsStartWithWindowsHelp}" />
 
@@ -74,9 +80,11 @@
                         </Border>
 
                         <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsNotificationsHeader}" />
-                        <CheckBox Content="{x:Static res:Strings.SettingsNotifyOnStart}" Margin="0,0,0,8"
+                        <CheckBox ContentTemplate="{StaticResource WrappedText}"
+                                  Content="{x:Static res:Strings.SettingsNotifyOnStart}" Margin="0,0,0,8"
                                   IsChecked="{Binding NotifyOnStart, Mode=TwoWay}" />
-                        <CheckBox Content="{x:Static res:Strings.SettingsNotifyOnStop}"
+                        <CheckBox ContentTemplate="{StaticResource WrappedText}"
+                                  Content="{x:Static res:Strings.SettingsNotifyOnStop}"
                                   IsChecked="{Binding NotifyOnStop, Mode=TwoWay}" />
 
                         <TextBlock Style="{StaticResource GroupHeader}" Text="{x:Static res:Strings.SettingsLanguageHeader}" />
@@ -92,16 +100,19 @@
             <TabItem Header="{x:Static res:Strings.SettingsSectionFloatingIcon}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                     <StackPanel Style="{StaticResource SectionContent}">
-                        <CheckBox Content="{x:Static res:Strings.SettingsShowFloatingIcon}"
+                        <CheckBox ContentTemplate="{StaticResource WrappedText}"
+                                  Content="{x:Static res:Strings.SettingsShowFloatingIcon}"
                                   IsChecked="{Binding ShowFloatingIcon, Mode=TwoWay}" />
 
                         <StackPanel IsEnabled="{Binding ShowFloatingIcon}">
                             <TextBlock Style="{StaticResource GroupHeader}"
                                        Text="{x:Static res:Strings.SettingsFloatingIconModeHeader}" />
-                            <RadioButton GroupName="FloatingIconMode" Margin="0,0,0,8"
+                            <!-- HorizontalAlignment: stretched, the Fluent radio button goes to the wrong side in a right-to-left window. -->
+                            <RadioButton HorizontalAlignment="Left" ContentTemplate="{StaticResource WrappedText}"
+                                         GroupName="FloatingIconMode" Margin="0,0,0,8"
                                          Content="{x:Static res:Strings.SettingsModeOnlyWhenActive}"
                                          IsChecked="{Binding IsShownOnlyWhenActive, Mode=TwoWay}" />
-                            <RadioButton GroupName="FloatingIconMode"
+                            <RadioButton HorizontalAlignment="Left" ContentTemplate="{StaticResource WrappedText}" GroupName="FloatingIconMode"
                                          Content="{x:Static res:Strings.SettingsModeAlways}"
                                          IsChecked="{Binding IsAlwaysShown, Mode=TwoWay}" />
 
@@ -134,16 +145,19 @@
                                     AutomationProperties.Name="{x:Static res:Strings.SettingsIconOpacity}"
                                     AutomationProperties.ItemStatus="{Binding IconOpacityText}" />
 
-                            <CheckBox Content="{x:Static res:Strings.SettingsPulseContinuously}" Margin="0,20,0,0"
+                            <CheckBox ContentTemplate="{StaticResource WrappedText}"
+                                      Content="{x:Static res:Strings.SettingsPulseContinuously}" Margin="0,20,0,0"
                                       IsChecked="{Binding PulseContinuously, Mode=TwoWay}" />
                             <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsPulseContinuouslyHelp}" />
 
-                            <CheckBox Content="{x:Static res:Strings.SettingsClickThrough}" Margin="0,8,0,0"
+                            <CheckBox ContentTemplate="{StaticResource WrappedText}"
+                                      Content="{x:Static res:Strings.SettingsClickThrough}" Margin="0,8,0,0"
                                       IsChecked="{Binding ClickThrough, Mode=TwoWay}" />
                             <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsClickThroughHelp}" />
 
                             <!-- RF13: disabled, with the reason, before Windows 10 2004 (no WDA_EXCLUDEFROMCAPTURE). -->
-                            <CheckBox Content="{x:Static res:Strings.SettingsHideFromScreenCapture}" Margin="0,8,0,0"
+                            <CheckBox ContentTemplate="{StaticResource WrappedText}"
+                                      Content="{x:Static res:Strings.SettingsHideFromScreenCapture}" Margin="0,8,0,0"
                                       IsChecked="{Binding HideFromScreenCapture, Mode=TwoWay}"
                                       IsEnabled="{Binding IsHideFromScreenCaptureSupported}" />
                             <TextBlock Text="{x:Static res:Strings.SettingsHideFromScreenCaptureUnsupported}">
@@ -238,7 +252,8 @@
             <TabItem x:Name="HistoryTab" Header="{x:Static res:Strings.SettingsSectionHistory}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                     <StackPanel Style="{StaticResource SectionContent}">
-                        <CheckBox Content="{x:Static res:Strings.SettingsHistoryEnabled}"
+                        <CheckBox ContentTemplate="{StaticResource WrappedText}"
+                                  Content="{x:Static res:Strings.SettingsHistoryEnabled}"
                                   IsChecked="{Binding IsHistoryEnabled, Mode=TwoWay}" />
                         <TextBlock Style="{StaticResource HelpText}" Text="{x:Static res:Strings.SettingsHistoryEnabledHelp}" />
 

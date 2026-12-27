@@ -24,7 +24,7 @@ internal sealed class AppTerminationDialogs : IAppTerminationConfirmation
                 + string.Format(CultureInfo.CurrentCulture, Strings.TerminateConfirmBrowser, displayName);
         }
 
-        return Show(text, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes;
+        return MessageDialog.Confirm(text, Strings.TerminateConfirmTitle, MessageBoxImage.Warning);
     }
 
     /// <summary>Tells the user what happened; nothing for a cancelled request.</summary>
@@ -47,14 +47,6 @@ internal sealed class AppTerminationDialogs : IAppTerminationConfirmation
 
         var error = report.Processes.Values.FirstOrDefault(r => r.Outcome == TerminateOutcome.Failed)?.Win32Error ?? 0;
         var text = string.Format(CultureInfo.CurrentCulture, format, report.DisplayName, error);
-        Show(text, MessageBoxButton.OK, image, MessageBoxResult.OK);
-    }
-
-    private static MessageBoxResult Show(string text, MessageBoxButton buttons, MessageBoxImage image, MessageBoxResult defaultResult)
-    {
-        var owner = ActiveWindow.Find();
-        return owner is null
-            ? MessageBox.Show(text, Strings.TerminateConfirmTitle, buttons, image, defaultResult)
-            : MessageBox.Show(owner, text, Strings.TerminateConfirmTitle, buttons, image, defaultResult);
+        MessageDialog.Show(text, Strings.TerminateConfirmTitle, MessageBoxButton.OK, image, MessageBoxResult.OK);
     }
 }

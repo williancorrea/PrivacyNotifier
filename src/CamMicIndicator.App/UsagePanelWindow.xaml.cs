@@ -39,6 +39,7 @@ public partial class UsagePanelWindow : Window
         _viewModel = viewModel;
         _log = log;
         InitializeComponent();
+        InterfaceCulture.Apply(this);
         Title = Strings.IndicatorPanelTitle;
         PanelTitle.Text = Strings.IndicatorPanelTitle;
         DataContext = viewModel;

@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Finnish (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (selaimen välilehti)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Suojattu prosessi (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Kameran ja mikrofonin ilmaisin</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — ei mitään käytössä</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Kamera: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Mikrofoni: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Ilmoitukset keskeytetty</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Keskeytä ilmoitukset</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Käynnistä Windowsin kanssa</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Asetukset</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Lopeta</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Poista läpiklikkaus käytöstä</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Mikrofoni</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (alkaen {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>alkaen {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>Käytössä nyt</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Piilota seuraavaan käyttöön asti</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Asetukset</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Lopeta</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (ohitettu)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Älä ilmoita tästä sovelluksesta</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Kamera käytössä: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Mikrofoni käytössä: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Kamera ja mikrofoni käytössä: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Kamera vapautettu: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Mikrofoni vapautettu: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Kamera ja mikrofoni vapautettu: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Tietosuoja-asetukset</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Asetukset — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Yleiset</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Kelluva kuvake</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Ohitetut sovellukset</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>Tietoja</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Käynnistä Windowsin kanssa</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Suositus: ilmaisin voi varoittaa vain, jos se on käynnissä ennen kuin sovellus avaa kameran tai mikrofonin.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Poistettu käytöstä Windowsin käynnistysasetuksissa.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Avaa asetukset</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Ilmoitukset</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Ilmoita, kun sovellus alkaa käyttää kameraa tai mikrofonia</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Ilmoita, kun sovellus lopettaa kameran tai mikrofonin käytön</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Näytä kelluva kuvake</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Milloin näytetään</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Vain kun kamera tai mikrofoni on käytössä</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Aina (harmaa, kun mitään ei käytetä)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Koko</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Peittävyys</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>Päästä napsautukset kuvakkeen läpi</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Kun tämä on käytössä, kuvake ei reagoi napsautuksiin. Poista asetus käytöstä ilmoitusalueen kuvakkeen valikosta.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Piilota kuvake näyttötallenteista ja näytön jakamisesta</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Käytettävissä Windows 10:n versiosta 2004 alkaen.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Kuvake sykkii niin kauan kuin jokin on käytössä</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Kun asetus on pois päältä, kuvake sykkii muutaman sekunnin käytön alkaessa. Kuvake ei syki, jos Windowsin animaatiotehosteet on poistettu käytöstä.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Tämän luettelon sovelluksista ei tule ilmoituksia. Kelluva kuvake ja ilmoitusalueen kuvake näyttävät silti, kun ne käyttävät kameraa tai mikrofonia.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Ohitetut sovellukset</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Ei ohitettuja sovelluksia.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Poista</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Lisää sovellus</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Sovellukset, jotka ovat käyttäneet kameraa tai mikrofonia ilmaisimen avaamisen jälkeen</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>Mikään muu sovellus ei ole käyttänyt kameraa tai mikrofonia ilmaisimen avaamisen jälkeen.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Lisää</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Etsi ohjelma...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Valitse ohjelma, josta ei tule ilmoituksia</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Ohjelmat (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Ohita selain</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} on selain. Ohittaminen koskee kaikkia siinä avattuja välilehtiä ja sivustoja: mistään niistä ei tule ilmoituksia (kelluva kuvake näyttää käytön edelleen).
+
+Ohitetaanko silti?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Versio {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Tietosuoja</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Mitään ei lähde tältä tietokoneelta: sovellus ei käytä verkkoa, ei lähetä telemetriaa eikä koskaan avaa kameraa, mikrofonia tai näyttöä. Se vain tarkkailee, mitkä sovellukset käyttävät näitä laitteita, ja tallentaa käyttöhistorian vain, jos otat käyttöön asetuksen ”Tallenna paikallinen historia” (Historia-välilehti), ja silloinkin vain tälle tietokoneelle.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Ohitetut sovellukset</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>Ohitetusta sovelluksesta ei tule ilmoituksia, mutta se sytyttää silti kelluvan kuvakkeen ja näkyy paneelissa ja ilmoitusalueella; paneelissa se on merkitty sanalla ”ohitettu”. Laitteen käytön piilottaminen olisi vastoin ilmaisimen tarkoitusta.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Tunnetut rajoitukset</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Sovelluksessa mykistetty mikrofoni (esim. Teamsin mykistyspainikkeella): sovellus näkyy edelleen mikrofonin käyttäjänä, koska Windows pitää ääni-istunnon aktiivisena. Windowsin oma ilmaisin toimii samalla tavalla.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Virtuaalikamerat (esim. OBS): virtuaalikameran käyttö ei välttämättä näy kameran käyttönä.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Palauta oletukset</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Historia</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Historia</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Tallenna paikallinen historia</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Tallentaa tälle tietokoneelle, mitkä sovellukset ovat käyttäneet kameraa tai mikrofonia, sekä jokaisen käytön alun ja lopun. Vain nämä tiedot: ei koskaan ääntä, videota tai kuvia, eikä mitään lähetetä tietokoneen ulkopuolelle.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Käyttöjen säilytysaika</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} päivää</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Avaa historia</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Poista historia</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Poista historia</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Poistetaanko koko käyttöhistoria? Tätä ei voi kumota.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>Historia on poistettu käytöstä, eikä uusia käyttöjä tallenneta. Poistetaanko myös jo tallennettu historia?
+
+Jos valitset ”Ei”, se säilyy, ja valittua aikaa vanhemmat käytöt poistetaan vähitellen.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Käyttöhistoria — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>Päivä</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Laite</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>Sovellus</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Kaikki päivät</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Tänään</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Kamera ja mikrofoni</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Kaikki sovellukset</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Laite</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>Sovellus</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Alku</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Loppu</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Kesto</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Tallennetut käytöt</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Ei tallennettuja käyttöjä.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>Historia ei ole käytössä: uusia käyttöjä ei tallenneta. Ota se käyttöön Asetusten välilehdellä ”Historia”.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>alle 1 min</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} t {1:00} min</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Sama kuin Windowsissa</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>Uusi kieli otetaan käyttöön, kun sovellus avataan seuraavan kerran.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Pakota sulkeutumaan...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Pakota sulkeutumaan</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Pakotetaanko {0} (PID {1}) sulkeutumaan?
+
+Sovellus sulkeutuu heti tallentamatta: kaikki tallentamaton menetetään.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} on selain: kaikki sen välilehdet ja ikkunat voivat sulkeutua. Jos käyttö tulee apuprosessista (kuten äänipalvelusta), selain voi käynnistää sen uudelleen ja käyttö voi jatkua.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>{0} suljettiin.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>Sulkemispyyntö lähetettiin ({0}), mutta sovellus ei ole vielä päättynyt.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>{0} oli jo päättynyt.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows ei sallinut sovelluksen {0} sulkemista: se saattaa olla käynnissä järjestelmänvalvojana, kuulua toiselle käyttäjälle tai olla suojattu. Käytä Tehtävienhallintaa.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>Turvallisuussyistä ilmaisin ei sulje kohdetta {0} (järjestelmäprosessi tai prosessi, jota ei voitu tunnistaa).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Sovellusta {0} ei voitu sulkea (Windows-virhe {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Pakota sulkeutumaan</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>Kuvakkeen paneelissa ”Pakota sulkeutumaan...” sulkee vahvistuksen jälkeen heti kameraa tai mikrofonia käyttävän sovelluksen tallentamatta mitään. Ilman järjestelmänvalvojan oikeuksia se toimii vain oman käyttäjäsi sovelluksissa, joita ei suoriteta järjestelmänvalvojana; Windowsin prosesseja ja itse ilmaisinta ei koskaan suljeta. Selaimessa käyttö voi tulla apuprosessista, jonka selain käynnistää uudelleen.</value>
+  </data>
+</root>

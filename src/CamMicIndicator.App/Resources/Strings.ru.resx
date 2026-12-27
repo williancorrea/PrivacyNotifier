@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI texts in Russian (ATV-35). Same keys as Strings.resx (pt-BR, the neutral language); a key missing here
+  falls back to the Portuguese text. Keep both files in step: a test compares their keys.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppNameBrowserTab" xml:space="preserve">
+    <value>{0} (вкладка браузера)</value>
+  </data>
+  <data name="AppNameProtectedProcess" xml:space="preserve">
+    <value>Защищённый процесс (PID {0})</value>
+  </data>
+  <data name="FloatingIconTitle" xml:space="preserve">
+    <value>Индикатор камеры и микрофона</value>
+  </data>
+  <data name="TrayIdle" xml:space="preserve">
+    <value>{0} — ничего не используется</value>
+  </data>
+  <data name="TrayCamera" xml:space="preserve">
+    <value>Камера: {0}</value>
+  </data>
+  <data name="TrayMicrophone" xml:space="preserve">
+    <value>Микрофон: {0}</value>
+  </data>
+  <data name="TrayPaused" xml:space="preserve">
+    <value>Уведомления приостановлены</value>
+  </data>
+  <data name="TrayMenuPauseNotifications" xml:space="preserve">
+    <value>Приостановить уведомления</value>
+  </data>
+  <data name="TrayMenuStartWithWindows" xml:space="preserve">
+    <value>Запускать вместе с Windows</value>
+  </data>
+  <data name="TrayMenuSettings" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="TrayMenuExit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="TrayMenuDisableClickThrough" xml:space="preserve">
+    <value>Отключить пропуск щелчков</value>
+  </data>
+  <data name="IndicatorCamera" xml:space="preserve">
+    <value>Камера</value>
+  </data>
+  <data name="IndicatorMicrophone" xml:space="preserve">
+    <value>Микрофон</value>
+  </data>
+  <data name="IndicatorToolTipLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="IndicatorAppSince" xml:space="preserve">
+    <value>{0} (с {1:t})</value>
+  </data>
+  <data name="IndicatorSince" xml:space="preserve">
+    <value>с {0:t}</value>
+  </data>
+  <data name="IndicatorPanelTitle" xml:space="preserve">
+    <value>Используется сейчас</value>
+  </data>
+  <data name="IndicatorMenuHideUntilNextUse" xml:space="preserve">
+    <value>Скрыть до следующего использования</value>
+  </data>
+  <data name="IndicatorMenuSettings" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="IndicatorMenuExit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="IndicatorIgnoredApp" xml:space="preserve">
+    <value>{0} (игнорируется)</value>
+  </data>
+  <data name="IndicatorMenuIgnoreApp" xml:space="preserve">
+    <value>Не уведомлять об этом приложении</value>
+  </data>
+  <data name="ToastCameraStarted" xml:space="preserve">
+    <value>Камера используется: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStarted" xml:space="preserve">
+    <value>Микрофон используется: {0}</value>
+  </data>
+  <data name="ToastBothStarted" xml:space="preserve">
+    <value>Камера и микрофон используются: {0}</value>
+  </data>
+  <data name="ToastCameraStopped" xml:space="preserve">
+    <value>Камера освобождена: {0}</value>
+  </data>
+  <data name="ToastMicrophoneStopped" xml:space="preserve">
+    <value>Микрофон освобождён: {0}</value>
+  </data>
+  <data name="ToastBothStopped" xml:space="preserve">
+    <value>Камера и микрофон освобождены: {0}</value>
+  </data>
+  <data name="ToastPrivacySettingsButton" xml:space="preserve">
+    <value>Параметры конфиденциальности</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Параметры — {0}</value>
+  </data>
+  <data name="SettingsSectionGeneral" xml:space="preserve">
+    <value>Общие</value>
+  </data>
+  <data name="SettingsSectionFloatingIcon" xml:space="preserve">
+    <value>Плавающий значок</value>
+  </data>
+  <data name="SettingsSectionIgnoredApps" xml:space="preserve">
+    <value>Игнорируемые приложения</value>
+  </data>
+  <data name="SettingsSectionAbout" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="SettingsStartWithWindows" xml:space="preserve">
+    <value>Запускать вместе с Windows</value>
+  </data>
+  <data name="SettingsStartWithWindowsHelp" xml:space="preserve">
+    <value>Рекомендуется: индикатор может предупредить, только если он запущен до того, как приложение откроет камеру или микрофон.</value>
+  </data>
+  <data name="SettingsStartupDisabledByWindows" xml:space="preserve">
+    <value>Отключено в параметрах автозагрузки Windows.</value>
+  </data>
+  <data name="SettingsOpenWindowsStartupSettings" xml:space="preserve">
+    <value>Открыть параметры</value>
+  </data>
+  <data name="SettingsNotificationsHeader" xml:space="preserve">
+    <value>Уведомления</value>
+  </data>
+  <data name="SettingsNotifyOnStart" xml:space="preserve">
+    <value>Уведомлять, когда приложение начинает использовать камеру или микрофон</value>
+  </data>
+  <data name="SettingsNotifyOnStop" xml:space="preserve">
+    <value>Уведомлять, когда приложение прекращает использовать камеру или микрофон</value>
+  </data>
+  <data name="SettingsShowFloatingIcon" xml:space="preserve">
+    <value>Показывать плавающий значок</value>
+  </data>
+  <data name="SettingsFloatingIconModeHeader" xml:space="preserve">
+    <value>Когда показывать</value>
+  </data>
+  <data name="SettingsModeOnlyWhenActive" xml:space="preserve">
+    <value>Только пока используется камера или микрофон</value>
+  </data>
+  <data name="SettingsModeAlways" xml:space="preserve">
+    <value>Всегда (серый, когда ничего не используется)</value>
+  </data>
+  <data name="SettingsIconSize" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="SettingsIconSizeValue" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="SettingsIconOpacity" xml:space="preserve">
+    <value>Непрозрачность</value>
+  </data>
+  <data name="SettingsIconOpacityValue" xml:space="preserve">
+    <value>{0:P0}</value>
+  </data>
+  <data name="SettingsClickThrough" xml:space="preserve">
+    <value>Пропускать щелчки сквозь значок</value>
+  </data>
+  <data name="SettingsClickThroughHelp" xml:space="preserve">
+    <value>Если этот параметр включён, значок не реагирует на щелчки. Отключить его можно в меню значка в области уведомлений.</value>
+  </data>
+  <data name="SettingsHideFromScreenCapture" xml:space="preserve">
+    <value>Скрывать значок в записях и при демонстрации экрана</value>
+  </data>
+  <data name="SettingsHideFromScreenCaptureUnsupported" xml:space="preserve">
+    <value>Доступно начиная с Windows 10 версии 2004.</value>
+  </data>
+  <data name="SettingsPulseContinuously" xml:space="preserve">
+    <value>Пульсация значка, пока что-либо используется</value>
+  </data>
+  <data name="SettingsPulseContinuouslyHelp" xml:space="preserve">
+    <value>Если параметр отключён, значок пульсирует несколько секунд в начале использования. Пульсации нет, если эффекты анимации Windows отключены.</value>
+  </data>
+  <data name="SettingsIgnoredAppsHelp" xml:space="preserve">
+    <value>Приложения из этого списка не вызывают уведомлений. Плавающий значок и значок в области уведомлений по-прежнему показывают, когда они используют камеру или микрофон.</value>
+  </data>
+  <data name="SettingsIgnoredAppsList" xml:space="preserve">
+    <value>Игнорируемые приложения</value>
+  </data>
+  <data name="SettingsIgnoredAppsEmpty" xml:space="preserve">
+    <value>Нет игнорируемых приложений.</value>
+  </data>
+  <data name="SettingsIgnoredAppsRemove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="SettingsIgnoredAppsAddHeader" xml:space="preserve">
+    <value>Добавить приложение</value>
+  </data>
+  <data name="SettingsIgnoredAppsSessionApps" xml:space="preserve">
+    <value>Приложения, использовавшие камеру или микрофон с момента запуска индикатора</value>
+  </data>
+  <data name="SettingsIgnoredAppsNoSessionApps" xml:space="preserve">
+    <value>С момента запуска индикатора другие приложения не использовали камеру или микрофон.</value>
+  </data>
+  <data name="SettingsIgnoredAppsAdd" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="SettingsIgnoredAppsBrowse" xml:space="preserve">
+    <value>Выбрать программу...</value>
+  </data>
+  <data name="IgnoredAppsBrowseTitle" xml:space="preserve">
+    <value>Выберите программу, которая не должна вызывать уведомления</value>
+  </data>
+  <data name="IgnoredAppsBrowseFilter" xml:space="preserve">
+    <value>Программы (*.exe)|*.exe</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirmTitle" xml:space="preserve">
+    <value>Игнорирование браузера</value>
+  </data>
+  <data name="IgnoredAppsBrowserConfirm" xml:space="preserve">
+    <value>{0} — это браузер. Игнорирование распространяется на все открытые в нём вкладки и сайты: ни один из них не вызовет уведомлений (плавающий значок по-прежнему будет показывать использование).
+
+Всё равно игнорировать?</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="SettingsAboutPrivacyHeader" xml:space="preserve">
+    <value>Конфиденциальность</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Ничто не покидает этот компьютер: приложение не использует сеть, не отправляет телеметрию и никогда не открывает камеру, микрофон или экран. Оно лишь отслеживает, какие приложения используют эти устройства, и ведёт журнал использования, только если включить параметр «Вести локальный журнал» (вкладка «Журнал»), причём только на этом компьютере.</value>
+  </data>
+  <data name="SettingsAboutIgnoredAppsHeader" xml:space="preserve">
+    <value>Игнорируемые приложения</value>
+  </data>
+  <data name="SettingsAboutIgnoredApps" xml:space="preserve">
+    <value>Игнорируемое приложение не вызывает уведомлений, но по-прежнему включает плавающий значок и отображается на панели и в области уведомлений; на панели оно отмечено как «игнорируется». Скрывать использование устройства противоречило бы назначению индикатора.</value>
+  </data>
+  <data name="SettingsAboutLimitationsHeader" xml:space="preserve">
+    <value>Известные ограничения</value>
+  </data>
+  <data name="SettingsAboutLimitationMutedMicrophone" xml:space="preserve">
+    <value>Микрофон отключён внутри приложения (например, кнопкой в Teams): приложение по-прежнему отображается как использующее микрофон, поскольку Windows сохраняет звуковой сеанс активным. Индикатор самой Windows ведёт себя так же.</value>
+  </data>
+  <data name="SettingsAboutLimitationVirtualCameras" xml:space="preserve">
+    <value>Виртуальные камеры (например, OBS): использование виртуальной камеры может не отображаться как использование камеры.</value>
+  </data>
+  <data name="SettingsRestoreDefaults" xml:space="preserve">
+    <value>Восстановить значения по умолчанию</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="TrayMenuHistory" xml:space="preserve">
+    <value>Журнал</value>
+  </data>
+  <data name="SettingsSectionHistory" xml:space="preserve">
+    <value>Журнал</value>
+  </data>
+  <data name="SettingsHistoryEnabled" xml:space="preserve">
+    <value>Вести локальный журнал</value>
+  </data>
+  <data name="SettingsHistoryEnabledHelp" xml:space="preserve">
+    <value>Сохраняет на этом компьютере сведения о том, какие приложения использовали камеру или микрофон, с началом и окончанием каждого использования. Только это: никогда не звук, видео или изображения, и ничего не отправляется за пределы компьютера.</value>
+  </data>
+  <data name="SettingsHistoryRetention" xml:space="preserve">
+    <value>Хранить записи в течение</value>
+  </data>
+  <data name="SettingsHistoryRetentionValue" xml:space="preserve">
+    <value>{0} дней</value>
+  </data>
+  <data name="SettingsHistoryOpen" xml:space="preserve">
+    <value>Открыть журнал</value>
+  </data>
+  <data name="SettingsHistoryDelete" xml:space="preserve">
+    <value>Удалить журнал</value>
+  </data>
+  <data name="HistoryDeleteConfirmTitle" xml:space="preserve">
+    <value>Удалить журнал</value>
+  </data>
+  <data name="HistoryDeleteConfirm" xml:space="preserve">
+    <value>Удалить весь журнал использования? Это действие нельзя отменить.</value>
+  </data>
+  <data name="HistoryDeleteOnDisableConfirm" xml:space="preserve">
+    <value>Журнал отключён, новые использования записываться не будут. Удалить также уже сохранённый журнал?
+
+Если выбрать «Нет», он сохранится, а записи старше выбранного срока будут постепенно удаляться.</value>
+  </data>
+  <data name="HistoryWindowTitle" xml:space="preserve">
+    <value>Журнал использования — {0}</value>
+  </data>
+  <data name="HistoryFilterDay" xml:space="preserve">
+    <value>День</value>
+  </data>
+  <data name="HistoryFilterDevice" xml:space="preserve">
+    <value>Устройство</value>
+  </data>
+  <data name="HistoryFilterApp" xml:space="preserve">
+    <value>Приложение</value>
+  </data>
+  <data name="HistoryAllDays" xml:space="preserve">
+    <value>Все дни</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="HistoryAllDevices" xml:space="preserve">
+    <value>Камера и микрофон</value>
+  </data>
+  <data name="HistoryAllApps" xml:space="preserve">
+    <value>Все приложения</value>
+  </data>
+  <data name="HistoryColumnDevice" xml:space="preserve">
+    <value>Устройство</value>
+  </data>
+  <data name="HistoryColumnApp" xml:space="preserve">
+    <value>Приложение</value>
+  </data>
+  <data name="HistoryColumnStart" xml:space="preserve">
+    <value>Начало</value>
+  </data>
+  <data name="HistoryColumnEnd" xml:space="preserve">
+    <value>Конец</value>
+  </data>
+  <data name="HistoryColumnDuration" xml:space="preserve">
+    <value>Длительность</value>
+  </data>
+  <data name="HistoryList" xml:space="preserve">
+    <value>Записанные использования</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Нет записей об использовании.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>Журнал отключён: новые использования не записываются. Включить его можно на вкладке «Журнал» в параметрах.</value>
+  </data>
+  <data name="HistoryDayValue" xml:space="preserve">
+    <value>{0:d}</value>
+  </data>
+  <data name="HistoryDateTimeValue" xml:space="preserve">
+    <value>{0:g}</value>
+  </data>
+  <data name="HistoryTimeValue" xml:space="preserve">
+    <value>{0:t}</value>
+  </data>
+  <data name="HistoryDurationLessThanMinute" xml:space="preserve">
+    <value>менее 1 мин</value>
+  </data>
+  <data name="HistoryDurationMinutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="HistoryDurationHours" xml:space="preserve">
+    <value>{0} ч {1:00} мин</value>
+  </data>
+  <data name="SettingsLanguageHeader" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="SettingsLanguageSystem" xml:space="preserve">
+    <value>Как в Windows</value>
+  </data>
+  <data name="SettingsLanguageHelp" xml:space="preserve">
+    <value>Новый язык будет применён при следующем запуске приложения.</value>
+  </data>
+  <data name="IndicatorMenuTerminateApp" xml:space="preserve">
+    <value>Закрыть принудительно...</value>
+  </data>
+  <data name="TerminateConfirmTitle" xml:space="preserve">
+    <value>Закрыть принудительно</value>
+  </data>
+  <data name="TerminateConfirm" xml:space="preserve">
+    <value>Принудительно закрыть {0} (PID {1})?
+
+Приложение закроется сразу, без сохранения: все несохранённые данные будут потеряны.</value>
+  </data>
+  <data name="TerminateConfirmBrowser" xml:space="preserve">
+    <value>{0} — это браузер: могут закрыться все его вкладки и окна. Если камеру или микрофон использует вспомогательный процесс (например, служба звука), браузер может запустить его снова, и использование возобновится.</value>
+  </data>
+  <data name="TerminateResultTerminated" xml:space="preserve">
+    <value>Приложение {0} закрыто.</value>
+  </data>
+  <data name="TerminateResultRequested" xml:space="preserve">
+    <value>Запрос на закрытие {0} отправлен, но приложение ещё не завершилось.</value>
+  </data>
+  <data name="TerminateResultNotRunning" xml:space="preserve">
+    <value>Приложение {0} уже было завершено.</value>
+  </data>
+  <data name="TerminateResultAccessDenied" xml:space="preserve">
+    <value>Windows не разрешила закрыть {0}: возможно, приложение запущено от имени администратора, принадлежит другому пользователю или защищено. Воспользуйтесь диспетчером задач.</value>
+  </data>
+  <data name="TerminateResultRefused" xml:space="preserve">
+    <value>В целях безопасности индикатор не закрывает {0} (системный процесс или процесс, который не удалось определить).</value>
+  </data>
+  <data name="TerminateResultFailed" xml:space="preserve">
+    <value>Не удалось закрыть {0} (ошибка Windows {1}).</value>
+  </data>
+  <data name="SettingsAboutTerminateHeader" xml:space="preserve">
+    <value>Закрыть принудительно</value>
+  </data>
+  <data name="SettingsAboutTerminate" xml:space="preserve">
+    <value>На панели значка команда «Закрыть принудительно...» после подтверждения сразу закрывает приложение, использующее камеру или микрофон, ничего не сохраняя. Без прав администратора она работает только для приложений вашего пользователя, запущенных не от имени администратора; процессы Windows и сам индикатор никогда не закрываются. В браузере устройство может использовать вспомогательный процесс, который браузер запускает снова.</value>
+  </data>
+</root>

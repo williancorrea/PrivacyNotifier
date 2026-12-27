@@ -15,11 +15,11 @@
     <!-- The P/Invoke of Win32Interop uses LibraryImport, whose generated code needs unsafe blocks. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!--
-      UI texts are written in pt-BR in Strings.resx (RNF09), the fallback of every key; English and Spanish come in
-      satellite assemblies (Strings.en.resx, Strings.es.resx; ATV-35). The packages keep only these languages.
+      UI texts are written in pt-BR in Strings.resx (RNF09), the fallback of every key; the other languages come in
+      satellite assemblies (Strings.*.resx; ATV-35). The packages keep only these languages (AppLanguages.Choices).
     -->
     <NeutralLanguage>pt-BR</NeutralLanguage>
-    <SatelliteResourceLanguages>pt-BR;en;es</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>pt-BR;ar;cs;da;de;en;es;fi;fr;he;hu;id;it;ja;ko;nb;nl;pl;pt-PT;ro;ru;sv;tr;uk;vi;zh-Hans;zh-Hant</SatelliteResourceLanguages>
   </PropertyGroup>
 
   <ItemGroup>

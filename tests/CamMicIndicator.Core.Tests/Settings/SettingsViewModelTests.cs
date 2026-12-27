@@ -1,3 +1,4 @@
+using CamMicIndicator.Core.Localization;
 using CamMicIndicator.Core.Settings;
 using CamMicIndicator.Core.Startup;
 using CamMicIndicator.Core.Tests.TestDoubles;
@@ -17,6 +18,9 @@ public sealed class SettingsViewModelTests
         var viewModel = new SettingsViewModel(settings, option, new FakeSettingsTexts(), "1.2.3", _log);
         return (viewModel, settings, startup, option);
     }
+
+    private static LanguageOption Option(SettingsViewModel viewModel, string language) =>
+        Assert.Single(viewModel.LanguageOptions, o => o.Language == language);
 
     private static List<string?> TrackChanges(SettingsViewModel viewModel)
     {
@@ -407,27 +411,38 @@ public sealed class SettingsViewModelTests
     {
         var (viewModel, _, _, _) = Create();
 
-        Assert.Equal(
-            [new LanguageOption("", "System"), new LanguageOption("pt-BR", "Language pt-BR"), new LanguageOption("en", "Language en"), new LanguageOption("es", "Language es")],
-            viewModel.LanguageOptions);
+        var expected = AppLanguages.Choices
+            .Select(c => new LanguageOption(c, c == AppLanguages.System ? "System" : $"Language {c}"));
+        Assert.Equal(expected, viewModel.LanguageOptions);
+    }
+
+    public static TheoryData<string> SavedLanguages
+    {
+        get
+        {
+            var data = new TheoryData<string>();
+            foreach (var choice in AppLanguages.Choices)
+            {
+                data.Add(choice);
+            }
+
+            return data;
+        }
     }
 
     [Theory]
-    [InlineData("", 0)]
-    [InlineData("pt-BR", 1)]
-    [InlineData("en", 2)]
-    [InlineData("es", 3)]
-    public void Given_SavedLanguage_When_SelectedLanguageRead_Then_MatchingOption(string language, int index)
+    [MemberData(nameof(SavedLanguages))]
+    public void Given_SavedLanguage_When_SelectedLanguageRead_Then_MatchingOption(string language)
     {
         var (viewModel, _, _, _) = Create(new AppSettings { Language = language });
 
-        Assert.Equal(viewModel.LanguageOptions[index], viewModel.SelectedLanguage);
+        Assert.Equal(Option(viewModel, language), viewModel.SelectedLanguage);
     }
 
     [Fact]
     public void Given_UnknownSavedLanguage_When_SelectedLanguageRead_Then_FirstOption()
     {
-        var (viewModel, _, _, _) = Create(new AppSettings { Language = "fr" });
+        var (viewModel, _, _, _) = Create(new AppSettings { Language = "el" });
 
         Assert.Equal(viewModel.LanguageOptions[0], viewModel.SelectedLanguage);
     }
@@ -438,7 +453,7 @@ public sealed class SettingsViewModelTests
         var (viewModel, settings, _, _) = Create();
         var changes = TrackChanges(viewModel);
 
-        viewModel.SelectedLanguage = viewModel.LanguageOptions[2];
+        viewModel.SelectedLanguage = Option(viewModel, "en");
 
         Assert.Equal("en", settings.Current.Language);
         Assert.Equal(1, settings.UpdateCalls);
@@ -450,7 +465,7 @@ public sealed class SettingsViewModelTests
     {
         var (viewModel, settings, _, _) = Create(new AppSettings { Language = "es" });
 
-        viewModel.SelectedLanguage = viewModel.LanguageOptions[3];
+        viewModel.SelectedLanguage = Option(viewModel, "es");
 
         Assert.Equal(0, settings.UpdateCalls);
     }
