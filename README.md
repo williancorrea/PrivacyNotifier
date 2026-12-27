@@ -88,6 +88,15 @@ Para instalá-lo localmente, assine-o com um certificado de teste:
 Add-AppxPackage -Path publish\msix\CamMicIndicator_<versão>_x64.msix
 ```
 
+## Publicar um release no GitHub
+
+O workflow [`release.yml`](.github/workflows/release.yml) roda os testes, gera a versão portátil (zip com o executável único), o MSIX da Store e o `SHA256SUMS.txt`, cria a tag e **publica** o *release*:
+
+1. Ajuste o `<Version>` do [`Directory.Build.props`](Directory.Build.props), escreva as notas em `docs/releases/v<versão>.md` e envie tudo para a `main`.
+2. No GitHub, abra **Actions → Release → Run workflow**, na `main`.
+
+A tag sai do `<Version>` (`1.0.0` → `v1.0.0`) e só é criada no fim, se tudo der certo. Se ela já existir, o workflow para logo no começo.
+
 ## Idiomas
 
 A interface está em 27 idiomas: português (Brasil e Portugal), inglês, espanhol, alemão, árabe, chinês (simplificado e tradicional), coreano, dinamarquês, finlandês, francês, hebraico, holandês, húngaro, indonésio, italiano, japonês, norueguês, polonês, romeno, russo, sueco, tcheco, turco, ucraniano e vietnamita. Por padrão, o app usa o idioma do Windows (inglês, se não houver tradução); a escolha fica em **Configurações → Geral → Idioma**.

@@ -27,7 +27,7 @@ Distribuir o app num pacote MSIX por usuário, sem administrador, com "Iniciar j
   - `RegisterApplicationRestart("--autostart")`: depois de uma atualização com o app aberto, o Windows o abre de novo, em silêncio.
 - Empacotamento: `installer/build-msix.ps1`, que faz o *publish* self-contained em pasta (perfil `win-x64-msix`), o `makepri`, o `makeappx` e, se houver certificado, o `signtool` com *timestamp*. As ferramentas vêm do pacote NuGet `Microsoft.Windows.SDK.BuildTools` (`installer/msix/tools/MsixTools.csproj`).
 - Certificado de desenvolvimento autoassinado: `installer/New-DevCertificate.ps1`.
-- Pipeline de *release*: `.github/workflows/release.yml` (tag `v*` → testes → MSIX → artefato e *release* em rascunho; assina se houver o *secret* `MSIX_PFX_BASE64`).
+- Pipeline de *release*: `.github/workflows/release.yml` (execução manual na `main` → testes → MSIX, zip portátil (`installer/build-portable.ps1`, desde 27/12/2026) e `SHA256SUMS.txt` → tag e *release* publicado; assina o MSIX se houver o *secret* `MSIX_PFX_BASE64`).
 
 **Fora**
 - Instalador Inno Setup / EXE (descartado em 16/12/2026).

@@ -13,7 +13,7 @@ Regras conferidas em 22/12/2026: [requisitos do pacote](https://learn.microsoft.
   ./installer/build-msix.ps1 -IdentityName 'WillianCorra.CamMicIndicator' -Publisher 'CN=35062B45-BB15-4F09-B3B5-1E67D0E6425D' -PublisherDisplayName 'Willian Corrêa'
   ```
 
-  Para o *workflow* de *release*, os mesmos valores vão nas variáveis `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` e `MSIX_PUBLISHER_DISPLAY_NAME` do repositório.
+  O *workflow* de *release* já usa esses valores; as variáveis `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` e `MSIX_PUBLISHER_DISPLAY_NAME` do repositório, se existirem, têm prioridade.
 - [x] Concluir a rodada final de testes manuais (encerrada pelo usuário em 27/12/2026).
 - [ ] Rodar o Windows App Certification Kit (vem no Windows SDK) no pacote.
 - [x] Fazer as capturas de tela e preencher a ficha com o [`ficha.md`](ficha.md), nos 27 idiomas (27/12/2026). "Novidades desta versão" ficou em branco, como a Store pede no primeiro envio.

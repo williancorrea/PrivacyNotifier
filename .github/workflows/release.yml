@@ -1,27 +1,35 @@
 name: Release
 
-# Builds the MSIX package (ATV-29) when a version tag is pushed (e.g. v1.0.0) and attaches it to a draft GitHub release.
-# The package for the Microsoft Store goes unsigned: the Store signs it. When the MSIX_PFX_BASE64 secret exists, the
-# package is also signed (with MSIX_PFX_PASSWORD), for installs outside the Store; the publisher of the package
-# (MSIX_PUBLISHER variable) must then be equal to the subject of the certificate.
+# Started by hand on main (Actions > Release > Run workflow): creates the tag and publishes the GitHub release, with:
+# - the portable build: a zip with the self-contained, single-file executable (win-x64 profile), not signed;
+# - the MSIX package (ATV-29), for the Microsoft Store. It goes unsigned: the Store signs it. When the MSIX_PFX_BASE64
+#   secret exists, the package is also signed (with MSIX_PFX_PASSWORD), for installs outside the Store; the
+#   MSIX_PUBLISHER variable must then be equal to the subject of the certificate;
+# - SHA256SUMS.txt, with the hashes of both.
+# The version comes from <Version> in Directory.Build.props (1.0.0 becomes the tag v1.0.0), and the text of the release
+# from docs/releases/<tag>.md. The tag is only created at the end, after the tests and the packages succeed.
 
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: release
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  msix:
+  build:
     runs-on: windows-latest
 
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+
     env:
-      MSIX_IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME || 'CamMicIndicator' }}
-      MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=CamMicIndicator Dev' }}
-      MSIX_PUBLISHER_DISPLAY_NAME: ${{ vars.MSIX_PUBLISHER_DISPLAY_NAME || 'CamMic Indicator (dev)' }}
-      MSIX_PFX_BASE64: ${{ secrets.MSIX_PFX_BASE64 }}
-      MSIX_PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
+      # Identity reserved in Partner Center (docs/loja/certificacao.md); the repository variables override it.
+      MSIX_IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME || 'WillianCorra.CamMicIndicator' }}
+      MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=35062B45-BB15-4F09-B3B5-1E67D0E6425D' }}
+      MSIX_PUBLISHER_DISPLAY_NAME: ${{ vars.MSIX_PUBLISHER_DISPLAY_NAME || 'Willian Corrêa' }}
 
     steps:
       - uses: actions/checkout@v4
@@ -30,24 +38,54 @@ jobs:
         with:
           global-json-file: global.json
 
+      - name: Check the version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (dotnet msbuild src/CamMicIndicator.App/CamMicIndicator.App.csproj -getProperty:Version).Trim()
+          if ($version -notmatch '^\d+\.\d+\.\d+$') {
+            throw "Invalid <Version> '$version' in Directory.Build.props: three numbers are required."
+          }
+          $tag = "v$version"
+          if ($env:GITHUB_REF -cne 'refs/heads/main') {
+            throw "Releases are only made from main, not from '$env:GITHUB_REF'."
+          }
+          if (-not (Test-Path "docs/releases/$tag.md")) {
+            throw "The release notes 'docs/releases/$tag.md' were not found."
+          }
+          $existing = git ls-remote --tags origin "refs/tags/$tag"
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Could not read the tags of the repository.'
+          }
+          if ($existing) {
+            throw "The tag '$tag' already exists: increase <Version> in Directory.Build.props."
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "APP_VERSION=$version" >> $env:GITHUB_ENV
+
       - name: Test
         run: dotnet test tests/CamMicIndicator.Core.Tests/CamMicIndicator.Core.Tests.csproj --configuration Release
 
       - name: Build the MSIX package
         shell: pwsh
+        env:
+          MSIX_PFX_BASE64: ${{ secrets.MSIX_PFX_BASE64 }}
+          MSIX_PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
         run: |
-          $version = '${{ github.ref_name }}'.TrimStart('v') + '.0'
           $arguments = @{
-            Version = $version
+            Version = "$env:APP_VERSION.0"
             IdentityName = $env:MSIX_IDENTITY_NAME
             Publisher = $env:MSIX_PUBLISHER
             PublisherDisplayName = $env:MSIX_PUBLISHER_DISPLAY_NAME
           }
+          $pfx = $null
           if ($env:MSIX_PFX_BASE64) {
             $pfx = Join-Path $env:RUNNER_TEMP 'signing.pfx'
             [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:MSIX_PFX_BASE64))
             $arguments.PfxPath = $pfx
-            $arguments.PfxPassword = ConvertTo-SecureString $env:MSIX_PFX_PASSWORD -AsPlainText -Force
+            if ($env:MSIX_PFX_PASSWORD) {
+              $arguments.PfxPassword = ConvertTo-SecureString $env:MSIX_PFX_PASSWORD -AsPlainText -Force
+            }
           }
           try {
             ./installer/build-msix.ps1 @arguments
@@ -56,14 +94,48 @@ jobs:
             if ($pfx) { Remove-Item -Force $pfx -ErrorAction SilentlyContinue }
           }
 
-      - name: Upload the package
+      - name: Build the portable zip
+        shell: pwsh
+        run: ./installer/build-portable.ps1 -Version $env:APP_VERSION -LicensesDirectory publish/msix/layout/Licenses
+
+      - name: Collect the files and their hashes
+        shell: pwsh
+        run: |
+          $release = New-Item -ItemType Directory -Force publish/release
+          Copy-Item publish/msix/*.msix, publish/portable/*.zip -Destination $release
+          $hashes = Get-ChildItem $release -File |
+            ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)`n" }
+          # LF line endings, so "sha256sum --check" also accepts the file.
+          Set-Content (Join-Path $release 'SHA256SUMS.txt') -Value (-join $hashes) -NoNewline
+          Get-Content (Join-Path $release 'SHA256SUMS.txt')
+
+      - name: Upload the files
         uses: actions/upload-artifact@v4
         with:
-          name: msix
-          path: publish/msix/*.msix
+          name: release
+          path: publish/release/*
+          if-no-files-found: error
 
-      - name: Create the draft release
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+
+    # Only this job can write to the repository.
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+
+      - name: Create the tag and publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: pwsh
-        run: gh release create '${{ github.ref_name }}' (Get-ChildItem publish/msix/*.msix).FullName --draft --title '${{ github.ref_name }}' --generate-notes
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          gh release create "$TAG" release/* --target "$GITHUB_SHA" \
+            --title "CamMic Indicator ${TAG#v}" --notes-file "docs/releases/$TAG.md"

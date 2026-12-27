@@ -68,13 +68,14 @@ Decisões técnicas e de produto do CamMic Indicator, em ordem de data. A coluna
 | 16/12/2026 | Ícones dos apps por `IAppIconResolver<TImage>` próprio (genérico, o Core não depende do WPF), e não dentro do `IAppInfoResolver`; o App usa `BitmapSource` congelado | `AppIconResolver`, ATV-23 |
 | 16/12/2026 | Ícone do painel com 20 DIPs, pedido no tamanho exato em pixels físicos (20 px a 100 %, 40 px a 200 %); sem ícone legível (arquivo ausente, processo protegido) fica o genérico vetorial | `AppIconImage`, `AppIconResolver` |
 | 16/12/2026 | Ícone do toast: PNG de 96 px por app em `%LOCALAPPDATA%\CamMicIndicator\toast-icons`, apagado na abertura e ao sair; sem ícone, o toast fica com o logo do próprio app | `ToastIconFiles`, `ToastPresenter` |
-| 16/12/2026 | Distribuição só por MSIX (Store), sem Inno Setup: `StartupTask` no pacote e chave `Run` só fora dele; desinstalação limpa feita pelo Windows (configurações vão junto, sem pergunta) | ATV-29, análise 6.1 e 8.2.1 |
+| 16/12/2026 | Distribuição só por MSIX (Store; ampliada em 27/12/2026, ver abaixo), sem Inno Setup: `StartupTask` no pacote e chave `Run` só fora dele; desinstalação limpa feita pelo Windows (configurações vão junto, sem pergunta) | ATV-29, análise 6.1 e 8.2.1 |
 | 16/12/2026 | MSIX self-contained em pasta (perfil `win-x64-msix`), não em arquivo único; ferramentas do SDK pelo NuGet `Microsoft.Windows.SDK.BuildTools`; pacote da Store sem assinatura (a Store assina) e certificado autoassinado só para testes locais | `build-msix.ps1`, ATV-29 |
 | 26/12/2026 | Nome definitivo do produto: "CamMic Indicator" | `AppConstants`, `Resources.resw` |
 | 26/12/2026 | Interface, pacote e ficha da Store em 27 idiomas, com árabe e hebraico da direita para a esquerda; a política de privacidade continua só em português, inglês e espanhol, por ser um compromisso que não deve depender de tradução sem revisão | `AppLanguages`, `Strings.*.resx`, ATV-35 |
 | 26/12/2026 | "Igual ao Windows" com português fora do Brasil usa os textos de Portugal (antes, os brasileiros) | `AppLanguages.Resolve` |
 | 26/12/2026 | Nomes dos idiomas num recurso único e não traduzido, em vez de uma chave por idioma em cada `Strings.*.resx` | `LanguageNames.resx`, `SettingsTexts` |
 | 27/12/2026 | Rodada final de testes manuais encerrada pelo usuário, sem resultado individual por item; os itens antes pendentes ficam com ☑️, e não ✅ | `docs/atividades/`, `docs/testes/` |
+| 27/12/2026 | O *release* do GitHub oferece também a versão portátil (zip com o executável único do perfil `win-x64`, sem assinatura), porque o MSIX sem assinatura não instala fora da Store. Uma única execução manual do *workflow* na `main` cria a tag (a partir do `<Version>`) e publica o *release*, com as notas de `docs/releases/<tag>.md` | `release.yml`, `build-portable.ps1`, ATV-29 |
 
 ## Pendências conhecidas
 
