@@ -64,11 +64,11 @@ Dar ao app uma presença permanente na bandeja do sistema, com menu para as aç�
 Bandeja funcional, com o estado de uso visível e acesso às ações principais do MVP, sincronizada com o registro de inicialização.
 
 ## Definição de pronto
-- [ ] B1–B7 aprovados (B1–B3 e B5–B7 ✅; B4 fica para a ATV-16).
+- [x] B1–B7 encerrados (B1–B3 e B5–B7 ✅; B4 fica para a ATV-16). Decisão do usuário em 27/12/2026.
 
 ## Testes manuais
 
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica · ☑️ encerrado pelo usuário em 27/12/2026, sem resultado individual registrado.
 
 ### Preparação
 - Compile o app. Abra o Editor do Registro (`regedit`) em `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` para o B4.
@@ -77,7 +77,7 @@ Bandeja funcional, com o estado de uso visível e acesso às ações principais 
 1. **B1 — Ícone na bandeja** ✅: abra o app. Esperado: o ícone aparece na bandeja (talvez dentro da seta `^` de ícones ocultos).
 2. **B2 — Uso da câmera** ✅: abra o app Câmera. Esperado: o ícone da bandeja muda e o tooltip mostra o app. Feche a Câmera.
 3. **B3 — Pausar notificações** ✅ (1ª rodada ❌: marca de pausa longe do círculo, janela com 136 px de largura; corrigido e aprovado no reteste; toasts refeitos na ATV-17): no menu da bandeja, marque **Pausar notificações** e grave no Gravador de Som. Esperado: nenhum toast, mas o ícone flutuante aparece (com a marca de pausa) e o tooltip da bandeja ganha a linha "Notificações pausadas". Desmarque ao final. Os toasts só chegam na ATV-17; lá o B3 é refeito.
-4. **B4 — Iniciar com o Windows** ⏳ (adiado para a ATV-16: feito no passo 7 dos testes manuais dela): desmarque **Iniciar com o Windows** e atualize o `regedit` (`F5`); depois marque de novo. Esperado: o valor `CamMicIndicator` some e volta.
+4. **B4 — Iniciar com o Windows** ☑️ (adiado para a ATV-16: feito no passo 7 dos testes manuais dela): desmarque **Iniciar com o Windows** e atualize o `regedit` (`F5`); depois marque de novo. Esperado: o valor `CamMicIndicator` some e volta.
 5. **B5 — Reiniciar o Explorer** ✅: no Gerenciador de Tarefas, clique com o botão direito em **Windows Explorer** → **Reiniciar**. Esperado: o ícone volta à bandeja.
 6. **B7 — Tema** ✅: em **Configurações → Personalização → Cores**, alterne entre claro e escuro. Esperado: o ícone fica visível nos dois.
 7. **B6 — Sair** ✅: menu da bandeja → **Sair**. Esperado: o processo termina e nenhum ícone fantasma fica na bandeja (passe o mouse sobre ela).

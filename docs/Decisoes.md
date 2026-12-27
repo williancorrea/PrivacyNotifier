@@ -74,12 +74,13 @@ Decisões técnicas e de produto do CamMic Indicator, em ordem de data. A coluna
 | 26/12/2026 | Interface, pacote e ficha da Store em 27 idiomas, com árabe e hebraico da direita para a esquerda; a política de privacidade continua só em português, inglês e espanhol, por ser um compromisso que não deve depender de tradução sem revisão | `AppLanguages`, `Strings.*.resx`, ATV-35 |
 | 26/12/2026 | "Igual ao Windows" com português fora do Brasil usa os textos de Portugal (antes, os brasileiros) | `AppLanguages.Resolve` |
 | 26/12/2026 | Nomes dos idiomas num recurso único e não traduzido, em vez de uma chave por idioma em cada `Strings.*.resx` | `LanguageNames.resx`, `SettingsTexts` |
+| 27/12/2026 | Rodada final de testes manuais encerrada pelo usuário, sem resultado individual por item; os itens antes pendentes ficam com ☑️, e não ✅ | `docs/atividades/`, `docs/testes/` |
 
 ## Pendências conhecidas
 
 - **Traduções feitas por IA:** os 24 idiomas acrescentados em 26/12/2026 (app, pacote e ficha da Store) precisam de revisão por falantes nativos.
-- **Rodada final de testes manuais:** itens ⏳ das seções **Testes manuais** das [atividades](atividades/README.md), do [relatório do MVP](testes/relatorio-mvp.md) e do [relatório da Fase 2](testes/relatorio-fase2.md).
-- **Envio à Microsoft Store:** o que falta está no [passo a passo](loja/certificacao.md). O pacote definitivo precisa ser gerado de novo depois dos testes. Ao fim deles, remover o certificado `CN=CamMicIndicator Dev` de `LocalMachine\TrustedPeople` e de `CurrentUser\My`.
+- **Testes que dependem da publicação ou de serviço externo:** instalação pela Store numa máquina limpa (Q8) e VirusTotal (Q9), na [ATV-29](atividades/F2-29-instalador-assinatura.md).
+- **Envio à Microsoft Store:** o que falta está no [passo a passo](loja/certificacao.md). O pacote 1.0.0.0 foi gerado em 27/12/2026; gerar de novo se o código mudar. Remover o certificado `CN=CamMicIndicator Dev` de `LocalMachine\TrustedPeople` e de `CurrentUser\My`.
 - Memória privada de ~73 MB logo depois de abrir, acima da meta de ~50 MB (análise, seção 13). Confirmar na medição de longa duração (T13).
 - Primeira gravação do Gravador de Som depois de abri-lo: o ícone aparece ~4 s depois do clique em gravar. A sessão WASAPI só fica ativa nesse momento, e o app reage em ~400 ms. Comparar com um microfone com fio e com o indicador do Windows.
 - `SingleInstanceGuardTests.Given_ClientClosesWithoutWriting_When_Received_Then_EmptyCommandIsIgnored` estourou o *timeout* de 5 s uma vez, com a máquina carregada: possível teste instável.

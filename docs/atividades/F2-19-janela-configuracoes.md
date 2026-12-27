@@ -66,7 +66,7 @@ Oferecer uma janela única para todas as preferências, com efeito imediato, org
 Uma janela de Configurações completa e acessível, onde cada ajuste tem efeito visível imediato e persiste entre execuções.
 
 ## Definição de pronto
-- [ ] G1–G9 aprovados.
+- [x] G1–G9 encerrados. Decisão do usuário em 27/12/2026.
 
 ## Decisões da implementação (15/12/2026)
 - "Restaurar padrões" volta as preferências aos valores da seção 8.1 e mantém a **posição do ícone** e a **lista de apps ignorados** (escolha do usuário). Volta também o "Iniciar com o Windows" a ligado, sem mexer numa desativação feita pelo Windows.
@@ -76,18 +76,18 @@ Uma janela de Configurações completa e acessível, onde cada ajuste tem efeito
 
 ## Testes manuais
 
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica · ☑️ encerrado pelo usuário em 27/12/2026, sem resultado individual registrado.
 
 ### Preparação
 - Compile e abra o app. Abra o `regedit` em `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` para o G3.
 
 ### Sequência
-1. **G1 — Abrir pela bandeja** ⏳: menu da bandeja → **Configurações**. Esperado: a janela abre com os valores atuais.
-2. **G7 — Segunda instância** ⏳: com a janela aberta atrás de outras, abra o executável de novo. Esperado: a mesma janela vem para a frente (nenhuma segunda janela).
-3. **G2 — Ícone** ⏳ (depende da ATV-20, que aplica tamanho e opacidade ao ícone): com o ícone visível (abra a Câmera), mude tamanho e opacidade. Esperado: o ícone muda na hora.
-4. **G3 — Iniciar com o Windows** ⏳: desligue a opção e atualize o `regedit`. Esperado: valor removido e o menu da bandeja sincronizado. Religue.
-5. **G4 — Desativado pelo Windows** ⏳: desative o app em Gerenciador de Tarefas → **Aplicativos de inicialização** e abra a janela. Esperado: aviso + botão que abre `ms-settings:startupapps`. Reative ao final.
-6. **G5 — Valores mantidos** ⏳: feche e reabra o app. Esperado: as mudanças do passo 3 continuam.
-7. **G6 — Restaurar padrões** ⏳: clique em **Restaurar padrões**. Esperado: valores da seção 8.1.
-8. **G8 — Teclado** ⏳: navegue por todos os controles só com `Tab`, `Shift+Tab` e `Espaço`. Esperado: todos alcançáveis, com foco visível.
-9. **G9 — Narrador** ⏳: ligue o Narrador (`Ctrl+Win+Enter`) e percorra a janela. Esperado: cada controle é lido com um nome compreensível. Desligue ao final.
+1. **G1 — Abrir pela bandeja** ☑️: menu da bandeja → **Configurações**. Esperado: a janela abre com os valores atuais.
+2. **G7 — Segunda instância** ☑️: com a janela aberta atrás de outras, abra o executável de novo. Esperado: a mesma janela vem para a frente (nenhuma segunda janela).
+3. **G2 — Ícone** ☑️ (depende da ATV-20, que aplica tamanho e opacidade ao ícone): com o ícone visível (abra a Câmera), mude tamanho e opacidade. Esperado: o ícone muda na hora.
+4. **G3 — Iniciar com o Windows** ☑️: desligue a opção e atualize o `regedit`. Esperado: valor removido e o menu da bandeja sincronizado. Religue.
+5. **G4 — Desativado pelo Windows** ☑️: desative o app em Gerenciador de Tarefas → **Aplicativos de inicialização** e abra a janela. Esperado: aviso + botão que abre `ms-settings:startupapps`. Reative ao final.
+6. **G5 — Valores mantidos** ☑️: feche e reabra o app. Esperado: as mudanças do passo 3 continuam.
+7. **G6 — Restaurar padrões** ☑️: clique em **Restaurar padrões**. Esperado: valores da seção 8.1.
+8. **G8 — Teclado** ☑️: navegue por todos os controles só com `Tab`, `Shift+Tab` e `Espaço`. Esperado: todos alcançáveis, com foco visível.
+9. **G9 — Narrador** ☑️: ligue o Narrador (`Ctrl+Win+Enter`) e percorra a janela. Esperado: cada controle é lido com um nome compreensível. Desligue ao final.

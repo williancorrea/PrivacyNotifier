@@ -103,22 +103,22 @@ Testes manuais novos:
 O usuário derruba, do próprio painel e com uma confirmação, um app que está usando a câmera ou o microfone, sabendo na hora se deu certo ou por que não deu.
 
 ## Definição de pronto
-- [ ] E1–E10 aprovados (E7, E9 e E10 automatizados e aprovados em 19/12/2026; os demais na rodada final).
+- [x] E1–E10 encerrados (E7, E9 e E10 automatizados e aprovados em 19/12/2026; os demais na rodada final). Decisão do usuário em 27/12/2026.
 - [x] Testes do Core com 100% de cobertura do código novo; P/Invoke isolado e marcado com `[ExcludeFromCodeCoverage]`.
 - [x] `dotnet build` sem avisos.
 
 ## Testes manuais
 
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica · ☑️ encerrado pelo usuário em 27/12/2026, sem resultado individual registrado.
 
 ### Preparação
 - Compile e abra o app com `--debug-log`. Tenha o Gravador de Som, o app Câmera e um navegador com um site que use o microfone.
 
 ### Sequência
-1. **E2 — Cancelar** ⏳: grave no Gravador de Som, abra o painel, botão direito no app → "Forçar encerramento..." → "Não". Esperado: nada muda.
-2. **E1 — Encerrar** ⏳: repita e escolha "Sim". Esperado: o Gravador fecha e o ícone apaga em até ~1 s.
-3. **E3 — Câmera e microfone** ⏳: grave um vídeo no app Câmera e encerre pelo painel. Esperado: uma confirmação só e os dois usos somem.
-4. **E4 — App elevado** ⏳: abra um gravador "Como administrador", use o microfone e tente encerrar. Esperado: mensagem de acesso negado e o app continua.
-5. **E6 — App já fechado** ⏳: abra o menu, feche o app por fora e confirme. Esperado: mensagem "já tinha terminado".
-6. **E8 — Navegador** ⏳: use o microfone num site e encerre pelo painel. Esperado: aviso de navegador na confirmação; anote se o uso voltou (processo recriado).
-7. **E5 — Processo protegido** ⏳: se aparecer um uso "Processo protegido (PID n)", confira que a opção não está disponível (➖ se não aparecer).
+1. **E2 — Cancelar** ☑️: grave no Gravador de Som, abra o painel, botão direito no app → "Forçar encerramento..." → "Não". Esperado: nada muda.
+2. **E1 — Encerrar** ☑️: repita e escolha "Sim". Esperado: o Gravador fecha e o ícone apaga em até ~1 s.
+3. **E3 — Câmera e microfone** ☑️: grave um vídeo no app Câmera e encerre pelo painel. Esperado: uma confirmação só e os dois usos somem.
+4. **E4 — App elevado** ☑️: abra um gravador "Como administrador", use o microfone e tente encerrar. Esperado: mensagem de acesso negado e o app continua.
+5. **E6 — App já fechado** ☑️: abra o menu, feche o app por fora e confirme. Esperado: mensagem "já tinha terminado".
+6. **E8 — Navegador** ☑️: use o microfone num site e encerre pelo painel. Esperado: aviso de navegador na confirmação; anote se o uso voltou (processo recriado).
+7. **E5 — Processo protegido** ☑️: se aparecer um uso "Processo protegido (PID n)", confira que a opção não está disponível (➖ se não aparecer).

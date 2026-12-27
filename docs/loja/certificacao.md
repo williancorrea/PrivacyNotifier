@@ -14,7 +14,7 @@ Regras conferidas em 22/12/2026: [requisitos do pacote](https://learn.microsoft.
   ```
 
   Para o *workflow* de *release*, os mesmos valores vão nas variáveis `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` e `MSIX_PUBLISHER_DISPLAY_NAME` do repositório.
-- [ ] Concluir a rodada final de testes manuais com o pacote instalado.
+- [x] Concluir a rodada final de testes manuais (encerrada pelo usuário em 27/12/2026).
 - [ ] Rodar o Windows App Certification Kit (vem no Windows SDK) no pacote.
 - [ ] Fazer as capturas de tela e preencher a ficha com o [`ficha.md`](ficha.md).
 - [ ] Responder ao questionário de classificação etária.

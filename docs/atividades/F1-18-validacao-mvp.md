@@ -69,7 +69,7 @@ Relatório `docs/testes/relatorio-mvp.md` com todos os critérios de aceite marc
 
 > **Adiados para o fim do projeto** (pedido do usuário, 15/12/2026), junto com os testes manuais de todas as outras atividades; não bloqueiam a Etapa 2 nem o commit desta atividade. Os critérios da seção 13, o relatório e a tag `v0.1.0-mvp` ficam para essa rodada final.
 >
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica · ☑️ encerrado pelo usuário em 27/12/2026, sem resultado individual registrado.
 
 ### Preparação
 - Gere o executável publicado e use-o em todos os testes: `dotnet publish src/CamMicIndicator.App/CamMicIndicator.App.csproj -p:PublishProfile=win-x64` → `publish\win-x64\CamMicIndicator.exe`. Feche qualquer outra cópia do app antes.
@@ -78,7 +78,7 @@ Relatório `docs/testes/relatorio-mvp.md` com todos os critérios de aceite marc
 - Os toasts vêm desligados por padrão (ATV-17): com o app fechado, ponha `"notifyOnStart": true` em `%APPDATA%\CamMicIndicator\settings.json` antes do bloco 1.
 
 ### Sequência
-1. **Detecção (T01–T09)** ⏳
+1. **Detecção (T01–T09)** ☑️
    1. T01: abra o app Câmera → ícone vermelho e toast "Câmera em uso: Câmera".
    2. T02: grave no Gravador de Som → ícone laranja.
    3. T03: chamada no Teams ou Zoom com câmera e microfone → ícone dos dois; tooltip lista o app.
@@ -88,23 +88,23 @@ Relatório `docs/testes/relatorio-mvp.md` com todos os critérios de aceite marc
    7. T07: durante um uso, encerre o app pelo Gerenciador de Tarefas → ícone some em até ~5 s.
    8. T08: dois apps no microfone; feche um → continua em uso, com a lista atualizada.
    9. T09: abra a Câmera, depois abra o indicador → detecta na inicialização.
-2. **Ícone (T10 e T11)** ⏳
+2. **Ícone (T10 e T11)** ☑️
    1. T10: arraste o ícone para o segundo monitor (DPI diferente) e reinicie o app → mesma posição, tamanho certo.
    2. T11: vídeo ou jogo em *borderless fullscreen* → ícone visível.
-3. **Inicialização com o Windows (T15–T20)** ⏳ (reinicia o PC)
+3. **Inicialização com o Windows (T15–T20)** ☑️ (reinicia o PC)
    1. T15 ✅ (16/12/2026): ligue "Iniciar com o Windows" e reinicie → app só na bandeja, sem janela nem toast.
    2. T16: reinicie com uma chamada que abre sozinha no logon → uso detectado na leitura inicial.
    3. T17: desative no Gerenciador de Tarefas → Inicialização → Configurações mostram "Desativado pelo Windows"; o app não reativa sozinho.
    4. T18: mova a pasta do app e abra-o à mão → valor de `Run` atualizado.
    5. T19: desligue a opção pela bandeja → valor removido de `Run`.
    6. T20: só depois do instalador (ATV-29); até lá ➖.
-4. **Toasts (adiados da ATV-17)** ⏳
+4. **Toasts (adiados da ATV-17)** ☑️
    1. N1: abra o app Câmera → toast "Câmera em uso: Câmera do Windows"; o clique abre a página de privacidade da câmera.
    2. N4: com `"notifyOnStop": true` (app fechado ao editar), espere 15 s depois do uso anterior, abra e feche a Câmera → toast "Câmera liberada: Câmera do Windows". Volte para `false`.
    3. N6: com **Não perturbe** ligado, abra a Câmera → nenhum toast na tela, só na central. Desligue ao final.
    4. B3 (ATV-15): ligue **Pausar notificações** na bandeja e use o microfone → nenhum toast; a marca de pausa fica junto do círculo do ícone flutuante. Desligue ao final.
-5. **Versões do Windows (T14)** ⏳: repita os blocos 1 e 2 no Windows 10 22H2, se houver máquina ou VM; senão ➖.
-6. **Longa duração (T13)** ⏳ (deixe por último)
+5. **Versões do Windows (T14)** ☑️: repita os blocos 1 e 2 no Windows 10 22H2, se houver máquina ou VM; senão ➖.
+6. **Longa duração (T13)** ☑️ (deixe por último)
    1. No Process Explorer, anote CPU, *Handles* e *Private Bytes* do app.
    2. Use o PC normalmente por 8 h, com alguns usos de câmera e microfone.
    3. Esperado: CPU média < 0,5%, RAM < ~50 MB e sem crescimento contínuo de memória ou *handles*.

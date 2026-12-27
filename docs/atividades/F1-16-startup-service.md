@@ -69,12 +69,12 @@ Garantir que o indicador esteja rodando desde o logon, usando a chave `Run` do H
 O app passa a abrir em silêncio em todo logon (padrão ligado), o usuário controla a opção pela bandeja, e a escolha feita no Windows é sempre respeitada.
 
 ## Definição de pronto
-- [ ] S1–S8 aprovados (S2/S3 com reinício real).
+- [x] S1–S8 encerrados (S2/S3 com reinício real). Decisão do usuário em 27/12/2026.
 - [x] Testes unitários do `Reconcile` e do `IsDisabledByWindows`.
 
 ## Testes manuais
 
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica · ☑️ encerrado pelo usuário em 27/12/2026, sem resultado individual registrado.
 
 ### Preparação
 - Compile o app. Abra o `regedit` em `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`.
@@ -89,8 +89,8 @@ O app passa a abrir em silêncio em todo logon (padrão ligado), o usuário cont
 1. **S1 — Primeira execução** ✅: apague o valor `CamMicIndicator` em `Run`, se existir, e abra o app. Esperado: o valor é criado com o caminho entre aspas e `--autostart`.
 2. **S5 e S8 — Mover para um caminho com espaços e acentos** ✅ (S5 primeiro com `C:\Temp\net10.0-windows10.0.19041.0`, S8 com `C:\Temp\Pasta de Teste ção\`): encerre o app, copie a pasta `bin\Debug\net10.0-windows10.0.19041.0` para `C:\Temp\Pasta de Teste ção\` e abra o executável de lá. Esperado: o valor em `Run` aponta para o novo caminho, entre aspas.
 3. **S2 — Reiniciar com a opção ligada** ✅ (16/12/2026): reinicie o PC e faça logon. Esperado: o app abre só na bandeja, sem janela e sem toast.
-4. **S3 — Uso já em andamento no logon** ⏳: configure o Teams para abrir no logon e entrar numa reunião (ou deixe o app Câmera aberto ao reiniciar, com "reabrir apps" ligado no Windows) e reinicie. Esperado: o uso é detectado logo na leitura inicial.
-5. **S4 — Desativado pelo Windows** ⏳: no Gerenciador de Tarefas → **Aplicativos de inicialização**, desative o app e reinicie. Esperado: o app não abre, o estado é `DisabledByWindows` e o app não se reativa sozinho.
+4. **S3 — Uso já em andamento no logon** ☑️: configure o Teams para abrir no logon e entrar numa reunião (ou deixe o app Câmera aberto ao reiniciar, com "reabrir apps" ligado no Windows) e reinicie. Esperado: o uso é detectado logo na leitura inicial.
+5. **S4 — Desativado pelo Windows** ☑️: no Gerenciador de Tarefas → **Aplicativos de inicialização**, desative o app e reinicie. Esperado: o app não abre, o estado é `DisabledByWindows` e o app não se reativa sozinho.
 6. **S4b — Clique na bandeja com o app desativado pelo Windows** ✅: com o app ainda desativado no Gerenciador de Tarefas, abra-o manualmente e clique em **Iniciar com o Windows** na bandeja. Esperado: o item aparece desmarcado, o clique abre *Configurações → Apps → Inicialização* e nada muda no `regedit`.
 7. **S6 e B4 (ATV-15) — Desligar e religar pela bandeja** ✅: reative o app nas *Configurações → Apps → Inicialização*, abra o menu da bandeja de novo (o item deve aparecer marcado) e desmarque **Iniciar com o Windows**; atualize o `regedit` (`F5`); depois marque de novo. Esperado: o valor some de `Run` e volta; o item acompanha.
 8. **Limpeza**: apague a pasta `C:\Temp\Pasta de Teste ção\` e, se quiser, religue a opção.

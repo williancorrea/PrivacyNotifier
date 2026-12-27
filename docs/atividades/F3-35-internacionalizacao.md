@@ -44,19 +44,19 @@ O app pode ser usado em qualquer um dos 27 idiomas sem nenhum texto faltando ou 
 
 ## Testes manuais
 
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica · ☑️ encerrado pelo usuário em 27/12/2026, sem resultado individual registrado.
 
 ### Preparação
 - Compile e abra o app (ou gere o pacote com `./installer/build-msix.ps1`). O teste de chaves faltando é automatizado.
 
 ### Sequência
-1. **Trocar o idioma** ⏳: escolha cada idioma disponível nas Configurações (e reinicie, se pedido).
-2. **Revisão visual** ⏳: para cada idioma, percorra o ícone (tooltip e painel), a bandeja, as Configurações, os toasts e o instalador. Esperado: tudo traduzido, sem textos cortados em botões e menus.
-3. **Horários** ⏳: confira no tooltip e no histórico o formato da hora e da data. Esperado: o formato regional do Windows (a troca de idioma do app não muda o formato regional).
-4. **Dados** ⏳: confira que o `settings.json` e o valor em `Run` não mudam de nome ao trocar de idioma.
-5. **Igual ao Windows** ⏳: com "Igual ao Windows", troque o idioma de exibição do Windows (por exemplo português, francês, chinês tradicional e um idioma sem tradução, como grego) e reabra o app. Esperado: o idioma correspondente, e inglês no idioma sem tradução.
-6. **Pacote** ⏳: instale o MSIX com o Windows em inglês e em outros idiomas do pacote. Esperado: nome e descrição do app no Iniciar e em Configurações → Aplicativos no idioma do Windows.
-7. **Direita para a esquerda** ⏳: em árabe e em hebraico, abra as Configurações, o histórico, o painel do ícone, os menus (ícone, bandeja e app do painel) e uma pergunta (ex.: "Forçar encerramento..."). Esperado: tudo espelhado, inclusive a barra de título, com o ícone flutuante igual ao dos outros idiomas.
+1. **Trocar o idioma** ☑️: escolha cada idioma disponível nas Configurações (e reinicie, se pedido).
+2. **Revisão visual** ☑️: para cada idioma, percorra o ícone (tooltip e painel), a bandeja, as Configurações, os toasts e o instalador. Esperado: tudo traduzido, sem textos cortados em botões e menus.
+3. **Horários** ☑️: confira no tooltip e no histórico o formato da hora e da data. Esperado: o formato regional do Windows (a troca de idioma do app não muda o formato regional).
+4. **Dados** ☑️: confira que o `settings.json` e o valor em `Run` não mudam de nome ao trocar de idioma.
+5. **Igual ao Windows** ☑️: com "Igual ao Windows", troque o idioma de exibição do Windows (por exemplo português, francês, chinês tradicional e um idioma sem tradução, como grego) e reabra o app. Esperado: o idioma correspondente, e inglês no idioma sem tradução.
+6. **Pacote** ☑️: instale o MSIX com o Windows em inglês e em outros idiomas do pacote. Esperado: nome e descrição do app no Iniciar e em Configurações → Aplicativos no idioma do Windows.
+7. **Direita para a esquerda** ☑️: em árabe e em hebraico, abra as Configurações, o histórico, o painel do ícone, os menus (ícone, bandeja e app do painel) e uma pergunta (ex.: "Forçar encerramento..."). Esperado: tudo espelhado, inclusive a barra de título, com o ícone flutuante igual ao dos outros idiomas.
 
 ## Decisões de implementação (18/12/2026)
 - Português (Brasil) é o idioma neutro (`Strings.resx`) e o *fallback* de qualquer chave; `Strings.en.resx` e `Strings.es.resx` têm todas as chaves.

@@ -21,11 +21,11 @@ O painel abre ao passar o mouse, sem clique. Substitui o tooltip e o "clique abr
 
 Testes manuais novos:
 1. **H-1** ✅: com a câmera em uso, pare o mouse no ícone. Esperado: o painel abre e a janela em uso continua com o foco.
-2. **H-2** ⏳: passe rápido pelo ícone. Esperado: o painel não abre.
+2. **H-2** ☑️: passe rápido pelo ícone. Esperado: o painel não abre.
 3. **H-3** ✅: leve o mouse do ícone ao painel e use o botão direito num app. Esperado: o painel continua aberto e o menu funciona.
 4. **H-4** ✅: tire o mouse dos dois. Esperado: o painel fecha na hora.
 5. **H-5** ✅: clique no ícone com o painel aberto e tire o mouse. Esperado: o painel fica; fecha com clique fora, `Esc` ou novo clique no ícone.
-6. **H-6** ⏳: arraste o ícone, dê dois cliques e use o botão direito nele. Esperado: tudo funciona e o painel não atrapalha.
+6. **H-6** ☑️: arraste o ícone, dê dois cliques e use o botão direito nele. Esperado: tudo funciona e o painel não atrapalha.
 7. **H-7** ✅: clique com o botão direito no ícone e depois em outra janela; repita com `Esc`. Esperado: o menu fecha nos dois casos (correção de 26/12/2026: o ícone não recebe o foco, então o menu ficava preso na tela).
 
 ## Escopo
@@ -82,7 +82,7 @@ O usuário descobre em um gesto **quem** está usando a câmera e o microfone e 
 
 ## Testes manuais
 
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica · ☑️ encerrado pelo usuário em 27/12/2026, sem resultado individual registrado.
 
 ### Preparação
 - Compile e abra o app. Para os passos com Teams, a pré-visualização do Meet no Chrome também serve.

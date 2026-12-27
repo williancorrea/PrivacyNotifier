@@ -107,7 +107,7 @@ Provedor que informa, por evento e com o PID, quais processos estão capturando 
 
 ## Testes manuais
 
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica · ☑️ encerrado pelo usuário em 27/12/2026, sem resultado individual registrado.
 
 ### Preparação
 - Feche o app se estiver aberto (o `dotnet build` não consegue substituir a DLL em uso) e compile a solução na raiz do repositório: `dotnet build CamMicIndicator.slnx`.
@@ -134,7 +134,7 @@ Provedor que informa, por evento e com o PID, quais processos estão capturando 
    1. Grave no Gravador de Som com o microfone 1.
    2. Ao mesmo tempo, use o microfone 2 em outro app (no Meet, escolha o microfone 2 nas configurações de áudio).
    3. Esperado: os dois usos no log, cada um no seu microfone.
-6. **W5 — Conectar e desconectar um microfone USB** ⏳ (adiado pelo usuário em 14/12/2026; pode ser feito com o receptor USB do G435)
+6. **W5 — Conectar e desconectar um microfone USB** ☑️ (adiado pelo usuário em 14/12/2026; pode ser feito com o receptor USB do G435)
    1. Com o Gravador de Som gravando no microfone USB, desconecte o microfone; depois conecte de novo.
    2. Esperado: nenhum erro no log e o estado final correto.
 7. **W6 — Sons do sistema** ✅ (14/12/2026: a sessão "Sons do sistema", pid 0, foi descartada; nenhum uso)

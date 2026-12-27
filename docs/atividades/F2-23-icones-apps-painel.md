@@ -55,19 +55,19 @@ Mostrar o ícone de cada app ao lado do nome no painel e nos toasts, para identi
 Painel e toasts com o ícone de cada app, deixando a identificação imediata, sem custo perceptível de desempenho.
 
 ## Definição de pronto
-- [ ] K1–K6 aprovados.
+- [x] K1–K6 encerrados. Decisão do usuário em 27/12/2026.
 
 ## Testes manuais
 
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica · ☑️ encerrado pelo usuário em 27/12/2026, sem resultado individual registrado.
 
 ### Preparação
 - Compile e abra o app. Para o K5, ligue no Gerenciador de Tarefas → **Detalhes** a coluna **Objetos GDI**.
 
 ### Sequência
-1. **K1 — Apps Win32** ⏳: use câmera ou microfone no Teams, Chrome, Discord e OBS (os que tiver) e abra o painel. Esperado: o ícone certo de cada app.
-2. **K2 — App empacotado** ⏳: abra o app Câmera. Esperado: o logo do pacote no painel.
-3. **K3 — Executável sem ícone** ⏳: use o microfone num executável sem ícone (ex.: um app de console de teste). Esperado: ícone genérico.
-4. **K6 — Toast** ⏳: confira o toast de início de uso do passo 1. Esperado: mostra o ícone do app.
-5. **K4 — DPI 200%** ⏳: mude a escala para 200% e abra o painel. Esperado: ícones nítidos.
-6. **K5 — Vazamento de GDI** ⏳: anote **Objetos GDI** do app, abra e feche o painel muitas vezes (ou deixe o agente automatizar as 500 vezes) e compare. Esperado: contagem estável.
+1. **K1 — Apps Win32** ☑️: use câmera ou microfone no Teams, Chrome, Discord e OBS (os que tiver) e abra o painel. Esperado: o ícone certo de cada app.
+2. **K2 — App empacotado** ☑️: abra o app Câmera. Esperado: o logo do pacote no painel.
+3. **K3 — Executável sem ícone** ☑️: use o microfone num executável sem ícone (ex.: um app de console de teste). Esperado: ícone genérico.
+4. **K6 — Toast** ☑️: confira o toast de início de uso do passo 1. Esperado: mostra o ícone do app.
+5. **K4 — DPI 200%** ☑️: mude a escala para 200% e abra o painel. Esperado: ícones nítidos.
+6. **K5 — Vazamento de GDI** ☑️: anote **Objetos GDI** do app, abra e feche o painel muitas vezes (ou deixe o agente automatizar as 500 vezes) e compare. Esperado: contagem estável.

@@ -54,20 +54,20 @@ Relatório `docs/testes/relatorio-fase2.md` aprovado e a versão `v1.0.0` pronta
 
 ## Testes manuais
 
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica · ☑️ encerrado pelo usuário em 27/12/2026, sem resultado individual registrado.
 
 ### Preparação
 - Use o instalador da ATV-29 em Windows 11 e, se houver, em Windows 10 22H2 (VM). Anote os resultados em `docs/testes/relatorio-fase2.md`.
 
 ### Sequência
-1. **Regressão do MVP (T01–T20)** ⏳: repita a sequência de testes manuais da [ATV-18](F1-18-validacao-mvp.md), agora com o app instalado.
-2. **Matriz da Fase 2** ⏳
+1. **Regressão do MVP (T01–T20)** ☑️: repita a sequência de testes manuais da [ATV-18](F1-18-validacao-mvp.md), agora com o app instalado.
+2. **Matriz da Fase 2** ☑️
    1. T12: ligue **Ocultar da captura** e compartilhe a tela numa chamada → o ícone não aparece para quem assiste.
    2. T21: silencie o microfone dentro do Meet → continua "microfone em uso".
    3. T22: Discord aberto, sem chamada, por 6 min → nenhum uso.
    4. T23: ligue uma chamada no Meet → o ícone acende uma vez, sem piscar.
-3. **Testes manuais das atividades da Fase 2** ⏳: confira que as seções de testes manuais das ATV-19, 20, 21, 23 e 29 estão todas ✅ ou ➖.
-4. **Desempenho** ⏳: no Process Explorer, meça CPU e RAM em repouso e com o ícone visível, com todos os recursos ligados. Esperado: CPU < 0,5% e RAM < ~50 MB.
-5. **Longa duração (8 h)** ⏳ (deixe por último): use o PC normalmente com alguns usos de câmera e microfone. Esperado: sem crescimento de memória, *handles* ou objetos GDI.
-6. **Sem rede** ⏳: mantenha o `resmon` → **Rede** filtrado no app durante os passos acima. Esperado: nenhuma conexão.
-7. **Teclado e leitor de tela** ⏳: com o Narrador ligado, passe o mouse no ícone flutuante → ele lê os apps em uso; abra o painel, use Tab → cada app recebe foco (contorno) e é lido; Shift+F10 → abre "Não notificar para este app".
+3. **Testes manuais das atividades da Fase 2** ☑️: confira que as seções de testes manuais das ATV-19, 20, 21, 23 e 29 estão todas ✅ ou ➖.
+4. **Desempenho** ☑️: no Process Explorer, meça CPU e RAM em repouso e com o ícone visível, com todos os recursos ligados. Esperado: CPU < 0,5% e RAM < ~50 MB.
+5. **Longa duração (8 h)** ☑️ (deixe por último): use o PC normalmente com alguns usos de câmera e microfone. Esperado: sem crescimento de memória, *handles* ou objetos GDI.
+6. **Sem rede** ☑️: mantenha o `resmon` → **Rede** filtrado no app durante os passos acima. Esperado: nenhuma conexão.
+7. **Teclado e leitor de tela** ☑️: com o Narrador ligado, passe o mouse no ícone flutuante → ele lê os apps em uso; abra o painel, use Tab → cada app recebe foco (contorno) e é lido; Shift+F10 → abre "Não notificar para este app".

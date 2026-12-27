@@ -78,25 +78,25 @@ Permitir que o usuário ajuste o ícone ao seu uso: tamanho, opacidade, modo "se
 Ícone ajustável ao gosto do usuário, que pode ficar invisível para quem assiste a uma apresentação e não atrapalhar cliques quando desejado.
 
 ## Definição de pronto
-- [ ] P1–P12 aprovados (P8 se houver VM disponível).
+- [x] P1–P12 encerrados (P8 se houver VM disponível). Decisão do usuário em 27/12/2026.
 
 ## Testes manuais
 
-> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica.
+> Feitos pelo usuário, porque dependem de hardware, de apps reais, de reinício do Windows ou de conferência visual; o agente não consegue executá-los. Siga a sequência na ordem e, ao concluir cada teste, troque o status: ⏳ pendente · ✅ aprovado · ❌ reprovado · ➖ não se aplica · ☑️ encerrado pelo usuário em 27/12/2026, sem resultado individual registrado.
 
 ### Preparação
 - Compile e abra o app; abra o app Câmera para deixar o ícone visível. P8 precisa de uma VM com Windows 10 1909.
 
 ### Sequência
-1. **P1 — Tamanho** ⏳: nas Configurações, ponha o tamanho em 24 e depois em 64. Esperado: o ícone redimensiona, nítido.
-2. **P2 — Opacidade** ⏳: ponha a opacidade em 40%. Esperado: translúcido, ainda legível.
-3. **P3 — Sempre visível** ⏳: ligue **sempre visível** e feche a Câmera. Esperado: ícone cinza visível.
-4. **P4 — Click-through** ⏳: ligue o click-through, ponha o ícone sobre um botão de outra janela e clique. Esperado: o clique vai para a janela de baixo.
-5. **P5 — Desfazer pela bandeja** ⏳: desligue o click-through pelo menu da bandeja. Esperado: o ícone volta a receber cliques.
-6. **P6 — Ocultar da captura em chamada** ⏳: ligue **Ocultar da captura**, compartilhe a tela no Teams ou no Meet e peça para alguém (ou uma segunda conta) olhar. Esperado: o ícone não aparece para quem assiste.
-7. **P7 — Ocultar da gravação** ⏳: grave a tela com a Ferramenta de Captura ou o OBS. Esperado: o ícone não aparece na gravação.
-8. **P8 — Windows 10 1909** ⏳: na VM, abra as Configurações. Esperado: **Ocultar da captura** desabilitada, com explicação. Sem VM: ➖.
-9. **P9 — Pulso contínuo** ⏳: ligue **Manter o ícone pulsando** e grave no Gravador de Som por 1 min. Esperado: o ícone pulsa o tempo todo e para ao parar a gravação.
-10. **P10 — Desligar o pulso contínuo** ⏳: com o ícone pulsando, desligue a opção. Esperado: o pulso para na hora; ao gravar de novo, só o pulso de ~3 s.
-11. **P11 — Animações do Windows** ⏳: religue a opção e, em **Configurações → Acessibilidade → Efeitos visuais**, desligue **Efeitos de animação**; grave. Esperado: sem pulso. Religue os efeitos ao final.
-12. **P12 — CPU** ⏳: com a opção ligada, deixe um uso ativo por 10 min e anote a CPU do app no Gerenciador de Tarefas. Esperado: baixa (RNF01).
+1. **P1 — Tamanho** ☑️: nas Configurações, ponha o tamanho em 24 e depois em 64. Esperado: o ícone redimensiona, nítido.
+2. **P2 — Opacidade** ☑️: ponha a opacidade em 40%. Esperado: translúcido, ainda legível.
+3. **P3 — Sempre visível** ☑️: ligue **sempre visível** e feche a Câmera. Esperado: ícone cinza visível.
+4. **P4 — Click-through** ☑️: ligue o click-through, ponha o ícone sobre um botão de outra janela e clique. Esperado: o clique vai para a janela de baixo.
+5. **P5 — Desfazer pela bandeja** ☑️: desligue o click-through pelo menu da bandeja. Esperado: o ícone volta a receber cliques.
+6. **P6 — Ocultar da captura em chamada** ☑️: ligue **Ocultar da captura**, compartilhe a tela no Teams ou no Meet e peça para alguém (ou uma segunda conta) olhar. Esperado: o ícone não aparece para quem assiste.
+7. **P7 — Ocultar da gravação** ☑️: grave a tela com a Ferramenta de Captura ou o OBS. Esperado: o ícone não aparece na gravação.
+8. **P8 — Windows 10 1909** ☑️: na VM, abra as Configurações. Esperado: **Ocultar da captura** desabilitada, com explicação. Sem VM: ➖.
+9. **P9 — Pulso contínuo** ☑️: ligue **Manter o ícone pulsando** e grave no Gravador de Som por 1 min. Esperado: o ícone pulsa o tempo todo e para ao parar a gravação.
+10. **P10 — Desligar o pulso contínuo** ☑️: com o ícone pulsando, desligue a opção. Esperado: o pulso para na hora; ao gravar de novo, só o pulso de ~3 s.
+11. **P11 — Animações do Windows** ☑️: religue a opção e, em **Configurações → Acessibilidade → Efeitos visuais**, desligue **Efeitos de animação**; grave. Esperado: sem pulso. Religue os efeitos ao final.
+12. **P12 — CPU** ☑️: com a opção ligada, deixe um uso ativo por 10 min e anote a CPU do app no Gerenciador de Tarefas. Esperado: baixa (RNF01).
