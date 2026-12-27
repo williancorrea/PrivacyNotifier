@@ -2,7 +2,7 @@ namespace CamMicIndicator.Core.Domain;
 
 /// <summary>
 /// What is in use right now (analysis, section 7.3). Flags, so camera and microphone can be in use at the same time and
-/// a future sensor (e.g. location, ATV-33) adds one value instead of multiplying the states.
+/// a future sensor (e.g. location) adds one value instead of multiplying the states.
 /// </summary>
 [Flags]
 public enum UsageState

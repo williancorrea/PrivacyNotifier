@@ -2,7 +2,7 @@
 
 - Indicador de uso de câmera e microfone para Windows (**CamMic Indicator**). Compartilhamento de tela e borda saíram do escopo (análise, seção 4.7).
 - Análise: `docs/Analise.md`. Atividades de implementação: `docs/atividades/` (índice em `docs/atividades/README.md`).
-- Progresso: `docs/PROGRESSO.md` — ler no início de cada sessão para saber a atividade em andamento, a etapa e o próximo passo; atualizar ao concluir cada etapa e antes de cada commit (situação das atividades, decisões tomadas e pendências).
+- Decisões e pendências: `docs/Decisoes.md` — consultar antes de mudar algo já decidido; registrar ali as decisões novas e as pendências.
 - Ao implementar uma atividade (`ATV-xx`), seguir o escopo do arquivo dela e validar contra a sua **Fase de teste** (DEVE / NÃO DEVE / Resultado esperado). Ao concluir, marcar os itens da "Definição de pronto".
 - Não implementar o que estiver em "Fora" do escopo da atividade; se for necessário, perguntar antes.
 
@@ -16,7 +16,7 @@
   - `tools/` — provas de conceito (ex.: `tools/PocDetection`).
   - `installer/` — empacotamento MSIX (`build-msix.ps1`, manifesto e logos em `installer/msix/`).
 - Executar os comandos `dotnet` a partir da raiz do repositório, apontando para a solução ou para o projeto alvo (`dotnet build <projeto>.csproj`).
-- Foi instalado o Python no PowerShell; para utilizar, use `py`.
+- Os scripts Python (`installer/msix/make_msix_assets.py` e `tools/TrayIcons/make_tray_icons.py`) são executados com `py`.
 
 # IMPORTANTE
 
@@ -72,7 +72,6 @@
 # Subagentes
 
 - Use subagentes apenas para subtarefas independentes e paralelizáveis.
-- A geração de testes deverá utilizar o modelo sonnet; é feita na própria sessão, se possível.
 - Antes de concluir, reveja e integre os resultados, verificando conflitos e validações.
 - Encerre os subagentes quando não forem mais necessários.
 
@@ -87,7 +86,7 @@
 
 ## Etapa 2 — Testes (somente após confirmação)
 
-- Testes manuais ficam **todos adiados para o fim do projeto**, de todas as atividades (pedido do utilizador, 15/12/2026). Ao terminar a Etapa 1, não peça a execução: mantenha a seção **Testes manuais** da atividade com os itens ⏳ (para a rodada final) e siga para a pergunta abaixo. Quando o utilizador fizer a rodada final, atualize os status (✅/❌/➖) e corrija o que reprovar.
+- Testes manuais ficam **todos adiados para o fim do projeto**, de todas as atividades. Ao terminar a Etapa 1, não peça a execução: mantenha a seção **Testes manuais** da atividade com os itens ⏳ (para a rodada final) e siga para a pergunta abaixo. Quando o utilizador fizer a rodada final, atualize os status (✅/❌/➖) e corrija o que reprovar.
 - Ao terminar a Etapa 1, pergunte ao utilizador, uma única vez por tarefa (usando `AskUserQuestion`):
   "A implementação está concluída? Posso gerar os testes?"
   Opções: "Sim, gerar testes" / "Ainda não, vou pedir ajustes" / "Não gerar testes".

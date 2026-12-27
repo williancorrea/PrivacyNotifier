@@ -32,7 +32,7 @@ Definir os tipos e interfaces que desacoplam a detecção da UI, permitindo troc
 - [x] Criar o provedor falso para testes.
 
 ## Notas técnicas
-- A máquina de estados da seção 7.3 cobre câmera e microfone. Modelar o estado como **flags** evita multiplicar estados se outro sensor entrar no futuro (ex.: localização, ATV-33) (`Idle`, `MicOnly`, `CamOnly`, `Both` continuam existindo como combinações).
+- A máquina de estados da seção 7.3 cobre câmera e microfone. Modelar o estado como **flags** evita multiplicar estados se outro sensor entrar no futuro (ex.: localização) (`Idle`, `MicOnly`, `CamOnly`, `Both` continuam existindo como combinações).
 - `AppId` deve ser normalizado (caminho do executável em minúsculas), para servir de chave de deduplicação e de lista de ignorados. Processos auxiliares do mesmo app (ex.: Chrome) têm PIDs diferentes, mas o mesmo `AppId`.
 - `ProcessId` vem sempre preenchido pelos provedores de câmera e microfone; continua opcional para fontes futuras sem PID.
 

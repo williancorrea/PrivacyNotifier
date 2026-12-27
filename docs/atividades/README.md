@@ -51,13 +51,13 @@ Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-
 | 19 | [Janela de Configurações](F2-19-janela-configuracoes.md) | 10, 16, 18 |
 | 20 | [Personalização do ícone](F2-20-personalizacao-icone.md) | 12, 19 |
 | 21 | [Apps ignorados](F2-21-apps-ignorados.md) | 09, 19 |
-| 22 | ~~[AudioSessionProvider (WASAPI)](F2-22-audio-session-provider.md)~~ — cancelada, absorvida pela ATV-06 | — |
+| 22 | ~~AudioSessionProvider (WASAPI)~~ — cancelada, absorvida pela ATV-06 | — |
 | 23 | [Ícones dos apps no painel](F2-23-icones-apps-painel.md) | 08, 14 |
-| 24 | ~~[Detecção de compartilhamento de tela](F2-24-deteccao-compartilhamento-tela.md)~~ — cancelada, tela fora do escopo | — |
-| 25 | ~~[ShareBorderOverlay (4 faixas)](F2-25-share-border-overlay.md)~~ — cancelada, borda fora do escopo | — |
-| 26 | ~~[ShareTargetTracker e seleção de área/janela](F2-26-share-target-tracker.md)~~ — cancelada, borda fora do escopo | — |
-| 27 | ~~[Borda — modos automático e manual](F2-27-borda-modos-automatico-manual.md)~~ — cancelada, borda fora do escopo | — |
-| 28 | ~~[HotkeyService](F2-28-hotkey-service.md)~~ — cancelada; o serviço passou para a ATV-34, também cancelada | — |
+| 24 | ~~Detecção de compartilhamento de tela~~ — cancelada, tela fora do escopo | — |
+| 25 | ~~ShareBorderOverlay (4 faixas)~~ — cancelada, borda fora do escopo | — |
+| 26 | ~~ShareTargetTracker e seleção de área/janela~~ — cancelada, borda fora do escopo | — |
+| 27 | ~~Borda — modos automático e manual~~ — cancelada, borda fora do escopo | — |
+| 28 | ~~HotkeyService~~ — cancelada; o serviço passou para a ATV-34, também cancelada | — |
 | 29 | [Instalador (MSIX) e assinatura](F2-29-instalador-assinatura.md) | 16, 18 |
 | 30 | [Integração e validação da Fase 2](F2-30-validacao-fase2.md) | 19, 20, 21, 23, 29 |
 
@@ -66,9 +66,9 @@ Prefixo do arquivo = fase (`F0`, `F1`, `F2`, `F3`) + número da atividade (`ATV-
 | ATV | Atividade | Depende de |
 |---|---|---|
 | 31 | [Histórico local opcional](F3-31-historico-local.md) | 09, 19 |
-| 32 | ~~[Perfis de app para a borda](F3-32-perfis-app-borda.md)~~ — cancelada, borda fora do escopo | — |
-| 33 | ~~[Monitorar localização](F3-33-sensor-localizacao.md)~~ — cancelada, decisão do usuário (18/12/2026) | — |
-| 34 | ~~[HotkeyService e atalho para mostrar/ocultar o ícone](F3-34-atalho-mostrar-ocultar-icone.md)~~ — cancelada, decisão do usuário (18/12/2026) | — |
+| 32 | ~~Perfis de app para a borda~~ — cancelada, borda fora do escopo | — |
+| 33 | ~~Monitorar localização~~ — cancelada (18/12/2026) | — |
+| 34 | ~~HotkeyService e atalho para mostrar/ocultar o ícone~~ — cancelada (18/12/2026) | — |
 | 35 | [Internacionalização](F3-35-internacionalizacao.md) | 03, 30 |
 | 36 | [Forçar o encerramento do app em uso](F3-36-encerrar-app-em-uso.md) | 07, 09, 14, 21 |
 

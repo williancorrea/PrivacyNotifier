@@ -2,7 +2,8 @@
 
 > Nome: **CamMic Indicator**
 > Data: 14/12/2026
-> Status: análise / pré-desenvolvimento
+> Status: implementada na versão 1.0.0; faltam a rodada final de testes manuais e a publicação na Microsoft Store
+> Decisões tomadas durante a implementação: [`Decisoes.md`](Decisoes.md)
 > Revisão: 14/12/2026 — fontes de detecção trocadas após as PoCs da Fase 0 (seção 4); compartilhamento de tela e borda removidos do escopo (4.7)
 
 ---

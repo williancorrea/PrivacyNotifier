@@ -18,11 +18,11 @@ O `--list-capabilities` encontrou 70 capacidades (35 em HKCU e 35 em HKLM). As q
 
 | Hive | Capacidade | Entradas | Último uso gravado |
 |---|---|---|---|
-| HKCU | `graphicsCaptureProgrammatic` | 19 | 17/08/2026 17:22:15 |
-| HKCU | `graphicsCaptureWithoutBorder` | 58 | 22/09/2026 15:55:14 |
-| HKCU | `webcam` | 21 | 23/09/2026 09:00:44 |
-| HKCU | `microphone` | 106 | 23/09/2026 09:00:35 |
-| HKCU | `location` | 73 | 23/09/2026 09:28:48 |
+| HKCU | `graphicsCaptureProgrammatic` | 19 | 08/2026 |
+| HKCU | `graphicsCaptureWithoutBorder` | 58 | 09/2026 |
+| HKCU | `webcam` | 21 | 09/2026 |
+| HKCU | `microphone` | 106 | 09/2026 |
+| HKCU | `location` | 73 | 09/2026 |
 | HKLM | `graphicsCaptureProgrammatic` / `graphicsCaptureWithoutBorder` | 0 | — |
 
 As chaves de captura **existem** nesta build e registravam o compartilhamento de tela até setembro. Todas as capacidades pararam de ser atualizadas na mesma época (22–23/09/2026), junto com a câmera e o microfone ([ATV-01](resultado-deteccao.md)).

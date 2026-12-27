@@ -1,12 +1,14 @@
-# PrivacyNotifier
+# CamMic Indicator
 
-Indicador de uso de câmera e microfone para Windows (**CamMic Indicator**). Mostra um ícone flutuante, sempre visível, enquanto algum app estiver usando a câmera ou o microfone, e diz **qual** app é.
+> **English:** CamMic Indicator is a lightweight Windows app that shows a floating icon while any app is using your camera or microphone, and tells you **which** app it is. It never opens the devices, has no network access or telemetry, and runs without administrator rights. The interface is available in English, Portuguese and Spanish; the documentation is in Brazilian Portuguese.
+
+Indicador de uso de câmera e microfone para Windows. Mostra um ícone flutuante, sempre visível, enquanto algum app estiver usando a câmera ou o microfone, e diz **qual** app é.
 
 - O app **nunca** abre a câmera ou o microfone: só consulta o estado mantido pelo Windows.
 - Não faz nenhuma conexão de rede e não tem telemetria.
 - Roda sem administrador.
 
-Análise: [`docs/Analise.md`](docs/Analise.md) · Atividades: [`docs/atividades/`](docs/atividades/README.md)
+[Análise](docs/Analise.md) · [Decisões e pendências](docs/Decisoes.md) · [Atividades](docs/atividades/README.md) · [Política de privacidade](docs/loja/politica-de-privacidade.md)
 
 ## Requisitos
 
@@ -22,7 +24,7 @@ Análise: [`docs/Analise.md`](docs/Analise.md) · Atividades: [`docs/atividades/
 | `tests/CamMicIndicator.Core.Tests` | Testes xUnit do `Core` |
 | `tools/` | Provas de conceito descartáveis da Fase 0 |
 | `installer/` | Empacotamento MSIX, manifesto, logos e avisos de terceiros |
-| `docs/` | Análise, atividades, resultados das provas de conceito e material da Microsoft Store (`docs/loja/`) |
+| `docs/` | Análise, decisões, atividades, resultados das provas de conceito e material da Microsoft Store (`docs/loja/`) |
 
 ## Compilar
 
@@ -70,7 +72,21 @@ Só roda uma instância por sessão de usuário. Abrir o app de novo à mão abr
 ./installer/build-msix.ps1
 ```
 
-O pacote sai em `publish\msix\`, sem assinatura. Para instalá-lo localmente, assine-o com um certificado de teste ([ATV-29](docs/atividades/F2-29-instalador-assinatura.md#testes-manuais)). A primeira parte da versão precisa ser 1 ou maior, exigência da Microsoft Store.
+O pacote sai em `publish\msix\`, sem assinatura. A primeira parte da versão precisa ser 1 ou maior, exigência da Microsoft Store.
+
+Para instalá-lo localmente, assine-o com um certificado de teste:
+
+1. Crie o certificado com `./installer/New-DevCertificate.ps1`. O script mostra a impressão digital e um comando `Import-Certificate`.
+2. Rode esse comando uma vez, em um PowerShell **como administrador**, para o Windows confiar no certificado. Remova-o de `LocalMachine\TrustedPeople` quando terminar os testes.
+3. Gere o pacote assinado e instale-o, sem administrador:
+
+```powershell
+./installer/build-msix.ps1 -CertificateThumbprint <impressão digital>
+```
+
+```powershell
+Add-AppxPackage -Path publish\msix\CamMicIndicator_<versão>_x64.msix
+```
 
 ## Publicar na Microsoft Store
 
@@ -78,4 +94,6 @@ O pacote sai em `publish\msix\`, sem assinatura. Para instalá-lo localmente, as
 - [Ficha da loja em português, inglês e espanhol](docs/loja/ficha.md)
 - [Política de privacidade](docs/loja/politica-de-privacidade.md)
 
-As licenças das bibliotecas distribuídas estão em [`installer/msix/THIRD-PARTY-NOTICES.txt`](installer/msix/THIRD-PARTY-NOTICES.txt) e vão na pasta `Licenses` do pacote.
+## Licença
+
+Distribuído sob a [licença MIT](LICENSE). As licenças das bibliotecas distribuídas estão em [`installer/msix/THIRD-PARTY-NOTICES.txt`](installer/msix/THIRD-PARTY-NOTICES.txt) e vão na pasta `Licenses` do pacote.

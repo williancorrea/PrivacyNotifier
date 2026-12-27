@@ -18,14 +18,14 @@
 
 | # | Ação | Câmera | Microfone | Entrada no registro | Latência | Observações |
 |---|---|---|---|---|---|---|
-| P1 | Abrir o app Câmera do Windows (15:59) | ❌ | — | Nenhuma alteração. A última entrada de `Microsoft.WindowsCamera` é de 06/08/2026 | — | O Windows registrou o uso (Configurações → Câmera → Atividade recente: "Câmera — 14/12/2026 15:59:17") |
+| P1 | Abrir o app Câmera do Windows (15:59) | ❌ | — | Nenhuma alteração. A última entrada de `Microsoft.WindowsCamera` é de meses antes do teste | — | O Windows registrou o uso (Configurações → Câmera → Atividade recente: "Câmera — 14/12/2026 15:59:17") |
 | P2–P8 | — | — | — | — | — | Não executados: a fonte de dados não é mais atualizada (ver abaixo) |
 
 ## O que foi encontrado
 
-1. **O registro parou de ser atualizado em 23/09/2026.** Em `HKCU\...\CapabilityAccessManager\ConsentStore`, o uso mais recente gravado é de 23/09/2026 09:00:44 (câmera) e 09:00:35 (microfone). Em HKLM, o mais recente é de 01/08/2026.
-2. **O Windows continua registrando o uso, mas em outro lugar.** Nas Configurações, a "Atividade recente" mostra o Chrome em 14/12/2026 às 09:00, 11:01 e 11:50, e o app Câmera às 15:59. Nada disso aparece no registro.
-3. **A mudança aconteceu em 23/09/2026.** As Configurações mostram o Edge em 23/09/2026 às 16:04:15, mas o registro guarda só até as 09:00 desse dia. Provavelmente uma atualização do Windows instalada nesse dia.
+1. **O registro parou de ser atualizado em 23/09/2026.** Em `HKCU\...\CapabilityAccessManager\ConsentStore`, o uso mais recente gravado, de câmera e de microfone, é de 23/09/2026. Em HKLM, é ainda mais antigo.
+2. **O Windows continua registrando o uso, mas em outro lugar.** Nas Configurações, a "Atividade recente" mostra usos do dia do teste, no Chrome e no app Câmera. Nada disso aparece no registro.
+3. **A mudança aconteceu em 23/09/2026.** As Configurações mostram usos desse dia posteriores ao último gravado no registro. Provavelmente uma atualização do Windows instalada nesse dia.
 4. **Nova fonte: um banco de dados protegido.** A chave `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\CapabilityUsageHistory` tem `DatabaseRoot = C:\ProgramData\Microsoft\Windows\CapabilityAccessManager` e políticas de expiração (`ExpirationPolicyInDays = 30`). Para um usuário comum, a pasta dá **acesso negado**.
 5. Nenhum outro valor com a data de hoje foi encontrado nas árvores `CapabilityAccessManager` de HKCU e HKLM.
 
@@ -37,10 +37,10 @@
    - `PackagedUsageHistory` e `NonPackagedUsageHistory`: `LastUsedTimeStart`, `LastUsedTimeStop` (FILETIME), `AccessBlocked`, `Capability`, `UserSid`, `AppName` e, nos Win32, `BinaryFullPath`. Os campos de texto são IDs para tabelas de nomes (`Capabilities`, `PackageFamilyNames`, `BinaryFullPaths`, `AppNames`, `Users`).
    - Capacidades registradas: `location`, `microphone`, `webcam`, `graphicsCaptureWithoutBorder`, `passkeysEnumeration`, `passkeys`.
    - Cada uso é uma **linha nova**. Antes, cada app tinha uma única entrada no registro, sobrescrita a cada uso.
-   - O uso de hoje está lá: Câmera de 15:59:17 a 15:59:29; Chrome com câmera e microfone várias vezes no dia.
+   - O uso de hoje está lá: o do app Câmera (P1) e os do Chrome.
 9. **A linha só é gravada quando o uso termina.** Duas evidências:
-   - Na cópia das 16:57, o Chrome estava usando o microfone (uso das 16:46:44 às 17:03:12) e a linha não existia. Ela aparece na cópia das 17:12, e o `-wal` foi gravado às 17:03:12, o segundo exato do fim do uso.
-   - Com o app Câmera **aberto** às 17:12, não havia nenhuma linha dele em uso nem nenhuma com `LastUsedTimeStop = 0`.
+   - Numa cópia feita com o Chrome usando o microfone, a linha não existia. Ela aparece na cópia seguinte, feita depois do fim do uso, e o `-wal` foi gravado no segundo exato em que o uso terminou.
+   - Com o app Câmera **aberto** durante a cópia, não havia nenhuma linha dele em uso nem nenhuma com `LastUsedTimeStop = 0`.
 
    Conclusão: o banco serve como **histórico** (quem usou e quando), mas **não** serve para avisar em tempo real que o dispositivo está em uso agora.
 
