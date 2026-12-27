@@ -5,13 +5,13 @@
   with a camera, red pill with both, app counter when more than one app is in use and a small pause mark. Everything is
   vector (shapes in a Viewbox), so it stays sharp at any DPI; the white outline keeps it readable on light and dark
   backgrounds. The symbol changes with the state, not only the color.
-  Tooltip with the apps and their start time (ATV-14), bound to ToolTipText; the panel and the menu are in the
-  code-behind.
+  The panel with the apps and their start time, which opens when the pointer rests on the icon, and the menu (ATV-14) are
+  in the code-behind; there is no tooltip, since it would repeat the panel.
   Preferences (ATV-20): the whole icon is scaled from its 40 DIPs design (LayoutTransform, so the window follows the
   size and the shapes are drawn again, sharp) and the window takes the opacity. In the "always visible" mode, nothing in
   use is a translucent gray circle with both symbols. Click-through, the capture exclusion and the continuous pulse are
   applied in the code-behind.
-  Accessibility (ATV-30): the window name is its title and the help text is the tooltip, so a screen reader announces
+  Accessibility (ATV-30): the window name is its title and the help text is ToolTipText, so a screen reader announces
   the apps in use.
 -->
 <Window x:Class="CamMicIndicator.App.FloatingIndicatorWindow"
@@ -30,7 +30,6 @@
         SizeToContent="WidthAndHeight"
         UseLayoutRounding="True"
         Opacity="{Binding IconOpacity}"
-        ToolTip="{Binding ToolTipText}"
         AutomationProperties.HelpText="{Binding ToolTipText}">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />

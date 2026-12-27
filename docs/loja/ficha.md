@@ -1,6 +1,6 @@
 # Ficha da Microsoft Store — CamMic Indicator
 
-Textos para colar no Partner Center, um conjunto por idioma do pacote. O nome "CamMic Indicator" é provisório: se mudar, atualize também esta pasta, o `AppConstants`, o `<Product>` do `Directory.Build.props` e os `installer/msix/Strings/*/Resources.resw`.
+Textos para colar no Partner Center, um conjunto por idioma do pacote. O nome "CamMic Indicator" está reservado no Partner Center; se mudar, atualize também esta pasta, o `AppConstants`, o `<Product>` do `Directory.Build.props` e os `installer/msix/Strings/*/Resources.resw`.
 
 O início automático é informado na descrição porque vem ligado por padrão. Os textos não citam marcas de outros apps.
 
@@ -25,7 +25,7 @@ O início automático é informado na descrição porque vem ligado por padrão.
 
 > O CamMic Indicator mostra quando a câmera ou o microfone está em uso e, principalmente, qual app está usando.
 >
-> Enquanto houver uso, um ícone flutuante fica visível sobre as outras janelas, sem atrapalhar o que você está fazendo. Clique nele para ver os apps e desde quando cada um está usando o dispositivo. Se quiser, receba também uma notificação quando o uso começar ou terminar.
+> Enquanto houver uso, um ícone flutuante fica visível sobre as outras janelas, sem atrapalhar o que você está fazendo. Passe o mouse sobre ele para ver os apps e desde quando cada um está usando o dispositivo. Se quiser, receba também uma notificação quando o uso começar ou terminar.
 >
 > PRIVACIDADE
 > O app não usa a rede, não tem telemetria nem anúncios e nunca abre a câmera, o microfone ou a tela. Ele apenas consulta o Windows para saber quem está usando os dispositivos. O histórico é opcional, vem desligado e fica só no seu computador.
@@ -65,7 +65,7 @@ O início automático é informado na descrição porque vem ligado por padrão.
 
 > CamMic Indicator shows when your camera or microphone is in use and, above all, which app is using it.
 >
-> While a device is in use, a floating icon stays visible on top of other windows without getting in your way. Click it to see the apps and since when each one has been using the device. You can also get a notification when a use starts or ends.
+> While a device is in use, a floating icon stays visible on top of other windows without getting in your way. Hover over it to see the apps and since when each one has been using the device. You can also get a notification when a use starts or ends.
 >
 > PRIVACY
 > The app does not use the network, has no telemetry or ads, and never opens the camera, the microphone or the screen. It only asks Windows what is using the devices. The history is optional, off by default, and stays on your computer.
@@ -105,7 +105,7 @@ O início automático é informado na descrição porque vem ligado por padrão.
 
 > CamMic Indicator muestra cuándo la cámara o el micrófono está en uso y, sobre todo, qué app lo está usando.
 >
-> Mientras haya un uso, un icono flotante permanece visible sobre las demás ventanas, sin interrumpir lo que estás haciendo. Haz clic en él para ver las apps y desde cuándo usa cada una el dispositivo. Si quieres, recibe también una notificación cuando un uso empiece o termine.
+> Mientras haya un uso, un icono flotante permanece visible sobre las demás ventanas, sin interrumpir lo que estás haciendo. Pasa el ratón sobre él para ver las apps y desde cuándo usa cada una el dispositivo. Si quieres, recibe también una notificación cuando un uso empiece o termine.
 >
 > PRIVACIDAD
 > La app no usa la red, no tiene telemetría ni anuncios y nunca abre la cámara, el micrófono ni la pantalla. Solo consulta a Windows para saber quién está usando los dispositivos. El historial es opcional, está desactivado de forma predeterminada y se queda en tu equipo.

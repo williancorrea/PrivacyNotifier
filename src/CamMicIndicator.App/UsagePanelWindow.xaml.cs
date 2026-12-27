@@ -13,8 +13,8 @@ namespace CamMicIndicator.App;
 
 /// <summary>
 /// App panel of the floating icon (ATV-14). It opens next to the icon (<see cref="PanelPlacement"/>), follows the list of
-/// the <see cref="IndicatorViewModel"/> while open and asks the view model to close it on <c>Esc</c> or when it loses
-/// the activation (a click elsewhere). It is placed again when its size changes, e.g. a new app or another DPI.
+/// the <see cref="IndicatorViewModel"/> while open. It opens without the focus; once activated (<see cref="Pin"/> or a
+/// click on it), it asks the view model to close it on <c>Esc</c> or when it loses the activation (a click elsewhere). It is placed again when its size changes, e.g. a new app or another DPI.
 /// Each app shows its icon (<see cref="AppIconImage"/>, ATV-23), loaded by the resolver given to the constructor.
 /// </summary>
 /// <remarks>Every member must be called on the UI thread.</remarks>
@@ -51,10 +51,7 @@ public partial class UsagePanelWindow : Window
         _handle = new WindowInteropHelper(this).EnsureHandle();
     }
 
-    /// <summary>
-    /// Shows the panel next to the icon window and activates it, so it gets <c>Esc</c> and knows when the user clicks
-    /// elsewhere. The user clicked the icon, so taking the focus is expected (RNF04).
-    /// </summary>
+    /// <summary>Shows the panel next to the icon window without activating it: the pointer alone never takes the focus (RNF04).</summary>
     public void ShowNextTo(nint iconHandle)
     {
         if (_isClosed)
@@ -70,13 +67,28 @@ public partial class UsagePanelWindow : Window
         }
 
         Place();
-        if (!Activate())
-        {
-            _log.Write("Could not activate the app panel; it closes on a click on the icon.");
-        }
-
         _log.Write("App panel opened.");
     }
+
+    /// <summary>
+    /// Activates the open panel, so it stays when the pointer leaves, gets <c>Esc</c> and knows when the user clicks
+    /// elsewhere. The user clicked the icon, so taking the focus is expected (RNF04).
+    /// </summary>
+    public void Pin()
+    {
+        if (_isClosed || !IsVisible)
+        {
+            return;
+        }
+
+        if (!Activate())
+        {
+            _log.Write("Could not activate the app panel; it closes when the pointer leaves it.");
+        }
+    }
+
+    /// <summary>Where the panel is on the screen; false when it cannot be read.</summary>
+    public bool TryGetRect(out PixelRect rect) => Win32Interop.TryGetWindowRect(_handle, out rect, out _);
 
     /// <summary>Hides the panel.</summary>
     public void HidePanel()

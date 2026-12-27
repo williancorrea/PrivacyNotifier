@@ -243,11 +243,13 @@ As atividades ATV-24 a ATV-28 e ATV-32 foram canceladas. O RF13 (esconder o **í
 - Animação de "pulso" suave por alguns segundos no início do uso, depois parada (para não distrair). Opcional, desligado por padrão: manter o pulso enquanto houver uso (ATV-20).
 - Tamanho padrão de 40×40 px (com escala por DPI), ajustável entre 24 e 64 px.
 - Opacidade ajustável entre 40% e 100%.
-- **Tooltip / popup:** "Câmera: Microsoft Teams (desde 14:32) · Microfone: Teams, Discord".
+- **Painel:** os apps por dispositivo, com o horário de início, ao passar o mouse sobre o ícone (seção 5.5).
 
 ### 5.5 Interações
 - **Arrastar:** move o ícone, com encaixe magnético nas bordas da tela.
-- **Clique simples:** abre ou fecha o painel com a lista de apps.
+- **Passar o mouse:** abre o painel com a lista de apps, sem tirar o foco da janela em uso; ele fecha quando o mouse sai do ícone e do painel (decisão do usuário, 26/12/2026).
+- **Clique simples:** fixa o painel aberto até um clique fora, `Esc` ou outro clique no ícone.
+- **Botão ✕ de cada app no painel:** força o encerramento do app, com confirmação (ATV-36).
 - **Clique duplo:** abre as Configurações de Privacidade do Windows (`ms-settings:privacy-webcam` ou `ms-settings:privacy-microphone`).
 - **Botão direito:** menu com Ocultar até o próximo uso, Configurações e Sair.
 

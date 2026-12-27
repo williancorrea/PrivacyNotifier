@@ -12,6 +12,22 @@
 ## Objetivo
 Mostrar quais apps estão usando cada dispositivo (tooltip e painel) e implementar as interações de clique, clique duplo e botão direito.
 
+## Alteração de 26/12/2026 (pedido do usuário)
+O painel abre ao passar o mouse, sem clique. Substitui o tooltip e o "clique abre/fecha" descritos abaixo.
+- Abre depois de 300 ms com o ponteiro no ícone, sem ativar a janela (RNF04); fecha assim que o ponteiro sai do ícone, do painel e do espaço entre os dois (posição conferida a cada 50 ms, só com o painel aberto; `PanelPlacement.KeepsOpen`), para dar para chegar ao painel e usar o menu de cada app.
+- Clique no ícone ou no painel: fixa o painel (ativa a janela) até um clique fora, `Esc` ou outro clique no ícone.
+- O tooltip saiu, porque repetiria o painel; o mesmo texto continua disponível para leitores de tela.
+- Não abre com nada em uso (modo "sempre visível"), durante um arraste, com o menu do ícone aberto ou com click-through ligado.
+
+Testes manuais novos:
+1. **H-1** ✅: com a câmera em uso, pare o mouse no ícone. Esperado: o painel abre e a janela em uso continua com o foco.
+2. **H-2** ⏳: passe rápido pelo ícone. Esperado: o painel não abre.
+3. **H-3** ✅: leve o mouse do ícone ao painel e use o botão direito num app. Esperado: o painel continua aberto e o menu funciona.
+4. **H-4** ✅: tire o mouse dos dois. Esperado: o painel fecha na hora.
+5. **H-5** ✅: clique no ícone com o painel aberto e tire o mouse. Esperado: o painel fica; fecha com clique fora, `Esc` ou novo clique no ícone.
+6. **H-6** ⏳: arraste o ícone, dê dois cliques e use o botão direito nele. Esperado: tudo funciona e o painel não atrapalha.
+7. **H-7** ✅: clique com o botão direito no ícone e depois em outra janela; repita com `Esc`. Esperado: o menu fecha nos dois casos (correção de 26/12/2026: o ícone não recebe o foco, então o menu ficava preso na tela).
+
 ## Escopo
 **Dentro**
 - **Tooltip** ao passar o mouse: "Câmera: Microsoft Teams (desde 14:32) · Microfone: Teams, Discord".

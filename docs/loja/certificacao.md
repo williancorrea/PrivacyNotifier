@@ -6,11 +6,11 @@ Regras conferidas em 22/12/2026: [requisitos do pacote](https://learn.microsoft.
 
 - [ ] Fazer o push, para a política de privacidade ficar acessível, e abrir a URL dela sem estar conectado ao GitHub.
 - [ ] Conferir se a página de *issues* do repositório está ativa (é o contato da política e do suporte).
-- [ ] Reservar o nome no Partner Center e copiar os três valores de *Identidade do produto*.
+- [x] Reservar o nome no Partner Center e copiar os três valores de *Identidade do produto* (26/12/2026). A reserva vale três meses: **enviar até 26/03/2027**. ID da Store: `9NPGXMZ73XXM`; PFN: `WillianCorra.CamMicIndicator_h1wbkb9ktfvjp`.
 - [ ] Gerar o pacote com esses valores (não assinar: a Store assina):
 
   ```powershell
-  ./installer/build-msix.ps1 -IdentityName '<Package/Identity/Name>' -Publisher '<Package/Identity/Publisher>' -PublisherDisplayName '<PublisherDisplayName>'
+  ./installer/build-msix.ps1 -IdentityName 'WillianCorra.CamMicIndicator' -Publisher 'CN=35062B45-BB15-4F09-B3B5-1E67D0E6425D' -PublisherDisplayName 'Willian Corrêa'
   ```
 
   Para o *workflow* de *release*, os mesmos valores vão nas variáveis `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` e `MSIX_PUBLISHER_DISPLAY_NAME` do repositório.
@@ -41,13 +41,13 @@ A primeira parte da versão não pode ser 0 e a última precisa ser 0. Cada envi
 > How to test:
 > 1. Open CamMic Indicator from the Start menu. It has no main window: it opens in the notification area (it may be in the hidden icons area).
 > 2. Open the Windows Camera app. A floating icon appears near the edge of the screen and a notification shows the name of the app.
-> 3. Click the floating icon to see the list of apps in use. Right-click it for the menu.
+> 3. Hover over the floating icon to see the list of apps in use. Right-click it for the menu.
 > 4. Close the Camera app. The floating icon disappears after about one second.
 > 5. Right-click the notification area icon and choose "Settings" to see all the options, or "Exit" to close the app.
 >
 > Start with Windows: the package declares a startup task that is on by default, because the app can only alert the user if it is already running. This is disclosed in the Store description. It can be turned off in the notification area menu, in the app settings and in Windows Settings > Apps > Startup. If the user turns it off in Windows, the app does not turn it on again.
 >
-> "Force close...": in the list of apps in use, right-clicking an app offers to close it. It always asks for confirmation (the default answer is No), works without administrator rights only on processes of the current user, and refuses critical Windows processes.
+> "Force close...": in the list of apps in use, the X button of an app (or its right-click menu) offers to close it. It always asks for confirmation (the default answer is No), works without administrator rights only on processes of the current user, and refuses critical Windows processes.
 >
 > Privacy: the app has no network access and no telemetry. An optional usage history (off by default) is stored only on the device.
 

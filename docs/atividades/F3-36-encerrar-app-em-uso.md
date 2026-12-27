@@ -14,6 +14,14 @@ Permitir que o usuário, ao ver no painel um app usando a câmera ou o microfone
 
 > Pedido do usuário em 16/12/2026. Exemplo: o painel mostra "Gravador de Som do Windows — desde 13:36" e o usuário quer derrubar o app na hora.
 
+## Alteração de 26/12/2026 (pedido do usuário)
+O botão direito não era intuitivo: cada app do painel ganhou um botão **✕** no fim da linha, com a dica "Forçar encerramento...". Usa o mesmo comando e a mesma confirmação do menu, que continua disponível. O botão não aparece para os usos `pid:<n>`, que não podem ser encerrados.
+
+Testes manuais novos:
+1. **X-1** ✅: passe o mouse no ícone e no **✕**. Esperado: o botão fica vermelho e mostra a dica.
+2. **X-2** ✅: clique no **✕** e responda "Não". Esperado: nada é encerrado.
+3. **X-3** ✅: clique no **✕** e responda "Sim". Esperado: o app é encerrado e o ícone some.
+
 ## Escopo
 **Dentro**
 - Item novo no menu de botão direito de cada app do painel (o mesmo da ATV-21): `"Forçar encerramento..."` (Force close...).

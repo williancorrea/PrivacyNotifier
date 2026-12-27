@@ -9,7 +9,7 @@ namespace CamMicIndicator.Core.Overlay;
 
 /// <summary>
 /// What the floating icon shows (ATV-12; analysis, section 5.4): the device symbols, the app counter, the pause mark and
-/// when to pulse. Also the tooltip, the app panel and the menu actions (ATV-14; analysis, section 5.5). The window only
+/// when to pulse. Also the summary text, the app panel and the menu actions (ATV-14; analysis, section 5.5). The window only
 /// binds to it, so the rules stay testable without WPF. The preferences of the icon (ATV-20: shown or not, mode, size,
 /// opacity, click-through, hidden from captures and continuous pulse) come from <see cref="ApplySettings"/>.
 /// </summary>
@@ -114,7 +114,10 @@ public sealed class IndicatorViewModel : ObservableObject
         private set => SetProperty(ref _groups, value);
     }
 
-    /// <summary>Tooltip of the icon: one line per device with the apps and their start time; it follows every change.</summary>
+    /// <summary>
+    /// The apps in use as text, one line per device with their start time, read by screen readers (ATV-30); it follows every
+    /// change.
+    /// </summary>
     public string ToolTipText
     {
         get => _toolTipText;

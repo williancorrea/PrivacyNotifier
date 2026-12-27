@@ -126,6 +126,12 @@ internal static partial class Win32Interop
         return done;
     }
 
+    /// <summary>
+    /// Brings the window to the foreground, which gives it the keyboard. Windows only allows it right after an input of
+    /// the user in this process, e.g. a click. Returns false when it was refused (Windows gives no error code).
+    /// </summary>
+    public static bool TrySetForeground(nint window) => SetForegroundWindow(window);
+
     /// <summary>Moves the window to a point in physical screen pixels, without resizing, reordering or activating it.</summary>
     public static bool TryMoveWindow(nint window, PixelPoint topLeft, out int error)
     {
@@ -327,6 +333,10 @@ internal static partial class Win32Interop
     [LibraryImport(User32, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool AllowSetForegroundWindow(uint dwProcessId);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetForegroundWindow(nint hWnd);
 
     /// <summary>
     /// Asks the Restart Manager to open the app again with <paramref name="commandLine"/> after an installer closed it to

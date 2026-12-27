@@ -114,21 +114,42 @@ public partial class AppUiTextsTests
     }
 
     [Fact]
-    public void Given_FloatingIndicatorWindow_When_RootRead_Then_ExposesToolTipAsNameAndHelpText()
+    public void Given_FloatingIndicatorWindow_When_RootRead_Then_ExposesTheAppsAsHelpTextWithoutToolTip()
     {
         var root = LoadXaml("FloatingIndicatorWindow.xaml").Root!;
 
         Assert.Equal("Window", root.Name.LocalName);
         Assert.Equal("{Binding ToolTipText}", (string?)root.Attribute("AutomationProperties.HelpText"));
-        Assert.Equal("{Binding ToolTipText}", (string?)root.Attribute("ToolTip"));
+        Assert.Null(root.Attribute("ToolTip"));
     }
 
     [Fact]
     public void Given_UsagePanelWindow_When_RootBorderRead_Then_TabNavigationCycles()
     {
-        var border = LoadXaml("UsagePanelWindow.xaml").Descendants().First(e => e.Name.LocalName == "Border");
+        var border = Assert.Single(LoadXaml("UsagePanelWindow.xaml").Root!.Elements(), e => e.Name.LocalName == "Border");
 
         Assert.Equal("Cycle", (string?)border.Attribute("KeyboardNavigation.TabNavigation"));
+    }
+
+    [Fact]
+    public void Given_UsagePanelWindow_When_RootRead_Then_OpensWithoutActivation()
+    {
+        var root = LoadXaml("UsagePanelWindow.xaml").Root!;
+
+        Assert.Equal("False", (string?)root.Attribute("ShowActivated"));
+    }
+
+    [Fact]
+    public void Given_UsagePanelWindow_When_CloseButtonRead_Then_IsNamedAndShownOnlyForAppsThatCanBeTerminated()
+    {
+        var button = Assert.Single(LoadXaml("UsagePanelWindow.xaml").Descendants(), e => e.Name.LocalName == "Button");
+
+        Assert.Contains("DataContext.TerminateAppCommand", (string?)button.Attribute("Command"), StringComparison.Ordinal);
+        Assert.Equal("{Binding}", (string?)button.Attribute("CommandParameter"));
+        Assert.StartsWith("{Binding CanTerminate,", (string?)button.Attribute("Visibility"), StringComparison.Ordinal);
+        Assert.Equal("{x:Static res:Strings.IndicatorMenuTerminateApp}", (string?)button.Attribute("ToolTip"));
+        Assert.Equal("{x:Static res:Strings.IndicatorMenuTerminateApp}", (string?)button.Attribute("AutomationProperties.Name"));
+        Assert.Equal("{Binding Label}", (string?)button.Attribute("AutomationProperties.HelpText"));
     }
 
     [Fact]

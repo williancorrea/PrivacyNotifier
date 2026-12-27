@@ -1,12 +1,15 @@
 <!--
   App panel of the floating icon (ATV-14; analysis, section 5.5): the apps using each device, with their start time.
-  Opened by a click on the icon, next to it and inside the work area (PanelPlacement). It is activated, so it gets Esc
-  and closes when the user clicks elsewhere (RNF04 allows it: the user clicked the icon). Bound to IndicatorViewModel.
+  Opened by the pointer on the icon, next to it and inside the work area (PanelPlacement), without being activated
+  (RNF04). A click on the icon or on the panel activates it: then it gets Esc and closes when the user clicks elsewhere.
+  Bound to IndicatorViewModel.
   Each app shows its icon (ATV-23): the generic icon at once, swapped for the icon of the app when it loads (AppIconImage,
   outside the UI thread). Each app has a context menu with "Não notificar para este app" (do not notify for
   this app; ATV-21); an ignored app stays in the list, marked "(ignorado)" (ignored).
-  Keyboard and screen reader (ATV-30): Tab cycles through the apps, each one named by its label, and Shift+F10 or the
-  menu key opens its context menu.
+  A close button at the end of each app offers "Forçar encerramento..." (force close; ATV-36) without the context menu;
+  the confirmation comes first, as in the menu. It is hidden for a process that could not be inspected.
+  Keyboard and screen reader (ATV-30): Tab cycles through the apps, each one named by its label, and their close buttons;
+  Shift+F10 or the menu key opens the context menu of an app.
 -->
 <Window x:Class="CamMicIndicator.App.UsagePanelWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -18,11 +21,42 @@
         Background="Transparent"
         ShowInTaskbar="False"
         Topmost="True"
+        ShowActivated="False"
         ResizeMode="NoResize"
         WindowStartupLocation="Manual"
         SizeToContent="WidthAndHeight"
         UseLayoutRounding="True">
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="VisibleWhenTrue" />
+
+        <!-- Close button of an app: a gray cross that turns white on red under the pointer. -->
+        <Style x:Key="TerminateButton" TargetType="Button">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                            <Path Data="M0,0 L8,8 M8,0 L0,8" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FFC62828" />
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#FF8E0000" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
         <!-- Generic app icon (a window): shown while the icon of the app loads and when the app has none (ATV-23). -->
         <DrawingImage x:Key="GenericAppIcon">
             <DrawingImage.Drawing>
@@ -84,6 +118,14 @@
                                                                 AppId="{Binding AppId}"
                                                                 PackageFamilyName="{Binding PackageFamilyName}"
                                                                 GenericIcon="{StaticResource GenericAppIcon}" />
+                                            <Button DockPanel.Dock="Right" Style="{StaticResource TerminateButton}" Margin="8,0,0,0"
+                                                    VerticalAlignment="Center"
+                                                    CommandParameter="{Binding}"
+                                                    Command="{Binding DataContext.TerminateAppCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    Visibility="{Binding CanTerminate, Converter={StaticResource VisibleWhenTrue}}"
+                                                    ToolTip="{x:Static res:Strings.IndicatorMenuTerminateApp}"
+                                                    AutomationProperties.Name="{x:Static res:Strings.IndicatorMenuTerminateApp}"
+                                                    AutomationProperties.HelpText="{Binding Label}" />
                                             <TextBlock DockPanel.Dock="Right" Text="{Binding SinceText}" Margin="12,0,0,0"
                                                        VerticalAlignment="Center"
                                                        Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />

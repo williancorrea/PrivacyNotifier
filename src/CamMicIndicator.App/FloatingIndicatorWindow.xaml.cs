@@ -26,18 +26,25 @@ namespace CamMicIndicator.App;
 /// The icon is dragged with the left button without being activated, snaps to the edges of the work area and its
 /// position is saved on drop (ATV-13); <see cref="IconPlacement"/> chooses the place again when the size, the DPI, the
 /// resolution, the monitors or the work area change.
-/// A click opens or closes the app panel (<see cref="UsagePanelWindow"/>), a double click opens the privacy page of
-/// Windows and the right button opens the menu (ATV-14); <see cref="ClickSequencer"/> tells the click from the double
-/// click, so the first click of a double click does not open the panel.
+/// Resting the pointer on the icon opens the app panel (<see cref="UsagePanelWindow"/>) without taking the focus and
+/// moving it away closes it at once (<see cref="PanelPlacement.KeepsOpen"/>); a click pins the open panel, or closes a
+/// pinned one. A double click opens the privacy page of Windows and the right button opens the menu (ATV-14);
+/// <see cref="ClickSequencer"/> tells the click from the double click, so the first click of a double click does not open the panel.
 /// The preferences of the icon (ATV-20) arrive through the view model: size and opacity by binding; click-through and
 /// the capture exclusion change the window in place; the continuous pulse plays while
 /// <see cref="IndicatorViewModel.IsPulsingContinuously"/> is true and the Windows animations are on.
 /// </summary>
 /// <remarks>Every member must be called on the UI thread.</remarks>
-[ExcludeFromCodeCoverage(Justification = "WPF window and Win32 messages; the rules are in IndicatorViewModel, OverlayWindowStyles, ScreenCaptureExclusion, FloatingIconVisibility, RecurringAction, IconPlacement, DragGesture, ClickSequencer and PrivacySettings.")]
+[ExcludeFromCodeCoverage(Justification = "WPF window and Win32 messages; the rules are in IndicatorViewModel, OverlayWindowStyles, ScreenCaptureExclusion, FloatingIconVisibility, RecurringAction, IconPlacement, DragGesture, ClickSequencer, PanelPlacement and PrivacySettings.")]
 public partial class FloatingIndicatorWindow : Window
 {
     private static readonly TimeSpan TopmostRefreshInterval = TimeSpan.FromSeconds(5);
+
+    // How long the pointer rests on the icon before the panel opens: passing over the icon does not open it.
+    private static readonly TimeSpan HoverOpenDelay = TimeSpan.FromMilliseconds(300);
+
+    // How often the pointer is checked, only while the panel is open.
+    private static readonly TimeSpan PointerCheckInterval = TimeSpan.FromMilliseconds(50);
 
     private readonly IDebugLog _log;
     private readonly IndicatorViewModel _viewModel;
@@ -47,6 +54,8 @@ public partial class FloatingIndicatorWindow : Window
     private readonly Storyboard _continuousPulse;
     private readonly bool _isCaptureExclusionSupported;
     private readonly ClickSequencer _clicks;
+    private readonly RecurringAction _hoverOpen;
+    private readonly RecurringAction _pointerCheck;
     private readonly UsagePanelWindow _panel;
     private DragGesture? _drag;
     private nint _handle;
@@ -59,7 +68,7 @@ public partial class FloatingIndicatorWindow : Window
     /// <param name="settings">Settings of the app; the position is saved on drop.</param>
     /// <param name="icons">Loads the app icons of the panel (ATV-23).</param>
     /// <param name="log">Debug log.</param>
-    /// <param name="time">Clock of the topmost refresh and of the click sequencer.</param>
+    /// <param name="time">Clock of the topmost refresh and of the click sequencer, and timers of the pointer.</param>
     /// <param name="isCaptureExclusionSupported">
     /// Windows can leave the window out of captures (<see cref="ScreenCaptureExclusion.IsSupported"/>).
     /// </param>
@@ -95,8 +104,15 @@ public partial class FloatingIndicatorWindow : Window
         _clicks = new ClickSequencer(Win32Interop.GetDoubleClickTime(), Win32Interop.GetDoubleClickArea(), time, log);
         _clicks.Clicked += OnClicked;
         _clicks.DoubleClicked += OnDoubleClicked;
+        _hoverOpen = new RecurringAction(() => Dispatcher.BeginInvoke(OpenPanelOnHover), HoverOpenDelay, time, log);
+        _pointerCheck = new RecurringAction(
+            () => Dispatcher.BeginInvoke(ClosePanelWhenPointerLeft),
+            PointerCheckInterval,
+            time,
+            log);
         _panel = new UsagePanelWindow(viewModel, icons, log);
         ContextMenu = BuildMenu(viewModel);
+        ContextMenu.Opened += OnContextMenuOpened;
 
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
         _viewModel.PulseRequested += OnPulseRequested;
@@ -107,6 +123,9 @@ public partial class FloatingIndicatorWindow : Window
         DpiChanged += OnDpiChanged;
         MouseLeftButtonDown += OnMouseLeftButtonDown;
         MouseMove += OnMouseMove;
+        MouseEnter += OnMouseEnter;
+        MouseLeave += OnMouseLeave;
+        ContextMenuOpening += OnContextMenuOpening;
         MouseLeftButtonUp += OnMouseLeftButtonUp;
         LostMouseCapture += OnLostMouseCapture;
         Closed += OnClosed;
@@ -150,6 +169,7 @@ public partial class FloatingIndicatorWindow : Window
         _continuousPulse.Stop(this);
         _isContinuousPulsePlaying = false;
         _clicks.Cancel();
+        _hoverOpen.Stop();
         CancelDrag();
         Hide();
         _log.Write("Floating icon hidden.");
@@ -162,9 +182,11 @@ public partial class FloatingIndicatorWindow : Window
             if (_viewModel.IsPanelOpen)
             {
                 _panel.ShowNextTo(_handle);
+                _pointerCheck.Start();
             }
             else
             {
+                _pointerCheck.Stop();
                 _panel.HidePanel();
             }
 
@@ -276,6 +298,7 @@ public partial class FloatingIndicatorWindow : Window
         if (enabled)
         {
             _clicks.Cancel();
+            _hoverOpen.Stop();
             CancelDrag();
         }
 
@@ -400,6 +423,7 @@ public partial class FloatingIndicatorWindow : Window
 
         // A drag is never a click: the click waiting for a double click is dropped and the panel closes.
         _clicks.Cancel();
+        _hoverOpen.Stop();
         _viewModel.IsPanelOpen = false;
         if (!Win32Interop.TryGetWindowRect(_handle, out var window, out _))
         {
@@ -477,12 +501,75 @@ public partial class FloatingIndicatorWindow : Window
             }
 
             _log.Write("Floating icon clicked.");
-            _viewModel.TogglePanel();
+            // The panel opened by the pointer is not active: the click pins it instead of closing it.
+            if (!_viewModel.IsPanelOpen || _panel.IsActive)
+            {
+                _viewModel.TogglePanel();
+            }
+
+            if (_viewModel.IsPanelOpen)
+            {
+                _panel.Pin();
+            }
         });
+
+    private void OnMouseEnter(object sender, MouseEventArgs e)
+    {
+        if (!_isClosed)
+        {
+            _hoverOpen.Start();
+        }
+    }
+
+    private void OnMouseLeave(object sender, MouseEventArgs e) => _hoverOpen.Stop();
+
+    // The menu opens where the panel is.
+    private void OnContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        _hoverOpen.Stop();
+        _viewModel.IsPanelOpen = false;
+    }
+
+    // The icon is never activated, so Windows would not tell the menu about a click on another app and it would stay open.
+    // In the foreground, the menu closes on a click elsewhere and gets Esc. The user clicked the icon (RNF04).
+    private void OnContextMenuOpened(object sender, RoutedEventArgs e)
+    {
+        if (PresentationSource.FromVisual(ContextMenu) is not HwndSource source || !Win32Interop.TrySetForeground(source.Handle))
+        {
+            _log.Write("Could not bring the menu of the floating icon to the foreground; a click elsewhere may not close it.");
+        }
+    }
+
+    // Runs once per entry of the pointer. With nothing in use ("always visible" mode) the panel would be empty.
+    private void OpenPanelOnHover()
+    {
+        _hoverOpen.Stop();
+        if (!_isClosed && IsMouseOver && !_viewModel.IsIdle && !ContextMenu.IsOpen && _drag is not { IsPressed: true })
+        {
+            _viewModel.IsPanelOpen = true;
+        }
+    }
+
+    // Checks the pointer itself instead of waiting for MouseLeave, so the panel closes as soon as the pointer is out of
+    // the icon, the panel and the gap between them. An active panel is pinned: it closes on a click elsewhere or Esc.
+    private void ClosePanelWhenPointerLeft()
+    {
+        if (_isClosed || !_viewModel.IsPanelOpen || _panel.IsActive
+            || !Win32Interop.TryGetCursorPosition(out var cursor, out _)
+            || !Win32Interop.TryGetWindowRect(_handle, out var icon, out _)
+            || !_panel.TryGetRect(out var panel)
+            || PanelPlacement.KeepsOpen(icon, panel, cursor))
+        {
+            return;
+        }
+
+        _viewModel.IsPanelOpen = false;
+    }
 
     // Raised on the UI thread by the second click: opens Settings → Privacy → Camera (or Microphone).
     private void OnDoubleClicked(object? sender, EventArgs e)
     {
+        _hoverOpen.Stop();
         _viewModel.IsPanelOpen = false;
         if (_viewModel.PrivacySettingsUri is not { } uri)
         {
@@ -657,6 +744,9 @@ public partial class FloatingIndicatorWindow : Window
         _clicks.Clicked -= OnClicked;
         _clicks.DoubleClicked -= OnDoubleClicked;
         _clicks.Dispose();
+        ContextMenu.Opened -= OnContextMenuOpened;
+        _hoverOpen.Dispose();
+        _pointerCheck.Dispose();
         _panel.Close();
         CancelDrag();
         _pulse.Stop(this);
