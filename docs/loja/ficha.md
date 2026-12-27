@@ -151,4 +151,6 @@ A Store exige ao menos uma captura e recomenda quatro ou mais. Faça-as com o ap
 4. Configurações, aba "Ícone flutuante".
 5. Histórico, com alguns registros.
 
+Prontas em 27/12/2026: [português](capturas/pt-BR/) para a ficha em português do Brasil e [inglês](capturas/en-US/) para as demais. As imagens em inglês mostram o Microsoft Edge, porque os nomes da Câmera e do Gravador de Som acompanham o idioma do Windows.
+
 A opção "Ocultar o ícone de gravações e compartilhamentos de tela" precisa estar desligada, senão o ícone não sai na captura.
