@@ -169,19 +169,23 @@ public class UnhandledExceptionPolicyTests
         var exception = new InvalidOperationException("boom");
         var trueCount = 0;
 
+        // Dedicated threads: blocking this many thread-pool threads on the barrier starves the tests running in parallel
+        // on machines with few cores, where the pool only adds about one thread per second.
         using var barrier = new Barrier(threads);
-        Parallel.For(
-            0,
-            threads,
-            new ParallelOptions { MaxDegreeOfParallelism = threads },
-            _ =>
+        var workers = Enumerable.Range(0, threads).Select(_ => new Thread(() =>
+        {
+            barrier.SignalAndWait();
+            if (policy.OnUiThreadException(exception))
             {
-                barrier.SignalAndWait();
-                if (policy.OnUiThreadException(exception))
-                {
-                    Interlocked.Increment(ref trueCount);
-                }
-            });
+                Interlocked.Increment(ref trueCount);
+            }
+        })).ToList();
+
+        workers.ForEach(w => w.Start());
+        foreach (var worker in workers)
+        {
+            Assert.True(worker.Join(Waiting.FailureGuard), "A worker thread did not finish in time.");
+        }
 
         Assert.Equal(maxFailures, trueCount);
         Assert.Equal(threads, _log.Messages.Count);
