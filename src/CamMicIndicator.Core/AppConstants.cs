@@ -6,7 +6,7 @@ namespace CamMicIndicator.Core;
 /// </summary>
 public static class AppConstants
 {
-    /// <summary>Product name shown to the user. The repository is called PrivacyNotifier.</summary>
+    /// <summary>Product name shown to the user. The repository is called CamMic_Indicator.</summary>
     public const string ProductName = "CamMic Indicator";
 
     /// <summary>Technical identifier: no spaces, used in names that the system stores.</summary>

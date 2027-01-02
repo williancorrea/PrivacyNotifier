@@ -41,7 +41,7 @@ Criar o esqueleto da solução .NET 10 + WPF com a separação em camadas da se�
 - [x] Workflow de CI `dotnet build` + `dotnet test`.
 
 ## Notas técnicas
-- O nome provisório aparece em vários lugares (chave `Run`, pasta `%APPDATA%`, mutex). Centralizar evita retrabalho se o nome mudar (o repositório se chama *PrivacyNotifier*).
+- O nome provisório aparece em vários lugares (chave `Run`, pasta `%APPDATA%`, mutex). Centralizar evita retrabalho se o nome mudar (o repositório se chama *CamMic_Indicator*).
 - Mutex com prefixo `Local\` (por sessão), para que sessões RDP diferentes possam rodar uma cópia cada.
 
 ## Fase de teste

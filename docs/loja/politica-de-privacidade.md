@@ -45,7 +45,7 @@ A Microsoft Store e o Windows são serviços da Microsoft. Eles podem coletar da
 
 ### Mudanças e contato
 
-Mudanças nesta política são publicadas nesta página, com a nova data. Dúvidas: [página de questões do projeto](https://github.com/williancorrea/PrivacyNotifier/issues).
+Mudanças nesta política são publicadas nesta página, com a nova data. Dúvidas: [página de questões do projeto](https://github.com/williancorrea/CamMic_Indicator/issues).
 
 ## English
 
@@ -90,7 +90,7 @@ Microsoft Store and Windows are Microsoft services. They may collect installatio
 
 ### Changes and contact
 
-Changes to this policy are published on this page, with the new date. Questions: [issues page of the project](https://github.com/williancorrea/PrivacyNotifier/issues).
+Changes to this policy are published on this page, with the new date. Questions: [issues page of the project](https://github.com/williancorrea/CamMic_Indicator/issues).
 
 ## Español
 
@@ -135,4 +135,4 @@ Microsoft Store y Windows son servicios de Microsoft. Pueden recopilar datos de 
 
 ### Cambios y contacto
 
-Los cambios en esta política se publican en esta página, con la nueva fecha. Dudas: [página de incidencias del proyecto](https://github.com/williancorrea/PrivacyNotifier/issues).
+Los cambios en esta política se publican en esta página, con la nueva fecha. Dudas: [página de incidencias del proyecto](https://github.com/williancorrea/CamMic_Indicator/issues).

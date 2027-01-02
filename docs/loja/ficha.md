@@ -10,8 +10,8 @@ O início automático é informado na descrição porque vem ligado por padrão.
 |---|---|
 | Categoria | Utilitários e ferramentas (alternativa: Segurança) |
 | Preço | Gratuito (decisão sua) |
-| URL da política de privacidade | `https://github.com/williancorrea/PrivacyNotifier/blob/main/docs/loja/politica-de-privacidade.md` (só funciona depois do push) |
-| Contato de suporte | `https://github.com/williancorrea/PrivacyNotifier/issues` |
+| URL da política de privacidade | `https://github.com/williancorrea/CamMic_Indicator/blob/main/docs/loja/politica-de-privacidade.md` (só funciona depois do push) |
+| Contato de suporte | `https://github.com/williancorrea/CamMic_Indicator/issues` |
 | Arquitetura | x64 |
 | Sistema mínimo | Windows 10 versão 1903 |
 

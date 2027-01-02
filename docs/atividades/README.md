@@ -98,6 +98,6 @@ Itens que a análise deixa implícitos ou em conflito. Já estão tratados nas a
 8. ~~**Padrões diferentes para a captura** (ícone × borda)~~: resolvido com a remoção da borda em 14/12/2026.
 9. **Apps ignorados** (RF12): a recomendação é suprimir **só o toast** e manter o ícone aceso. Esconder o uso contraria o propósito do app (ATV-21).
 10. **Toast no logon**: decidir se usos já em andamento na leitura inicial do `--autostart` geram toast (ATV-17).
-11. **Nome do produto**: "CamMic Indicator", definitivo desde 26/12/2026 (o repositório se chama *PrivacyNotifier*). Ele está centralizado em `AppConstants` porque aparece na chave `Run`, no mutex, na pasta `%APPDATA%` e no instalador (ATV-03).
+11. **Nome do produto**: "CamMic Indicator", definitivo desde 26/12/2026 (o repositório se chama *CamMic_Indicator*). Ele está centralizado em `AppConstants` porque aparece na chave `Run`, no mutex, na pasta `%APPDATA%` e no instalador (ATV-03).
 12. **Atalho global**: usar `RegisterHotKey`, nunca *hook* de teclado de baixo nível, que antivírus tratam como *keylogger* (regra mantida, embora a ATV-34, única que usaria atalho, tenha sido cancelada).
 13. **Encerrar o app em uso**: só com confirmação, sem administrador (processos elevados dão acesso negado) e conferindo a hora de início do PID; nunca o próprio app nem processos críticos do sistema (ATV-36).
